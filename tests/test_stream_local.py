@@ -1,0 +1,4 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); page=b.new_page(viewport={'width':390,'height':844}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('https://**/*',lambda r:r.abort());page.set_content(Path('public/index.html').read_text());page.locator('#legalOpen').click();page.locator('#legalList article').filter(has_text='stagione 2, episodio 1').get_by_role('button').click();assert page.locator('#legalPlayer a').get_attribute('href').endswith('v0uLPa_yPL8');assert page.locator('#legalPlayer #hybridStatus').is_visible();page.locator('#legalClose').click();assert not errors,errors;print('PASS: mobile local selection, fallback and close');b.close()
