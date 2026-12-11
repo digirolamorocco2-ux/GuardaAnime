@@ -1,31 +1,29 @@
 # GuardaAnime RC9 — Publication status
 
-Archive integrity verified locally: 178 files, 81.14 MB. The complete archive is available in the conversation as `GuardaAnime_3.0_RC9_Professional_Discovery.zip`.
-
 Repository: https://github.com/digirolamorocco2-ux/GuardaAnime (public), branch `main`.
 
+## RC9 archive verified in this session
+- ZIP: 178 files, 81.14 MB.
+- SHA-256: `c6bbcbc47bf37ad0eb197cdea9d7f1a1383ece879f0005498d4019ba405bd878`.
+- Required deployment files present in archive: `wrangler.toml`, `worker.mjs`, `public/index.html`, `public/catalog-2026-27.json.gz`.
+- Node syntax checks passed for `worker.mjs`, `anime-pages.mjs`, `one-piece.mjs`, `functions/api/catalog.js`.
+- `tests/test_mobile.py` rerun from extracted archive: PASS.
+
 ## GitHub state
-The repository currently contains documentation and the cumulative Master, but NOT the 178 source/archive files. This was rechecked against the recursive Git tree.
+The current recursive Git tree contains project documentation and workflow configuration only. It does NOT contain the complete 178-file application source tree or catalog. The binary archive is not present in the repository.
 
-A guarded manual Cloudflare deployment workflow has been added:
+A guarded manual Cloudflare deployment workflow is active:
 `.github/workflows/deploy-cloudflare.yml`
-Commit: `15d741eaa05393ff0c8a430fd899932061e308d8`.
+Workflow ID: `450461328`
+Commit introducing workflow: `15d741eaa05393ff0c8a430fd899932061e308d8`.
 
-The workflow requires:
-- GitHub Actions secret `CLOUDFLARE_API_TOKEN` with Workers deployment permission.
-- The complete project tree on `main` (it checks for `wrangler.toml`, `worker.mjs`, `public/index.html`, and `public/catalog-2026-27.json.gz`).
-- Manual workflow dispatch with confirmation string `DEPLOY`.
+The workflow checks for the four required source files, resolves the Cloudflare account using the secret `CLOUDFLARE_API_TOKEN`, and deploys with Wrangler only after manual dispatch confirmation `DEPLOY`.
 
-The secret value cannot be read or verified through the GitHub integration. No workflow run or Cloudflare deployment has been triggered.
+## Not completed
+- The connected GitHub integration does not expose a binary upload/local filesystem transfer operation for the 178-file archive.
+- GitHub Actions secret values are write-only and cannot be inspected; presence and validity of `CLOUDFLARE_API_TOKEN` are not verified here.
+- No workflow run has been dispatched.
+- No Cloudflare Worker deployment has been executed.
+- No live website URL or live video playback has been verified.
 
-## Verification notes
-- RC9 ZIP: 178 files, 81.14 MB; SHA-256 from the earlier verified archive report: `4235be10326d90d5ab97b6de73333ff36e07ebe93ff926e38548c010d6d72e9b`.
-- Node syntax checks passed for core JavaScript modules.
-- Chromium mobile search/detail smoke test passed.
-- Isolated Dragon Ball search test found 64 matching catalog records and opened a detail page.
-- Full live video playback, persistence suite, release suite and live Cloudflare routes are not certified.
-
-## Remaining blockers
-The GitHub integration in this session can create and update UTF-8 text files and Git objects, but does not expose a local binary/archive upload path. Therefore it cannot transfer the 178-file ZIP from the conversation filesystem to GitHub directly. The Cloudflare secret is write-only and cannot be inspected. The manual workflow is ready but will fail its source-file checks until the full project is imported.
-
-No Cloudflare deployment has occurred. No site publication is claimed. No spending occurred.
+Therefore GuardaAnime RC9 is prepared and locally smoke-tested, but the complete source is not yet on GitHub and the website is NOT published. No spending occurred.
