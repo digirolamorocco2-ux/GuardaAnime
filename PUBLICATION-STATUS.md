@@ -12,10 +12,10 @@ Repository: https://github.com/digirolamorocco2-ux/GuardaAnime (public), branch 
 ## GitHub state
 The current recursive Git tree contains project documentation and workflow configuration only. It does NOT contain the complete 178-file application source tree or catalog. The binary archive is not present in the repository.
 
-A guarded manual Cloudflare deployment workflow is active:
+A guarded manual Cloudflare deployment workflow is active and updated to accept either an extracted source tree or the complete RC9 ZIP placed at repository root:
 `.github/workflows/deploy-cloudflare.yml`
 Workflow ID: `450461328`
-Commit introducing workflow: `15d741eaa05393ff0c8a430fd899932061e308d8`.
+Initial workflow commit: `15d741eaa05393ff0c8a430fd899932061e308d8`. Latest workflow update: `ed16c9283fc2f14923d072b225d04962d2677c38`.
 
 The workflow checks for the four required source files, resolves the Cloudflare account using the secret `CLOUDFLARE_API_TOKEN`, and deploys with Wrangler only after manual dispatch confirmation `DEPLOY`.
 
