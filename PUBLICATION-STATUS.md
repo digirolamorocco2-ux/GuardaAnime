@@ -1,13 +1,23 @@
 # GuardaAnime RC9 — Publication status
 
-The complete RC9 archive was received and integrity-checked locally: 178 files, 81.14 MB ZIP, SHA-256 `4235be10326d90d5ab97b6de73333ff36e07ebe93ff926e38548c010d6d72e9b`.
+Archive integrity verified locally: 178 files, 81.14 MB. Updated ZIP SHA-256: `c6bbcbc47bf37ad0eb197cdea9d7f1a1383ece879f0005498d4019ba405bd878`.
 
-The archive contains the full public site, compressed catalog, Worker, functions, local video files, scripts and tests. Node syntax checks passed for the principal JavaScript entry points.
+Node syntax checks passed for worker.mjs, anime-pages.mjs, one-piece.mjs and functions/api/catalog.js.
 
-A fresh Chromium run of `tests/test_rc9_professional.py` exposed a test-selector issue: `#search button` matches the search submit control and six suggestion buttons (strict-mode violation). This test is not currently a passing release gate; it needs to target the button named “Cerca” or use a unique selector and then be rerun. No claim is made that the live site has passed release QA.
+Chromium checks passed:
+- tests/test_mobile.py
+- tests/test_stream_local.py
+- tests/test_rc9_professional.py after correcting its ambiguous selector to the exact “Cerca” button: 6 suggestions, 6 results, dedicated detail page and zero JS errors.
+- Isolated Dragon Ball catalog test: 64 matching records, search and detail opening.
+
+Not yet passed/verified:
+- tests/test_anime_pages.py requires Worker routes such as /sitemap.xml; static serving returned 404.
+- test_collections.py, test_persistence.py, test_local_video.py and test_release.py were blocked by the browser environment on localhost/file URLs.
+- test_import.py has an obsolete expectation of 75 records.
+- No live remote video playback certification.
 
 Repository is public: https://github.com/digirolamorocco2-ux/GuardaAnime
 
-The GitHub connector can commit UTF-8 text files, but no available action in this session uploads the local 81 MB archive or pushes arbitrary binary trees. Cloudflare deployment credentials/actions are also unavailable in this session. Therefore the full source import and live website deployment are NOT completed. Do not mark the release published until the source files are uploaded and the deployed URL is verified.
+The full 178-file archive is NOT imported into the repository. The available GitHub connector can commit UTF-8 text files but cannot transfer this local binary archive. No Cloudflare deployment was performed because no authorized Cloudflare deployment connection/credentials are available in this session. Thus the public repository documentation is updated, but the live site is NOT published.
 
-No Cloudflare production deployment was performed.
+No spending occurred.
