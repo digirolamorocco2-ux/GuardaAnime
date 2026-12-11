@@ -1,36 +1,45 @@
 GUARDAANIME 3.0 RC9 — PROFESSIONAL DISCOVERY EXPERIENCE
 Castle House Game Studio — Digirolamo Rocco
+Aggiornamento collaudo: 11 dicembre 2026
 
-BASE
-- Archivio sorgente RC8 originale elaborato localmente.
-- 178 file nel pacchetto RC9, catalogo locale di 41.537 record.
-- SHA-256 catalogo JSON decompresso: 395be786fb2f98f1fca9e963911b9332110098a080e7e2569902bbc5641d1a41
-- SHA-256 archivio RC9: 4235be10326d90d5ab97b6de73333ff36e07ebe93ff926e38548c010d6d72e9b
+BASE PRESERVATA
+- Sorgenti RC8 originali elaborati; pacchetto RC9 contiene 178 file.
+- Catalogo compresso catalog-2026-27.json.gz presente.
+- Catalogo dichiarato: 41.537 record.
+- SHA-256 JSON catalogo decompresso: 395be786fb2f98f1fca9e963911b9332110098a080e7e2569902bbc5641d1a41
+- Quattro video locali documentati: Morevna, Pepper & Carrot, Namakura Gatana e Kobu-tori Jiisan.
 
 MODIFICHE RC9
-- Tema cinematografico professionale, palette scura e tema chiaro alternativo.
-- Schede anime in pagina dedicata invece del vecchio modal.
-- Ricerca locale estesa a titoli, alias, generi e sinossi.
-- Copertine in rapporto 2:3 con layout responsive e fallback.
+- Tema cinematografico professionale, palette scura sobria e tema chiaro alternativo.
+- Copertine rapporto 2:3, ritaglio coerente, fallback e layout responsive.
+- Schede anime in pagina dedicata, senza la vecchia finestra modale.
+- Ricerca locale estesa a titoli, alias, generi e sinossi disponibili.
 - Roadmap successiva: Cinema non anime, Serie TV non anime e ricerca unificata.
 
-TEST
-- test_mobile.py: superato con Chromium mobile.
-- Test isolato Dragon Ball: 64 record nel dataset; ricerca e apertura scheda Dragon Ball superate.
-- Zero errori JavaScript nei test eseguiti.
-- Persistenza completa, test release e riproduzione live non certificati.
-- Nessun deploy Cloudflare, nessuna spesa, nessuna pubblicazione del sito.
+COLLAUDI EFFETTIVI
+- Node --check: superato per worker.mjs, anime-pages.mjs, one-piece.mjs e functions/api/catalog.js.
+- tests/test_mobile.py: superato in Chromium; ricerca, layout mobile, pagina dettaglio, reset filtri e zero errori JS.
+- tests/test_stream_local.py: superato; selezione locale mobile, fallback e chiusura.
+- tests/test_rc9_professional.py: corretto il selettore ambiguo del pulsante di ricerca; superato in Chromium: 6 suggerimenti, 6 risultati, scheda dedicata e zero errori JS.
+- Prova isolata Dragon Ball: 64 record nel dataset; ricerca e apertura scheda verificate.
+- tests/test_anime_pages.py: non superato in ambiente statico perché richiede le route del Worker, tra cui /sitemap.xml.
+- tests/test_collections.py, test_persistence.py, test_local_video.py e test_release.py non verificati a causa del blocco del browser su localhost/file.
+- tests/test_import.py usa un'aspettativa obsoleta di 75 record; catalogo locale ampliato, test da aggiornare.
+- Nessuna verifica live Cloudflare e nessuna riproduzione effettiva di video remoti certificata.
 
-STATO GITHUB
-- Repository pubblica: https://github.com/digirolamorocco2-ux/GuardaAnime
-- Branch main.
-- Questo Master e la roadmap sono stati caricati nella repository.
-- L'archivio binario completo RC9 (ZIP 81,14 MB, 178 file) NON è ancora stato caricato: l'azione GitHub disponibile in questa sessione non offre trasferimento diretto di file binari locali o upload di archivi. Non dichiarare il sorgente completo presente finché non viene verificato sul branch.
+STATO PUBBLICAZIONE
+- Repository GitHub pubblica: https://github.com/digirolamorocco2-ux/GuardaAnime
+- Caricati: README, roadmap, changelog, Master e stato pubblicazione.
+- NON caricati: tutti i 178 file del pacchetto RC9. Il connettore GitHub disponibile consente commit testuali ma non trasferisce il pacchetto binario locale in questa sessione.
+- Nessun deploy Cloudflare eseguito: non è disponibile un connettore o una credenziale Cloudflare autorizzata in questa sessione.
+- Pertanto la pubblicazione live del sito NON è completata.
 
 PROSSIMI PASSI
-1. Trasferire il pacchetto RC9 completo (178 file) su GitHub tramite Git CLI autenticata o upload web.
-2. Verificare che public/index.html, catalogo compresso, Worker, functions, asset e test siano tutti nel branch.
-3. Completare test di persistenza, ricerca estesa e streaming autorizzato.
-4. Solo dopo, procedere alla RC10.
+1. Importare tutti i 178 file nella repository GitHub pubblica, inclusi catalogo, video locali, Worker e funzioni.
+2. Eseguire i test di route con runtime Worker/Cloudflare compatibile.
+3. Aggiornare le aspettative obsolete in test_import.py.
+4. Completare test di persistenza, collections, release e riproduzione video.
+5. Collegare un accesso Cloudflare autorizzato e verificare deploy e URL live.
+6. Solo dopo il collaudo live dichiarare RC9 pubblicata e iniziare RC10.
 
-Nessuna spesa o deploy senza autorizzazione esplicita.
+Nessuna spesa eseguita.
