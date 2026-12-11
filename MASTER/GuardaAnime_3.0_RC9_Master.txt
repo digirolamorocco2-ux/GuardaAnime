@@ -1,0 +1,36 @@
+GUARDAANIME 3.0 RC9 — PROFESSIONAL DISCOVERY EXPERIENCE
+Castle House Game Studio — Digirolamo Rocco
+
+BASE
+- Archivio sorgente RC8 originale elaborato localmente.
+- 178 file nel pacchetto RC9, catalogo locale di 41.537 record.
+- SHA-256 catalogo JSON decompresso: 395be786fb2f98f1fca9e963911b9332110098a080e7e2569902bbc5641d1a41
+- SHA-256 archivio RC9: 4235be10326d90d5ab97b6de73333ff36e07ebe93ff926e38548c010d6d72e9b
+
+MODIFICHE RC9
+- Tema cinematografico professionale, palette scura e tema chiaro alternativo.
+- Schede anime in pagina dedicata invece del vecchio modal.
+- Ricerca locale estesa a titoli, alias, generi e sinossi.
+- Copertine in rapporto 2:3 con layout responsive e fallback.
+- Roadmap successiva: Cinema non anime, Serie TV non anime e ricerca unificata.
+
+TEST
+- test_mobile.py: superato con Chromium mobile.
+- Test isolato Dragon Ball: 64 record nel dataset; ricerca e apertura scheda Dragon Ball superate.
+- Zero errori JavaScript nei test eseguiti.
+- Persistenza completa, test release e riproduzione live non certificati.
+- Nessun deploy Cloudflare, nessuna spesa, nessuna pubblicazione del sito.
+
+STATO GITHUB
+- Repository pubblica: https://github.com/digirolamorocco2-ux/GuardaAnime
+- Branch main.
+- Questo Master e la roadmap sono stati caricati nella repository.
+- L'archivio binario completo RC9 (ZIP 81,14 MB, 178 file) NON è ancora stato caricato: l'azione GitHub disponibile in questa sessione non offre trasferimento diretto di file binari locali o upload di archivi. Non dichiarare il sorgente completo presente finché non viene verificato sul branch.
+
+PROSSIMI PASSI
+1. Trasferire il pacchetto RC9 completo (178 file) su GitHub tramite Git CLI autenticata o upload web.
+2. Verificare che public/index.html, catalogo compresso, Worker, functions, asset e test siano tutti nel branch.
+3. Completare test di persistenza, ricerca estesa e streaming autorizzato.
+4. Solo dopo, procedere alla RC10.
+
+Nessuna spesa o deploy senza autorizzazione esplicita.
