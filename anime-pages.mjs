@@ -1,0 +1,135 @@
+import {onePiece} from './one-piece.mjs';
+
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[char]);
+
+function https(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function officialLinks(entries) {
+  return entries.map(([label, url]) => {
+    const target = https(url);
+    return target ? '<li><a href="'+escape(target)+'" target="_blank" rel="noopener noreferrer">'+escape(label)+'</a></li>' : '';
+  }).join('');
+}
+
+function documentPage(name, body, canonical = '') {
+  return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+
+    escape(name)+' · GuardaAnime</title>'+(canonical?'<link rel="canonical" href="'+escape(canonical)+'">':'')+
+    '<link rel="stylesheet" href="/anime-page.css"></head><body><header><nav><a href="/">GuardaAnime</a><a href="/?catalogo=1">Catalogo</a><a href="/anime/21">One Piece</a></nav></header><main>'+body+
+    '</main><footer><a href="https://github.com/manami-project/anime-offline-database/blob/master/LICENSE">Metadati manami-project · ODbL / DbCL</a></footer></body></html>';
+}
+
+async function episodeGuide(request, assets) {
+  const requestUrl = new URL(request.url);
+  const external = '<h3>Cataloghi ufficiali</h3><ul>'+officialLinks(onePiece.services)+'</ul>';
+  const backup = '<section id="episodi"><h2>Episodi di One Piece</h2>'+external+'</section>';
+  let snapshot;
+  try {
+    const asset=await assets.fetch(new Request(new URL('/data/one-piece-episodes.json',request.url)));
+    if(!asset.ok)return backup;
+    snapshot=await asset.json();
+  } catch {
+    return backup;
+  }
+  const episodes = snapshot.episodes;
+  const years = [...new Set(episodes.map(episode=>episode.season))];
+  const query = (requestUrl.searchParams.get('episodio')||'').trim().slice(0,100);
+  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('it');
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const season = Number(requestUrl.searchParams.get('stagione'));
+  const seasonFilter = years.includes(season)?season:0;
+  const official = new Map(onePiece.episodes.map(entry=>[entry[0],entry]));
+  const watchOnly=requestUrl.searchParams.get('fonti')==='1';
+  const matches = episodes.filter(episode=>{
+    const verified=official.get(episode.number);
+    return (!seasonFilter||episode.season===seasonFilter)
+      &&(!watchOnly||verified)
+      &&(/^\d+$/.test(query) ? episode.number===Number(query)
+        : terms.every(term=>normalize([episode.title,verified?.[1]].filter(Boolean).join(' ')).includes(term)));
+  });
+  const pageSize=24;
+  const maxPage=Math.max(1,Math.ceil(matches.length/pageSize));
+  const page=Math.min(maxPage,Math.max(1,parseInt(requestUrl.searchParams.get('p'),10)||1));
+  const rows=matches.slice((page-1)*pageSize,page*pageSize);
+  const nav = target => {
+    const params=new URLSearchParams();
+    if(query)params.set('episodio',query);
+    if(seasonFilter)params.set('stagione',seasonFilter);
+    if(watchOnly)params.set('fonti','1');
+    if(target>1)params.set('p',target);
+    return '/anime/21'+(params.size?'?'+params:'')+'#episodi';
+  };
+
+  return '<section id="episodi"><h2>Episodi di One Piece</h2>'+
+    '<p>'+episodes.length.toLocaleString('it-IT')+' episodi nella guida · '+official.size+' con link diretto a Crunchyroll</p>'+
+    '<form class="episode-filters" action="/anime/21#episodi"><label>Cerca per numero o titolo<input name="episodio" type="search" value="'+escape(query)+'" maxlength="100"></label>'+
+    '<label>Anno di trasmissione<select name="stagione"><option value="">Tutti gli anni</option>'+
+    years.map(year=>'<option value="'+year+'"'+(year===seasonFilter?' selected':'')+'>'+year+'</option>').join('')+
+    '</select></label><label class="episode-checkbox"><input type="checkbox" name="fonti" value="1"'+(watchOnly?' checked':'')+'> Con link di visione</label><button class="action">Filtra episodi</button></form>'+
+    '<p>'+matches.length.toLocaleString('it-IT')+' risultati</p>'+
+    '<ul class="episode-grid">'+rows.map(episode=>{
+      const verified=official.get(episode.number);
+      const metadata=https(episode.source);
+      return '<li><p class="episode-number">Episodio '+episode.number+(episode.date?' · <time datetime="'+escape(episode.date)+'">'+escape(episode.date.split('-').reverse().join('/'))+'</time>':'')+'</p>'+
+        '<h3>'+escape(verified?.[1]||episode.title)+'</h3>'+
+        (verified?'<a href="'+escape(verified[2])+'" target="_blank" rel="noopener noreferrer">Apri su Crunchyroll</a>'
+          :metadata?'<a href="'+escape(metadata)+'" target="_blank" rel="noopener noreferrer">Scheda episodio su TVmaze</a>':'')+'</li>';
+    }).join('')+'</ul>'+
+    (maxPage>1?'<nav class="episode-pages" aria-label="Pagine degli episodi">'+
+      (page>1?'<a rel="prev" href="'+escape(nav(page-1))+'">Precedente</a>':'')+
+      '<span>Pagina '+page+' / '+maxPage+'</span>'+
+      (page<maxPage?'<a rel="next" href="'+escape(nav(page+1))+'">Successiva</a>':'')+'</nav>':'')+
+    '<p>I collegamenti di visione si aprono sul servizio ufficiale. Disponibilità e lingua possono variare.</p>'+
+    external+'<p>Guida episodi: <a href="'+escape(snapshot.source)+'">TVmaze</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Numeri ordinati per anno e per progressione nella fonte. Titoli della guida prevalentemente in inglese.</p></section>';
+}
+
+export async function animePage(request, assets, key) {
+  const number=key.startsWith('x')?parseInt(key.slice(1),16):Number(key);
+  const url = new URL('/data/anime-'+(number%128)+'.json',request.url);
+  const file=await assets.fetch(new Request(url));
+  if(!file.ok)return new Response('Catalogo temporaneamente indisponibile',{status:503});
+  const anime=(await file.json())[key];
+  if(!anime)return new Response(documentPage('Scheda assente','<h1>Scheda assente</h1><a href="/?catalogo=1">Torna al catalogo</a>'),{
+    status:404,headers:{'Content-Type':'text/html; charset=utf-8'}
+  });
+
+  const name=key==='21'?'One Piece':anime.title;
+  const format={TV:'Serie TV',MOVIE:'Film',SPECIAL:'Speciale',TV_SPECIAL:'Speciale TV'}[anime.type]||anime.type;
+  const status={FINISHED:'Concluso',ONGOING:'In corso',UPCOMING:'In arrivo'}[anime.status];
+  const facts=[format,anime.animeSeason?.year,status].filter(Boolean).map(escape).join(' · ');
+  const picture=https(anime.picture);
+  const alternativeTitles=[...new Set(anime.synonyms||[])].filter(title=>title!==name);
+  const sources=officialLinks((anime.sources||[]).map(url=>[new URL(url).hostname,url]));
+  const editorial=key==='21'?await episodeGuide(request,assets):'';
+  return new Response(documentPage(name,
+    '<article class="overview">'+(picture?'<img class="poster" src="'+escape(picture)+'" alt="">':'')+
+    '<div><h1>'+escape(name)+'</h1><p>'+facts+'</p>'+
+    (anime.status==='FINISHED'&&anime.episodes>0?'<p>'+escape(anime.episodes)+' episodi nel catalogo</p>':'')+
+    (key==='21'?'<p>Rufy e la sua ciurma attraversano la Rotta Maggiore alla ricerca del tesoro One Piece.</p><a class="action" href="#episodi">Vai agli episodi</a> <a href="/?catalogo=1&amp;q=One+Piece">Film e speciali nel catalogo</a>':'')+
+    (alternativeTitles.length?'<p>Titoli alternativi · '+alternativeTitles.map(escape).join(' · ')+'</p>':'')+
+    '</div></article>'+editorial+
+    (sources?'<section><h2>Fonti della scheda</h2><ul>'+sources+'</ul></section>':''),
+    new URL('/anime/'+key,request.url).href),{
+      headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=900'}
+    });
+}
+
+const xml = (name, body) => new Response('<?xml version="1.0" encoding="UTF-8"?><'+name+' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+body+'</'+name+'>',{
+  headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=3600'}
+});
+
+export async function sitemap(request, assets, index) {
+  const origin=new URL(request.url).origin;
+  if(!index)return xml('sitemapindex',Array.from({length:9},(_,i)=>'<sitemap><loc>'+escape(origin+'/sitemap-'+(i+1)+'.xml')+'</loc></sitemap>').join(''));
+  const asset=await assets.fetch(new Request(new URL('/data/sitemap-'+index+'.json',request.url)));
+  if(!asset.ok)return new Response(null,{status:404});
+  return xml('urlset',(await asset.json()).map(id=>'<url><loc>'+escape(origin+'/anime/'+id)+'</loc></url>').join(''));
+}

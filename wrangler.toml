@@ -1,0 +1,10 @@
+name = "guardaanime"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/media/*", "/anime/*", "/sitemap.xml", "/sitemap-1.xml", "/sitemap-2.xml", "/sitemap-3.xml", "/sitemap-4.xml", "/sitemap-5.xml", "/sitemap-6.xml", "/sitemap-7.xml", "/sitemap-8.xml", "/sitemap-9.xml", "/robots.txt"]

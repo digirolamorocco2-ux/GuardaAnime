@@ -1,0 +1,80 @@
+GUARDAANIME 3.0 RC10 — PROFESSIONAL SEARCH & TV CASTING
+Castle House Game Studio — Digirolamo Rocco
+Data build: 12 dicembre 2026
+
+STATO E BASE
+- Base: GuardaAnime 3.0 RC9 Professional Discovery, pacchetto sorgente da 178 file.
+- La RC9 è stata pubblicata manualmente dall'utente su Cloudflare Workers.
+- URL live RC9: https://guardaanime.digirolamorocco.workers.dev
+- Worker: guardaanime
+- Version ID RC9: 6aa9d6a2-5104-4208-89ab-747b5005fac1
+- La presente RC10 è una build sorgente di lavoro e NON è ancora pubblicata online.
+- Nessuna credenziale o token è stato inserito nei file del progetto.
+
+MODIFICHE RC10 — RICERCA
+- Indice locale di ricerca costruito una sola volta e invalidato quando viene importato un nuovo catalogo.
+- Ordinamento per pertinenza: corrispondenza esatta, inizio titolo, titolo parziale, parole e alias.
+- Recupero refusi con distanza di modifica massima 1, senza far prevalere i risultati fuzzy su quelli esatti.
+- Autocomplete con massimo 6 suggerimenti, navigazione frecce su/giù, Invio ed Esc.
+- Migliorati attributi accessibili ARIA per combobox e listbox.
+- Migliorata la resa dei suggerimenti su mobile e desktop.
+- L'indice cerca titoli, alias e generi. Le sinossi sono conservate nei documenti per successive estensioni.
+- Aggiornata l'aspettativa obsoleta di test_import.py: il catalogo locale non deve essere esattamente 75 record.
+
+MODIFICHE RC10 — FILM E LIVE ACTION
+- Aggiunte 9 schede editoriali curate al catalogo: One Piece Live Action, Spider-Man: Homecoming, The Marvels, Ant-Man and the Wasp, Ms. Marvel, WandaVision, Winnie the Pooh, Tinker Bell e The Gruffalo.
+- Le schede includono tipo, anno, sinossi italiana, titoli alternativi, fonte esterna e avvisi sui contenuti quando disponibili.
+- One Piece Live Action e i titoli Marvel contengono azione/combattimenti: NON sono classificati come privi di violenza; gli avvisi sono visibili nella scheda.
+- I film familiari indicati sono stati selezionati per intensità contenuta, ma le indicazioni di età e contenuto vanno ricontrollate rispetto alla classificazione italiana prima di una pubblicazione editoriale definitiva.
+- I link esterni portano a fonti ufficiali o guide editoriali; non vengono forniti flussi video non autorizzati.
+- La scheda non equivale a un diritto di distribuzione del film o della serie.
+
+MODIFICHE RC10 — CASTING TV
+- Aggiunto Google Cast Web Sender SDK con Default Media Receiver (CC1AD845), senza necessità di registrare un receiver personalizzato.
+- Aggiunto pulsante «Trasmetti su TV» accanto ai player HTML5 locali e ibridi.
+- Il sender invia al dispositivo Cast l'URL HTTPS del media, MIME type, titolo e richiesta di caricamento.
+- Aggiunto supporto AirPlay tramite API native Safari (webkitShowPlaybackTargetPicker / Remote Playback API), con rilevamento della disponibilità del dispositivo prima di mostrare il pulsante.
+- Il casting Chromecast richiede una sorgente media pubblicamente raggiungibile via HTTPS e compatibile con il receiver; un file locale/blob, iframe YouTube, contenuto DRM o una pagina web generica non viene inviato dal pulsante.
+- AirPlay dipende dal supporto del browser/dispositivo e dalla sorgente video.
+- Il casting reale su hardware Chromecast/Apple TV non è stato certificato in questa sessione; è stato collaudato il flusso sender con Cast SDK simulato in Chromium.
+
+COLLAUDI EFFETTIVI
+- Node --check: superato per worker.mjs, anime-pages.mjs, one-piece.mjs e functions/api/catalog.js.
+- Sintassi JavaScript: superata per tutti gli 8 blocchi script inline dell'index RC10.
+- tests/test_import.py eseguito direttamente: PASS (import, deduplicazione, filtro tipo).
+- tests/test_casting.py: PASS (SDK, receiver, invio media, AirPlay, vincolo HTTPS e player coperti).
+- Prova browser Chromium con Cast API simulata: PASS; richiesta media inviata con URL HTTPS e MIME video/mp4.
+- Test di riproduzione su una TV fisica non eseguito; richiede Chromecast/TV compatibile e sorgente media HTTPS effettivamente accessibile.
+- La suite pytest completa NON è superata nell'ambiente attuale: alcuni test richiedono un Chromium/route Worker non disponibili o vengono bloccati dall'ambiente. Non dichiarare l'intera suite verde.
+- Il catalogo compresso è stato aggiornato da 41.537 a 41.546 record (9 schede curate).
+
+INSTALLAZIONE / AGGIORNAMENTO LOCALE WINDOWS
+1. Estrarre il pacchetto ZIP in una cartella.
+2. Installare Node.js LTS da https://nodejs.org/ se non è già presente.
+3. Aprire CMD nella cartella del progetto (barra indirizzi di Esplora file: digitare cmd e Invio).
+4. Eseguire: npx wrangler dev
+5. Aprire l'indirizzo locale mostrato da Wrangler (di norma http://127.0.0.1:8787).
+6. Per interrompere il server: CTRL+C.
+7. Per pubblicare manualmente su Cloudflare, dopo login autorizzato: npx wrangler deploy.
+8. Prima di pubblicare RC10, verificare ricerca, schede, sorgenti autorizzate e casting su dispositivi reali.
+
+STATO GITHUB / CLOUDFLARE
+- Repository pubblica: https://github.com/digirolamorocco2-ux/GuardaAnime
+- La RC9 è online su Cloudflare all'URL sopra indicato.
+- La RC10 non è stata ancora caricata integralmente su GitHub e non è stata deployata.
+- Per aggiornare il sito live con RC10 occorre trasferire il pacchetto aggiornato nella repository o nella cartella locale e lanciare il deploy dopo collaudo.
+- Nessuna spesa eseguita.
+
+PROSSIMI PASSI
+1. Provare casting con un Chromecast/TV Google Cast e un MP4/HLS HTTPS autorizzato.
+2. Provare AirPlay su Safari con Apple TV o TV AirPlay compatibile.
+3. Migliorare la gestione delle sorgenti media ufficiali per ogni titolo, senza incorporare link pirata.
+4. Ampliare catalogo film e serie non anime con classificazioni italiane verificate e avvisi chiari.
+5. Eseguire collaudo integrale delle route Worker e deploy RC10 solo dopo verifica.
+
+CONSERVAZIONE
+- Package originale e Worker mantenuti.
+- Nessuna chiave Cloudflare o credenziale inclusa.
+- Build RC10 di lavoro: ricerca professionale + cinema/live action curato + casting TV.
+
+RC10 UI fix: rimossa dal sito la sezione Continua lo sviluppo con tutti e tre i pulsanti e relativo script. Deploy non eseguito.
