@@ -1,0 +1,7 @@
+GUARDAANIME 3.0 RC8 — IMPORTAZIONE IN ATTESA
+
+Il Master storico RC8 è stato recuperato e letto integralmente dalla Libreria ChatGPT. Il pacchetto ZIP/sorgenti RC8 non è ancora disponibile in questa sessione. Non ricostruire o sostituire i sorgenti originali con file inventati. Al ricevimento dello ZIP autentico, importare il Master integrale, i sorgenti, il catalogo e gli asset, preservando attribuzioni e licenze.
+
+Repository privata: digirolamorocco2-ux/GuardaAnime
+Branch: main
+Data stato: 11 dicembre 2026
