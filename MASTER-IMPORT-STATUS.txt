@@ -1,7 +1,13 @@
-GUARDAANIME 3.0 RC8 — IMPORTAZIONE IN ATTESA
+GUARDAANIME 3.0 RC9 — STATO TRASFERIMENTO
 
-Il Master storico RC8 è stato recuperato e letto integralmente dalla Libreria ChatGPT. Il pacchetto ZIP/sorgenti RC8 non è ancora disponibile in questa sessione. Non ricostruire o sostituire i sorgenti originali con file inventati. Al ricevimento dello ZIP autentico, importare il Master integrale, i sorgenti, il catalogo e gli asset, preservando attribuzioni e licenze.
+La base RC8 è stata lavorata localmente ed è stato prodotto un pacchetto RC9 verificato: 178 file, 81,14 MB. Il catalogo compresso conserva 41.537 record.
 
-Repository privata: digirolamorocco2-ux/GuardaAnime
+Repository pubblica: https://github.com/digirolamorocco2-ux/GuardaAnime
 Branch: main
-Data stato: 11 dicembre 2026
+
+Caricati su GitHub: README, ROADMAP, RC9-CHANGELOG e Master cumulativo RC9.
+NON ancora caricati: sorgenti completi, catalogo compresso, Worker, functions, asset e suite test del pacchetto ZIP. La connessione GitHub disponibile consente commit di file testuali ma non trasferisce direttamente l'archivio binario locale in questa sessione. Non dichiarare l'importazione completa finché tutti i 178 file non sono verificati nel branch.
+
+Collaudi: test_mobile.py superato in Chromium; test isolato Dragon Ball superato; persistenza completa, streaming live e release test ancora da verificare.
+
+Nessun deploy Cloudflare, nessuna spesa e nessuna pubblicazione del sito autorizzati.
