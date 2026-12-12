@@ -19,8 +19,7 @@ jobs:
           unzip -q /tmp/base.zip -d /tmp/base
           root="$(dirname "$(find /tmp/base -name wrangler.toml -print -quit)")"
           test -f "$root/public/index.html"
-          test -f rc13/index.html
-          cp rc13/index.html "$root/public/index.html"
+          python3 rc13/apply.py "$root/public/index.html"
           echo "GA_PUBLIC=$root/public" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
