@@ -253,3 +253,5 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - Ricerca per nomi e personaggi, sette serie esterne e tre nuove copie mute ammesse per nome e impronta. Solo barra temporale nativa nei video locali.
 - Registro stampabile e TXT estesi dopo sblocco. PDF storico limitato alle prime 17 schede.
 - Recupero dell’indice in parti verificate se il caricamento intero fallisce. Da controllare su rete mobile reale insieme a Cast.
+
+- Calcio su servizi esterni separato dal player locale. Verificare sempre la licenza di riprese e telecronaca prima di ospitare una partita.

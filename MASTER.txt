@@ -232,3 +232,5 @@ Confermati fine video e quiz per Scrittura al contrario, Partenza in carrozza, U
 
 RC33 · 12 dicembre 2026
 /scopri/ riunisce in sezioni distinte video locali, serie su piattaforme ufficiali e cinema storico. Tre nuovi corti documentati dalle revisioni Commons 1114409287, 1225431321 e 1000175728. Nessuna copia locale dei sette anime commerciali. Non presumere lingua italiana o gratuità dei collegamenti. Sono state provate ricerca e apertura a 320, 393, 851 e 1366 px con Chromium. Intervallo massimo per copia 24 MB. La scheda sospesa resta esclusa dalla visione. Barra secondaria rimossa dalla vista sui player locali.
+
+RC33.1 · Aggiunti il filtro Calcio e due rinvii ufficiali Inter.it. Nessuna copia di immagini, audio o riprese sportive. Telecronaca del derby attestata dal club, audio Plus di Inter-Sampdoria da verificare. Estesi i collegamenti agli episodi di Bleach, Dragon Ball e Ken. Filtri provati in Chromium su quattro misure da 320 a 1366 px.
