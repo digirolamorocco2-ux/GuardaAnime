@@ -48,6 +48,6 @@ with sync_playwright() as pw:
   p.locator('#watch18').click()
   assert p.locator('video').count()==1
   check('watch')
-  p.locator('a[href="./catalogo.html"]').click()
+  p.locator('nav a[href="./catalogo.html"]').click()
   check('videos')
   p.close()

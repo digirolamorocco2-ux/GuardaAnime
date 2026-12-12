@@ -1,14 +1,39 @@
-# GuardaAnime — Roadmap ufficiale
+# GuardaAnime · Roadmap del 12 dicembre 2026
 
-## Anime 3.0 (priorità attuale)
-1. RC9 Professional Discovery: tema cinematografico, ricerca locale affidabile, schede immediate, copertine responsive.
-2. RC10 Anime Catalog & Franchise: consolidamento catalogo e franchise, priorità Dragon Ball e One Piece.
-3. RC11 Streaming & QA: fonti ufficiali, player e verifica effettiva della riproduzione.
-4. RC12 Release Readiness: accessibilità, prestazioni, privacy, test smartphone e preproduzione Cloudflare.
+Il primo obiettivo è trovare rapidamente qualcosa da vedere. Per ogni titolo bisogna distinguere il video ospitato, il link al distributore e la sola scheda. Le tappe future sono proposte, senza scadenze o spese approvate.
 
-## Espansione dopo Anime 3.0
-5. Cinema: film non anime, catalogo separato, cast, generi e fonti legali.
-6. Serie TV: serie non anime, stagioni, episodi, cast e fonti legali.
-7. Unified Entertainment: ricerca globale e profilo condivisi, aree distinte Anime / Film / Serie TV.
+## RC19 · Catalogo e navigazione
 
-Nessuna spesa o pubblicazione senza autorizzazione esplicita. Le copertine e i video devono rispettare diritti e licenze.
+| Area | Risultato della build | Verifica |
+|---|---|---|
+| Video locali | 13 video, tra cui tutti e tre gli episodi di Caminandes | Avvio, avanzamento, ripresa, riavvio e crediti |
+| Episodi | 30 serie, 3.636 schede e 23 link ufficiali già presenti | Ricerca per numero e titolo, cambio serie, intervalli, visti e ritorno |
+| Scoperta | Sorprendimi per atmosfera e tempo, con priorità ai video ancora da vedere | Nessuna ripetizione prima di esaurire il gruppo scelto |
+| Navigazione | Menu Guarda, Scopri e La tua area. Cinema e Serie TV usano i formati del catalogo di animazione | Apertura diretta, ricarica, tasto indietro e chiusura del menu |
+| Ricerca | Titoli italiani e alternativi, video locali, filtri comprimibili, ordinamento, accesso alle guide | Frieren, Caminandes e combinazione fantascienza, film e voto minimo |
+| Profilo | Nome, copertina, iniziali, preferiti, La mia lista, visti e ripresa | Persistenza sullo stesso browser |
+| Home | Tre schede delle fonti ufficiali e locandine scorrevoli per le serie | Selezione episodio, apertura player e scorrimento su desktop e mobile |
+| Player | Salti di 10 s, velocità, modalità Cinema, gestione Range e recupero tramite file intero | Controlli Chromium e risposte simulate 206 e 416 |
+
+La RC18 resta il punto di ripristino sul ramo backup/rc18-8313f09. Verificare sempre la versione del Worker pubblico dopo ogni aggiornamento.
+
+## Prossime tappe proposte
+
+| Priorità | Tappa | Criterio di completamento |
+|---|---|---|
+| 1 | RC20 · Affidabilità della visione | Provare richieste parziali, salti in avanti e ripresa sotto rete lenta. Verificare su Redmi Note 9 Pro e su un secondo browser. Controllare i 23 link dall’Italia e segnalare restrizioni o scadenze. |
+| 2 | RC21 · Titoli e stagioni | Controllare alias italiani, copertine mancanti e ordinamento delle saghe. Riconciliare la numerazione di One Piece con le fonti e separare speciali, stagioni e titoli mancanti. |
+| 3 | RC22 · Altri video autorizzati | Privilegiare animazione giapponese e indipendente. Aggiungere solo film con fonte, licenza verificata, attribuzione, lingua e prova audio/video. Valutare sottotitoli italiani autorizzati. |
+| 4 | RC23 · Raccolta personale | Liste personalizzate ed esportazione dei progressi con importazione verificata, senza cancellare preferiti o cronologia. |
+| 5 | RC24 · Cinema e serie oltre l’animazione | Aggiungere fonti distinte per film e serie non anime, con generi, cast, stagioni e disponibilità. Integrare la ricerca soltanto con dati e diritti verificati. |
+
+## Criteri per ogni pubblicazione
+
+- Conservare una versione ripristinabile e confrontare il catalogo con quello in produzione.
+- Eseguire i test di navigazione, filtri, player e progressi da 320 a 1440 px. Distinguere le simulazioni dai test su dispositivi fisici.
+- Verificare sul sito pubblico Home, Catalogo, Video, Episodi, Cinema, Serie TV, Profilo e le nuove risorse.
+- Evitare servizi a pagamento e pubblicazioni prive di autorizzazione.
+
+## Storico
+
+RC9–RC12 hanno introdotto ricerca, franchise, riproduzione e controlli di qualità. RC13–RC16 hanno migliorato navigazione, sezioni e importazione delle schede episodio. RC17 ha portato i video a sei e le guide a trenta serie. RC18 ha introdotto il tema Cinema.
