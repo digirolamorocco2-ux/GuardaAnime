@@ -13,6 +13,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .rc16-cache
+          key: rc16-pages-${{ github.run_id }}
+          restore-keys: rc16-pages-
       - run: python3 -m py_compile rc16/import_catalog.py
       - run: python3 rc16/import_catalog.py catalog-output
       - run: |
