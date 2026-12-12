@@ -148,7 +148,7 @@ function connect(f){
  function ask(f){
   const q=questions[id(f)];if(!q)return;
   quiz.hidden=false;quiz.replaceChildren();
-  const score=()=>[...answers.values()].filter(Boolean).length+' risposte esatte su '+answers.size;
+  const score=()=>'Punteggio · '+[...answers.values()].filter(Boolean).length+' su '+answers.size;
   if(answers.has(f)){quiz.append(el('strong',score()));return}
   quiz.append(el('small','QUIZ · FACOLTATIVO'),el('p',q[0]));
   const options=q.slice(1);

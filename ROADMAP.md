@@ -212,3 +212,12 @@ Il 12 dicembre alle 22:06 italiane il sito con RC29 ha mostrato 12 schede, 11 co
 | [Viaggio in Italia](https://commons.wikimedia.org/wiki/File:Visual_tour_of_Italy-_Milan,_Venice_and_visit_with_Pope_Leo_XIII,_Summer_1896.webm) | Milano e Venezia | La fonte cita sonoro aggiunto. Cercare copie mute distinte e controllare i singoli spezzoni prima di procedere. |
 
 Nessuna di queste segnalazioni autorizza in automatico una nuova proiezione.
+
+## RC30 · Film in home e direzione artistica di Digirolamo Rocco
+
+- **Trovare i film.** Fascia Film dal vero in home e Cinema, sei generi con filtro esplicito, orari locali per le città e rimandi a mappe e guide turistiche. Le schede sospese restano escluse dalle proposte.
+- **Scegliere.** Suggerimenti basati su tema, titolo, tempo disponibile e voti della sessione. Fino a tre corti, un quiz facoltativo per titolo e domande originali. La guida non usa un servizio generativo esterno.
+- **Guardare.** Player con cornice blu notte, firma DR, controlli nativi, salti di dieci secondi, velocità, scorciatoie J K L C F, schermo intero, finestra mobile e trasmissione nei browser compatibili. Il comando CC mostra una descrizione introduttiva della scena in italiano. Nessuna trascrizione di dialoghi per questi corti muti.
+- **Riprendere.** Continua nella pagina e, se si sceglie il salvataggio, nella stessa sessione del browser. Verificare revoca, Dimentica, ricaricamento e isolamento dei profili.
+- **Privacy.** Cookie e privacy, Solo necessari, Salva scelta, termini e diritti. Prima di dichiarare la conformità completa, verificare i flussi delle altre pagine, i contatti del titolare, i tempi di conservazione dei fornitori e le basi giuridiche.
+- **Sala con amici.** Invito di un’ora per otto connessioni, reazioni e invio facoltativo del punto di visione. Testare tra due schede, uscita e mancato avvio automatico. Evitare identificativi di profilo e messaggi liberi.

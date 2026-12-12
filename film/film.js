@@ -138,7 +138,7 @@ again.onclick=()=>{
  video.play().catch(()=>{by('status').textContent='Premi ▶︎ per ripartire.'})
 };
 nextFilm.textContent='Prossimo corto →';modal.append(nextFilm);
-let guide;
+let guide,room;
 const following=f=>{
  const guided=guide?.next(f);if(guided!==undefined)return guided;
  const n=visible.indexOf(f);
@@ -146,7 +146,7 @@ const following=f=>{
 };
 nextFilm.onclick=()=>{const f=following(selected);if(f)openFilm(f,0,guide?.inRoute())};
 function cleanup(){
- guide?.beforeClose();
+ guide?.beforeClose();room?.set(null);
  session++;cancel?.abort();cancel=null;
  video.onerror=video.onplaying=video.onended=video.onwaiting=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
  ext.hidden=true;ext.removeAttribute('href');
@@ -197,6 +197,8 @@ if(local.size){
 by('query').oninput=render;render();
 try{guide=window.cinetecaGuide?.({films:[...local.keys()],open:openFilm,video,modal,format:duration,nextButton:nextFilm})}
 catch{const root=by('guide');if(root)root.hidden=true}
+try{room=window.createFilmRoom?.({films:[...local.keys()],open:openFilm,video,modal})}
+catch{const root=by('room');if(root)root.hidden=true}
 if(genre!=='Tutti')requestAnimationFrame(()=>by('genres').scrollIntoView({block:'start'}));
 if(vault.open)requestAnimationFrame(()=>vault.scrollIntoView());
 async function verify(){
@@ -283,7 +285,7 @@ async function play(f){
  video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶︎ per avviare il film muto.'})
 }
 function openFilm(f,from=0,route=false){
- cleanup();guide?.enter(f,from,route);modal.scrollTop=0;
+ cleanup();guide?.enter(f,from,route);room?.set(f);modal.scrollTop=0;
  const after=following(f);
  nextFilm.hidden=!after;
  nextFilm.textContent=after?'Prossimo corto → '+after.title:'Prossimo corto →';

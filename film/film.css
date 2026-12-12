@@ -74,3 +74,11 @@ body:has(#detail[open]){overflow:hidden}
 #cin #detail #outside[hidden]{display:none}
 #cin #screen::cue{color:#fffaf0;background:rgba(10,17,28,.88)}
 @media(max-width:480px){#cin #detail{padding:14px}#cin .signature{font-size:12px;padding-right:30px}#cin #drControls{gap:4px;padding:6px 4px}#cin #drControls :is(button,select){font-size:13px;padding:6px 8px;flex:auto}}
+#cin #room{margin-top:12px;padding:8px 18px}
+#cin #room p{max-width:75ch;font-size:14px;color:#ddd9d2}
+#cin #room div,#cin .roomBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cin .roomBar{margin-top:16px;border-top:1px solid #536170;padding-top:12px}
+#cin #room button,#cin .roomBar button{font-size:14px;padding:9px 13px}
+#cin .roomBar strong,#cin #room strong{color:#8dd9bc;font-size:15px;margin-right:8px}
+#cin #room [role=status],#cin .roomBar [role=status]{min-height:1.6em;margin:4px 0}
+#cin #room [role=status]:empty{display:none}
