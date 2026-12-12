@@ -4,8 +4,8 @@ src=Path(__file__).parent
 root=Path(sys.argv[1])
 target=root/'spazio27'
 target.mkdir(exist_ok=True)
-head='<style>html.locked27 body>:not(.gate27),html.leaving27 body{display:none!important}</style><script src="/spazio27/session.js"></script><link rel="stylesheet" href="/spazio27/profile.css">'
-foot='<script src="/spazio27/interface.js"></script>'
+head='<style>html.locked27 body>:not(.gate27):not(.modal27),html.leaving27 body{display:none!important}</style><script src="/spazio27/session.js?v=271"></script><link rel="stylesheet" href="/spazio27/profile.css?v=271">'
+foot='<script src="/spazio27/interface.js?v=271"></script>'
 def scope(s):
  s=re.sub(r'\b(?:window\.)?localStorage\.', 'window.gaStore27.',s)
  s=re.sub(r'\b(?:window\.)?sessionStorage\.', 'window.gaTemp27.',s)
@@ -24,7 +24,7 @@ def scope(s):
  return s
 def html(s):
  s=re.sub(r'(<script [^>]*?src="(?:/|\./)[^"]+\.js)"',r'\1?v=27"',s)
- return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC27')
+ return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC27.1')
 for path in root.rglob('*.js'):
  if path.parent!=target:path.write_text(scope(path.read_text()))
 for path in root.rglob('*.html'):

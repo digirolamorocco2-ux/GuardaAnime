@@ -31,6 +31,8 @@ const locked=id=>{
 };
 let closing=false;
 const original=rules(active)?.version;
+const stale=()=>new Error('Il profilo è cambiato. Riapri la pagina.');
+
 const startedLocked=locked(active);
 if(startedLocked){
  document.documentElement.classList.add('locked27');
@@ -55,6 +57,8 @@ window.gaTemp27=scope(true);
 const clearGuest=()=>{for(const k of Object.keys(tab()))if(k.startsWith(prefix(guest)))tab().removeItem(k)};
 function leave(){
  closing=true;
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ document.documentElement.classList.add('leaving27');
  document.documentElement.classList.add('locked27');
  for(const v of document.querySelectorAll('video,audio'))v.pause();
  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
@@ -70,7 +74,9 @@ function select(id,grant=false,go=false){
  if(go&&!/^\/profilo\/?$/.test(location.pathname))location.replace('/profilo/');else location.reload()
 }
 function lock(){
- if(!rules(active))return;
+ const r=rules(active);if(!r||!valid())return;
+ // Rotate every lease for this profile on this origin, including other tabs.
+ try{db().setItem(access+active,JSON.stringify({...r,version:hex(random(16))}))}catch{}
  tab().removeItem(lease);leave();location.reload()
 }
 const material=secret=>crypto.subtle.importKey('raw',new TextEncoder().encode(secret),'PBKDF2',false,['deriveBits','deriveKey']);
@@ -85,7 +91,8 @@ async function check(id,pin){
  const d=await digest(pin,r.salt);
  if(rules(id)?.version!==r.version)throw Error('Protezione cambiata. Riapri la pagina.');
  if(d!==r.digest){
-  const n=Math.min(10,h.n+1),wait=n>=5?Math.min(300,15*2**(n-5)):0;
+  const fresh=data(db,key,{n:0,until:0});
+  const n=Math.min(10,fresh.n+1),wait=n>=5?Math.min(300,15*2**(n-5)):0;
   db().setItem(key,JSON.stringify({n,until:Date.now()+1000*wait}));
   throw Error(wait?'Troppi tentativi. Riprova tra '+wait+' s.':'PIN errato. Riprova.')
  }
@@ -105,6 +112,7 @@ async function configure(previous,pin,minutes){
 }
 function create(name,values={}){
  name=name.trim().slice(0,60);
+ if(closing||(!startedLocked&&!valid()))throw stale();
  if(!name||!available)throw Error('Inserisci un nome per il profilo.');
  const list=profiles();
  if(list.length>=6)throw Error('Hai raggiunto il limite di sei profili locali.');
@@ -121,8 +129,45 @@ function create(name,values={}){
  }
  select(id,true,true)
 }
+function resetCatalog(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('GuardaAnimeCatalog',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('datasets');
+  request.onerror=request.onblocked=()=>reject(Error('Chiudi le altre schede del sito e riprova.'));
+  request.onsuccess=()=>{
+   const conn=request.result;
+   try{
+    if(!valid()){conn.close();reject(stale());return}
+    const tx=conn.transaction('datasets','readwrite');
+    tx.objectStore('datasets').delete('catalog.'+active);
+    tx.oncomplete=()=>{conn.close();resolve()};
+    tx.onabort=tx.onerror=()=>{conn.close();reject(Error('Catalogo in uso. Riprova.'))}
+   }catch(e){conn.close();reject(e)}
+  }
+ })
+}
+async function removeProfile(name,pin){
+ if(!valid()||active===guest||active===main)throw stale();
+ if(name!==label(active))throw Error('Scrivi il nome esatto del profilo.');
+ await check(active,pin);
+ if(!valid())throw stale();
+ await resetCatalog();
+ if(!valid())throw stale();
+ const base=prefix(active);
+ for(const storage of [db(),tab()]){
+  for(const key of Object.keys(storage))if(key.startsWith(base))storage.removeItem(key)
+ }
+ db().removeItem(slot+active);
+ db().removeItem(access+active);
+ db().removeItem(timerKey+active);
+ select(guest,true,true)
+}
 function monitor(){
- if(closing||!available||startedLocked)return;
+ if(closing||!available)return;
+ if(startedLocked){
+  if(!exists(active)||!rules(active)){leave();location.reload()}
+  return
+ }
  if(!valid()){leave();location.reload()}
 }
 let last=0;
@@ -134,7 +179,13 @@ function touch(){
  try{tab().setItem(lease,JSON.stringify({id:active,version:original,at:last}))}catch{monitor()}
 }
 for(const t of ['pointerdown','keydown','wheel','touchstart'])addEventListener(t,e=>{if(e.isTrusted)touch()},{capture:true,passive:true});
-addEventListener('storage',e=>{if(e.key===null||e.key===access+active||e.key===slot+active)monitor()});
+addEventListener('storage',e=>{
+ if(e.key===null||e.key===access+active||e.key===slot+active)monitor();
+ if(e.key?.startsWith(slot)&&!db().getItem(e.key)){
+  const id=e.key.slice(slot.length);
+  if(idOk(id)&&id!==main)for(const k of Object.keys(tab()))if(k.startsWith(prefix(id)))tab().removeItem(k)
+ }
+});
 addEventListener('pageshow',e=>{
  if(e.persisted&&(closing||startedLocked||!valid())){location.reload();return}
  monitor()
@@ -148,8 +199,14 @@ if(original&&!startedLocked)setInterval(()=>{
 },5000);
 window.session27=Object.freeze({
  active,available,startedLocked,valid,label,profiles,locked,selectGuest:()=>select(guest,true,true),
- switch:async(id,pin)=>{await check(id,pin);select(id,true,id!==active)},
- lock,configure,create,protected:id=>!!rules(id),minutes:()=>rules(active)?.minutes||15,
+ switch:async(id,pin)=>{
+  if(closing||!exists(id))throw stale();
+  const version=rules(id)?.version;
+  await check(id,pin);
+  if(closing||version!==rules(id)?.version)throw stale();
+  select(id,true,id!==active)
+ },
+ lock,configure,create,removeProfile,protected:id=>!!rules(id),minutes:()=>rules(active)?.minutes||15,
  clearSearch:()=>{window.gaTemp27.removeItem('ga.queries20');window.gaTemp27.removeItem('ga.back19')},
  resetGuest:()=>{if(active===guest){clearGuest();leave();location.reload()}}
 });

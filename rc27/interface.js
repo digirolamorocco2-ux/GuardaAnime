@@ -105,6 +105,11 @@ if(quick){
  quick.title=S.label(me);if(guest)quick.textContent='O';
  if(pinOn)quick.after(button('Blocca',S.lock,'lock27'))
 }
+if(pinOn){
+ const action=$('.lock27')||button('Blocca',S.lock,'lock27');
+ action.title='Blocca il profilo in tutte le schede';
+ if(!quick)($('header nav')||$('header')||document.body).append(action)
+}
 if(guest){
  const upload=$('#dbImport');
  if(upload)upload.closest('label').hidden=true;
@@ -148,6 +153,18 @@ const spoiler=el('label',null,'check27'),hide=el('input');hide.type='checkbox';h
 hide.onchange=()=>{try{gaStore27.setItem('ga.hideTitles20',JSON.stringify(hide.checked))}catch{hide.checked=!hide.checked;clear.textContent='Spazio insufficiente'}};
 spoiler.append(hide,'Nascondi i titoli degli episodi nelle guide');
 privatePanel.append(spoiler,clear,desc('Rimuove le ricerche recenti di questa scheda. La cronologia del browser resta invariata.'));
+if(pinOn)privatePanel.append(desc('“Blocca” protegge questo profilo in tutte le schede aperte del browser. Il timer automatico vale per la singola scheda.'));
+if(me!=='main'&&!guest){
+ const manage=el('details',null,'manage27');
+ manage.append(el('summary','Gestisci profilo'),desc('Prima di eliminare questo profilo puoi salvare una copia cifrata.'),button('Elimina profilo',()=>{
+  const d=pane('Elimina questo profilo?');
+  d.add(desc('Perderai i preferiti, le impostazioni, i progressi e il catalogo importato di '+S.label(me)+'. Gli altri profili resteranno intatti. Dopo la conferma entrerai come ospite.'));
+  const [nameL,name]=field('Riscrivi il nome esatto · '+S.label(me)),[pinL,pin]=field('PIN del profilo','password',true);
+  const fields=d.form('Elimina definitivamente',()=>S.removeProfile(name.value,pin.value));fields(nameL);if(pinOn)fields(pinL);
+  d.wrap.querySelector('form button[type=submit],form>.primary27').className='b27 danger27';name.focus()
+ },'danger27'));
+ privatePanel.append(manage)
+}
 settings.before(privatePanel);
 settings.querySelectorAll(':scope>p').forEach(x=>x.remove());
 settings.querySelector('h2').textContent='Personalizza';

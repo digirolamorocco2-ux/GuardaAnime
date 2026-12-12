@@ -73,3 +73,11 @@ html body .profile19 .quick27 a{display:inline-flex;align-items:center;justify-c
 html body .profile19 .quick27 a:hover{color:#e0fd62;background:#222d2b}
 html body .profile19 :is(.settings19,.private27,.backup27){scroll-margin-top:120px}
 @media(max-width:760px){html body .profile19 .quick27 a{flex:auto}}
+html body .manage27{border-top:1px solid #ffffff20;margin-top:18px;padding-top:8px}
+html body .manage27 summary{padding:10px 0;cursor:pointer;font-weight:700}
+html body .box27 .b27.danger27{background:#572628;border-color:#c7706b;color:#ffefeb}
+html body .b27.lock27{flex:none}
+@media(max-width:760px){
+ html body.cinema19 .b27.lock27,html body:has(#reader22:not([hidden])) .b27.lock27{position:static}
+ html body :is(.modal27[open],.gate27)~.lock27{display:none}
+}
