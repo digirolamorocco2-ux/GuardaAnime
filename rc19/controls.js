@@ -46,6 +46,13 @@
  slider.onchange=()=>{dragging=false;buffer(slider.valueAsNumber)};
  slider.onblur=()=>{dragging=false};
  v.addEventListener('timeupdate',()=>{if(!bar.hidden&&!dragging&&!working)displayTime(v.currentTime)});
+ v.addEventListener('ga-seek',e=>{
+  const seconds=Number(e.detail);
+  if(!Number.isFinite(seconds)||seconds<0)return;
+  if(!Number.isFinite(v.duration)){v.addEventListener('loadedmetadata',()=>v.dispatchEvent(new CustomEvent('ga-seek',{detail:seconds})),{once:true});return}
+  if(!playable()&&!fallback&&location.protocol!=='file:')buffer(seconds);
+  else v.currentTime=Math.min(seconds,v.duration-.1);
+ });
  function ready(){
   apply();
   if(!playable()&&!fallback&&location.protocol!=='file:'){

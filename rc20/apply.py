@@ -28,10 +28,10 @@ for f in [base/'theme.css',root/'local-video/style19.css',root/'anime-page.css']
  f.write_text(s)
 for f in [root/'local-video/profile.js',root/'local-video/discover.js']:
  s=adapt(f.read_text())
- if f.name=='discover.js':s=s.replace("if(series)title.textContent=", "card.dataset.search20=f.title;if(series)title.textContent=")
+ if f.name=='discover.js':s=s.replace("if(series)title.textContent=", "card.dataset.search20=card.dataset.search20||f.title;if(series)title.textContent=")
  f.write_text(s)
 f=root/'local-video/search.js'
-f.write_text(f.read_text().replace("title:c.querySelector('h3').textContent","title:c.dataset.search20||c.querySelector('h3').textContent"))
+f.write_text(f.read_text().replace("title:c.querySelector('h3').textContent","title:c.querySelector('h3').textContent,keywords21:c.dataset.search20||''"))
 f=base/'theme.js'
 s=f.read_text()
 a=s.index(' const titles=[');b=s.index(' let active=',a)

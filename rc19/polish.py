@@ -28,7 +28,7 @@ for f in (root/'local-video').glob('*.html'):
 import json
 src=Path(__file__).parent
 files=sorted('/local-video/'+p.name for p in (root/'local-video').glob('*.webm'))
-assert len(files)==13
+assert len(files)==19
 conf=root.parent/'wrangler.toml'
 conf.write_text(conf.read_text().replace('run_worker_first = [','run_worker_first = ['+json.dumps(files)[1:-1]+', '))
 w=root.parent/'worker.mjs'

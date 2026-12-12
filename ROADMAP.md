@@ -64,3 +64,10 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 | 5 · Profilo | Esportazione e ripristino dei progressi con controllo dei duplicati e anteprima. |
 | 6 · Scoperta | Serata a tema con più corti entro il tempo disponibile e proposte basate sui gusti salvati sul dispositivo. |
 | 7 · Interfaccia | Tema giorno completo, accessibilità da tastiera, contrasto e controlli da telecomando. |
+
+## Dopo RC21
+
+1. Priorità al catalogo locale. Documentare i diritti di ogni nuova opera, traduzione e colonna sonora prima della pubblicazione.
+2. Revisionare le tracce con madrelingua, ampliare le descrizioni delle scene e collaudare un Redmi fisico.
+3. Per la verifica email servono un mittente autorizzato e un servizio transazionale. Prevedere codici monouso con scadenza, limiti ai tentativi, cancellazione e consenso marketing separato.
+4. Aggiungere importazione sicura del backup e raccolte condivisibili su richiesta.

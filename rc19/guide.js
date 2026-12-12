@@ -74,7 +74,7 @@
   if(youtube){
    const area=node(featured,'div','','embed20');
    const launch=node(area,'button','▶ Guarda qui');
-   const note=node(area,'small','Il player di YouTube si carica solo se lo apri. La disponibilità dipende dal canale.');
+   const note=node(area,'small','Il player di YouTube si carica solo se lo apri. Video e sottotitoli dipendono dal canale. Puoi scegliere la lingua preferita nel profilo.');
    launch.setAttribute('aria-expanded','false');
    launch.onclick=()=>{
     if(area.querySelector('iframe')){
@@ -87,6 +87,8 @@
     frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.allowFullscreen=true;
     frame.src='https://www.youtube-nocookie.com/embed/'+new URL(item.url).searchParams.get('v')+'?playsinline=1';
+    const lang=read('ga.lang21')||read('ga.profile')?.lang;
+    if(['it','en','es','fr','de','pt'].includes(lang))frame.src+='&cc_load_policy=1&cc_lang_pref='+lang;
     area.prepend(frame);launch.textContent='Chiudi player';launch.setAttribute('aria-expanded','true');note.hidden=true;
     save('guardaanime.progress.'+series.id,{number:selected,at:Date.now()});
     frame.scrollIntoView({block:'nearest'});

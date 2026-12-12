@@ -4,25 +4,35 @@ src=Path(__file__).parent
 root=Path(sys.argv[1])
 folder=root/'local-video'
 library=json.loads((src/'manifest.json').read_text())
-for file in [*src.glob('*.css'),*src.glob('*.js'),src/'manifest.json',*src.glob('posters/*')]:
+extra=src.parent/'rc21'
+new=json.loads((extra/'additions.json').read_text())
+library=[new[0],library[0],new[1],library[1],new[2],*library[2:5],new[3],*library[5:9],new[4],*library[9:],new[5]]
+assert len(set(d['slug'] for d in library))==19
+for file in [*src.glob('*.css'),*src.glob('*.js'),src/'manifest.json',*src.glob('posters/*'),*extra.glob('posters/*'),*extra.glob('tracks/*')]:
  shutil.copy(file,folder)
+(folder/'manifest.json').write_text(json.dumps(library,ensure_ascii=False,indent=2))
 esc=html.escape
 template=(folder/'caminandes-2.html').read_text()
 for d in library:
  slug=d['slug']
  if 'sha256' not in d:continue
- movie=b''.join(p.read_bytes() for p in sorted((src/'media').glob(slug+'.part*')))
+ movie=b''.join(p.read_bytes() for p in sorted(((extra if d in new else src)/'media').glob(slug+'.part*')))
  assert hashlib.sha256(movie).hexdigest()==d['sha256'] and len(movie)<25000000
  (folder/(slug+'.webm')).write_bytes(movie)
  s=template.replace('caminandes-2.jpg',slug+'.webp').replace('caminandes-2',slug).replace('Caminandes · Gran Dillama',esc(d['title'])).replace('Animazione 3D · 2:26',d['info'])
+ if slug=='fuel':
+  s=s[:s.index('<section>')]+'<section><h2>FUEL · Episodio 1</h2><p>Opera di Digirolamo Rocco. Montaggio per GuardaAnime con mix stereo e sottotitoli selezionabili. Tutti i diritti riservati.</p>'+s[s.index('</section>'):]
+  (folder/'fuel.html').write_text(s)
+  continue
  s=s[:s.index('<section>')]+f"""<section><h2>Crediti e licenza</h2><p>{esc(d['credit'])}</p>
  <p>Film completo ricodificato in WebM, con audio Opus. Anteprima ricavata da un fotogramma ridimensionato. Film e anteprima sono distribuiti con licenza <a href="https://creativecommons.org/licenses/by/{d['license']}/">CC BY {d['license']}</a>.</p>
  <p><a href="{d['source']}">Originale, attribuzione e licenza su Wikimedia Commons ↗</a></p>"""+s[s.index('</section>'):]
+ if d['license']=='sa-2.5':s=s.replace('by/sa-2.5','by-sa/2.5').replace('CC BY sa-2.5','CC BY-SA 2.5')
  (folder/(slug+'.html')).write_text(s)
 def page(d):
  return ('index' if d['slug']=='morevna-3' else d['slug'])+'.html'
 def card(d,prefix):
- return f"""<section class="film17" data-kind="{d['kind']}" data-slug="{d['slug']}"><a href="{prefix}{page(d)}"><img loading="lazy" src="{prefix}{d['poster']}" alt=""><progress hidden max="1"></progress><h3>{esc(d['title'])}</h3><small>{esc(d['info'])}</small><b>Guarda ora</b></a></section>"""
+ return f"""<section class="film17" data-search20="{esc(' '.join(str(d.get(k,'')) for k in ['title','keywords','credit','info']))}" data-kind="{d['kind']}"  data-slug="{d['slug']}"><a href="{prefix}{page(d)}"><img loading="lazy" src="{prefix}{d['poster']}" alt=""><progress hidden max="1"></progress><h3>{esc(d['title'])}</h3><small>{esc(d['info'])}</small><b>Guarda ora</b></a></section>"""
 def player(d):
  f=folder/page(d);s=f.read_text()
  s=re.sub('<a class="action" href="./caminandes-.*?</a>','',s)

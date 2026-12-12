@@ -4,7 +4,7 @@
  }));
  window.localVideos19=q=>{
   const terms=norm(q).split(' ').filter(Boolean);
-  return terms.length?movies.filter(m=>terms.every(t=>norm(m.title).includes(t))):[];
+  return terms.length?movies.filter(m=>terms.every(t=>norm(m.title+' '+m.keywords21).includes(t))):[];
  };
  window.series19Ids=new Set([...document.querySelectorAll('.guide17 option')].map(o=>Number(o.value)));
  const panel=document.querySelector('.filters'),summary=document.querySelector('.filter-summary'),toolbar=E('div',null,'toolbar19'),toggle=E('button','Filtri'),reset=$('clearFilters');
