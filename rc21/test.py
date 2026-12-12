@@ -33,16 +33,16 @@ with sync_playwright() as pw:
   errors=[]
   p.on("pageerror",lambda e:errors.append(str(e)))
   p.route('https://**',lambda r:r.abort())
-  p.goto(url+'local-video/fuel.html')
+  p.goto(url+'local-video/namakura-gatana.html')
   v=p.locator('video')
   assert p.locator('track').count()==6
   p.locator('#lang21').select_option('en')
   v.evaluate('(v)=>{v.muted=true;return v.play()}')
-  p.locator('[data-at="5"]').click()
-  p.wait_for_function("document.querySelector('video').textTracks[1].activeCues?.[0]?.text.includes('Steven')")
+  p.locator('[data-at="48"]').click()
+  p.wait_for_function("document.querySelector('video').textTracks[1].activeCues?.[0]?.text.includes('shop')")
   v.evaluate("v=>v.pause()")
-  p.screenshot(path='/tmp/fuelnew'+str(w)+'.png')
-  assert 'fuel' in p.locator('.share21 a').last.get_attribute('href')
+  p.screenshot(path='/tmp/namakura-gatananew'+str(w)+'.png')
+  assert 'namakura-gatana' in p.locator('.share21 a').last.get_attribute('href')
   p.goto(url+'local-video/caminandes-1.html')
   assert p.locator('#lang21').input_value()=='en'
   p.goto(url+'local-video/catalogo.html')

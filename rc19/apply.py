@@ -20,10 +20,6 @@ for d in library:
  assert hashlib.sha256(movie).hexdigest()==d['sha256'] and len(movie)<25000000
  (folder/(slug+'.webm')).write_bytes(movie)
  s=template.replace('caminandes-2.jpg',slug+'.webp').replace('caminandes-2',slug).replace('Caminandes · Gran Dillama',esc(d['title'])).replace('Animazione 3D · 2:26',d['info'])
- if slug=='fuel':
-  s=s[:s.index('<section>')]+'<section><h2>FUEL · Episodio 1</h2><p>Opera di Digirolamo Rocco. Montaggio per GuardaAnime con mix stereo e sottotitoli selezionabili. Tutti i diritti riservati.</p>'+s[s.index('</section>'):]
-  (folder/'fuel.html').write_text(s)
-  continue
  s=s[:s.index('<section>')]+f"""<section><h2>Crediti e licenza</h2><p>{esc(d['credit'])}</p>
  <p>Film completo ricodificato in WebM, con audio Opus. Anteprima ricavata da un fotogramma ridimensionato. Film e anteprima sono distribuiti con licenza <a href="https://creativecommons.org/licenses/by/{d['license']}/">CC BY {d['license']}</a>.</p>
  <p><a href="{d['source']}">Originale, attribuzione e licenza su Wikimedia Commons ↗</a></p>"""+s[s.index('</section>'):]
@@ -61,7 +57,7 @@ for aid,label in re.findall(r'<option value="(\d+)">([^<>]+)</option>',home.spli
  name={'2224':'La leggenda di Hikari','52991':'Frieren · Oltre la fine del viaggio','30':'Neon Genesis Evangelion','38000':'Demon Slayer','16498':'Attack on Titan'}.get(aid,html.unescape(label).rsplit(' · ',1)[0])
  series.append(dict(id=int(aid),name=name,n=len(rows),links=sum(bool(r.get('url')) for r in rows)))
 series.sort(key=lambda i:(-i['links'],i['name'].lower()))
-assert len(series)==30 and sum(i['links'] for i in series)==23
+assert len(series)==30 and sum(i['links'] for i in series)==30
 header=catalog.read_text().split('<main>')[0].replace('Guarda qui · GuardaAnime','Episodi · GuardaAnime').replace('</nav>','<a href="./catalogo.html">Video locali</a></nav>').replace('</head>','<link rel="stylesheet" href="./style19.css"></head>')
 guide=header+(src/'guide.html').read_text().replace('SERIES_JSON',json.dumps(series,ensure_ascii=False).replace('<','\\u003c'))
 (folder/'episodi.html').write_text(guide)

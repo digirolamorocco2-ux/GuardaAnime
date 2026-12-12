@@ -85,3 +85,10 @@ body:has(#reader22:not([hidden])) .dock22{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 html:root{scroll-behavior:auto!important}
 .rc15-episodes button{scroll-margin-block:110px}
+.switch23{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+body .switch23 :is(a,button){border:1px solid #ffffff25;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#232c2d;color:#f5f3e7;padding:8px 14px;font:750 14px DMStudio,sans-serif;cursor:pointer;box-sizing:border-box}
+body .switch23 :is(a:hover,button[aria-pressed=true]){background:#dfff55;color:#101314}
+#leggi,#guarda{scroll-margin-top:24px}
+.progress23{width:100%;height:5px;accent-color:#78f3d9;display:block;margin-bottom:8px}
+.provider23{color:#78f3d9;font:600 14px/1.45 DMStudio,sans-serif}
+@media(max-width:580px){body .switch23 :is(a,button){padding:6px 9px;font-size:12px;flex:auto}.switch23{gap:5px}}

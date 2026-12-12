@@ -7,13 +7,13 @@ for file in [*src.glob('*.css'),*src.glob('*.js')]:shutil.copy(file,local)
 for f in sorted({root/'index.html',*root.glob('*/index.html'),*local.glob('*.html')}):
  s=f.read_text()
  if 'studio20/studio.css' not in s:continue
- s=s.replace('GuardaAnime 3.0 RC20','GuardaAnime 3.0 RC22')
+ s=s.replace('GuardaAnime 3.0 RC20','GuardaAnime 3.0 RC23')
  s=s.replace('</head>','<link rel="stylesheet" href="/local-video/cinema21.css"></head>')
  s=s.replace('</body>','<script src="/local-video/cinema21.js"></script></body>')
  if 'id="data19"' in s:
   s=s.replace('!card.textContent.toLowerCase().includes(q.value.trim().toLowerCase())',"!((card.dataset.search20||'')+' '+card.textContent).toLowerCase().includes(q.value.trim().toLowerCase())")
   s=s.replace('<option value="resume">','<option value="multi22">6 lingue · sottotitoli o guide</option><option value="japan22">Classici giapponesi</option><option value="new21">Novità locali</option><option value="resume">')
-  s=s.replace("filter.value==='resume'?!active:","filter.value==='multi22'?!['fuel','namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2','caminandes-3'].includes(card.dataset.slug):filter.value==='japan22'?!['namakura-gatana','kobutori-jiisan'].includes(card.dataset.slug):filter.value==='new21'?!['cosmos','fuel','sprite-fright','bunny','dream','sintel','dweebs'].includes(card.dataset.slug):filter.value==='resume'?!active:")
+  s=s.replace("filter.value==='resume'?!active:","filter.value==='multi22'?!['namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2','caminandes-3'].includes(card.dataset.slug):filter.value==='japan22'?!['namakura-gatana','kobutori-jiisan'].includes(card.dataset.slug):filter.value==='new21'?!['cosmos','singularity','sprite-fright','bunny','dream','sintel','dweebs'].includes(card.dataset.slug):filter.value==='resume'?!active:")
   s=s.replace('placeholder="Cerca video"','placeholder="Titolo o autore"')
  if f==local/'catalogo.html':
   s=s.replace('</main>','''<section class="jp21"><small>ARCHIVIO ESTERNO · GIAPPONE</small><h2>Alle origini degli anime</h2><p>Apri le schede del National Film Archive of Japan. La disponibilità delle opere dipende dall’archivio.</p><div>'''+''.join(f'<a href="https://animation.filmarchives.jp/en/works/view/{i}" target="_blank" rel="noopener noreferrer"><strong>{year}</strong>{title} ↗</a>' for i,year,title in [('42154',1924,'La lepre e la tartaruga'),('41061',1926,'Il re delle scimmie'),('41087',1928,'Momotaro'),('49032',1929,'Il treno di Taro')])+'</div></section></main>')
@@ -28,8 +28,7 @@ for f in sorted({root/'index.html',*root.glob('*/index.html'),*local.glob('*.htm
   slug=film['slug']
   meta={'og:title':film['title']+' · GuardaAnime','og:type':'video.other','og:url':canonical+('' if f.stem=='index' else f.stem),'og:description':film.get('story') or film['info'],'og:image':canonical+film['poster']}
   s=s.replace('</head>','<meta name="twitter:card" content="summary_large_image">'+''.join(f'<meta property="{k}" content="{html.escape(v)}">' for k,v in meta.items())+'</head>')
-  if slug in ('fuel','namakura-gatana','kobutori-jiisan') or slug.startswith('caminandes-'):
+  if slug in ('namakura-gatana','kobutori-jiisan') or slug.startswith('caminandes-'):
    tracks=''.join(f'<track kind="subtitles" label="{label}" srclang="{code}" src="./{slug}-{code}.vtt">' for code,label in [('it','Italiano'),('en','English'),('es','Español'),('fr','Français'),('de','Deutsch'),('pt','Português')])
-   s=s.replace('</video>',tracks+'</video>').replace('Episodio 1 · Sub IT + 5','Episodio 1 · Stereo · 6 lingue')
-   s=s.replace('FUEL · La partenza</h1>','FUEL · La partenza</h1>')
+   s=s.replace('</video>',tracks+'</video>')
  f.write_text(s)

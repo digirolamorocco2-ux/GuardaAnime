@@ -1,18 +1,20 @@
 [
   {
-    "slug": "fuel",
-    "duration": 54,
-    "sha256": "a080e81194dfe9da599be6730d94c81d4f877c50043f1325d3eee7d4fc34508e",
-    "original_sha256": "7a97910146b3ece3a6cc29b7b1edaacfae98a6f22539e8620077c4258181449b",
-    "title": "FUEL · La partenza",
-    "mood": "Azione",
-    "kind": "anime",
-    "info": "Episodio 1 · Sub IT + 5 · 0:54",
-    "credit": "Digirolamo Rocco",
-    "license": "original",
-    "poster": "fuel.webp",
-    "keywords": "Steven Marco corse motori auto racing episodio 1 la partenza",
-    "story": "Steven si ritrova ai magazzini. Tra fari e motori, una sola domanda. Chi guida la macchina bianca?"
+    "slug": "singularity",
+    "duration": 391,
+    "sha256": "0a4282db64d4c0aea2223d1540337ec87edf471eeb7882c7acb1f9c61da62d85",
+    "original_sha256": "a5fa691d6187eeb20876d58a408214b91a70f8355b6175026494a003b12ea669",
+    "title": "Singularity",
+    "mood": "Incanto",
+    "kind": "3d",
+    "info": "Avventura spaziale · 6:31",
+    "credit": "© Blender Foundation · Blender Studio · SINGULARITY – Painterly Space Adventure",
+    "license": "4.0",
+    "poster": "singularity.webp",
+    "keywords": "cosmo spazio pittura fantascienza astronauta",
+    "story": "Tra asteroidi e scie luminose, una viaggiatrice si avventura nello spazio profondo.",
+    "source": "https://commons.wikimedia.org/wiki/File:SINGULARITY_-_Blender_Open_Movie-full_movie.webm",
+    "original_variant": "Wikimedia Commons VP9 480p"
   },
   {
     "slug": "sintel",

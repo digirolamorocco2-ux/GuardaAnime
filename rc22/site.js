@@ -3,14 +3,25 @@
  const link=(href,label,cls)=>{const a=make('a',cls,label);a.href=href;return a};
  const p=location.pathname,local='/local-video/',books='/serie-locali/';
  const jump=$('.jump20');
+ if(jump)jump.prepend(link('/local-video/episodi.html?tipo=link','Fonti ufficiali','fast21'));
  if(jump)jump.prepend(link(books,'Serie locali','fast21 seriesBtn22'));
  if($('.links18'))$('.links18 a[href*="catalogo"]')?.after(link(books,'Serie locali'));
- const target=$('.premiere21')||$('#episodes19 .tabs19');
+ const target=$('.jp21');
  if(target){
   const featured=link(books,'','seriesLink22');
   const img=make('img');img.src=books+'it-1-1.jpg';img.alt='';
-  const t=make('div');t.append(make('small','','SERIE LOCALI'),make('strong','','Pepper & Carrot'),make('span','','6 episodi da leggere · 6 lingue'));
+  const t=make('div');t.append(make('small','','SERIE LOCALI'),make('strong','','Pepper & Carrot'),make('span','','9 episodi da leggere · 6 lingue'));
   featured.append(img,t,make('b','','→'));if($('.jp21'))$('.jp21').before(featured);else target.after(featured)
+ }
+ if($('.jp21')){
+  const picks=make('div','switch23 quick23');
+  for(const [key,name] of [['new21','Novità'],['multi22','6 lingue'],['japan22','Giappone'],['resume','Riprendi']]){
+   const btn=make('button','',name),filter=$('.ga17 .tools select');
+   const refresh=()=>btn.setAttribute('aria-pressed',String(filter.value===key));
+   btn.onclick=()=>{filter.value=filter.value===key?'':key;filter.dispatchEvent(new Event('change'));refresh()};
+   filter.addEventListener('change',refresh);refresh();picks.append(btn)
+  }
+  $('.night21').before(picks)
  }
  const toolbar=make('nav','dock22');toolbar.setAttribute('aria-label','Scorciatoie');
  const items=[['/','Home','M3 10 12 3 21 10V21H15V14H9V21H3Z'],['/anime','Cerca','M17 17 22 22M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0'],[local+'catalogo.html','Video','M3 5H21V19H3ZM10 9 15 12 10 15Z'],[books,'Serie','M3 5H10L12 7 14 5H21V19H14L12 21 10 19H3ZM12 7V21'],[local+'episodi.html','Episodi','M3 6H5M9 6H21M3 12H5M9 12H21M3 18H5M9 18H21'],['/profilo','Profilo','M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0']];

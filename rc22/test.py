@@ -35,8 +35,8 @@ with sync_playwright() as pw:
   p.route('https://**',lambda r:r.abort())
   p.set_default_timeout(30000)
   p.goto(url+'serie-locali/')
-  assert p.locator('.books22 a').count()==6
-  assert p.locator('#shows22 a').count()==6
+  assert p.locator('.books22 a').count()==9
+  assert p.locator('#shows22 a').count()==5
   p.screenshot(path='/tmp/series'+str(w)+'.png')
   p.locator('.books22 a').first.click()
   p.locator('#paper22 img[lang]').wait_for()
@@ -51,7 +51,7 @@ with sync_playwright() as pw:
   p.locator('#continue22').click()
   p.wait_for_selector('#paper22 img[src="es-1-2.jpg"]')
   p.goto(url+'local-video/catalogo.html?tipo=multi22')
-  assert p.locator('.film17:visible').count()==6
+  assert p.locator('.film17:visible').count()==5
   p.locator('.ga17 .tools select').select_option('japan22')
   assert p.locator('.film17:visible').count()==2
   p.locator('.film17:visible a').first.click()
@@ -64,9 +64,9 @@ with sync_playwright() as pw:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   p.goto(url+'profilo/')
   field=p.locator('.export21 input[type=file][accept=".json,application/json"]')
-  field.set_input_files(dict(name='example.json',mimeType='application/json',buffer=b'{"version":1,"films":{"fuel":{"saved":1}},"series":{}}'))
+  field.set_input_files(dict(name='example.json',mimeType='application/json',buffer=b'{"version":1,"films":{"singularity":{"saved":1}},"series":{}}'))
   p.get_by_text('Unisci progressi').click()
-  p.wait_for_function("localStorage.getItem('ga.watch.fuel')==='1'")
+  p.wait_for_function("localStorage.getItem('ga.watch.singularity')==='1'")
   assert not errors,errors
   print(w,'series, languages, filters, scene, video, profile PASS',flush=True)
   p.close()

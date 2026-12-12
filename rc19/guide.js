@@ -53,7 +53,7 @@
   $('percent20').textContent=Math.round(100*seen.size/series.n)+'%';
   nextNew.disabled=!firstNew();
   nextNew.textContent=nextNew.disabled?'Tutti visti':'Primo da vedere →';
-  $('subtitle19').textContent=series.n+' schede · '+series.links+' link ufficiali · '+seen.size+(seen.size===1?' visto':' visti');
+  $('subtitle19').textContent=series.n+' schede · '+series.links+(series.links===1?' link ufficiale · ':' link ufficiali · ')+seen.size+(seen.size===1?' visto':' visti');
  }
  function show(){
   featured.replaceChildren();list.replaceChildren();$('page19').replaceChildren();overview();
@@ -94,6 +94,7 @@
     frame.scrollIntoView({block:'nearest'});
    };
   }
+  if(available(item)&&!youtube)node(featured,'p','Su Crunchyroll · La disponibilità dipende dal Paese e dal tuo abbonamento.','provider23');
   const controls=node(featured,'div','','controls19');
   function choose(i){selected=filtered[i].mal_id;page=Math.floor(i/size);show();
    const target=featured.querySelector('.embed20 button,.controls19 a,.controls19 button:not(:disabled)');

@@ -9,13 +9,13 @@
  if(!item){
   for(const [i,b] of books.entries()){
    const n=i+1,pos=read('ga.page22.'+n),a=link('','?ep='+n);
-   a.append(photo('it-'+n+'-1.jpg'),el('small','EP. 0'+n+(pos?' · Pag. '+pos:'')),el('strong',b.title));
+   a.append(photo('it-'+n+'-1.jpg'),el('small','EP. 0'+n+(pos?' · Pag. '+pos:n>6?' · Nuovo':'')),el('strong',b.title));
    $('.books22').append(a);
    const p=el('p','Ep. '+n+' · '+b.langs.it.credit+' ');p.append(link('Originale ↗',b.langs.it.url));$('#authors22').append(p)
   }
   const last=read('ga.book22');
   if(Number.isInteger(last)&&books[last-1]){const go=$('#continue22');go.href='?ep='+last;go.textContent='Riprendi l’episodio '+last+' →'}
-  for(const [title,entries] of [['Caminandes',[['caminandes-1','01 · Llama Drama','jpg'],['caminandes-2','02 · Gran Dillama','jpg'],['caminandes-3','03 · Llamigos','webp']]],['FUEL',[['fuel','01 · La partenza','webp']]],['Pepper & Carrot · Motion comic',[['pepper-carrot-6','06 · La gara delle pozioni','webp']]],['Morevna',[['index','03 · Morevna','webp']]]]){
+  for(const [title,entries] of [['Caminandes',[['caminandes-1','01 · Llama Drama','jpg'],['caminandes-2','02 · Gran Dillama','jpg'],['caminandes-3','03 · Llamigos','webp']]],['Pepper & Carrot · Motion comic',[['pepper-carrot-6','06 · La gara delle pozioni','webp']]],['Morevna',[['index','03 · Morevna','webp']]]]){
    const group=el('div');group.append(el('h3',title));
    for(const [slug,name,ext] of entries){
     const id=slug==='index'?'morevna-3':slug,seen=read('ga.done.'+id),pos=read('ga.video.'+id);
@@ -37,6 +37,7 @@
  let page=Number(params.get('p')||read('ga.page22.'+ep)||1);
  if(!Number.isInteger(page)||page>total||page<1)page=1;
  const title=ep+' · '+item.title;
+ const bar=el('progress');bar.className='progress23';bar.max=total;bar.value=page;bar.setAttribute('aria-label','Pagina corrente');$('.toolbar22').after(bar);
  $('#reader22 h1').textContent=title;document.title=title+' | Pepper & Carrot · GuardaAnime';
  const paper=$('#paper22'),img=el('img');
  img.alt='Pepper & Carrot · '+title+' · '+langs[lang]+' · Pagina '+page;img.lang=lang;
@@ -56,6 +57,13 @@
  if(page===total)next.textContent=ep===books.length?'Fine ✓':'Ep. '+(ep+1)+' →';
  $('#credit22').append(el('p',entry.credit),link('Fonte originale ↗',entry.url));
  if(ep===6)$('#credit22').append(el('p'),link('▶ Guarda il motion comic','/local-video/pepper-carrot-6.html'));
+ let start;
+ paper.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ paper.addEventListener('touchend',e=>{
+  if(!start||paper.classList.contains('zoom22')||window.visualViewport?.scale>1)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;
+  if(Math.abs(dx)>75&&Math.abs(dx)>2*Math.abs(dy))(dx<0?next:prev).click()
+ },{passive:true});
  document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,button,input')||paper.classList.contains('zoom22'))return;
   if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
 })();

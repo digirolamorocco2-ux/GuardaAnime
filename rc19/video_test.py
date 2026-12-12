@@ -41,7 +41,7 @@ with sync_playwright() as pw:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert p.locator('.film17:visible').count()==20
   p.locator('.ga17 .tools select').select_option('3d')
-  assert p.locator('.film17:visible').count()==13
+  assert p.locator('.film17:visible').count()==14
   p.locator('.guide17 select').select_option('52991')
   p.locator('.guide17 button').click()
   p.locator('.rc15-episodes article').first.wait_for()

@@ -77,3 +77,9 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 - Altri episodi animati locali con permessi di distribuzione documentati e crediti.
 - Revisione linguistica, guida completa dei cartelli giapponesi, supporto per lettori di schermo.
 - Verifica email dopo la configurazione di un mittente autorizzato. Test su dispositivi Android fisici.
+
+## Dopo RC23
+
+- Mantenere separati i contenuti originali di Digirolamorocco.
+- Proseguire con capitoli e corti distribuibili, distinguendo lettura locale, video ospitati ed episodi disponibili tramite servizi esterni.
+- Ampliare i link verificati oltre il primo episodio. Rivedere periodicamente la disponibilità regionale.

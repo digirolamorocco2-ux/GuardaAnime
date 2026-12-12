@@ -29,7 +29,7 @@
    for(const t of tabs)languages.add(new Option(t.label,t.srclang));
    languages.add(new Option('Disattivati','off'));
    for(const [code,label] of [['normal','Normali'],['large','Grandi'],['xl','Molto grandi']])size.add(new Option(label,code));
-   for(const [label,control] of [[v.dataset.slug==='fuel'?'Sottotitoli':'Guida alla scena',languages],['Testo',size]]){
+   for(const [label,control] of [['Guida alla scena',languages],['Testo',size]]){
     const l=make('label','',label);l.append(control);actions.append(l);
    }
    const stored=read('ga.lang21')||read('ga.profile')?.lang||'it';
@@ -52,9 +52,9 @@
    for(const t of tabs)t.onerror=()=>{if(languages.value===t.srclang)notice.textContent='Sottotitoli non disponibili. Riprova o scegli un’altra lingua.'};
    for(const t of tabs)t.onload=()=>notice.textContent='';
    box.append(chapters);
-   const times=v.dataset.slug==='fuel'?[[0,'Venerdì'],[5,'L’invito'],[18,'Ai magazzini'],[30,'Il via'],[45,'Titoli']] : v.dataset.slug==='namakura-gatana'?[[0,'Inizio'],[48,'La bottega'],[128,'In città'],[208,'Le ombre']]:v.dataset.slug==='kobutori-jiisan'?[[0,'Inizio'],[68,'Il bosco'],[148,'La notte'],[268,'La danza'],[468,'I vicini']]:[[0,'Inizio'],[30,'0:30'],[60,'1:00']];
+   const times=v.dataset.slug==='namakura-gatana'?[[0,'Inizio'],[48,'La bottega'],[128,'In città'],[208,'Le ombre']]:v.dataset.slug==='kobutori-jiisan'?[[0,'Inizio'],[68,'Il bosco'],[148,'La notte'],[268,'La danza'],[468,'I vicini']]:[[0,'Inizio'],[30,'0:30'],[60,'1:00']];
    for(const [sec,label] of times){
-    const b=make('button','',v.dataset.slug==='fuel'?'0:'+String(sec).padStart(2,'0')+'  '+label:label);b.dataset.at=sec;
+    const b=make('button','',label);b.dataset.at=sec;
     b.onclick=()=>{v.dispatchEvent(new CustomEvent('ga-seek',{detail:sec}));v.scrollIntoView({block:'nearest'})};chapters.append(b)
    }
    function refresh(){for(const [i,b] of [...chapters.children].entries())b.setAttribute('aria-current',String(v.currentTime>=times[i][0]&&v.currentTime<(times[i+1]?.[0]??Infinity)))}
@@ -108,14 +108,7 @@
     a.onclick=()=>{try{sessionStorage.setItem('ga.back19',location.search)}catch{}};out.append(a)
    }
   };
-  const promo=make('a','premiere21');promo.href='./fuel.html';
-  promo.innerHTML='<img src="./fuel.webp" alt=""><div><small>ORIGINALE · EPISODIO 1</small><strong>FUEL · La partenza</strong><span>0:54 · Stereo · 6 lingue</span></div><b>Guarda →</b>';
-  $('.pick19').before(promo);
   return;
- }
- const bar=$('.jump20');
- if(bar){
-  const link=make('a','fast21','FUEL 01 ↗');link.href='/local-video/fuel.html';bar.prepend(link);
  }
  const form=$('.settings19 form');
  if(form){
@@ -139,7 +132,7 @@
   const exportLink=make('a','export21','Esporta lista e progressi ↓');exportLink.href='#';
   let previous;
   exportLink.onclick=()=>{
-   const snapshot={version:1,pages:Object.fromEntries([1,2,3,4,5,6].map(n=>[n,read('ga.page22.'+n)])),subtitles:read("ga.lang21"),profile:read('ga.profile'),avatar:read('ga.avatar21'),cover:read('ga.cover19'),favorites:Object.keys(read('ga-favorites')||{}),films:{},series:{}};
+   const snapshot={version:1,pages:Object.fromEntries([1,2,3,4,5,6,7,8,9].map(n=>[n,read('ga.page22.'+n)])),subtitles:read("ga.lang21"),profile:read('ga.profile'),avatar:read('ga.avatar21'),cover:read('ga.cover19'),favorites:Object.keys(read('ga-favorites')||{}),films:{},series:{}};
    for(const f of films)snapshot.films[f.slug]={saved:read('ga.watch.'+f.slug),done:read('ga.done.'+f.slug),position:read('ga.video.'+f.slug)};
    for(const s of JSON.parse($('#seriesData20').textContent))snapshot.series[s.id]={follow:read('ga.follow20.'+s.id),seen:read('ga.seen.'+s.id),episode:read('ga.cursor.'+s.id)};
    if(previous)URL.revokeObjectURL(previous);
@@ -174,7 +167,7 @@
      if(valid(value.episode))add('ga.cursor.'+s.id,value.episode);
      if(Array.isArray(value.seen)&&value.seen.some(valid))add('ga.seen.'+s.id,[...new Set(value.seen.filter(valid))])
     }
-    for(let i=1;i<=6;i++){
+    for(let i=1;i<=9;i++){
      const n=data.pages?.[i];if(Number.isInteger(n)&&n>0&&n<=9)add('ga.page22.'+i,n)
     }
     restore.textContent=changes.length?'Voci da aggiungere alla lista e ai progressi: '+changes.length+'. Profilo e preferiti anime restano invariati.':'Nessun progresso nuovo da aggiungere.';

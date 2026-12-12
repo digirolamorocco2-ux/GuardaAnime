@@ -1,0 +1,272 @@
+{
+  "episodes": [
+    {
+      "title": "Il desiderio",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep07_The-Wish.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-7-0.jpg",
+            "it-7-1.jpg",
+            "it-7-2.jpg",
+            "it-7-3.jpg",
+            "it-7-4.jpg",
+            "it-7-5.jpg",
+            "it-7-6.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep07_The-Wish.html",
+          "credit": "Translation: Alex Gryson . Proofreading: GunChleoc .",
+          "pages": [
+            "en-7-0.jpg",
+            "en-7-1.jpg",
+            "en-7-2.jpg",
+            "en-7-3.jpg",
+            "en-7-4.jpg",
+            "en-7-5.jpg",
+            "en-7-6.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep07_The-Wish.html",
+          "credit": "(version originale) Correction : Aurélien Gâteau, ElTun, Clemovski .",
+          "pages": [
+            "fr-7-0.jpg",
+            "fr-7-1.jpg",
+            "fr-7-2.jpg",
+            "fr-7-3.jpg",
+            "fr-7-4.jpg",
+            "fr-7-5.jpg",
+            "fr-7-6.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep07_The-Wish.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-7-0.jpg",
+            "es-7-1.jpg",
+            "es-7-2.jpg",
+            "es-7-3.jpg",
+            "es-7-4.jpg",
+            "es-7-5.jpg",
+            "es-7-6.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep07_The-Wish.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: Bernhard M. Wiedemann, GunChleoc .",
+          "pages": [
+            "de-7-0.jpg",
+            "de-7-1.jpg",
+            "de-7-2.jpg",
+            "de-7-3.jpg",
+            "de-7-4.jpg",
+            "de-7-5.jpg",
+            "de-7-6.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep07_The-Wish.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-7-0.jpg",
+            "pt-7-1.jpg",
+            "pt-7-2.jpg",
+            "pt-7-3.jpg",
+            "pt-7-4.jpg",
+            "pt-7-5.jpg",
+            "pt-7-6.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Il compleanno di Pepper",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep08_Pepper-s-Birthday-Party.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-8-0.jpg",
+            "it-8-1.jpg",
+            "it-8-2.jpg",
+            "it-8-3.jpg",
+            "it-8-4.jpg",
+            "it-8-5.jpg",
+            "it-8-6.jpg",
+            "it-8-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep08_Pepper-s-Birthday-Party.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-8-0.jpg",
+            "en-8-1.jpg",
+            "en-8-2.jpg",
+            "en-8-3.jpg",
+            "en-8-4.jpg",
+            "en-8-5.jpg",
+            "en-8-6.jpg",
+            "en-8-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep08_Pepper-s-Birthday-Party.html",
+          "credit": "(version originale) Correction : Aurélien Gâteau.",
+          "pages": [
+            "fr-8-0.jpg",
+            "fr-8-1.jpg",
+            "fr-8-2.jpg",
+            "fr-8-3.jpg",
+            "fr-8-4.jpg",
+            "fr-8-5.jpg",
+            "fr-8-6.jpg",
+            "fr-8-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep08_Pepper-s-Birthday-Party.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-8-0.jpg",
+            "es-8-1.jpg",
+            "es-8-2.jpg",
+            "es-8-3.jpg",
+            "es-8-4.jpg",
+            "es-8-5.jpg",
+            "es-8-6.jpg",
+            "es-8-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep08_Pepper-s-Birthday-Party.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc , Philipp (hapit) Hemmer.",
+          "pages": [
+            "de-8-0.jpg",
+            "de-8-1.jpg",
+            "de-8-2.jpg",
+            "de-8-3.jpg",
+            "de-8-4.jpg",
+            "de-8-5.jpg",
+            "de-8-6.jpg",
+            "de-8-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep08_Pepper-s-Birthday-Party.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-8-0.jpg",
+            "pt-8-1.jpg",
+            "pt-8-2.jpg",
+            "pt-8-3.jpg",
+            "pt-8-4.jpg",
+            "pt-8-5.jpg",
+            "pt-8-6.jpg",
+            "pt-8-7.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "L’antidoto",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep09_The-Remedy.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-9-0.jpg",
+            "it-9-1.jpg",
+            "it-9-2.jpg",
+            "it-9-3.jpg",
+            "it-9-4.jpg",
+            "it-9-5.jpg",
+            "it-9-6.jpg",
+            "it-9-7.jpg",
+            "it-9-8.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep09_The-Remedy.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-9-0.jpg",
+            "en-9-1.jpg",
+            "en-9-2.jpg",
+            "en-9-3.jpg",
+            "en-9-4.jpg",
+            "en-9-5.jpg",
+            "en-9-6.jpg",
+            "en-9-7.jpg",
+            "en-9-8.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep09_The-Remedy.html",
+          "credit": "(version originale) Correction : Stefan Carpentier .",
+          "pages": [
+            "fr-9-0.jpg",
+            "fr-9-1.jpg",
+            "fr-9-2.jpg",
+            "fr-9-3.jpg",
+            "fr-9-4.jpg",
+            "fr-9-5.jpg",
+            "fr-9-6.jpg",
+            "fr-9-7.jpg",
+            "fr-9-8.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep09_The-Remedy.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-9-0.jpg",
+            "es-9-1.jpg",
+            "es-9-2.jpg",
+            "es-9-3.jpg",
+            "es-9-4.jpg",
+            "es-9-5.jpg",
+            "es-9-6.jpg",
+            "es-9-7.jpg",
+            "es-9-8.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep09_The-Remedy.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-9-0.jpg",
+            "de-9-1.jpg",
+            "de-9-2.jpg",
+            "de-9-3.jpg",
+            "de-9-4.jpg",
+            "de-9-5.jpg",
+            "de-9-6.jpg",
+            "de-9-7.jpg",
+            "de-9-8.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep09_The-Remedy.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-9-0.jpg",
+            "pt-9-1.jpg",
+            "pt-9-2.jpg",
+            "pt-9-3.jpg",
+            "pt-9-4.jpg",
+            "pt-9-5.jpg",
+            "pt-9-6.jpg",
+            "pt-9-7.jpg",
+            "pt-9-8.jpg"
+          ]
+        }
+      }
+    }
+  ],
+  "sha": "510eb64d204922b3c98a1af1b0ddd02c9f84a46a651dfb6dafc0cb18b4bdb033"
+}
