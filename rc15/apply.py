@@ -17,7 +17,7 @@ body>header:has(.hero){background:radial-gradient(ellipse at 82% 90%,#94405688,t
 .hero-feature{border-radius:24px;padding:clamp(18px,4vw,48px)}
 @media(max-width:520px){.rc15-episodes input,.rc15-episodes select{font-size:16px}.rc15-episodes article{padding:12px}}
 /* RC16 Home: preserve original palette, improve density and hierarchy */
-html[data-ga-home] .rc14-page{display:none}
+
 html[data-ga-home] .hero{padding-block:clamp(22px,4vw,48px);min-height:0;gap:clamp(18px,3vw,40px)}
 html[data-ga-home] .hero h1{font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.035em}
 html[data-ga-home] .hero-feature{padding:clamp(20px,3vw,36px);border:1px solid #e8bb5755;border-left:3px solid #e8bb57;background:linear-gradient(145deg,#241a3e,#12101e);box-shadow:0 12px 36px #08061155}
