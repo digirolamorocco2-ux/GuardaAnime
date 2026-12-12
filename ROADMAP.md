@@ -102,3 +102,9 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 - Valutare nuove serie animate con distribuzione autorizzata, poi proseguire con i capitoli di Pepper & Carrot dal 21.
 - Ampliare le guide ufficiali di Naruto e My Hero Academia. Controllare numerazione, regioni e lingue disponibili.
 - Misurare i tempi su rete mobile e valutare un Web Worker per evitare pause durante la digitazione immediata.
+
+## RC27 · Profilo e accesso locale
+
+- Verificare su dispositivi condivisi il blocco, il cambio profilo e il ripristino protetto.
+- Ampliare le proposte per il tempo disponibile e le preferenze personali.
+- Valutare strumenti di gestione dei profili secondari e cancellazione selettiva dei dati.

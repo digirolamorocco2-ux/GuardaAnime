@@ -1,0 +1,75 @@
+html .locked27,html.locked27 body{background:#0d1212!important}
+html.locked27 body{margin:0;padding:0!important;display:block!important}
+html body .gate27{display:grid!important;place-items:center;min-height:100dvh;width:100%;margin:auto;padding:16px;box-sizing:border-box}
+html body dialog.modal27{padding:0;border:0;border-radius:24px;width:min(460px,94vw);max-height:92dvh;background:#171d1e;color:#f8faf2;overscroll-behavior:contain}
+.modal27::backdrop{background:#05070ad9;backdrop-filter:blur(8px)}
+body:has(.modal27[open]){overflow:hidden}
+html body .box27{box-sizing:border-box;background:linear-gradient(145deg,#203232,#14191a 60%);color:#f3f6ed;width:min(100%,460px);border:1px solid #ffffff25;border-radius:23px;padding:clamp(18px,4vw,30px);position:relative;font:500 15px/1.5 DMStudio,system-ui,sans-serif;overflow-wrap:anywhere;box-shadow:0 30px 60px #0003}
+.box27 *{box-sizing:border-box}
+html body .box27 h2,html body .profile19 h2{color:#f8f8ed;font:800 clamp(24px,2.4vw,32px)/1.07 BarlowInk,system-ui,sans-serif;letter-spacing:-.03em;margin:8px 0 16px}
+html body .box27 h2{margin-right:32px}
+html body .cap27{letter-spacing:.13em;color:#87f0d7;font:800 11px/1.4 DMStudio,system-ui,sans-serif}
+html body .note27{font:500 14px/1.55 DMStudio,system-ui,sans-serif;color:#c0cfcd;margin:10px 0 16px}
+html body .row27{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html body .b27,html body .settings19 form button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#262f31;border:1px solid #ffffff1f;border-radius:14px;color:#f5fff8;padding:10px 16px;font:750 14px/1.25 DMStudio,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .16s,transform .16s;text-align:center;max-width:100%;white-space:normal}
+html body .b27:is(:hover,[aria-pressed=true]){background:#25433e;color:#90f9df;border-color:#76dfbf}
+html body .b27:active{transform:scale(.97)}
+html body .b27:disabled{opacity:.6;cursor:default}
+html body .b27.primary27,html body .settings19 form button{background:#dcfc60;color:#131918}
+html body .b27.alt27{background:#87eed3;color:#0c2821}
+html body .b27.primary27:hover,html body .b27.alt27:hover{background:#f6ffbe}
+html body .b27.danger27{color:#ffaaa5}
+html body .b27.close27{position:absolute;right:10px;top:10px;min-width:44px;padding:4px;font-size:23px;border:0;background:transparent}
+html body .box27>.b27:not(.close27){width:100%;margin:12px 0 0}
+html body .box27 .error27{display:block;color:#ffaea1;margin-top:12px}
+html body .box27 :is(input,select),html body .profile19 .settings19 form :is(input[name=name],select){display:block;border:1px solid #ffffff33;background:#101516;color:#f9fff9;border-radius:12px;width:100%;min-width:0;padding:12px;font:500 16px/1.4 DMStudio,system-ui,sans-serif;box-sizing:border-box}
+html body .box27 .label27,html body .profile19 .settings19 form>label{display:grid;gap:7px;color:#ecf0ea;font:600 14px/1.3 DMStudio,system-ui,sans-serif;min-width:0}
+html body .box27 .input27{display:flex;gap:6px;min-width:0}
+html body .box27 .input27 button{padding-inline:10px}
+html body .box27 .list27,html body .box27 .form27:not([hidden]),html body .profile19 .settings19 form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:12px 0 0}
+html body .box27 .list27{gap:7px}
+html body .box27 .list27 button{display:flex;justify-content:space-between;gap:12px;text-align:left;overflow-wrap:anywhere}
+html body .box27 .list27 small{flex:none;color:#b5eee1}
+html body .box27 [hidden],html body .profile19 .settings19 form [hidden]{display:none!important}
+html body :is(.box27,.profile19) :focus-visible{outline:3px solid #90f7db;outline-offset:3px}
+html body .profile19:not([hidden]){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:stretch}
+html body .profile19 .intro19{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px}
+html body .profile19 .intro19 h1{font-family:BarlowInk,system-ui,sans-serif;color:#fff}
+html body .profile19 :is(.night27,.private27,.backup27,.settings19,.recent19){background:#171d1e;padding:clamp(16px,2vw,26px);border-radius:20px;border:1px solid #ffffff18;min-width:0;overflow-wrap:anywhere}
+html body .profile19 .night27{background:radial-gradient(ellipse at 95% 0,#294641,transparent 65%),#151c1c;grid-column:1/-1}
+html body .profile19 .night27>.row27{gap:6px}
+html body .profile19 .night27>.row27 button{padding:8px 14px}
+html body .result27{display:grid;grid-template-columns:42% 1fr;gap:22px;align-items:center;margin:18px 0}
+html body .result27 img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+html body .result27 small{color:#e4fa90;font-weight:700}
+html body .result27 h3{margin:4px 0 6px;font:800 clamp(24px,3vw,40px)/1.08 BarlowInk,system-ui,sans-serif;color:#fff}
+html body .badge27{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid #ffffff1a;padding-top:14px}
+html body .badge27 a{color:#c7d6d3;font-size:14px;text-decoration:none}
+html body .badge27 strong{color:#f6fbf3;margin-right:10px}
+html body .badge27 progress{display:block;width:100%;height:7px;accent-color:#83edd1;margin-top:6px}
+html body .badge27 a+a progress{accent-color:#e0fd62}
+html body .private27 .check27{display:flex;align-items:center;gap:8px;font-size:15px;margin-block:18px}
+html body .check27 input{height:20px;width:20px;flex:none;accent-color:#e0fd62}
+html body .backup27 .export21{max-width:100%;overflow-wrap:anywhere;color:#89eed0}
+html body .backup27 input{width:100%;font-size:14px}
+html body .profile19 .settings19 form fieldset{min-width:0}
+html body .profile19 .settings19 form fieldset label{min-height:44px;cursor:pointer}
+html body .b27.lock27{font-size:13px;padding:6px 10px}
+@media(max-width:980px){
+ html body .profile19 .intro19{grid-template-columns:auto minmax(0,1fr)}
+ html body .profile19 .intro19 .row27{grid-column:1/-1}
+}
+@media(max-width:760px){
+ html body .profile19:not([hidden]){grid-template-columns:minmax(0,1fr);gap:12px}
+ html body .profile19 .intro19{gap:12px}
+ html body .profile19 .intro19 .b27,html body .profile19 .night27>.row27 button{padding:8px 10px;font-size:13px}
+ html body .result27{grid-template-columns:minmax(0,1fr);gap:10px}
+ html body .badge27 strong{display:block}
+ html body .b27.lock27{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));box-shadow:0 3px 20px #0009;z-index:48}
+}
+@media(prefers-reduced-motion:reduce){html body .b27{transition:none}}
+html body .profile19 .quick27{display:flex;grid-column:1/-1;align-items:center;gap:6px;flex-wrap:wrap}
+html body .profile19 .quick27 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:#bfebe1;background:#192222;border-radius:12px;font:700 14px DMStudio,system-ui,sans-serif;text-decoration:none}
+html body .profile19 .quick27 a:hover{color:#e0fd62;background:#222d2b}
+html body .profile19 :is(.settings19,.private27,.backup27){scroll-margin-top:120px}
+@media(max-width:760px){html body .profile19 .quick27 a{flex:auto}}
