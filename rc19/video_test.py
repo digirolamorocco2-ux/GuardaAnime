@@ -40,7 +40,7 @@ with sync_playwright() as pw:
   p.screenshot(path='/tmp/home%d.png'%w)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert p.locator('.film17:visible').count()==13
-  p.locator('.ga17 select').select_option('3d')
+  p.locator('.ga17 .tools select').select_option('3d')
   assert p.locator('.film17:visible').count()==7
   p.locator('.guide17 select').select_option('52991')
   p.locator('.guide17 button').click()
@@ -60,16 +60,20 @@ with sync_playwright() as pw:
   p.locator('nav [data-view="top"]').first.click()
   p.locator('.ga17 .line a').click()
   assert p.locator('.film17').count()==13
+  visited=set()
   for i in range(13):
    card=p.locator('.film17 a').nth(i)
    href=card.get_attribute('href')
+   assert href not in visited,href
+   visited.add(href)
+   print(w,href,flush=True)
    p.goto(url+'local-video/'+href[2:])
    p.locator('video').evaluate('v=>{v.muted=true;return v.play()}')
    p.wait_for_function("document.querySelector('video').currentTime>2.1")
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
    p.evaluate('document.querySelector("video").pause()')
    p.goto(url+'local-video/catalogo.html')
-   p.locator('.ga17 select').select_option('resume')
+   p.locator('.ga17 .tools select').select_option('resume')
    assert p.locator('.film17:visible').count()==1
    p.locator('.film17:visible a').click()
    p.get_by_text('Ricomincia da capo').wait_for()

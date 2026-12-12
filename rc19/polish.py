@@ -74,3 +74,10 @@ for f in [root/'index.html',*root.glob('*/index.html')]:
  const reveal19=()=>{if(poster.naturalWidth>=16&&!poster.classList.contains('posterUnavailable'))art.classList.add('loaded19')};
  poster.addEventListener('load',reveal19);reveal19();""")
  f.write_text(s)
+guide=(root/'local-video/episodi.html').read_text()
+data=guide.split('id="seriesData">',1)[1].split('</script>',1)[0]
+for f in [root/'index.html',*root.glob('*/index.html')]:
+ s=f.read_text()
+ if 'id="ga17home"' not in s:continue
+ s=s.replace('<script src="/local-video/profile.js">',f'<script type="application/json" id="seriesData20">{data}</script><script src="/local-video/profile.js">')
+ f.write_text(s)

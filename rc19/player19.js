@@ -3,7 +3,7 @@
  rail.scrollLeft=current.offsetLeft-10;
  try{
   const filters=new URLSearchParams(sessionStorage.getItem('ga.back19')||'');
-  if(filters.get('q')||filters.get('tipo'))for(const a of document.querySelectorAll('a[href="./catalogo.html"]'))a.search=filters.toString();
+  if(filters.toString())for(const a of document.querySelectorAll('a[href="./catalogo.html"]'))a.search=filters.toString();
  }catch{}
  const key='ga.done.'+video.dataset.slug;
  const mark=document.createElement('button');mark.className='mark19';document.querySelector('.pager19').append(mark);

@@ -69,3 +69,72 @@
  });
  window.addEventListener('pagehide',e=>{if(!e.persisted&&objectURL)URL.revokeObjectURL(objectURL)});
 })();
+(()=>{
+ const v=document.querySelector('video'),title=document.querySelector('.local-title'),panel=document.querySelector('.controlsPlayer19');
+ const rail=document.querySelector('.rail19'),current=rail.querySelector('[aria-current]');
+ function make(tag,cls,text){const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n}
+ const meta=title.nextElementSibling;
+ const head=make('div','filmHead20'),about=make('div','about20'),save=make('button','save20');
+ const key='ga.watch.'+v.dataset.slug;
+ const read=k=>{try{return localStorage.getItem(k)}catch{}};
+ function state(){
+  const yes=read(key)==='1';
+  save.setAttribute('aria-pressed',String(yes));
+  save.textContent=yes?'✓ In lista':'＋ Lista';
+  save.setAttribute('aria-label',(yes?'Rimuovi dalla lista ':'Aggiungi alla lista ')+title.textContent);
+ }
+ save.onclick=()=>{try{read(key)==='1'?localStorage.removeItem(key):localStorage.setItem(key,'1');state()}catch{save.textContent='Lista non disponibile'}};
+ state();window.addEventListener('pageshow',state);window.addEventListener('storage',state);
+ title.before(head);about.append(title,meta);head.append(about,save);
+ v.setAttribute('aria-label',title.textContent);
+ const remaining=make('span','remaining20');
+ function show(){
+  if(!Number.isFinite(v.duration))return;
+  const seconds=Math.max(0,Math.ceil((v.duration-v.currentTime)/v.playbackRate));
+  const text=seconds?'Restano '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Fine';
+  if(text!==remaining.textContent)remaining.textContent=text;
+ }
+ for(const evt of ['timeupdate','durationchange','ratechange','ended'])v.addEventListener(evt,show);
+ show();
+ const help=make('details','help20'),summary=make('summary','','Tasti rapidi');
+ help.append(summary,make('span','','J / L  −10 s / +10 s    ·    K  Pausa o riprendi    ·    M  Audio    ·    F  Schermo intero    ·    Esc  Esci'));
+ const row=make('div','runtime20');row.append(remaining,help);panel.after(row);
+ document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.matches('button,input,select,a,textarea,summary,[contenteditable]'))return;
+  if(e.key.toLowerCase()==='m'){e.preventDefault();v.muted=!v.muted}
+  if(e.key.toLowerCase()==='f'){
+   e.preventDefault();
+   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+   else if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});
+   else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+  }
+ });
+ const after=make('section','after20');after.hidden=true;after.setAttribute('aria-label','A fine video');row.after(after);
+ function recommend(){
+  const choices=[...rail.querySelectorAll('a')].filter(a=>a!==current);
+  const next=current.nextElementSibling;
+  const trilogy=v.dataset.slug.startsWith('caminandes-');
+  const unseen=a=>!read('ga.done.'+(a.pathname.split('/').pop().split('.')[0].replace(/^index$/,'morevna-3')));
+  const pick=trilogy?next:(next&&unseen(next)?next:choices.find(unseen)||next||choices[0]);
+  after.replaceChildren();after.hidden=false;
+  const label=make('strong','',trilogy?(next?'Prossimo episodio':'Trilogia conclusa'):'Un altro corto per te');
+  const again=make('button','','Riguarda');
+  again.onclick=()=>{v.currentTime=0;v.play().catch(()=>{v.focus()})};
+  const link=pick?pick.cloneNode(true):make('a','','Esplora i video →');
+  if(!pick)link.href='./catalogo.html';
+  link.removeAttribute('aria-current');
+  after.append(label,link,again);
+  if(!document.fullscreenElement)after.scrollIntoView({block:'nearest'});
+ }
+ v.addEventListener('ended',recommend);
+ v.addEventListener('play',()=>{after.hidden=true});
+ const heading=rail.previousElementSibling;
+ const around=make('div','railTitle20');heading.before(around);around.append(heading);
+ for(const dir of [-1,1]){
+  const b=make('button','',dir<0?'‹':'›');
+  around.append(b);b.setAttribute('aria-label',dir<0?'Scorri indietro':'Scorri avanti');
+  b.onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  function status(){b.hidden=rail.scrollWidth<=rail.clientWidth+2;b.disabled=dir<0?rail.scrollLeft<2:rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
+  rail.addEventListener('scroll',status);new ResizeObserver(status).observe(rail);status();
+ }
+})();

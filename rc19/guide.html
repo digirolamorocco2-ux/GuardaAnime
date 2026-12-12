@@ -5,9 +5,12 @@
  <div class="layout19">
   <aside><label>Cerca una serie<input id="seriesQuery" type="search" placeholder="Titolo della serie"></label><div id="series19"></div></aside>
   <div class="view19">
-   <h2 id="seriesName"></h2><p id="subtitle19"></p>
+   <div class="title20"><h2 id="seriesName"></h2><button id="follow20" aria-pressed="false">＋ Segui serie</button></div>
+   <p id="subtitle19"></p>
+   <div class="track20"><progress id="progress20" aria-label="Episodi visti"></progress><span id="percent20"></span></div>
+   <div class="options20"><label><input id="spoiler20" type="checkbox"> Nascondi titoli non visti</label><button id="next20">Primo da vedere →</button></div>
    <div class="filters19"><input type="search" id="episodeQuery" placeholder="Numero o titolo" aria-label="Cerca episodio"><select id="state19" aria-label="Stato"><option value="">Tutti</option><option value="new">Da vedere</option><option value="seen">Visti</option></select></div>
-   <div id="featured19"></div>
+   <div id="featured19" aria-live="polite"></div>
    <div class="pages19"><button id="before19" aria-label="Pagina precedente">‹</button><select id="page19" aria-label="Intervallo episodi"></select><button id="after19" aria-label="Pagina successiva">›</button><output id="count19"></output></div>
    <div id="list19"></div>
    <p id="note19" role="status"></p><small>I progressi restano in questo browser. I link aprono il servizio ufficiale, dove lingua e disponibilità possono variare.</small>

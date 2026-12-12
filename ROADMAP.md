@@ -37,3 +37,16 @@ La RC18 resta il punto di ripristino sul ramo backup/rc18-8313f09. Verificare se
 ## Storico
 
 RC9–RC12 hanno introdotto ricerca, franchise, riproduzione e controlli di qualità. RC13–RC16 hanno migliorato navigazione, sezioni e importazione delle schede episodio. RC17 ha portato i video a sei e le guide a trenta serie. RC18 ha introdotto il tema Cinema.
+
+## Aggiornamento RC19 · Visione e raccolte personali
+
+- La guida salva le serie seguite e consente di ripartire dalla prima scheda ancora da vedere. I visti sono manuali per gli episodi esterni. L’opzione anti-spoiler nella guida nasconde i titoli non visti.
+- Per gli episodi Yamato indicizzati, il player YouTube si apre nella guida su richiesta. Il link originale resta disponibile anche se il canale limita la riproduzione incorporata.
+- Nei video locali i filtri di durata e atmosfera si combinano con ricerca, lista, stato e ordinamento. Il ritorno dal player conserva la selezione.
+- Il player mostra il tempo residuo alla velocità scelta, la lista e un invito a proseguire o rivedere il video. Nessuna riproduzione automatica del successivo.
+
+## Opzioni di sviluppo per il prossimo ciclo
+
+1. **Catalogo giapponese**. Verificare nuovi corti e serie giapponesi, recuperare permessi scritti o licenze esplicite e provare i link ufficiali dall’Italia. Tenere separati i contenuti ospitati dai collegamenti.
+2. **Accessibilità del player**. Aggiungere sottotitoli italiani autorizzati, preferenze per dimensioni e contrasto e controlli su telefono fisico, connessioni lente e secondo browser.
+3. **Profilo portatile**. Esportare preferiti, lista, serie seguite e progressi in un file locale. Mostrare un’anteprima prima di importare e preservare i dati esistenti.

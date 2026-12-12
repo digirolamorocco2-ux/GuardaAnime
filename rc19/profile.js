@@ -43,3 +43,36 @@
  }
  refresh();window.addEventListener('pageshow',refresh);window.addEventListener('popstate',refresh);
 })();
+(()=>{
+ const data=document.getElementById('seriesData20');
+ if(!data)return;
+ const all=JSON.parse(data.textContent);
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{}};
+ const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
+ const targets=[];
+ for(const spot of [document.querySelector('#ga17home .pick19'),document.querySelector('.profile19 .recent19')]){
+  if(!spot)continue;
+  const section=node('section');section.className='series20';section.hidden=true;
+  const header=node('header'),browse=node('a','Guida episodi →');
+  browse.href='/local-video/episodi.html';
+  header.append(node('h2','Serie che segui'),browse);
+  const items=node('div');items.className='items20';section.append(header,items);
+  spot.before(section);targets.push([section,items])
+ }
+ function render(){
+  const followed=all.filter(s=>get('ga.follow20.'+s.id)).sort((a,b)=>get('ga.follow20.'+b.id)-get('ga.follow20.'+a.id));
+  for(const [section,items] of targets){
+   section.hidden=!followed.length;items.replaceChildren();
+   for(const s of followed){
+    const raw=get('ga.seen.'+s.id),n=Math.min(s.n,new Set(Array.isArray(raw)?raw.filter(Number.isSafeInteger):[]).size);
+    const card=node('a'),bar=node('progress');bar.max=s.n;bar.value=n;
+    bar.setAttribute('aria-label','Progresso '+s.name);
+    card.href='/local-video/episodi.html?serie='+s.id+(n<s.n?'&prossimo=1':'');
+    card.append(node('strong',s.name),node('small',n+' di '+s.n+' visti'+(s.links?' · '+s.links+' link':' · Solo schede')),bar,node('span',n===s.n?'Rivedi la guida →':n?'Primo da vedere →':'Inizia la guida →'));
+    items.append(card)
+   }
+  }
+ }
+ render();window.addEventListener('pageshow',render);
+ window.addEventListener('storage',e=>{if(!e.key||/^ga\.(seen\.|follow20\.)/.test(e.key))render()});
+})();
