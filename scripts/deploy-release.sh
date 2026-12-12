@@ -13,3 +13,5 @@ test -f public/index.html
 test -s public/catalog-2026-27.json.gz
 if [ -f package-lock.json ]; then npm ci; elif [ -f package.json ]; then npm install; fi
 npx wrangler deploy
+
+# Trigger initial RC12 production build.
