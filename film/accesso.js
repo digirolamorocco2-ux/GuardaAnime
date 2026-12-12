@@ -44,22 +44,29 @@ get('.drSave').onclick=()=>choose(check.checked);
 window.drFilmChoices={read,open};
 const shortcut=document.getElementById('drPrivacy');if(shortcut)shortcut.onclick=()=>open();
 const first=['spring','wing-it','caminandes-3','pepper-carrot-6','dweebs','coffee-run','glass-half'];
+function rankShelves(){
 for(const row of document.querySelectorAll('.films')){
  const cards=[...row.querySelectorAll(':scope > .film17')];
  if(cards.length<10)continue;
  const rank=c=>first.includes(c.dataset.slug)?first.indexOf(c.dataset.slug):100;
- cards.sort((a,b)=>rank(a)-rank(b));row.append(...cards);
+ const sorted=cards.slice().sort((a,b)=>rank(a)-rank(b));
+ if(sorted.some((c,i)=>c!==cards[i]))row.append(...sorted);
 }
 for(const select of document.querySelectorAll('select')){
  const options=[...select.options];
  if(options.some(x=>x.value==='japan22'))options.find(x=>x.value==='classic'&&x.textContent==='Classici giapponesi')?.remove()
 }
+}
+rankShelves();
+const collectionRoot=document.querySelector('#ga17home');
+if(collectionRoot)new MutationObserver(rankShelves).observe(collectionRoot,{childList:true,subtree:true});
+window.addEventListener('load',rankShelves,{once:true});
 if(document.querySelector('main video[data-slug]')){
  const video=document.querySelector('main video[data-slug]');video.controls=true;
 }
 if(!document.querySelector('#ga17home')&&!location.pathname.startsWith('/scopri')){
  const nav=document.createElement('nav');nav.className='short33';nav.setAttribute('aria-label','Altre raccolte');
- nav.innerHTML='<a href="/scopri/">Scopri tutto</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/film/">Cinema storico</a>';
+ nav.innerHTML='<a href="/scopri/">Scopri tutto</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/scopri/#calcio">Calcio ↗</a><a href="/film/">Cinema storico</a>';
  area.before(nav)
 }
 const film=document.getElementById('drHome');
@@ -70,7 +77,7 @@ if(film){
  else if(hero)hero.after(film);
  if(collection){
   const shortcuts=document.createElement('nav');shortcuts.className='short33';shortcuts.setAttribute('aria-label','Scopri le raccolte');
-  shortcuts.innerHTML='<a href="/scopri/">Scopri tutto →</a><a href="/scopri/#locali">Video locali</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/film/">Cinema storico</a>';
+  shortcuts.innerHTML='<a href="/scopri/">Scopri tutto →</a><a href="/scopri/#locali">Video locali</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/scopri/#calcio">Calcio ↗</a><a href="/film/">Cinema storico</a>';
   collection.prepend(shortcuts)
  }
  const show=()=>{film.hidden=!['/','/index.html','/cinema','/cinema/'].includes(location.pathname)};
