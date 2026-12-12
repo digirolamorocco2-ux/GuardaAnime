@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 tmp="$(mktemp -d)"
-# Immutable navigation patch validated by successful Actions run 48908433428.
-curl --fail --location --retry 3 'https://raw.githubusercontent.com/digirolamorocco2-ux/GuardaAnime/7913917290e3480f2b77bb1ced6bb46c094daede/rc13/apply.py' -o "$tmp/apply.py"
+repo="$(pwd)"
 trap 'rm -rf "$tmp"' EXIT
 curl --fail --location --retry 3 'https://github.com/digirolamorocco2-ux/GuardaAnime/releases/download/RC12/GuardaAnime_RC12_Smart_Filters.zip' -o "$tmp/release.zip"
 unzip -tq "$tmp/release.zip"
@@ -13,8 +12,14 @@ cd "$(dirname "$config")"
 test -f worker.mjs
 test -f public/index.html
 test -s public/catalog-2026-27.json.gz
-python3 "$tmp/apply.py" public/index.html
+for patch in rc13/apply.py rc14/apply.py rc14/sections.py rc15/apply.py; do
+  python3 "$repo/$patch" public/index.html
+done
+python3 "$repo/rc15/seed.py" .
+sed -i 's/GuardaAnime 3.0 RC10/GuardaAnime 3.0 RC15/g' public/index.html
+grep -q 'rc15-panel' public/index.html
+test -s public/episode-catalog/21.json
+test -s public/episode-catalog/2224.json
 if [ -f package-lock.json ]; then npm ci; elif [ -f package.json ]; then npm install; fi
 npx wrangler deploy
 
-# Deploy validated RC13 navigation overlay on RC12 base.
