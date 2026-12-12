@@ -5,6 +5,10 @@ from urllib.parse import urlparse
 
 # Match the exact reviewed copy and source name. Unlisted titles stay on hold.
 APPROVED = {
+    "57e86e82a2bd94d74d97cf2a0f7f53cf31e80311013c124cb0e978c4120152ab": "Écriture à l’envers - Film 1896.webm",
+    "9f1d59245f42a14e0597937db8947eba53db72a6645488b601c1b4d753a9a3c3": "Départ en voiture - Film 1896.webm",
+    "20589cdd6f069252cd8f7064d9eac114b32fedfca5ee4e5641bfb7296b0dddfa": "Partie de tric-trac - Film 1896.webm",
+    "d0427554219d05a6865e56e1e4b17ce7e79e95d085b9f8e2e8c1347e31269ba2": "Rentrée à l’étable - Film 1896.webm",
     "5e33bde394cb8a2023a635a5f391ce2e8de68aac4b0992643c74b6cea31080e0": "Partie d’écarté - Film 1896.webm",
     "8455ee33c70569b3b54dce45b035e8534c9301534baba9f415394cf2a0d8dce4": "L'Homme orchestre (1900) par Georges Méliès.webm",
     "fda04b7cccb3f100507868d8349254efd284dff87e9c094057c80a68e907a3a3": "Venise Panorama du Grand Canal 1896.webm",
@@ -35,7 +39,7 @@ def install(source,root):
         assert urlparse(f['video']).hostname=='upload.wikimedia.org' and f['video'].startswith('https://')
         name=f['sha256'][:20]+'.webm'
         try:
-            result=subprocess.run(['curl','-fsS','--retry','2','--retry-delay','1','--retry-max-time','38','--max-time','30','--max-filesize','15000000',f['video']],stdout=subprocess.PIPE,timeout=55,check=True)
+            result=subprocess.run(['curl','-fsS','--retry','2','--retry-delay','1','--retry-max-time','38','--max-time','30','--max-filesize','21000000',f['video']],stdout=subprocess.PIPE,timeout=55,check=True)
             if hashlib.sha256(result.stdout).hexdigest()==f['sha256']:
                 (dest/name).write_bytes(result.stdout)
                 f['local']='/film/'+name

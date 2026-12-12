@@ -232,3 +232,7 @@ Nessuna di queste segnalazioni autorizza in automatico una nuova proiezione.
 ## RC31 · Schede interattive
 
 Il 12 dicembre sono visibili in produzione 12 corti in sette generi. Verificata la traccia descrittiva di Una partita a carte durante la visione. La scheda RC31 separa la regia dalla direzione artistica, affianca informazioni e video sugli schermi ampi e porta avanti le scelte di visione. Sulle schede anime con dati sufficienti provare tempo disponibile, salto a dati e fonti e ordinamento dei titoli collegati. I collegamenti esterni restano separati dalla disponibilità interna.
+
+## RC32 · Ultimi aggiunti e player
+
+Il filtro /film/?ordine=recenti#count mostra per primi gli ultimi inserimenti. Quattro copie mute del 1896 hanno superato i controlli locali su formato e integrità. Verificare online la presenza dei 16 video ammessi e la sospensione del diciassettesimo titolo. Il player esterno apre la copia già scelta in una scheda del browser, mentre Video su Wikimedia apre il file ospitato dal fornitore. I collegamenti di visione richiedono almeno cinque copie confermate. La fonte resta consultabile.

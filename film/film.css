@@ -107,3 +107,6 @@ body:has(#detail[open]){overflow:hidden}
  #cin #detail .drStage{position:sticky;top:0}
 }
 @media(max-height:590px){#cin #detail .drStage{position:static}}
+#cin .latestDR,#cin #commonsPlay:not([hidden]){display:inline-flex;align-items:center;font-size:14px;min-height:44px;margin:4px;padding:8px 12px;border-radius:20px;text-decoration:underline;text-underline-offset:4px;color:#ffdea4}
+#cin .latestDR{color:#fff3dc}
+#cin #count{scroll-margin:20px}

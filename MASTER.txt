@@ -220,3 +220,6 @@ Sala provata in produzione su due schede Chrome con proposta al secondo 4 e reaz
 
 RC31 · Schede interattive
 RC30.2 online con 12 corti, 7 generi, traccia CC provata. Le schede anime RC31 usano durata e numero di episodi disponibili per calcolare quante puntate entrano nel tempo scelto. L’ordine per anno riguarda l’uscita, non la cronologia della trama. Il player interno presenta contenuti, fonti e azioni in colonne su desktop, una sola colonna su telefono.
+
+RC32 · Catalogo e diritti
+Il registro riservato passa a 17 schede. Nuove copie mute di Promio e Lumière con quiz e descrizioni italiane sincronizzate. Il limite di acquisizione sale a 21.000.000 byte per le copie ammesse per nome e impronta SHA-256. Test con 3, 4, 5 e 16 copie. Nessuna modifica alla chiave di accesso. Il file scaricato è in chiaro e va custodito. Il registro documenta le fonti pubbliche e non certifica diritti contrattuali.

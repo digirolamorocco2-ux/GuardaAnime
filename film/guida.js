@@ -2,6 +2,10 @@
 (()=>{
 'use strict';
 const themes={
+ "57e86e82":"scrittura arte teatro gioco spettacolo fantasia",
+ "9f1d5924":"viaggio viaggiare strada partenza carrozza amici",
+ "20589cdd":"gioco amici relax tavolo",
+ "d0427554":"animali campagna natura festa mucche",
  '5e33bde3':'carte gioco amici giardino vita quotidiana divertimento relax',
  '8455ee33':'musica spettacolo ridere divertente magia fantasia allegria',
  fda04b7c:'viaggio viaggiare italia venezia acqua relax rilassante tranquillo panorama',
@@ -16,6 +20,10 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ "57e86e82":["Su che cosa scrive l’artista?", "Una lavagna", "Uno specchio", "Un giornale"],
+ "9f1d5924":["Dove vengono sistemati i bagagli?", "Sul tetto", "Sotto la carrozza", "Su una panchina"],
+ "20589cdd":["Dove si svolge la partita?", "All’aperto", "In un teatro", "In treno"],
+ "d0427554":["Quali animali sfilano davanti alla folla?", "Mucche", "Cavalli", "Pecore"],
  '5e33bde3':['Che cosa tengono in mano i due giocatori?','Carte','Ventagli','Fotografie'],
  '8455ee33':['Quante sedie compongono l’orchestra?','Sette','Tre','Nove'],
  fda04b7c:['Da dove viene ripreso il canale?','Da una barca','Da una torre','Da un ponte'],
