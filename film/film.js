@@ -6,15 +6,15 @@ const commons='https://commons.wikimedia.org',upload='https://upload.wikimedia.o
 let films,genre='Tutti',selected,waiting,verified=new Map();
 try{films=await (await fetch('/film/catalog.json')).json()}catch{info.textContent='Catalogo non disponibile. Ricarica la pagina.';by('activate').hidden=true;return}
 const vault=document.createElement('details');
-vault.innerHTML='<summary>Archivio diritti · accesso riservato</summary><p>Seleziona il file chiave personale. La chiave resta sul dispositivo.</p><input type="file" accept=".txt" aria-label="File chiave"><p role="status"></p><div hidden><button>Scarica registro completo</button> <button>Blocca</button></div>';
+vault.innerHTML='<summary>Archivio diritti · accesso riservato</summary><p>Seleziona il file chiave personale. La chiave resta sul dispositivo. L’archivio si blocca dopo 10 minuti o uscendo dalla pagina.</p><input type="file" accept=".txt" aria-label="File chiave"><p role="status"></p><div hidden><button>Scarica registro completo</button> <button>Blocca</button></div>';
 by('cin').querySelector('footer').before(vault);
 const input=vault.querySelector('input'),note=vault.querySelector('[role=status]'),actions=vault.querySelector('div');
 const one=document.createElement('button');
 one.hidden=true;one.textContent='Scarica scheda diritti';by('source').parentElement.after(one);
-let records=[],generation=0;
+let records=[],generation=0,expiry;
 const record=()=>records.find(d=>d.sha===selected?.sha256);
 function lock(){
- generation++;records=[];one.hidden=actions.hidden=true;input.value='';input.disabled=false;note.textContent='';
+ clearTimeout(expiry);generation++;records=[];one.hidden=actions.hidden=true;input.value='';input.disabled=false;note.textContent='';
 }
 function save(name,body){
  const a=document.createElement('a');
@@ -36,26 +36,59 @@ input.onchange=async()=>{
   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
   if(id!==generation)return;
   records=JSON.parse(new TextDecoder().decode(raw)).filter(d=>films.some(f=>f.sha256===d.sha));
+  expiry=setTimeout(()=>{lock();note.textContent='Archivio bloccato dopo 10 minuti.'},600000);
   actions.hidden=!records.length;one.hidden=!record();
   note.textContent=records.length+' schede disponibili. Apri un film per scaricare la singola scheda.';
  }catch{if(id===generation)note.textContent='Archivio bloccato. Controlla il file chiave.'}
  finally{if(id===generation)input.disabled=false}
 };
 
+const held='a0996a8f446013c7965319d16e3389a4e28a1453d43593a0e11b9710ca109e9c';
+const eligible=f=>f.sha256!==held && f.reviewed!==false;
+const allowed=films.filter(eligible);
+let availableOnly=false,order='default',visible=[],activeURL,session=0,cancel;
+const bar=document.createElement('section');
+bar.className='filters';
+bar.innerHTML='<button id="ready" aria-pressed="false">Sul sito</button><select id="sort" aria-label="Ordina i film"><option value="default">In evidenza</option><option value="year">Dal più antico</option><option value="sec">Dal più breve</option><option value="title">Titolo A–Z</option></select><button id="reset">Azzera filtri</button>';
+by('grid').before(bar);
+by('ready').onclick=()=>{availableOnly=!availableOnly;render()};
+by('sort').onchange=e=>{order=e.target.value;render()};
+by('reset').onclick=()=>{by('query').value='';availableOnly=false;genre='Tutti';by('sort').value=order='default';render();by('query').focus()};
+by('count').setAttribute('aria-live','polite');
+const nextFilm=document.createElement('button');
+nextFilm.textContent='Prossimo corto →';modal.append(nextFilm);
+const following=f=>{
+ const n=visible.indexOf(f);
+ return n<0?undefined:visible.slice(n+1).find(x=>local.has(x))
+};
+nextFilm.onclick=()=>{const f=following(selected);if(f)openFilm(f)};
+function cleanup(){
+ session++;cancel?.abort();cancel=null;
+ video.onerror=null;video.pause();video.removeAttribute('src');video.load();
+ ext.hidden=true;ext.removeAttribute('href');
+ if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
+}
 const duration=f=>Math.floor(f.sec/60)+':'+String(f.sec%60).padStart(2,'0');
 function render(){
  const q=norm(by('query').value.trim()),grid=by('grid');grid.replaceChildren();
  for(const b of by('genres').children)b.setAttribute('aria-pressed',String(b.textContent===genre));
- films.forEach((f,i)=>{
+ by('ready').setAttribute('aria-pressed',String(availableOnly));
+ visible=[];
+ const list=films.slice();
+ if(order!=='default')list.sort((a,b)=>order==='title'?a.title.localeCompare(b.title,'it'):a[order]-b[order]);
+ list.forEach((f,i)=>{
+  if(availableOnly&&!local.has(f))return;
   if((genre!=='Tutti'&&genre!==f.genre)||!norm([f.title,f.author,f.year,f.genre,f.file].join(' ')).includes(q))return;
   const b=document.createElement('button');b.className='card';
   b.innerHTML='<span class="art"><span></span><i></i></span><strong></strong><span class="credit"></span>';
   b.style.setProperty('--tone',['#b05335','#217379','#86603d','#833663','#577343','#424b99'][i%6]);
   b.querySelector('.art span').textContent=f.year;
-  const poster=f.poster;
+  const poster=eligible(f)&&f.poster;
   if(poster){const img=new Image();img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=poster;b.querySelector('i').before(img)}
   b.querySelector('i').textContent='▶ '+duration(f);b.querySelector('strong').textContent=f.title;
-  b.lastChild.textContent=f.genre+' · '+f.author;b.onclick=()=>openFilm(f);grid.append(b)
+  b.lastChild.textContent=f.genre+' · '+f.author;const badge=document.createElement('span');badge.className='availability';
+  badge.textContent=!eligible(f)?'Diritti in verifica':local.has(f)?'Sul sito':'Da Wikimedia';
+  b.append(badge);visible.push(f);b.onclick=()=>openFilm(f);grid.append(b)
  });
  by('count').textContent=grid.children.length+' film';
  if(!grid.children.length)grid.textContent='Nessun risultato. Prova un altro titolo o genere.'
@@ -63,62 +96,99 @@ function render(){
 for(const g of new Set(['Tutti',...films.map(f=>f.genre)])){
  const b=document.createElement('button');b.textContent=g;b.onclick=()=>{genre=g;render()};by('genres').append(b)
 }
-const local=new Map(films.filter(f=>f.local==='/film/'+f.sha256.slice(0,20)+'.webm').map(f=>[f,{url:f.local}]));
+const local=new Map(allowed.filter(f=>f.local==='/film/'+f.sha256.slice(0,20)+'.webm').map(f=>[f,{url:f.local}]));
+const confirmed=new Set([...local.keys()].map(f=>f.sha256));
 verified=new Map(local);
+if(!local.size){info.textContent="Attiva le copie per contattare Wikimedia Commons. I film in verifica restano sospesi."}
 if(local.size){
- info.textContent=local.size+' corti disponibili direttamente su GuardaAnime.'+(local.size<films.length?' Per gli altri puoi attivare Wikimedia Commons.':'');
- by('activate').textContent=local.size===films.length?'▶  Guarda il primo corto':'Attiva le altre copie';
+ info.textContent=local.size+' corti disponibili direttamente su GuardaAnime.'+(local.size<allowed.length?' Per gli altri puoi attivare Wikimedia Commons.':'');
+ by('activate').textContent=local.size===allowed.length&&local.size>0?'▶  Guarda il primo corto':'Attiva le altre copie';
 }
 by('query').oninput=render;render();
 async function verify(){
  if(waiting)return waiting;
  waiting=(async()=>{
   by('activate').disabled=by('verify').disabled=true;
-  info.textContent=by('status').textContent='Verifica delle copie in corso…';
+  info.textContent='Verifica delle copie in corso…';
   const next=new Map(local);
   try{
-   const params=new URLSearchParams({action:'query',format:'json',formatversion:2,prop:'imageinfo',iiprop:'url|timestamp|size|mime',iiurlwidth:500,origin:'*',titles:films.map(f=>'File:'+f.file).join('|')});
+   const params=new URLSearchParams({action:'query',format:'json',formatversion:2,prop:'imageinfo',iiprop:'url|timestamp|size|mime',iiurlwidth:500,origin:'*',titles:allowed.map(f=>'File:'+f.file).join('|')});
    const response=await fetch(commons+'/w/api.php?'+params,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
    const data=await response.json();
    for(const p of data.query.pages){
-    const f=films.find(f=>'File:'+f.file===p.title),ii=p.imageinfo?.[0];
+    const f=allowed.find(f=>'File:'+f.file===p.title),ii=p.imageinfo?.[0];
     if(!f||local.has(f)||!ii||ii.mime!=='video/webm'||ii.timestamp!==f.stamp||ii.size!==f.bytes||!ii.url.startsWith(upload))continue;
     const filename=new URL(ii.url).pathname.split('/').pop();
     if(decodeURIComponent(filename).replaceAll('_',' ')!==f.file||!f.video.startsWith(upload))continue;
     next.set(f,{url:f.video});
    }
-   info.textContent=next.size+' copie confermate su '+films.length+'. Le altre restano bloccate.';
+   info.textContent=next.size+' copie individuate su '+allowed.length+'. Verifica del file remoto prima della visione.';
   }catch{info.textContent='Wikimedia non raggiungibile. Riprova per verificare le copie.'}
-  verified=next;render();by('activate').hidden=next.size===films.length;by('activate').textContent='Riprova verifica';
+  verified=next;render();by('activate').hidden=next.size===allowed.length;by('activate').textContent='Riprova verifica';
   by('activate').disabled=by('verify').disabled=false;
  })().finally(()=>waiting=null);
  return waiting
 }
-by('activate').onclick=local.size===films.length?()=>openFilm(films[0]):verify;
-function play(f){
- const copy=verified.get(f);
- if(!copy){by('status').textContent='Copia non confermata. Riproduzione bloccata. '+info.textContent;return}
- by('verify').hidden=true;video.hidden=false;video.poster=f.poster;video.src=copy.url;
- if(verified.size>=5){ext.href=copy.url;ext.hidden=false}
+by('activate').onclick=local.size===allowed.length&&local.size>0?()=>openFilm(local.keys().next().value):verify;
+async function play(f){
+ const copy=verified.get(f),id=session;
+ if(!eligible(f)||!copy){by('status').textContent='Copia non confermata. Riproduzione bloccata. '+info.textContent;return}
+ by('verify').hidden=true;
+ let url=copy.url;
+ if(!local.has(f)){
+  by('status').textContent='Controllo della copia video in corso…';
+  cancel=new AbortController();
+  const controller=cancel,timer=setTimeout(()=>controller.abort(),30000);
+  try{
+   const r=await fetch(url,{signal:controller.signal,credentials:'omit',redirect:'error'});
+   const max=15000000;
+   if(!r.ok||!r.body||Number(r.headers.get('Content-Length'))>max)throw Error();
+   const reader=r.body.getReader(),chunks=[];let size=0;
+   while(true){
+    const {value,done}=await reader.read();if(done)break;
+    size+=value.byteLength;if(size>max){controller.abort();throw Error()}
+    chunks.push(value)
+   }
+   const blob=new Blob(chunks,{type:'video/webm'});
+   const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==f.sha256)throw Error();
+   if(id!==session||!modal.open)return;
+   url=activeURL=URL.createObjectURL(blob)
+  }catch{
+   if(id!==session)return;
+   confirmed.delete(f.sha256);
+   by('status').textContent='Copia non verificabile. Riproduzione bloccata. Riprova più tardi.';
+   by('verify').hidden=false;return
+  }finally{clearTimeout(timer)}
+ }
+ video.hidden=false;video.poster=f.poster||'';video.src=url;
+ confirmed.add(f.sha256);
+ if(confirmed.size>=5){ext.href=url;ext.hidden=false}
  by('status').textContent='Film muto · Wikimedia Commons';
  video.onerror=()=>{
   if(!modal.open||selected!==f||!video.hasAttribute('src'))return;
-
   by('status').textContent='Il browser non riesce a caricare il film. Riprova più tardi.'
  };
- video.play().catch(()=>{})
+ video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶ per avviare il film muto.'})
 }
 function openFilm(f){
+ cleanup();modal.scrollTop=0;
+ nextFilm.hidden=!following(f);
  selected=f;one.hidden=!record();by('name').textContent=f.title;by('meta').textContent=f.year+' · '+f.genre+' · '+duration(f);
  by('desc').textContent=f.author+'. '+f.desc;
  by('source').href=commons+'/wiki/File:'+encodeURIComponent(f.file.replaceAll(' ','_'));
  ext.hidden=video.hidden=true;ext.removeAttribute('href');by('verify').hidden=false;
  by('status').textContent='La verifica e il video richiedono una connessione a Wikimedia Commons.';
- modal.showModal();if(verified.has(f))play(f);
+ if(!modal.open)modal.showModal();else by('close').focus();
+ if(!eligible(f)){
+  by('verify').hidden=true;by('status').textContent='Proiezione sospesa. Le informazioni sui diritti sono in fase di verifica.';return
+ }
+ if(local.has(f))play(f);
+ else by('status').textContent='Premi Verifica per contattare Wikimedia e scaricare il video. Prima di avviarlo controlliamo la copia.';
 }
-by('verify').onclick=async()=>{const f=selected;await verify();if(modal.open&&selected===f)play(f)};
+by('verify').onclick=async()=>{const f=selected,id=session;if(!eligible(f))return;by('status').textContent='Verifica in corso…';await verify();if(modal.open&&id===session&&selected===f)await play(f)};
 ext.onclick=()=>video.pause();
 by('close').onclick=()=>modal.close();
-modal.onclose=()=>{selected=null;video.onerror=null;video.pause();video.removeAttribute('src');video.load()};
+modal.onclose=()=>{selected=null;cleanup()};
 window.addEventListener('pagehide',()=>{if(modal.open)modal.close()});
 })();

@@ -172,3 +172,19 @@ Le serie con link ufficiali sono raccolte in una pagina con filtri. YouTube vien
 
 ### RC28.5
 Il filtro conserva il titolo inserito durante il caricamento. Ripetere la prova a ogni modifica dei percorsi di navigazione con cache vuota, digitando prima dell’arrivo dello script. Verificare anche la selezione della piattaforma e la possibilità di azzerare il filtro.
+
+## RC29 · Film dal vero e archivio diritti · 12 dicembre 2026
+
+### Priorità per l’ora di lavoro, 21:56–22:56 italiane
+
+1. **Diritti e fonti — implementato nel codice.** Conservare le 12 schede storiche. Sospendere la proiezione di *L’arrivo del treno a La Ciotat* finché le indicazioni discordanti sulla specifica copia non sono chiarite. Escludere video e anteprima dalla distribuzione del titolo sospeso. Per le altre 11 copie, associare nome e impronta SHA-256 all’elenco controllato. Limitare a 15 MB le copie remote. Se l’impronta differisce, bloccare il player.
+2. **Accesso del proprietario — implementato nel codice.** Aprire Archivio diritti sotto la griglia, selezionare il file chiave personale e scaricare il registro o la singola scheda. Richiudere con Blocca, dopo dieci minuti o all’uscita. Conservare separatamente chiave e ZIP. Le fonti pubbliche restano consultabili. Nessun contratto privato acquisito.
+3. **Navigazione — implementata nel codice.** Provare il filtro Sul sito, gli ordinamenti per anno, titolo e durata, Azzera filtri e Prossimo corto. Il pulsante passa al successivo film locale nei risultati correnti. Nessun avvio remoto automatico.
+4. **Collaudo pubblico — da confermare sulla distribuzione.** Annotare conteggio locale, avvio effettivo, cambi di titolo, chiusura e gestione degli errori. Controllare archivio bloccato, schermo stretto, tastiera e orizzontale. Confrontare 4 e 5 copie confermate. Ripetere con una copia alterata e con rete assente. Controllare le eventuali copie locali mancanti senza cambiare le impronte.
+5. **Fine sessione.** Aggiornare questo elenco e MASTER.txt con prove riuscite, problemi residui e orario. Non confondere commit, distribuzione e verifica sul dispositivo.
+
+### Prossimi inserimenti
+
+- Privilegiare film non violenti di famiglia, musica, viaggio e commedia. Verificare integralmente contenuto e versione proposta, compresi restauri, audio, sottotitoli e anteprime. Documentare la fonte, condizioni, territori e scadenza prima di ogni pubblicazione.
+- Aggiungere i nuovi riferimenti al registro cifrato senza inserire la chiave nel codice. Prevedere un controllo delle scadenze se saranno disponibili contratti a termine.
+- Completare la revisione editoriale dei corti storici finora controllati a campione. Ripetere i test su Android fisico, anche su rete mobile.
