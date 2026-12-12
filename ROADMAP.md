@@ -169,3 +169,6 @@ Le serie con link ufficiali sono raccolte in una pagina con filtri. YouTube vien
 2. Portare il catalogo locale oltre 27 capitoli solo dopo aver verificato le attribuzioni, le pagine e la disponibilità in ciascuna lingua. Valutare nuove serie animate con distribuzione autorizzata.
 3. Proseguire con ricerca e navigazione su reti lente, misurando anche il tempo di risposta della prima ricerca e il consumo di memoria.
 4. Ampliare i test di accessibilità con tastiera, ingrandimento, lettori di schermo e orientamento orizzontale.
+
+### RC28.5
+Il filtro conserva il titolo inserito durante il caricamento. Ripetere la prova a ogni modifica dei percorsi di navigazione con cache vuota, digitando prima dell’arrivo dello script. Verificare anche la selezione della piattaforma e la possibilità di azzerare il filtro.

@@ -62,10 +62,10 @@
   }
  }
  if(!chosen){
-  find.value=(page.get('q')||'').slice(0,100);
+  if(!find.value)find.value=(page.get('q')||'').slice(0,100);
   if(['YouTube','Crunchyroll'].includes(page.get('fonte')))service.value=page.get('fonte')
  }
- find.maxLength=100;find.oninput=service.onchange=filter283;
+ service.disabled=false;find.maxLength=100;find.oninput=service.onchange=filter283;
  $('#clear283').onclick=()=>{find.value='';service.value='';filter283();find.focus()};
  filter283();
  if(!chosen){
@@ -80,6 +80,7 @@
   }catch{}
   return
  }
+ $('#stage28').hidden=false;
  const {number,series,season,id}=chosen;
  const saved=k=>{try{return JSON.parse(gaStore27.getItem(k))}catch{}};
  const hideTitles=saved('ga.hideTitles20')===true;

@@ -30,7 +30,7 @@ def scope(s):
  return s
 def html(s):
  s=re.sub(r'(<script [^>]*?src="(?:/|\./)[^"]+\.js)"',r'\1?v=27"',s)
- return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28.4')
+ return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28.5')
 for path in root.rglob('*.js'):
  if path.parent!=target:path.write_text(scope(path.read_text()))
 profile=root/'local-video/profile.js'
@@ -150,5 +150,5 @@ watch.write_text(watch.read_text().replace('OFFICIAL28',json.dumps(rows28,ensure
 for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
  text=path.read_text()
  for name in ('navigation.js','profile.js','site.js','profile.css','interface.js','watch.css','watch.js'):
-  text=re.sub(re.escape(name)+r'\?v=\d+',name+'?v=284',text)
+  text=re.sub(re.escape(name)+r'\?v=\d+',name+('?v=285' if name=='watch.js' else '?v=284'),text)
  path.write_text(text)
