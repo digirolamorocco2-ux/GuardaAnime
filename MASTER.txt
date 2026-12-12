@@ -226,3 +226,6 @@ Il registro riservato passa a 17 schede. Nuove copie mute di Promio e Lumière c
 
 RC32.1 · 12 dicembre 2026
 Versione RC32 vista online con 16 copie locali e 17 schede. Nessun accesso all’archivio durante il collaudo finale. Verificati il filtro Vita quotidiana dalla home, Ultimi aggiunti e Solo necessari. In Chromium locale con interazione touch e una copia muta reale, controllati il comando CC, +10 s, la ripresa dopo ricarica e la revoca a 320×680, 393×851, 740×360 e 851×393. Il server di prova supporta richieste parziali del video. Le verifiche mobili sono simulate. Corretto il ritaglio in orizzontale. Restano aperti i test hardware e la revisione complessiva dei diritti.
+
+RC32.2 · 12 dicembre 2026
+Confermati fine video e quiz per Scrittura al contrario, Partenza in carrozza, Una partita di tric-trac e Ritorno alla stalla. Riprodotto il salto verso zero con server senza supporto Range. Corretto il pulsante ±10 e Continua con una copia temporanea verificata in memoria. Superate le prove touch di salto, ripresa e revoca senza Range a 320, 393, 740 e 851 px. Le copie in memoria richiedono il caricamento intero e non consentono Cast diretto. Riaprire dall’inizio per tornare alla sorgente diretta.

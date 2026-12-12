@@ -180,7 +180,7 @@ function connect(f){
  }
  video.addEventListener('timeupdate',capture);
  video.addEventListener('loadedmetadata',()=>{
-  if(current&&position>0){const t=position;position=0;if(t<video.duration)video.currentTime=t}
+  if(current&&position>0){const t=position;position=0;if(!video.currentSrc.startsWith('blob:')&&t<video.duration){if(video.drSeek)video.drSeek(t);else video.currentTime=t}}
  });
  video.addEventListener('playing',()=>{quiz.hidden=true});
  video.addEventListener('ended',()=>{

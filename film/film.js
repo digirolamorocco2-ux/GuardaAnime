@@ -133,7 +133,7 @@ const again=document.createElement('button'),nextFilm=document.createElement('bu
 again.id='again';again.hidden=true;by('status').after(again);
 again.onclick=()=>{
  if(!selected||(!local.has(selected)&&video.error))return;
- if(video.error){openFilm(selected);return}
+ if(video.error||video.getAttribute&&!video.getAttribute('src')){openFilm(selected);return}
  video.currentTime=0;
  video.play().catch(()=>{by('status').textContent='Premi ▶︎ per ripartire.'})
 };
@@ -148,6 +148,7 @@ nextFilm.onclick=()=>{const f=following(selected);if(f)openFilm(f,0,guide?.inRou
 function cleanup(){
  guide?.beforeClose();room?.set(null);
  session++;cancel?.abort();cancel=null;
+ video.drSeek=video.onloadedmetadata=null;video.drLoading=false;
  video.onerror=video.onplaying=video.onended=video.onwaiting=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
  ext.hidden=true;ext.removeAttribute('href');by('commonsPlay').hidden=true;by('commonsPlay').removeAttribute('href');
  if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
@@ -229,18 +230,18 @@ by('activate').onclick=local.size===allowed.length&&local.size>0?()=>{
  const first=visible.find(f=>local.has(f));
  if(first)openFilm(first)
 }:verify;
-async function play(f){
+async function play(f,jump=null){
  const copy=verified.get(f),id=session;
  if(!eligible(f)||!copy){by('status').textContent='Copia non confermata. Riproduzione bloccata. '+info.textContent;return}
  by('verify').hidden=true;
  let url=copy.url;
- if(!local.has(f)){
+ if(!local.has(f)||jump){
   if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
   by('status').textContent='Controllo della copia video in corso…';
   cancel=new AbortController();
   const controller=cancel,timer=setTimeout(()=>controller.abort(),30000);
   try{
-   const r=await fetch(url,{signal:controller.signal,credentials:'omit',redirect:'error'});
+   const r=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'omit',redirect:'error'});
    const max=21000000;
    if(!r.ok||!r.body||Number(r.headers.get('Content-Length'))>max)throw Error();
    const reader=r.body.getReader(),chunks=[];let size=0;
@@ -256,15 +257,41 @@ async function play(f){
    url=activeURL=URL.createObjectURL(blob)
   }catch{
    if(id!==session)return;
+   if(jump){
+    video.drLoading=false;
+    if(!video.hasAttribute('src')){
+     by('status').textContent='Ripresa non disponibile. Riapri il film dall’inizio.';
+     again.textContent='Guarda dall’inizio';again.hidden=false;return
+    }
+    by('status').textContent='Salto non disponibile. Riprova tra poco.';
+    if(!jump.paused)video.play().catch(()=>{});
+    return
+   }
    confirmed.delete(f.sha256);
    by('status').textContent='Copia non verificabile. Riproduzione bloccata. Riprova più tardi.';
    by('verify').hidden=false;return
   }finally{clearTimeout(timer)}
  }
+ video.drLoading=false;
+ video.drSeek=t=>{
+  if(id!==session||!modal.open||video.drLoading||!video.readyState)return;
+  if(t===0||video.currentSrc.startsWith('blob:')||(video.seekable.length&&video.seekable.end(video.seekable.length-1)>=t)){
+   video.currentTime=t;return
+  }
+  if(!local.has(f))return;
+  const paused=video.paused;
+  video.pause();video.drLoading=true;
+  play(f,{time:t,paused})
+ };
+ video.onloadedmetadata=jump?()=>{
+  if(id!==session||video.currentSrc!==url)return;
+  video.onloadedmetadata=null;video.currentTime=jump.time;
+  if(jump.paused)by('status').textContent='Film in pausa.'
+ }:null;
  video.drScenes=f.scenes||null;video.hidden=false;video.poster=f.poster||'';video.src=url;
  confirmed.add(f.sha256);
  if(confirmed.size>=5){
-  ext.href=url;ext.hidden=false;
+  ext.href=jump?copy.url:url;ext.hidden=false;
   if(f.video?.startsWith(upload)){
    by('commonsPlay').href=f.video;
    by('commonsPlay').hidden=false
@@ -294,6 +321,7 @@ async function play(f){
   if(local.has(f)){again.textContent='Riprova';again.hidden=false}
   else by('verify').hidden=false
  };
+ if(jump?.paused){video.load();return}
  video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶︎ per avviare il film muto.'})
 }
 function openFilm(f,from=0,route=false){
@@ -312,7 +340,7 @@ function openFilm(f,from=0,route=false){
  if(!eligible(f)){
   by('verify').hidden=true;by('status').textContent='Proiezione sospesa. Le informazioni sui diritti sono in fase di verifica.';return
  }
- if(local.has(f))play(f);
+ if(local.has(f))play(f,from>0?{time:from,paused:false}:null);
  else by('status').textContent='Premi Verifica per contattare Wikimedia e scaricare il video. Prima di avviarlo controlliamo la copia.';
 }
 by('verify').onclick=async()=>{const f=selected,id=session;if(!eligible(f))return;by('status').textContent='Verifica in corso…';await verify();if(modal.open&&id===session&&selected===f)await play(f)};

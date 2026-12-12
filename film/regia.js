@@ -11,7 +11,7 @@ function captions(){
  by('drCC').setAttribute('aria-pressed',String(cc))
 }
 function toggle(){cc=!cc;captions()}
-function seek(n){if(v.readyState&&Number.isFinite(v.duration))v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+n))}
+function seek(n){if(v.readyState&&Number.isFinite(v.duration))v.drSeek?.(Math.max(0,Math.min(v.duration,v.currentTime+n)))}
 function togglePlay(){if(v.paused)v.play().catch(()=>show('Premi Play nel video.'));else v.pause()}
 by('drCC').onclick=toggle;
 by('drBack').onclick=()=>seek(-10);
