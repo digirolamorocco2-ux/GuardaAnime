@@ -1,0 +1,107 @@
+{
+ "anime_id": 20583,
+ "metadata_source": "https://kitsu.app/api/edge/anime/8133/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "The End and the Beginning"
+  },
+  {
+   "mal_id": 2,
+   "title": "Karasuno High School Volleyball Club"
+  },
+  {
+   "mal_id": 3,
+   "title": "The Formidable Ally"
+  },
+  {
+   "mal_id": 4,
+   "title": "The View From the Summit"
+  },
+  {
+   "mal_id": 5,
+   "title": "A Coward's Anxiety"
+  },
+  {
+   "mal_id": 6,
+   "title": "An Interesting Team"
+  },
+  {
+   "mal_id": 7,
+   "title": "Versus the Great King"
+  },
+  {
+   "mal_id": 8,
+   "title": "He Who Is Called Ace"
+  },
+  {
+   "mal_id": 9,
+   "title": "A Toss to the Ace"
+  },
+  {
+   "mal_id": 10,
+   "title": "Yearning"
+  },
+  {
+   "mal_id": 11,
+   "title": "Decision"
+  },
+  {
+   "mal_id": 12,
+   "title": "The Neko-Karasu Reunion"
+  },
+  {
+   "mal_id": 13,
+   "title": "Rival"
+  },
+  {
+   "mal_id": 14,
+   "title": "Formidable Opponents"
+  },
+  {
+   "mal_id": 15,
+   "title": "Revival"
+  },
+  {
+   "mal_id": 16,
+   "title": "Winners and Losers"
+  },
+  {
+   "mal_id": 17,
+   "title": "The Iron Wall"
+  },
+  {
+   "mal_id": 18,
+   "title": "Guarding Your Back"
+  },
+  {
+   "mal_id": 19,
+   "title": "Conductors"
+  },
+  {
+   "mal_id": 20,
+   "title": "Oikawa Toru is not a Genius"
+  },
+  {
+   "mal_id": 21,
+   "title": "Senpai's True Abilities"
+  },
+  {
+   "mal_id": 22,
+   "title": "Evolution"
+  },
+  {
+   "mal_id": 23,
+   "title": "The Point that Changes the Momentum"
+  },
+  {
+   "mal_id": 24,
+   "title": "Removing the Solitary King"
+  },
+  {
+   "mal_id": 25,
+   "title": "The Third Day"
+  }
+ ]
+}

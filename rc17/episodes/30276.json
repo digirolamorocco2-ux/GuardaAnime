@@ -1,0 +1,55 @@
+{
+ "anime_id": 30276,
+ "metadata_source": "https://kitsu.app/api/edge/anime/10740/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "The Strongest Man"
+  },
+  {
+   "mal_id": 2,
+   "title": "The Lone Cyborg"
+  },
+  {
+   "mal_id": 3,
+   "title": "The Obsessive Scientist"
+  },
+  {
+   "mal_id": 4,
+   "title": "The Modern Ninja"
+  },
+  {
+   "mal_id": 5,
+   "title": "The Ultimate Mentor"
+  },
+  {
+   "mal_id": 6,
+   "title": "The Terrifying City"
+  },
+  {
+   "mal_id": 7,
+   "title": "The Ultimate Disciple"
+  },
+  {
+   "mal_id": 8,
+   "title": "The Deep Sea King"
+  },
+  {
+   "mal_id": 9,
+   "title": "Unyielding Justice"
+  },
+  {
+   "mal_id": 10,
+   "title": "Unparalleled Peril"
+  },
+  {
+   "mal_id": 11,
+   "title": "The Dominator of the Universe"
+  },
+  {
+   "mal_id": 12,
+   "title": "The Strongest Hero"
+  }
+ ]
+}

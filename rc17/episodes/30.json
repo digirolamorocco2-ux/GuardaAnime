@@ -1,0 +1,111 @@
+{
+ "anime_id": 30,
+ "metadata_source": "https://kitsu.app/api/edge/anime/21/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Angel Attack"
+  },
+  {
+   "mal_id": 2,
+   "title": "The Beast"
+  },
+  {
+   "mal_id": 3,
+   "title": "A Transfer"
+  },
+  {
+   "mal_id": 4,
+   "title": "Hedgehog's Dilemma"
+  },
+  {
+   "mal_id": 5,
+   "title": "Rei I"
+  },
+  {
+   "mal_id": 6,
+   "title": "Rei II"
+  },
+  {
+   "mal_id": 7,
+   "title": "A Human Work"
+  },
+  {
+   "mal_id": 8,
+   "title": "Asuka Strikes!"
+  },
+  {
+   "mal_id": 9,
+   "title": "Both of You, Dance Like You Want to Win!"
+  },
+  {
+   "mal_id": 10,
+   "title": "Magma Diver"
+  },
+  {
+   "mal_id": 11,
+   "title": "The Day Tokyo-3 Stood Still"
+  },
+  {
+   "mal_id": 12,
+   "title": "She said, 'Don't make others suffer for your personal hatred.'"
+  },
+  {
+   "mal_id": 13,
+   "title": "Lilliputian Hitcher"
+  },
+  {
+   "mal_id": 14,
+   "title": "Weaving a Story"
+  },
+  {
+   "mal_id": 15,
+   "title": "Those women longed for the touch of others' lips, and thus invited their kisses."
+  },
+  {
+   "mal_id": 16,
+   "title": "Splitting of the Breast"
+  },
+  {
+   "mal_id": 17,
+   "title": "Fourth Child"
+  },
+  {
+   "mal_id": 18,
+   "title": "Ambivalence"
+  },
+  {
+   "mal_id": 19,
+   "title": "Introjection"
+  },
+  {
+   "mal_id": 20,
+   "title": "WEAVING A STORY 2: oral stage"
+  },
+  {
+   "mal_id": 21,
+   "title": "He was aware that he was still a child."
+  },
+  {
+   "mal_id": 22,
+   "title": "Don't Be."
+  },
+  {
+   "mal_id": 23,
+   "title": "Rei III"
+  },
+  {
+   "mal_id": 24,
+   "title": "The Beginning and the End, or 'Knockin' on Heaven's Door'"
+  },
+  {
+   "mal_id": 25,
+   "title": "Do you love me?"
+  },
+  {
+   "mal_id": 26,
+   "title": "Take care of yourself."
+  }
+ ]
+}

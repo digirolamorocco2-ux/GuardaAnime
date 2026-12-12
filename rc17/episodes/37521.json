@@ -1,0 +1,103 @@
+{
+ "anime_id": 37521,
+ "metadata_source": "https://kitsu.app/api/edge/anime/41084/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Somewhere not here"
+  },
+  {
+   "mal_id": 2,
+   "title": "Sword"
+  },
+  {
+   "mal_id": 3,
+   "title": "Troll"
+  },
+  {
+   "mal_id": 4,
+   "title": "A True Warrior"
+  },
+  {
+   "mal_id": 5,
+   "title": "The Troll's Son"
+  },
+  {
+   "mal_id": 6,
+   "title": "The Journey Begins"
+  },
+  {
+   "mal_id": 7,
+   "title": "Normanni"
+  },
+  {
+   "mal_id": 8,
+   "title": "Beyond the Edge of the Sea"
+  },
+  {
+   "mal_id": 9,
+   "title": "The Battle of London Bridge"
+  },
+  {
+   "mal_id": 10,
+   "title": "Ragnarok"
+  },
+  {
+   "mal_id": 11,
+   "title": "A Gamble"
+  },
+  {
+   "mal_id": 12,
+   "title": "The Land on the Far Bank"
+  },
+  {
+   "mal_id": 13,
+   "title": "Child of a Hero"
+  },
+  {
+   "mal_id": 14,
+   "title": "The Light of Dawn"
+  },
+  {
+   "mal_id": 15,
+   "title": "After Yule"
+  },
+  {
+   "mal_id": 16,
+   "title": "History of Beasts"
+  },
+  {
+   "mal_id": 17,
+   "title": "Servant"
+  },
+  {
+   "mal_id": 18,
+   "title": "Out of the Cradle"
+  },
+  {
+   "mal_id": 19,
+   "title": "United Front"
+  },
+  {
+   "mal_id": 20,
+   "title": "Crown"
+  },
+  {
+   "mal_id": 21,
+   "title": "Reunion"
+  },
+  {
+   "mal_id": 22,
+   "title": "Lone Wolf"
+  },
+  {
+   "mal_id": 23,
+   "title": "Miscalculation"
+  },
+  {
+   "mal_id": 24,
+   "title": "End of the Prologue"
+  }
+ ]
+}

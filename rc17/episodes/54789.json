@@ -1,0 +1,91 @@
+{
+ "anime_id": 54789,
+ "metadata_source": "https://kitsu.app/api/edge/anime/47232/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "In the Nick of Time! A Big-Time Maverick from the West"
+  },
+  {
+   "mal_id": 2,
+   "title": "Specter"
+  },
+  {
+   "mal_id": 3,
+   "title": "Villain"
+  },
+  {
+   "mal_id": 4,
+   "title": "The Story of How We All Became Heroes"
+  },
+  {
+   "mal_id": 5,
+   "title": "Let you down"
+  },
+  {
+   "mal_id": 6,
+   "title": "Division"
+  },
+  {
+   "mal_id": 7,
+   "title": "Inflation"
+  },
+  {
+   "mal_id": 8,
+   "title": "Two Flashfires"
+  },
+  {
+   "mal_id": 9,
+   "title": "Extras"
+  },
+  {
+   "mal_id": 10,
+   "title": "Wounded Hero, Burning Bright and True!!"
+  },
+  {
+   "mal_id": 11,
+   "title": "Light Fades to Rain"
+  },
+  {
+   "mal_id": 12,
+   "title": "Those Who Defend, Those Who Violate"
+  },
+  {
+   "mal_id": 13,
+   "title": "A Chain of Events, Across the Ages"
+  },
+  {
+   "mal_id": 14,
+   "title": "Together with Shoji"
+  },
+  {
+   "mal_id": 15,
+   "title": "Butterfly Effect"
+  },
+  {
+   "mal_id": 16,
+   "title": "The Chain Thus Far"
+  },
+  {
+   "mal_id": 17,
+   "title": "Hopes"
+  },
+  {
+   "mal_id": 18,
+   "title": "It's a Small World!"
+  },
+  {
+   "mal_id": 19,
+   "title": "I Am Here"
+  },
+  {
+   "mal_id": 20,
+   "title": "A Girl's Ego"
+  },
+  {
+   "mal_id": 21,
+   "title": "Battle Without a Quirk"
+  }
+ ]
+}

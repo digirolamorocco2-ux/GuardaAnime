@@ -1,0 +1,599 @@
+{
+ "anime_id": 11061,
+ "metadata_source": "https://kitsu.app/api/edge/anime/6448/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Departure × And × Friends"
+  },
+  {
+   "mal_id": 2,
+   "title": "Test × of × Tests"
+  },
+  {
+   "mal_id": 3,
+   "title": "Rivals x In x Survival"
+  },
+  {
+   "mal_id": 4,
+   "title": "Hope × and × Ambition"
+  },
+  {
+   "mal_id": 5,
+   "title": "Hisoka × is × Sneaky"
+  },
+  {
+   "mal_id": 6,
+   "title": "A × Surprising × Challenge"
+  },
+  {
+   "mal_id": 7,
+   "title": "Showdown × On × The Airship"
+  },
+  {
+   "mal_id": 8,
+   "title": "Solution × Is × Majority Rules?"
+  },
+  {
+   "mal_id": 9,
+   "title": "Beware × Of × Prisoners"
+  },
+  {
+   "mal_id": 10,
+   "title": "Trick × To × The Trick"
+  },
+  {
+   "mal_id": 11,
+   "title": "Trouble × With × The Gamble"
+  },
+  {
+   "mal_id": 12,
+   "title": "Last Test × Of × Resolve"
+  },
+  {
+   "mal_id": 13,
+   "title": "Letter × From × Gon"
+  },
+  {
+   "mal_id": 14,
+   "title": "Hit × The × Target"
+  },
+  {
+   "mal_id": 15,
+   "title": "Scramble × Of × Deception"
+  },
+  {
+   "mal_id": 16,
+   "title": "Defeat × And × Disgrace"
+  },
+  {
+   "mal_id": 17,
+   "title": "Trap × In × The Hole"
+  },
+  {
+   "mal_id": 18,
+   "title": "Big × Time × Interview"
+  },
+  {
+   "mal_id": 19,
+   "title": "Can't Win × But × Can't Lose"
+  },
+  {
+   "mal_id": 20,
+   "title": "Baffling Turn × Of × Events"
+  },
+  {
+   "mal_id": 21,
+   "title": "Some × Brother × Trouble"
+  },
+  {
+   "mal_id": 22,
+   "title": "A × Dangerous × Watchdog"
+  },
+  {
+   "mal_id": 23,
+   "title": "The × Guard's × Duty"
+  },
+  {
+   "mal_id": 24,
+   "title": "The × Zoldyck × Family"
+  },
+  {
+   "mal_id": 25,
+   "title": "Can't See × If × You're Blind"
+  },
+  {
+   "mal_id": 26,
+   "title": "Then × and × After"
+  },
+  {
+   "mal_id": 27,
+   "title": "Arrival × At × The Arena"
+  },
+  {
+   "mal_id": 28,
+   "title": "Nen × And × Nen"
+  },
+  {
+   "mal_id": 29,
+   "title": "Awakening × And × Potential"
+  },
+  {
+   "mal_id": 30,
+   "title": "Fierce × And × Ferocious"
+  },
+  {
+   "mal_id": 31,
+   "title": "Destiny × And × Tenacity"
+  },
+  {
+   "mal_id": 32,
+   "title": "A × Surprising × Win"
+  },
+  {
+   "mal_id": 33,
+   "title": "An × Empty × Threat"
+  },
+  {
+   "mal_id": 34,
+   "title": "Power × To × Avenge"
+  },
+  {
+   "mal_id": 35,
+   "title": "The × True × Pass"
+  },
+  {
+   "mal_id": 36,
+   "title": "A Big Debt × And × A Small Kick"
+  },
+  {
+   "mal_id": 37,
+   "title": "Ging × And × Gon"
+  },
+  {
+   "mal_id": 38,
+   "title": "Reply × From × Dad"
+  },
+  {
+   "mal_id": 39,
+   "title": "Wish × And × Promise"
+  },
+  {
+   "mal_id": 40,
+   "title": "Nen × Users × Unite?"
+  },
+  {
+   "mal_id": 41,
+   "title": "Gathering × Of × Heroes"
+  },
+  {
+   "mal_id": 42,
+   "title": "Defend × And × Attack"
+  },
+  {
+   "mal_id": 43,
+   "title": "A × Shocking × Tragedy"
+  },
+  {
+   "mal_id": 44,
+   "title": "Buildup × To A × Fierce Battle"
+  },
+  {
+   "mal_id": 45,
+   "title": "Restraint × And × Vow"
+  },
+  {
+   "mal_id": 46,
+   "title": "Chasing × And × Waiting"
+  },
+  {
+   "mal_id": 47,
+   "title": "Condition × And × Condition"
+  },
+  {
+   "mal_id": 48,
+   "title": "Very × Sharp × Eye"
+  },
+  {
+   "mal_id": 49,
+   "title": "Pursuit × And × Analysis"
+  },
+  {
+   "mal_id": 50,
+   "title": "Ally × And × Sword"
+  },
+  {
+   "mal_id": 51,
+   "title": "A × Brutal × Battlefield"
+  },
+  {
+   "mal_id": 52,
+   "title": "Assault × And × Impact"
+  },
+  {
+   "mal_id": 53,
+   "title": "Fake × And × Psyche"
+  },
+  {
+   "mal_id": 54,
+   "title": "Fortunes × Aren't × Right?"
+  },
+  {
+   "mal_id": 55,
+   "title": "Allies × And × Lies"
+  },
+  {
+   "mal_id": 56,
+   "title": "Beloved × And × Beleaguered"
+  },
+  {
+   "mal_id": 57,
+   "title": "Initiative × And × Law"
+  },
+  {
+   "mal_id": 58,
+   "title": "Signal × To × Retreat"
+  },
+  {
+   "mal_id": 59,
+   "title": "Bid × And × Haste"
+  },
+  {
+   "mal_id": 60,
+   "title": "End × And × Beginning"
+  },
+  {
+   "mal_id": 61,
+   "title": "Invitation × And × Friend"
+  },
+  {
+   "mal_id": 62,
+   "title": "Reality? × And × Raw"
+  },
+  {
+   "mal_id": 63,
+   "title": "A × Hard × Master?"
+  },
+  {
+   "mal_id": 64,
+   "title": "Strengthen × And × Threaten"
+  },
+  {
+   "mal_id": 65,
+   "title": "Evil Fist × And × Rock-Paper-Scissors"
+  },
+  {
+   "mal_id": 66,
+   "title": "Strategy × And × Scheme"
+  },
+  {
+   "mal_id": 67,
+   "title": "15 × 15"
+  },
+  {
+   "mal_id": 68,
+   "title": "Pirates × And × Guesses"
+  },
+  {
+   "mal_id": 69,
+   "title": "A × Heated × Showdown"
+  },
+  {
+   "mal_id": 70,
+   "title": "Guts × And × Courage"
+  },
+  {
+   "mal_id": 71,
+   "title": "Bargain × And × Deal"
+  },
+  {
+   "mal_id": 72,
+   "title": "Chase × And × Chance"
+  },
+  {
+   "mal_id": 73,
+   "title": "Insanity × And × Sanity"
+  },
+  {
+   "mal_id": 74,
+   "title": "Victor × And × Loser"
+  },
+  {
+   "mal_id": 75,
+   "title": "Ging's Friends × And × True Friends"
+  },
+  {
+   "mal_id": 76,
+   "title": "Reunion × And × Understanding"
+  },
+  {
+   "mal_id": 77,
+   "title": "Unease × And × Sighting"
+  },
+  {
+   "mal_id": 78,
+   "title": "Very × Rapid × Reproduction"
+  },
+  {
+   "mal_id": 79,
+   "title": "No × Good × NGL"
+  },
+  {
+   "mal_id": 80,
+   "title": "Evil × And × Terrible"
+  },
+  {
+   "mal_id": 81,
+   "title": "The × Fight × Begins"
+  },
+  {
+   "mal_id": 82,
+   "title": "Kite × And × Slots"
+  },
+  {
+   "mal_id": 83,
+   "title": "Inspiration × To × Evolve"
+  },
+  {
+   "mal_id": 84,
+   "title": "A × Fated × Awakening"
+  },
+  {
+   "mal_id": 85,
+   "title": "Light × And × Darkness"
+  },
+  {
+   "mal_id": 86,
+   "title": "Promise × And × Reunion"
+  },
+  {
+   "mal_id": 87,
+   "title": "Duel × And × Escape"
+  },
+  {
+   "mal_id": 88,
+   "title": "Rock-Paper-Scissors × And × Weakness"
+  },
+  {
+   "mal_id": 89,
+   "title": "Compassion × And × Strength"
+  },
+  {
+   "mal_id": 90,
+   "title": "Interest × And × Curse"
+  },
+  {
+   "mal_id": 91,
+   "title": "The Strong × And × The Weak"
+  },
+  {
+   "mal_id": 92,
+   "title": "One Wish × And × Two Promises"
+  },
+  {
+   "mal_id": 93,
+   "title": "Date × With × Palm"
+  },
+  {
+   "mal_id": 94,
+   "title": "Friend × And × Journey"
+  },
+  {
+   "mal_id": 95,
+   "title": "Grudge × And × Dread"
+  },
+  {
+   "mal_id": 96,
+   "title": "A × Lawless × Home"
+  },
+  {
+   "mal_id": 97,
+   "title": "Carnage × And × Devastation"
+  },
+  {
+   "mal_id": 98,
+   "title": "Infiltration × And × Selection"
+  },
+  {
+   "mal_id": 99,
+   "title": "Combination × And × Evolution"
+  },
+  {
+   "mal_id": 100,
+   "title": "Tracking × And × Pursuit"
+  },
+  {
+   "mal_id": 101,
+   "title": "Ikalgo × And × Lightning"
+  },
+  {
+   "mal_id": 102,
+   "title": "Power × And × Games"
+  },
+  {
+   "mal_id": 103,
+   "title": "Check × And × Mate"
+  },
+  {
+   "mal_id": 104,
+   "title": "Doubt × And × Hesitation"
+  },
+  {
+   "mal_id": 105,
+   "title": "Resolve × And × Awakening"
+  },
+  {
+   "mal_id": 106,
+   "title": "Knov × And × Morel"
+  },
+  {
+   "mal_id": 107,
+   "title": "Return × And × Retire"
+  },
+  {
+   "mal_id": 108,
+   "title": "Gungi × Of × Komugi"
+  },
+  {
+   "mal_id": 109,
+   "title": "Taking Stock × And × Taking Action"
+  },
+  {
+   "mal_id": 110,
+   "title": "Confusion × And × Expectation"
+  },
+  {
+   "mal_id": 111,
+   "title": "Charge × And × Invade"
+  },
+  {
+   "mal_id": 112,
+   "title": "Monster × And × Monster"
+  },
+  {
+   "mal_id": 113,
+   "title": "An × Indebted × Insect"
+  },
+  {
+   "mal_id": 114,
+   "title": "Divide × And × Conquer"
+  },
+  {
+   "mal_id": 115,
+   "title": "Duty × And × Question"
+  },
+  {
+   "mal_id": 116,
+   "title": "Revenge × And × Recovery"
+  },
+  {
+   "mal_id": 117,
+   "title": "Insult × And × Payback"
+  },
+  {
+   "mal_id": 118,
+   "title": "A × False × Rage"
+  },
+  {
+   "mal_id": 119,
+   "title": "Strong × Or × Weak"
+  },
+  {
+   "mal_id": 120,
+   "title": "Fake × And × Real"
+  },
+  {
+   "mal_id": 121,
+   "title": "Defeat × And × Dignity"
+  },
+  {
+   "mal_id": 122,
+   "title": "Pose × And × Name"
+  },
+  {
+   "mal_id": 123,
+   "title": "Centipede × And × Memory"
+  },
+  {
+   "mal_id": 124,
+   "title": "Breakdown × And × Awakening"
+  },
+  {
+   "mal_id": 125,
+   "title": "Great Power × And × Ultimate Power"
+  },
+  {
+   "mal_id": 126,
+   "title": "Zero × And × Rose"
+  },
+  {
+   "mal_id": 127,
+   "title": "Hostility × And × Determination"
+  },
+  {
+   "mal_id": 128,
+   "title": "Unparalleled Joy × And × Unconditional Love"
+  },
+  {
+   "mal_id": 129,
+   "title": "Formidable Enemy × And × Clear Objective"
+  },
+  {
+   "mal_id": 130,
+   "title": "Magic × And × Despair"
+  },
+  {
+   "mal_id": 131,
+   "title": "Anger × And × Light"
+  },
+  {
+   "mal_id": 132,
+   "title": "Flash × And × Trigger"
+  },
+  {
+   "mal_id": 133,
+   "title": "Deadline × to × Live"
+  },
+  {
+   "mal_id": 134,
+   "title": "The Word × Is × That Person"
+  },
+  {
+   "mal_id": 135,
+   "title": "This Day × And × This Moment"
+  },
+  {
+   "mal_id": 136,
+   "title": "Homecoming × And × Real Name"
+  },
+  {
+   "mal_id": 137,
+   "title": "Twelve Zodiac × In × Discussion"
+  },
+  {
+   "mal_id": 138,
+   "title": "Plea × and × Favor"
+  },
+  {
+   "mal_id": 139,
+   "title": "Alluka × and × That Thing"
+  },
+  {
+   "mal_id": 140,
+   "title": "Third Election × And × Re-election"
+  },
+  {
+   "mal_id": 141,
+   "title": "Magician × And × Butler"
+  },
+  {
+   "mal_id": 142,
+   "title": "Needle × And × Debt"
+  },
+  {
+   "mal_id": 143,
+   "title": "Sin × And × Claw"
+  },
+  {
+   "mal_id": 144,
+   "title": "Approval × And × Coalition"
+  },
+  {
+   "mal_id": 145,
+   "title": "Defeat × And × Reunion"
+  },
+  {
+   "mal_id": 146,
+   "title": "Chairman × And × Release"
+  },
+  {
+   "mal_id": 147,
+   "title": "Salvation × And × Future"
+  },
+  {
+   "mal_id": 148,
+   "title": "Until Now × And × From Now"
+  }
+ ]
+}

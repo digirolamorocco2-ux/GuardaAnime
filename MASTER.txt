@@ -57,3 +57,11 @@ VINCOLI
 - Non dichiarare LIVE una revisione non verificata.
 - Conservare il Worker e l'identità originali.
 - Consegnare un TXT cumulativo autosufficiente ad ogni sessione di sviluppo.
+
+RC17 — 12 dicembre 2026 · aggiornamento successivo alla RC16
+Verificata RC16 sul Worker originale, HTML identico alla ricostruzione da RC12 e patch fino a RC16. Backup verificato backup/rc16-8282bfc al commit 8282bfc06a54cd41fdaf285694d78ca3ac9b8e2c. Ripristino tramite build di quel ramo.
+Su richiesta di pubblicazione urgente, usare main e Cloudflare Builds. Verificare sempre sul Worker la presenza di ga17home, /episode-catalog/52991.json e /local-video/caminandes-2.webm.
+Archivio RC16 in rc17/base, nuovi dati Kitsu in rc17/episodes. 19 elenchi aggiunti con 1749 titoli. Validazione dei riferimenti Kitsu e MAL e numerazione contro il catalogo locale. Totale 3636 schede episodio, 30 serie, 23 link ufficiali già esistenti, disponibilità esterna da verificare. Mantenuti anche gli elementi privi di titolo di One Piece, da riesaminare.
+Sei video locali con miniature, ricerca e filtri, ripresa su dispositivo e riavvio. Aggiunti Caminandes 1 e 2, ricodificati VP9/Opus 540p. Fonti e licenze in rc17/apply.py e pagine video. Il secondo file è ricomposto in fase di build da tre parti con SHA256 verificato.
+QA locale su Chromium 133 a 390 e 1280 px superata. Tutti i sei video avanzano e riprendono, filtri, ritorno al catalogo, Frieren 28 episodi con paginazione, One Piece 4 link, controllo overflow e errori JS. 41546 schede ricercabili nel browser. Nessun dispositivo fisico testato.
+Riprodurre senza deploy dalla radice con GA_STAGE=/tmp/ga17 bash scripts/deploy-release.sh (destinazione nuova), poi GA_PUBLIC=/tmp/ga17/public GA_CHROMIUM=/percorso/chromium python rc17/test.py con Playwright. Per la pubblicazione usare lo script senza GA_STAGE solo con autorizzazione. La build usa lo ZIP RC12 con checksum e dati locali, senza importare nuovamente dai servizi esterni.

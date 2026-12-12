@@ -1,0 +1,95 @@
+{
+ "anime_id": 13601,
+ "metadata_source": "https://kitsu.app/api/edge/anime/7000/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Crime Coefficient"
+  },
+  {
+   "mal_id": 2,
+   "title": "Those Capable"
+  },
+  {
+   "mal_id": 3,
+   "title": "Rearing Conventions"
+  },
+  {
+   "mal_id": 4,
+   "title": "Nobody Knows Your Mask"
+  },
+  {
+   "mal_id": 5,
+   "title": "Nobody Knows Your Face"
+  },
+  {
+   "mal_id": 6,
+   "title": "Return of the Psychotic Prince"
+  },
+  {
+   "mal_id": 7,
+   "title": "Symbolism of Bletilla Striata"
+  },
+  {
+   "mal_id": 8,
+   "title": "And Then, Silence"
+  },
+  {
+   "mal_id": 9,
+   "title": "Fruit of Paradise"
+  },
+  {
+   "mal_id": 10,
+   "title": "Methuselah's Game"
+  },
+  {
+   "mal_id": 11,
+   "title": "Saint's Supper"
+  },
+  {
+   "mal_id": 12,
+   "title": "Devil's Crossroad"
+  },
+  {
+   "mal_id": 13,
+   "title": "Invitation from the Abyss"
+  },
+  {
+   "mal_id": 14,
+   "title": "Sweet Poison"
+  },
+  {
+   "mal_id": 15,
+   "title": "The Town Where Sulfur Falls"
+  },
+  {
+   "mal_id": 16,
+   "title": "The Gate to Judgment"
+  },
+  {
+   "mal_id": 17,
+   "title": "Iron Heart"
+  },
+  {
+   "mal_id": 18,
+   "title": "A Promise Written on Water"
+  },
+  {
+   "mal_id": 19,
+   "title": "Transparent Shadow"
+  },
+  {
+   "mal_id": 20,
+   "title": "Where Justice Lies"
+  },
+  {
+   "mal_id": 21,
+   "title": "Blood-Stained Reward"
+  },
+  {
+   "mal_id": 22,
+   "title": "Perfect World"
+  }
+ ]
+}

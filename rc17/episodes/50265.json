@@ -1,0 +1,55 @@
+{
+ "anime_id": 50265,
+ "metadata_source": "https://kitsu.app/api/edge/anime/45398/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "OPERATION STRIX"
+  },
+  {
+   "mal_id": 2,
+   "title": "SECURE A WIFE"
+  },
+  {
+   "mal_id": 3,
+   "title": "PREPARE FOR THE INTERVIEW"
+  },
+  {
+   "mal_id": 4,
+   "title": "THE PRESTIGIOUS SCHOOL'S INTERVIEW"
+  },
+  {
+   "mal_id": 5,
+   "title": "WILL THEY PASS OR FAIL?"
+  },
+  {
+   "mal_id": 6,
+   "title": "THE FRIENDSHIP SCHEME"
+  },
+  {
+   "mal_id": 7,
+   "title": "THE TARGET'S SECOND SON"
+  },
+  {
+   "mal_id": 8,
+   "title": "COUNTER-STRATEGIC CAMOUFLAGE AGAINST SECRET POLICE SURVEILLANCE"
+  },
+  {
+   "mal_id": 9,
+   "title": "SHOW OFF HOW IN LOVE YOU ARE"
+  },
+  {
+   "mal_id": 10,
+   "title": "THE GREAT DODGEBALL PLAN"
+  },
+  {
+   "mal_id": 11,
+   "title": "STELLA"
+  },
+  {
+   "mal_id": 12,
+   "title": "PENGUIN PARK"
+  }
+ ]
+}

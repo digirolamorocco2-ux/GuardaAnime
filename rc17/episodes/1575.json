@@ -1,0 +1,107 @@
+{
+ "anime_id": 1575,
+ "metadata_source": "https://kitsu.app/api/edge/anime/1415/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "The Day a New Demon was Born"
+  },
+  {
+   "mal_id": 2,
+   "title": "The White Knight Awakens"
+  },
+  {
+   "mal_id": 3,
+   "title": "The False Classmate"
+  },
+  {
+   "mal_id": 4,
+   "title": "His Name is Zero"
+  },
+  {
+   "mal_id": 5,
+   "title": "The Princess and the Witch"
+  },
+  {
+   "mal_id": 6,
+   "title": "The Stolen Mask"
+  },
+  {
+   "mal_id": 7,
+   "title": "Attack Cornelia"
+  },
+  {
+   "mal_id": 8,
+   "title": "The Black Knights"
+  },
+  {
+   "mal_id": 9,
+   "title": "Refrain"
+  },
+  {
+   "mal_id": 10,
+   "title": "Guren Dances"
+  },
+  {
+   "mal_id": 11,
+   "title": "Battle for Narita"
+  },
+  {
+   "mal_id": 12,
+   "title": "The Messenger from Kyoto"
+  },
+  {
+   "mal_id": 13,
+   "title": "Shirley at Gunpoint"
+  },
+  {
+   "mal_id": 14,
+   "title": "Geass vs. Geass"
+  },
+  {
+   "mal_id": 15,
+   "title": "Cheering Mao"
+  },
+  {
+   "mal_id": 16,
+   "title": "Nunnally Held Hostage"
+  },
+  {
+   "mal_id": 17,
+   "title": "Knight"
+  },
+  {
+   "mal_id": 18,
+   "title": "I Order you, Suzaku Kururugi"
+  },
+  {
+   "mal_id": 19,
+   "title": "Island of the Gods"
+  },
+  {
+   "mal_id": 20,
+   "title": "Battle at Kyushu"
+  },
+  {
+   "mal_id": 21,
+   "title": "The School Festival Declaration"
+  },
+  {
+   "mal_id": 22,
+   "title": "Bloodstained Euphy"
+  },
+  {
+   "mal_id": 23,
+   "title": "At Least with Sorrow"
+  },
+  {
+   "mal_id": 24,
+   "title": "The Collapsing Stage"
+  },
+  {
+   "mal_id": 25,
+   "title": "Zero"
+  }
+ ]
+}

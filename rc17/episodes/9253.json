@@ -1,0 +1,103 @@
+{
+ "anime_id": 9253,
+ "metadata_source": "https://kitsu.app/api/edge/anime/5646/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Turning Point"
+  },
+  {
+   "mal_id": 2,
+   "title": "Time Travel Paranoia"
+  },
+  {
+   "mal_id": 3,
+   "title": "Parallel World Paranoia"
+  },
+  {
+   "mal_id": 4,
+   "title": "Interpreter Rendezvous"
+  },
+  {
+   "mal_id": 5,
+   "title": "Starmine Rendezvous"
+  },
+  {
+   "mal_id": 6,
+   "title": "Butterfly Effect's Divergence"
+  },
+  {
+   "mal_id": 7,
+   "title": "Divergence Singularity"
+  },
+  {
+   "mal_id": 8,
+   "title": "Chaos Theory Homeostasis I"
+  },
+  {
+   "mal_id": 9,
+   "title": "Chaos Theory Homeostasis II"
+  },
+  {
+   "mal_id": 10,
+   "title": "Chaos Theory Homeostasis III"
+  },
+  {
+   "mal_id": 11,
+   "title": "Dogma in Event Horizon"
+  },
+  {
+   "mal_id": 12,
+   "title": "Dogma in Ergosphere"
+  },
+  {
+   "mal_id": 13,
+   "title": "Metaphysics Necrosis"
+  },
+  {
+   "mal_id": 14,
+   "title": "Physically Necrosis"
+  },
+  {
+   "mal_id": 15,
+   "title": "Missing Link Necrosis"
+  },
+  {
+   "mal_id": 16,
+   "title": "Sacrificial Necrosis"
+  },
+  {
+   "mal_id": 17,
+   "title": "Made in Complex"
+  },
+  {
+   "mal_id": 18,
+   "title": "Fractal Androgynous"
+  },
+  {
+   "mal_id": 19,
+   "title": "Endless Apoptosis"
+  },
+  {
+   "mal_id": 20,
+   "title": "Finalize Apoptosis"
+  },
+  {
+   "mal_id": 21,
+   "title": "Paradox Meltdown"
+  },
+  {
+   "mal_id": 22,
+   "title": "Being Meltdown"
+  },
+  {
+   "mal_id": 23,
+   "title": "Open the Steins Gate"
+  },
+  {
+   "mal_id": 24,
+   "title": "Achievement Point"
+  }
+ ]
+}

@@ -1,0 +1,1171 @@
+{
+ "anime_id": 813,
+ "metadata_source": "https://kitsu.app/api/edge/anime/720/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Mini-Goku is an Overprotected Boy! I Am Gohan"
+  },
+  {
+   "mal_id": 2,
+   "title": "The Mightiest Warrior in All of History is Goku's Older Brother!"
+  },
+  {
+   "mal_id": 3,
+   "title": "All Right! This is the Strongest Combo in the World!"
+  },
+  {
+   "mal_id": 4,
+   "title": "Piccolo's Trump Card! Gohan, the Crybaby-kun "
+  },
+  {
+   "mal_id": 5,
+   "title": "Goku Dies! There's Only One Last Chance "
+  },
+  {
+   "mal_id": 6,
+   "title": "Even Yama-sama is Surprised, The Fight Continues in the Next World "
+  },
+  {
+   "mal_id": 7,
+   "title": "Survival with Dinosaurs! Gohan's Harsh Training "
+  },
+  {
+   "mal_id": 8,
+   "title": "A Great Transformation on a Moonlit Night! The Secret of Gohan's Power "
+  },
+  {
+   "mal_id": 9,
+   "title": "Sorry, Robot-san, The Desert of Vanishing Tears"
+  },
+  {
+   "mal_id": 10,
+   "title": "Don't Cry, Gohan! His First Fight"
+  },
+  {
+   "mal_id": 11,
+   "title": "The Saiyans, Mightiest Warriors in the Universe, Awaken! "
+  },
+  {
+   "mal_id": 12,
+   "title": "Catnap on the Serpentine Road Goku Takes a Tumble"
+  },
+  {
+   "mal_id": 13,
+   "title": "Hands Off! Yama-sama's Secret Fruit"
+  },
+  {
+   "mal_id": 14,
+   "title": "Such Sweet Temptation! The Snake Princess-sama's Hospitality "
+  },
+  {
+   "mal_id": 15,
+   "title": "Escape from Piccolo! Gohan Summons a Storm"
+  },
+  {
+   "mal_id": 16,
+   "title": "Run, Gohan! Longing for Mount Paozu, Where Chichi is Waiting"
+  },
+  {
+   "mal_id": 17,
+   "title": "City of No Tomorrow! The Long Road to Victory"
+  },
+  {
+   "mal_id": 18,
+   "title": "Last Stop on the Serpentine Road! Are You Kaio-sama? "
+  },
+  {
+   "mal_id": 19,
+   "title": "The Battle with Gravity! Catch Bubbles-kun "
+  },
+  {
+   "mal_id": 20,
+   "title": "The Saiyan Legend Reborn! Goku's Roots "
+  },
+  {
+   "mal_id": 21,
+   "title": "Come Forth, Shen Long! The Saiyans Finally Arrive on Earth "
+  },
+  {
+   "mal_id": 22,
+   "title": "Unbelievable! Saibaimen, Born of the Soil"
+  },
+  {
+   "mal_id": 23,
+   "title": "Yamucha Dies! The Terror of the Saibaimen "
+  },
+  {
+   "mal_id": 24,
+   "title": "Farewell Ten-san! Chaozu's Suicide Strategy "
+  },
+  {
+   "mal_id": 25,
+   "title": "Tenshinhan Cries Out!! This is My Final Kikoho "
+  },
+  {
+   "mal_id": 26,
+   "title": "An Intense Three-Hour Delay! The Kinto Un Bullet-Express "
+  },
+  {
+   "mal_id": 27,
+   "title": "Leave it to Me! Gohan's Great Burst of Anger "
+  },
+  {
+   "mal_id": 28,
+   "title": "Ferocity of the Saiyans! Kami-sama and Piccolo Both Die "
+  },
+  {
+   "mal_id": 29,
+   "title": "Father is Awesome! Kaio-ken, the Ultimate Finishing Technique "
+  },
+  {
+   "mal_id": 30,
+   "title": "A Hot, Unbounded Battle! Goku vs. Vegeta"
+  },
+  {
+   "mal_id": 31,
+   "title": "Now, Goku! A Final Technique with Everything on the Line "
+  },
+  {
+   "mal_id": 32,
+   "title": "Battle Power Times Ten!! Vegeta's Great Metamorphosis"
+  },
+  {
+   "mal_id": 33,
+   "title": "Don't Die, Father!! This is the Depth of Gohan's Power"
+  },
+  {
+   "mal_id": 34,
+   "title": "Shoot, Kuririn! The Genki Dama, Packed with Hope "
+  },
+  {
+   "mal_id": 35,
+   "title": "Cause a Miracle! Son Gohan, the Super Saiyan"
+  },
+  {
+   "mal_id": 36,
+   "title": "We're Off Into Space! The Star of Hope is Piccolo's Homeland "
+  },
+  {
+   "mal_id": 37,
+   "title": "Mysterious Yunzabit! The Search for Kami-sama's Spaceship "
+  },
+  {
+   "mal_id": 38,
+   "title": "Blast-off for Planet Namek! The Terror Awaiting Gohan & Co. "
+  },
+  {
+   "mal_id": 39,
+   "title": "Friends or Foes? Children of the Mysterious Giant Spaceship "
+  },
+  {
+   "mal_id": 40,
+   "title": "Honest to Goodness? There Lies Namek, Planet of Hope"
+  },
+  {
+   "mal_id": 41,
+   "title": "Kind-hearted Aliens, There's the Wu Xing Qiu Already"
+  },
+  {
+   "mal_id": 42,
+   "title": "Planet Freeza No. 79, Vegeta Recovers!!"
+  },
+  {
+   "mal_id": 43,
+   "title": "The Dragon Balls are All Found! Piccolo-san Will Also Come Back to Life"
+  },
+  {
+   "mal_id": 44,
+   "title": "A Tough New Enemy! Freeza, Emperor of the Universe"
+  },
+  {
+   "mal_id": 45,
+   "title": "Vegeta's Ambition! I am the Greatest Warrior in the Universe!!"
+  },
+  {
+   "mal_id": 46,
+   "title": "Goku's Power Unleashed!! Six Days to the Far End of the Galaxy"
+  },
+  {
+   "mal_id": 47,
+   "title": "Surprise Attack!! The Elder's Target was the Scouters"
+  },
+  {
+   "mal_id": 48,
+   "title": "Gohan in Peril! A Pursuing Dodoria Summons Death"
+  },
+  {
+   "mal_id": 49,
+   "title": "Dodoria Dies by Explosion! Vegeta's Fearsome Shockwave"
+  },
+  {
+   "mal_id": 50,
+   "title": "Escape From a Burning Planet!! A Life-or-Death Kamehame-Ha"
+  },
+  {
+   "mal_id": 51,
+   "title": "Courage Times One Hundred! The Warriors Gathered Under Kaio"
+  },
+  {
+   "mal_id": 52,
+   "title": "Listen to Me, Goku! Hands Off Freeza"
+  },
+  {
+   "mal_id": 53,
+   "title": "Nothing but Goosebumps! The Handsome Warrior Zarbon's Devilish Transformation"
+  },
+  {
+   "mal_id": 54,
+   "title": "Defend the Star of Hope!! Kuririn's Astonishing Power-Up"
+  },
+  {
+   "mal_id": 55,
+   "title": "Back from the Brink of Death — The Miracle Man, Vegeta"
+  },
+  {
+   "mal_id": 56,
+   "title": "An Enormous Battle Power!! Freeza's Scheme is Shattered"
+  },
+  {
+   "mal_id": 57,
+   "title": "I'm Back to My Old Self Again!! Goku Under 100-Times Super-Gravity"
+  },
+  {
+   "mal_id": 58,
+   "title": "Freeza's Secret Weapon! The Devilish Ginyu Special Corps"
+  },
+  {
+   "mal_id": 59,
+   "title": "Watch Out, Bulma!! The Si Xing Qiu Falls into Freeza's Clutches"
+  },
+  {
+   "mal_id": 60,
+   "title": "Charge!! The Kaio-ken and Kamehame-Ha of an Indomitable Spirit"
+  },
+  {
+   "mal_id": 61,
+   "title": "The Great Battle Approaches! The Ginyu Special Corps Now Takes the Stage!!"
+  },
+  {
+   "mal_id": 62,
+   "title": "Goku on Final Approach! Smash Through Freeza's Dragnet"
+  },
+  {
+   "mal_id": 63,
+   "title": "Super-Magic or Just a Trick!? Mr. Ghurd is Angry!"
+  },
+  {
+   "mal_id": 64,
+   "title": "The Savage Recoom!! He's Bad, He's Strong, He's Outrageous "
+  },
+  {
+   "mal_id": 65,
+   "title": "Don't Die, Gohan! Goku Finally Touches Down on the Battlefield"
+  },
+  {
+   "mal_id": 66,
+   "title": "Uncommon Strength!! Son Goku, the Legendary Super Saiyan "
+  },
+  {
+   "mal_id": 67,
+   "title": "Lightning Balls of Red and Blue! Jheese and Butta Attack Goku "
+  },
+  {
+   "mal_id": 68,
+   "title": "At Last, a Direct Confrontation!! Captain Ginyu Takes the Field "
+  },
+  {
+   "mal_id": 69,
+   "title": "Incredible Force!! Did You See Goku's Full Power? "
+  },
+  {
+   "mal_id": 70,
+   "title": "What of the Battle's Outcome!? Freeza's Evil Hand Closes Around the Grand Elder "
+  },
+  {
+   "mal_id": 71,
+   "title": "Surprise!! Goku is Ginyu and Ginyu is Goku"
+  },
+  {
+   "mal_id": 72,
+   "title": "Come Forth, Super Shen Long!! Grant Me My Wish "
+  },
+  {
+   "mal_id": 73,
+   "title": "That Ain't Me! Gohan, Don't Lose Your Nerve, Hit Your Father!! "
+  },
+  {
+   "mal_id": 74,
+   "title": "Whoops!! Ginyu Has Turned Into a Frog "
+  },
+  {
+   "mal_id": 75,
+   "title": "Thou Who Hast Gathered the Seven Balls... Now Speak Forth the Password! "
+  },
+  {
+   "mal_id": 76,
+   "title": "Kami-sama Also Returns to Life! Piccolo is Resurrected by Super Shen Long "
+  },
+  {
+   "mal_id": 77,
+   "title": "Birth of the Mightiest Warrior!? Nail and Piccolo Merge"
+  },
+  {
+   "mal_id": 78,
+   "title": "A Nightmare Super-Transformation!! Freeze's Battle Power of One Million "
+  },
+  {
+   "mal_id": 79,
+   "title": "Is This the End!? A Brutally Transcendent Power Attacks Gohan"
+  },
+  {
+   "mal_id": 80,
+   "title": "The Tide Suddenly Turned!! Piccolo, the Warrior Who Came Late "
+  },
+  {
+   "mal_id": 81,
+   "title": "Piccolo's Self-Confidence! I Will Be the One to Defeat Freeza "
+  },
+  {
+   "mal_id": 82,
+   "title": "Attack, Goku!! An Enraged Freeza's Second Transformation "
+  },
+  {
+   "mal_id": 83,
+   "title": "Fear Me!! Freeza Does Battle with a Third Transformation"
+  },
+  {
+   "mal_id": 84,
+   "title": "The Death of Dende... Come Forth! Intense, Wide-Open Power"
+  },
+  {
+   "mal_id": 85,
+   "title": "How I've Waited for this Moment!!! Son Goku Revived "
+  },
+  {
+   "mal_id": 86,
+   "title": "Such Regret...!! Vegeta, Pride of the Saiyans, Dies "
+  },
+  {
+   "mal_id": 87,
+   "title": "The Curtain Rises over the Ultimate Battle!! I Am Going to Defeat You! "
+  },
+  {
+   "mal_id": 88,
+   "title": "The Two Superpowers Collide! A Fistfight Where Both Turn Serious!!!"
+  },
+  {
+   "mal_id": 89,
+   "title": "Freeza's Terrible Declaration! I Will Defeat You Without Using My Hands "
+  },
+  {
+   "mal_id": 90,
+   "title": "That Was No Idle Boast!! Son Goku, an Audacious, Wonderful Guy "
+  },
+  {
+   "mal_id": 91,
+   "title": "Showdown!! The Embodiment of Flame in a 20-Times Kaio-ken Kamehame-Ha "
+  },
+  {
+   "mal_id": 92,
+   "title": "A Super-Huge Genki Dama, I'm Playing My Last Card!! "
+  },
+  {
+   "mal_id": 93,
+   "title": "Keep the Chance Alive!! Piccolo's Suicide Support Strike "
+  },
+  {
+   "mal_id": 94,
+   "title": "The Incredible Destructive Force of the Genki Dama!! Who Will Survive?! "
+  },
+  {
+   "mal_id": 95,
+   "title": "Transformed At Last!! Son Goku, the Legendary Super Saiyan "
+  },
+  {
+   "mal_id": 96,
+   "title": "An Explosion of Anger!! Goku, Avenge Everyone's Deaths "
+  },
+  {
+   "mal_id": 97,
+   "title": "The Destruction of Planet Namek!? A Demonic Flash Pierces the Ground "
+  },
+  {
+   "mal_id": 98,
+   "title": "I Will Be the One Who Wins... Risking Survival, a Final Attack "
+  },
+  {
+   "mal_id": 99,
+   "title": "Shen Long, Run Yourself Through Space!! The Time of Namek's Destruction Draws Near"
+  },
+  {
+   "mal_id": 100,
+   "title": "I Am Son Goku's Son!! Gohan Returns to the Battlefield "
+  },
+  {
+   "mal_id": 101,
+   "title": "I'm Staying on This Planet!! A Final Wish Towards Victory "
+  },
+  {
+   "mal_id": 102,
+   "title": "Let's Get It On!! Two Remain on a Vanishing Planet "
+  },
+  {
+   "mal_id": 103,
+   "title": "Pathos of Freeza! Once He Starts Shaking, He's Unstoppable!! "
+  },
+  {
+   "mal_id": 104,
+   "title": "Goku's Declaration of Victory!! As Freeza Destroys Himself... "
+  },
+  {
+   "mal_id": 105,
+   "title": "Freeza Defeated!! A Single Blast Packed with a Totality of Rage "
+  },
+  {
+   "mal_id": 106,
+   "title": "Planet Namek's Great Explosion!! Goku Disappears into Space "
+  },
+  {
+   "mal_id": 107,
+   "title": "Son Goku Survived , The Z Warriors All Resurrected!!"
+  },
+  {
+   "mal_id": 108,
+   "title": "Terrible Happenings in Heaven!! Garlic Jr. to Become Kami!?"
+  },
+  {
+   "mal_id": 109,
+   "title": "Black Mist of Terror...!! Everyone Turns Demonic"
+  },
+  {
+   "mal_id": 110,
+   "title": "The Heavenly Realm is the Battlefield!! Piccolo Becomes Devilish Again..."
+  },
+  {
+   "mal_id": 111,
+   "title": "Direct Confrontation with Piccolo!! An Angry Masenko in the Heavenly Realm"
+  },
+  {
+   "mal_id": 112,
+   "title": "Retrieve Everyone's Minds!! The Ultra Holy Water Resting in the Temple"
+  },
+  {
+   "mal_id": 113,
+   "title": "Can't Wait Until Morning!! Kami-sama Determines a Suicidal Course of Action"
+  },
+  {
+   "mal_id": 114,
+   "title": "A Battle of Extreme Measures!! Kami-sama Breaks the Covenant"
+  },
+  {
+   "mal_id": 115,
+   "title": "The Ultra Holy Water Worked!! The World Awakens from Its Nightmare"
+  },
+  {
+   "mal_id": 116,
+   "title": "Gohan's Brief Chance for Victory!! Blast the Makyo World..."
+  },
+  {
+   "mal_id": 117,
+   "title": "You're My Guy... Kuririn, a 101st Proposal"
+  },
+  {
+   "mal_id": 118,
+   "title": "That There is Earth, Papa... The Counter-Attack of Freeza, Father and Son "
+  },
+  {
+   "mal_id": 119,
+   "title": "I Will Defeat Freeza... The Mysterious Youth Awaiting Goku "
+  },
+  {
+   "mal_id": 120,
+   "title": "Freeza Halved by a Single Stroke!! Another Super Saiyan"
+  },
+  {
+   "mal_id": 121,
+   "title": "Heya!! It's Been a While... Son Goku Returns "
+  },
+  {
+   "mal_id": 122,
+   "title": "My Dad is Vegeta... Admissions of the Mysterious Youth "
+  },
+  {
+   "mal_id": 123,
+   "title": "Goku's New Finishing Technique!? Watch My Instantaneous Movement "
+  },
+  {
+   "mal_id": 124,
+   "title": "I Will Overcome Goku!! The King of the Saiyan Warrior Race"
+  },
+  {
+   "mal_id": 125,
+   "title": "License Mastery? Goku's Newest Trial "
+  },
+  {
+   "mal_id": 126,
+   "title": "Murderers Who Leave No Trace — Which Ones Are the Artificial Humans!?"
+  },
+  {
+   "mal_id": 127,
+   "title": "The Cold-Blooded No. 20's Hideous Atrocities!! Goku's Super Transformation of Anger"
+  },
+  {
+   "mal_id": 128,
+   "title": "Goku's Double-Shock!! Caught Between Illness and Adversary "
+  },
+  {
+   "mal_id": 129,
+   "title": "The Might of Vegeta!! The Blood of a Super Saiyan Awakens "
+  },
+  {
+   "mal_id": 130,
+   "title": "No. 20's Defiant Smile... The Secret of Doctor Gero "
+  },
+  {
+   "mal_id": 131,
+   "title": "A Reality More Terrifying than the Future!? Trunks' Suspicions "
+  },
+  {
+   "mal_id": 132,
+   "title": "Give Chase!! The Search for Doctor Gero's Mysterious Laboratory "
+  },
+  {
+   "mal_id": 133,
+   "title": "And the Terror Becomes Reality... No. 17 and No. 18 Awaken!!"
+  },
+  {
+   "mal_id": 134,
+   "title": "Too Late to Do Anything!? The Ultimate Weapons to Kill Goku"
+  },
+  {
+   "mal_id": 135,
+   "title": "Good Looks and Super Power!? No Blind Spot on No. 18 "
+  },
+  {
+   "mal_id": 136,
+   "title": "Nobody Is Able to Stop Them... Is This the End of the Z Warriors!? "
+  },
+  {
+   "mal_id": 137,
+   "title": "Piccolo's Resolution!! The Last Measure in His Reserve "
+  },
+  {
+   "mal_id": 138,
+   "title": "Walking Weapons of Mass Destruction!! The Artificial Humans Draw Near Goku "
+  },
+  {
+   "mal_id": 139,
+   "title": "An Ominous Foreboding! Bulma Unveils a Mystery "
+  },
+  {
+   "mal_id": 140,
+   "title": "Discovery of an Evil Egg!! A Terrified Trunks "
+  },
+  {
+   "mal_id": 141,
+   "title": "To Face an Unprecedented Foe... Birth of a Super Namekian!! "
+  },
+  {
+   "mal_id": 142,
+   "title": "Kamehame-Ha!? The Monster Who Possesses Goku's Ki "
+  },
+  {
+   "mal_id": 143,
+   "title": "A Life Form of Evil and Destruction!! His Name Is Artificial Human Cell "
+  },
+  {
+   "mal_id": 144,
+   "title": "Piccolo's Grievous Mistake! Cell Turned Loose on the City! "
+  },
+  {
+   "mal_id": 145,
+   "title": "The Secret of Cell's Birth! What Lies Below the Laboratory!?"
+  },
+  {
+   "mal_id": 146,
+   "title": "Goku Awakens to Battle! Go Beyond Super Saiyan!! "
+  },
+  {
+   "mal_id": 147,
+   "title": "Hasten Your Training, Saiyans! In the Room of Spirit and Time... "
+  },
+  {
+   "mal_id": 148,
+   "title": "The Gekiretsu Kodan That Split the Heavens!! Piccolo vs. Artificial Human No. 17"
+  },
+  {
+   "mal_id": 149,
+   "title": "How I Have Waited for This Day!! Cell's Prologue to Perfection "
+  },
+  {
+   "mal_id": 150,
+   "title": "The Suicide Counterattack Proves Ineffective! Piccolo's Flame Burns Out!!"
+  },
+  {
+   "mal_id": 151,
+   "title": "One Final Remaining Hope... No. 16, the Wordless Warrior, Takes Action!! "
+  },
+  {
+   "mal_id": 152,
+   "title": "No. 17 Swallowed... The Transforming Cell is a Super Gourmet "
+  },
+  {
+   "mal_id": 153,
+   "title": "Tomorrow, I Am Going to Pulverize You!! Goku's Challenge "
+  },
+  {
+   "mal_id": 154,
+   "title": "I Will Dispose of Everything!! A Reborn Vegeta, Father and Son, Sally Forth "
+  },
+  {
+   "mal_id": 155,
+   "title": "Suddenly Full-Throttle!! The Super Power of a Radiant Vegeta "
+  },
+  {
+   "mal_id": 156,
+   "title": "On Your Knees, Cell! I Am Super Vegeta!! "
+  },
+  {
+   "mal_id": 157,
+   "title": "Dangerous Pride!! A Challenge to Cell's Perfect Form "
+  },
+  {
+   "mal_id": 158,
+   "title": "I'm So Distraught!! Kururin's Handiwork in Destroying No. 18 "
+  },
+  {
+   "mal_id": 159,
+   "title": "A Shock to the Entire Universe!! Cell's Spectacular Evolution Toward His Perfect Form "
+  },
+  {
+   "mal_id": 160,
+   "title": "Battle Power Infinity!! Birth of the God of Destruction Named Cell "
+  },
+  {
+   "mal_id": 161,
+   "title": "Super Vegeta in Peril!! An Absolutely Perfect Terror Closes In!!"
+  },
+  {
+   "mal_id": 162,
+   "title": "Breaking Through the Boundaries of the Super Saiyan!! Trunks Summons a Storm "
+  },
+  {
+   "mal_id": 163,
+   "title": "Save Your Father!! Trunks' Fury, Which Scorches Even the Heavens "
+  },
+  {
+   "mal_id": 164,
+   "title": "A Future of Despair!! Trunks, the Man Who Lived Through Hell "
+  },
+  {
+   "mal_id": 165,
+   "title": "Super Trunks Has a Weakness!! Cell's Shocking Bombshell Declaration "
+  },
+  {
+   "mal_id": 166,
+   "title": "A Final Battle Closes In on Goku!! The Mystery of the New Tenkaichi Tournament "
+  },
+  {
+   "mal_id": 167,
+   "title": "100% Ratings!! The Cell Games Call Forth Death with an Exclusive Live Broadcast "
+  },
+  {
+   "mal_id": 168,
+   "title": "Goku and Gohan... The Hero Father and Son's Ultimate Level-Up"
+  },
+  {
+   "mal_id": 169,
+   "title": "Goku's Composure!? Let's Rest and Wait for the Cell Games "
+  },
+  {
+   "mal_id": 170,
+   "title": "A Warrior's Rest... The Girl, the Lies, and Gohan's Resolution"
+  },
+  {
+   "mal_id": 171,
+   "title": "Hidden Power!! When Gohan Was a Baby"
+  },
+  {
+   "mal_id": 172,
+   "title": "Seek Out Kami-sama!! Goku's Great Instantaneous Movement "
+  },
+  {
+   "mal_id": 173,
+   "title": "Dende's First Task!! The Dragon Balls Restored "
+  },
+  {
+   "mal_id": 174,
+   "title": "A Hard Problem for Goku!? Take Back the Dragon Balls"
+  },
+  {
+   "mal_id": 175,
+   "title": "Those Who Would Challenge Cell!! The Curtain Rises on the Battle "
+  },
+  {
+   "mal_id": 176,
+   "title": "Just a Moment!! The Satan Squad Goes On the Rampage "
+  },
+  {
+   "mal_id": 177,
+   "title": "Fight Time, Goku!! The Ultra-Tense Cell Games"
+  },
+  {
+   "mal_id": 178,
+   "title": "Direct Hit to Earth!! Cell's Extra-Large Kamehame-Ha "
+  },
+  {
+   "mal_id": 179,
+   "title": "Defeat or Death!? Goku's Turnabout Ploy "
+  },
+  {
+   "mal_id": 180,
+   "title": "A Conclusion to the Deathmatch!! Goku's Declaration of Surrender!? "
+  },
+  {
+   "mal_id": 181,
+   "title": "He Who Takes Over as Strongest... His Name is Gohan "
+  },
+  {
+   "mal_id": 182,
+   "title": "Become Enraged, Gohan, Call Forth Your Dormant Power"
+  },
+  {
+   "mal_id": 183,
+   "title": "Teeny Menaces!! Attack of the Cell Juniors"
+  },
+  {
+   "mal_id": 184,
+   "title": "The Tragic No. 16!! An Enraged Super Gohan Begins Taking Action"
+  },
+  {
+   "mal_id": 185,
+   "title": "Devastating True Power!! The Cell Juniors Pulverized"
+  },
+  {
+   "mal_id": 186,
+   "title": "Cell Gets KO'ed!! Just Two Super Ironfisted Blows"
+  },
+  {
+   "mal_id": 187,
+   "title": "Something Amiss With Cell!! His Perfect Form Crumbles "
+  },
+  {
+   "mal_id": 188,
+   "title": "Bye-Bye, Everyone!! Goku's Last Instantaneous Movement "
+  },
+  {
+   "mal_id": 189,
+   "title": "A Nightmare in Broad Daylight!! The Terror Becomes Even More Perfect "
+  },
+  {
+   "mal_id": 190,
+   "title": "From Goku to Gohan... The Spirit of the Father is Handed Down "
+  },
+  {
+   "mal_id": 191,
+   "title": "The Battle is Over... Thank You, Son Goku "
+  },
+  {
+   "mal_id": 192,
+   "title": "I'm Going to Train In the Next World!! A Smile at Parting"
+  },
+  {
+   "mal_id": 193,
+   "title": "New Days... Father! I'm Hanging In There "
+  },
+  {
+   "mal_id": 194,
+   "title": "One More Conclusion!! I Will Defend the Future "
+  },
+  {
+   "mal_id": 195,
+   "title": "A Deep Impression!! There They Are! The Next World's Awesome Dudes"
+  },
+  {
+   "mal_id": 196,
+   "title": "I'm the Best in the Next World!! Heroes of the Ages Assembled"
+  },
+  {
+   "mal_id": 197,
+   "title": "Grand Kaio's World Gone Wild!! Goku Kicks Up a Whirlwind"
+  },
+  {
+   "mal_id": 198,
+   "title": "Final Round of Flame!! Goku or Paikuhan!?"
+  },
+  {
+   "mal_id": 199,
+   "title": "Don't Let Victory Get Away!! Finish With an Ultra-Fast Kamehame-Ha"
+  },
+  {
+   "mal_id": 200,
+   "title": "Seven Years Since Then! Starting Today, I'm a High School Student"
+  },
+  {
+   "mal_id": 201,
+   "title": "For Love and Justice, Enter the Great Saiyaman "
+  },
+  {
+   "mal_id": 202,
+   "title": "Gohan's Frantic First Date!?"
+  },
+  {
+   "mal_id": 203,
+   "title": "Gohan, Scramble! Save Videl!! "
+  },
+  {
+   "mal_id": 204,
+   "title": "A Case of Robbery!! The Culprit is Saiyaman!?"
+  },
+  {
+   "mal_id": 205,
+   "title": "Goku Returning to Life!? Entry into the Tenkaichi Tournament!! "
+  },
+  {
+   "mal_id": 206,
+   "title": "Even Gohan is Surprised! Goten's Explosion of Power "
+  },
+  {
+   "mal_id": 207,
+   "title": "Ah, You're Flying!! Videl's Introduction to Bukujutsu "
+  },
+  {
+   "mal_id": 208,
+   "title": "Welcome Back, Goku! The Entire Z Team Assembles!! "
+  },
+  {
+   "mal_id": 209,
+   "title": "Watch Out, Saiyaman! Beware of Sharpshooters!? "
+  },
+  {
+   "mal_id": 210,
+   "title": "No Small Matter!! Little Trunks "
+  },
+  {
+   "mal_id": 211,
+   "title": "It's My Turn! Goten's Anxious First Fight "
+  },
+  {
+   "mal_id": 212,
+   "title": "Happiness Times a Million! The Junior Champion Is Decided!! "
+  },
+  {
+   "mal_id": 213,
+   "title": "Now What, Satan!? The Greatest Pinch in History "
+  },
+  {
+   "mal_id": 214,
+   "title": "Event Match-ups Decided!! Let's Hurry and Hold the First Round "
+  },
+  {
+   "mal_id": 215,
+   "title": "What's the Matter, Piccolo!? An Unheard-of No-Fight-Forfeit "
+  },
+  {
+   "mal_id": 216,
+   "title": "Undyingly Unpleasant!? The Mystery of Spopovitch "
+  },
+  {
+   "mal_id": 217,
+   "title": "A Tragic Videl!! Are You Coming Out, Angry Super Gohan? "
+  },
+  {
+   "mal_id": 218,
+   "title": "Exposed!! The Saiyaman is Son Gohan! "
+  },
+  {
+   "mal_id": 219,
+   "title": "A Slithering Conspiracy!! Gohan's Power is Stolen"
+  },
+  {
+   "mal_id": 220,
+   "title": "The Man Behind the Curtains Appears!! The Evil Madoshi Babidi "
+  },
+  {
+   "mal_id": 221,
+   "title": "The Awaiting Trap!! A Challenge from the Demon Realm "
+  },
+  {
+   "mal_id": 222,
+   "title": "Don't Toy With Me!! Vegeta's Breakthrough First Strike of Fury "
+  },
+  {
+   "mal_id": 223,
+   "title": "Goku's Power Wide Open!! Blow Away Yakon "
+  },
+  {
+   "mal_id": 224,
+   "title": "A Great Miscalculation!! Satan vs. Three Super-Warriors!? "
+  },
+  {
+   "mal_id": 225,
+   "title": "Such Strong Kids!! No. 18's Close Fight!? "
+  },
+  {
+   "mal_id": 226,
+   "title": "Confrontation with the Demon King! It's Your Turn, Gohan!! "
+  },
+  {
+   "mal_id": 227,
+   "title": "A Wicked Heart Discovered!! Dabura's Great Idea "
+  },
+  {
+   "mal_id": 228,
+   "title": "Vegeta, Prince of Destruction, Revived!! Intrusion at the Tournament "
+  },
+  {
+   "mal_id": 229,
+   "title": "The Super-confrontation of Destiny!! The Clash of Goku vs. Vegeta"
+  },
+  {
+   "mal_id": 230,
+   "title": "Just You Wait, Babidi!! Your Aspirations Will Not Be Allowed "
+  },
+  {
+   "mal_id": 231,
+   "title": "The Seal is Broken! Out Comes the Vicious Majin Boo!! "
+  },
+  {
+   "mal_id": 232,
+   "title": "I Won't Allow the Revival!! A Kamehame-Ha of Resistance "
+  },
+  {
+   "mal_id": 233,
+   "title": "A Straight Line to Despair!? The Grief of Kaioshin "
+  },
+  {
+   "mal_id": 234,
+   "title": "The Terrifying Majin!! Death's Dread Draws Near Gohan "
+  },
+  {
+   "mal_id": 235,
+   "title": "Gonna Eat'cha!!' The Hungry Majin's Supernatural Powers "
+  },
+  {
+   "mal_id": 236,
+   "title": "A Warrior's Resolution!! I Will Dispose of the Majin "
+  },
+  {
+   "mal_id": 237,
+   "title": "For Those Whom He Loves... Vegeta Perishes!! "
+  },
+  {
+   "mal_id": 238,
+   "title": "The Nightmare Revisited!! Majin Boo Has Survived "
+  },
+  {
+   "mal_id": 239,
+   "title": "The Struggle of Videl and the Others! Find the Dragon Balls "
+  },
+  {
+   "mal_id": 240,
+   "title": "Enormous Hope!! A New Finishing Technique for the Little Squirts"
+  },
+  {
+   "mal_id": 241,
+   "title": "Goten and Trunks, The World's Most Wanted "
+  },
+  {
+   "mal_id": 242,
+   "title": "Gohan Revived, Kaioshin's Secret Weapon!?"
+  },
+  {
+   "mal_id": 243,
+   "title": "It Came Ou~t!! The Legendary Z-Sword"
+  },
+  {
+   "mal_id": 244,
+   "title": "Metro West is Targeted! Stop, Majin Boo!! "
+  },
+  {
+   "mal_id": 245,
+   "title": "An Astounding Great Transformation!! Super Saiyan 3 "
+  },
+  {
+   "mal_id": 246,
+   "title": "Bye Bye Babidi!! Majin Boo Rebels "
+  },
+  {
+   "mal_id": 247,
+   "title": "Absurdly Aweful-Looking!? The Special Training Transformation Pose"
+  },
+  {
+   "mal_id": 248,
+   "title": "See You Later, Everybody!! Goku Returns to the Other World "
+  },
+  {
+   "mal_id": 249,
+   "title": "Where is Gohan!? Ferocious Training in the Kaioshin Realm "
+  },
+  {
+   "mal_id": 250,
+   "title": "You're Kidding, Right!? The Z-Sword is Broken"
+  },
+  {
+   "mal_id": 251,
+   "title": "Birth of a Superhuman Warrior!! His Name is Gotenks "
+  },
+  {
+   "mal_id": 252,
+   "title": "The Final Weapon is Engaged!? Satan Will Save the Earth "
+  },
+  {
+   "mal_id": 253,
+   "title": "I've Stopped Killing!! Majin Boo's Good Boy Declaration "
+  },
+  {
+   "mal_id": 254,
+   "title": "Run Away, Satan!! An Angry Majin Boo Emerges "
+  },
+  {
+   "mal_id": 255,
+   "title": "Which One Will Win!? A Good-and-Evil Boo-Boo Confrontation "
+  },
+  {
+   "mal_id": 256,
+   "title": "A No-Timeout Catastrophe!! Earth's Humanity Exterminated "
+  },
+  {
+   "mal_id": 257,
+   "title": "The Special Training Is a Success!! You're Finished Now, Majin Boo "
+  },
+  {
+   "mal_id": 258,
+   "title": "I'm Going Like I Mean It!! A Wide-Open Super Gotenks "
+  },
+  {
+   "mal_id": 259,
+   "title": "I've Done It!! Boo Successfully Eliminated With Ghosts!? "
+  },
+  {
+   "mal_id": 260,
+   "title": "Escape From Another Dimension!! Super Gotenks 3 "
+  },
+  {
+   "mal_id": 261,
+   "title": "Going Too Far!? Boo-Boo Volleyball"
+  },
+  {
+   "mal_id": 262,
+   "title": "Truly 'Great'!! A Reborn Gohan Returns to Earth"
+  },
+  {
+   "mal_id": 263,
+   "title": "Boo Overwhelmed!! Gohan's Miracle Power "
+  },
+  {
+   "mal_id": 264,
+   "title": "Has He Done It!? Majin Boo's Great Explosion "
+  },
+  {
+   "mal_id": 265,
+   "title": "Boo's Worst Foul! Gotenks is Absorbed!? "
+  },
+  {
+   "mal_id": 266,
+   "title": "For the Sake of the Entire Universe... Return to Life, Son Goku "
+  },
+  {
+   "mal_id": 267,
+   "title": "The Miracle Happens Once... Will the Super Combination With Gohan Come About? "
+  },
+  {
+   "mal_id": 268,
+   "title": "Merged!! Vegeta's Pride and Goku's Rage "
+  },
+  {
+   "mal_id": 269,
+   "title": "Magnificent Power!! Vegetto Surpasses the Ultimate "
+  },
+  {
+   "mal_id": 270,
+   "title": "A Fissure Between Dimensions!! Has Boo Snapped!? "
+  },
+  {
+   "mal_id": 271,
+   "title": "The Ace Up Boo's Sleeve!! You Become a Hard Candy!"
+  },
+  {
+   "mal_id": 272,
+   "title": "A Hero Lost!? Vegito is Absorbed "
+  },
+  {
+   "mal_id": 273,
+   "title": "A Demonic Maze!! What Is There Inside Boo's Belly!? "
+  },
+  {
+   "mal_id": 274,
+   "title": "Nightmares or Illusions!? Goku and Gohan's Father-Son Confrontation "
+  },
+  {
+   "mal_id": 275,
+   "title": "A Majin's Secret!! Two More Boos Inside of Boo "
+  },
+  {
+   "mal_id": 276,
+   "title": "Where Is the Exit!? Escape from a Collapsing Boo "
+  },
+  {
+   "mal_id": 277,
+   "title": "Earth Disappears!! Boo's Reverse-Transformation of Evil "
+  },
+  {
+   "mal_id": 278,
+   "title": "Buu's Assault!! A Conclusion in the Kaioshin Realm "
+  },
+  {
+   "mal_id": 279,
+   "title": "Seize the Future!! A Decisive Battle with the Universe at Stake "
+  },
+  {
+   "mal_id": 280,
+   "title": "Vegeta Takes Off His Hat!! Goku, You Are No. 1 "
+  },
+  {
+   "mal_id": 281,
+   "title": "Pull Through, Vegeta!! One Life-Threatening Minute"
+  },
+  {
+   "mal_id": 282,
+   "title": "Don't You Pick on Satan!! The Original Boo is Revived "
+  },
+  {
+   "mal_id": 283,
+   "title": "Vegeta's Secret Plan!! Polunga and the Two Wishes "
+  },
+  {
+   "mal_id": 284,
+   "title": "A Last Hope!! We'll Make a Huge Genki Dama "
+  },
+  {
+   "mal_id": 285,
+   "title": "Ultra-Impressive!! The Genki Dama From Everyone is Finished "
+  },
+  {
+   "mal_id": 286,
+   "title": "Son Goku is Strongest After All!! Majin Boo is Eliminated "
+  },
+  {
+   "mal_id": 287,
+   "title": "Peace Returns!! Majin Boo, Champion of Justice!? "
+  },
+  {
+   "mal_id": 288,
+   "title": "You're Late, Goku! Everyone Party!!"
+  },
+  {
+   "mal_id": 289,
+   "title": "Grandpa Goku! I Am Pan!!"
+  },
+  {
+   "mal_id": 290,
+   "title": "I Am Oob! Now Ten Years Old, the Former Majin!? "
+  },
+  {
+   "mal_id": 291,
+   "title": "Even Stronger!! Goku's Dream is Super-Huge"
+  }
+ ]
+}

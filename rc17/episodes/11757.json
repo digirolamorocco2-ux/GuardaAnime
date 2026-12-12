@@ -1,0 +1,107 @@
+{
+ "anime_id": 11757,
+ "metadata_source": "https://kitsu.app/api/edge/anime/6589/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "The World of Swords"
+  },
+  {
+   "mal_id": 2,
+   "title": "Beater"
+  },
+  {
+   "mal_id": 3,
+   "title": "The Red-Nosed Reindeer"
+  },
+  {
+   "mal_id": 4,
+   "title": "The Black Swordsman"
+  },
+  {
+   "mal_id": 5,
+   "title": "A Crime Within the Walls"
+  },
+  {
+   "mal_id": 6,
+   "title": "Illusionary Avenger"
+  },
+  {
+   "mal_id": 7,
+   "title": "The Temperature of the Heart"
+  },
+  {
+   "mal_id": 8,
+   "title": "The Sword Dance of White and Black"
+  },
+  {
+   "mal_id": 9,
+   "title": "The Blue-Eyed Demon"
+  },
+  {
+   "mal_id": 10,
+   "title": "Crimson Killing Intent"
+  },
+  {
+   "mal_id": 11,
+   "title": "The Girl of Morning Dew"
+  },
+  {
+   "mal_id": 12,
+   "title": "Yui's Heart"
+  },
+  {
+   "mal_id": 13,
+   "title": "Edge of Hell's Abyss"
+  },
+  {
+   "mal_id": 14,
+   "title": "The End of the World"
+  },
+  {
+   "mal_id": 15,
+   "title": "Return"
+  },
+  {
+   "mal_id": 16,
+   "title": "Land of the Fairies"
+  },
+  {
+   "mal_id": 17,
+   "title": "Captive Queen"
+  },
+  {
+   "mal_id": 18,
+   "title": "To the World Tree"
+  },
+  {
+   "mal_id": 19,
+   "title": "The Lugru Corridor"
+  },
+  {
+   "mal_id": 20,
+   "title": "General of the Blazing Flame"
+  },
+  {
+   "mal_id": 21,
+   "title": "The Truth of Alfheim"
+  },
+  {
+   "mal_id": 22,
+   "title": "Grand Quest"
+  },
+  {
+   "mal_id": 23,
+   "title": "Bonds"
+  },
+  {
+   "mal_id": 24,
+   "title": "Gilded Hero"
+  },
+  {
+   "mal_id": 25,
+   "title": "The World Seed"
+  }
+ ]
+}

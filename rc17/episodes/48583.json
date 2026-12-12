@@ -1,0 +1,55 @@
+{
+ "anime_id": 48583,
+ "metadata_source": "https://kitsu.app/api/edge/anime/44240/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Judgement"
+  },
+  {
+   "mal_id": 2,
+   "title": "Sneak Attack"
+  },
+  {
+   "mal_id": 3,
+   "title": "Two Brothers"
+  },
+  {
+   "mal_id": 4,
+   "title": "Memories of the Future"
+  },
+  {
+   "mal_id": 5,
+   "title": "From You, 2000 Years Ago"
+  },
+  {
+   "mal_id": 6,
+   "title": "Thaw"
+  },
+  {
+   "mal_id": 7,
+   "title": "Sunset"
+  },
+  {
+   "mal_id": 8,
+   "title": "Pride"
+  },
+  {
+   "mal_id": 9,
+   "title": "Night of the End"
+  },
+  {
+   "mal_id": 10,
+   "title": "Traitor"
+  },
+  {
+   "mal_id": 11,
+   "title": "Retrospective"
+  },
+  {
+   "mal_id": 12,
+   "title": "The Dawn of Humanity"
+  }
+ ]
+}

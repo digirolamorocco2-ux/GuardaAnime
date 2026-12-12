@@ -1,0 +1,619 @@
+{
+ "anime_id": 223,
+ "metadata_source": "https://kitsu.app/api/edge/anime/199/episodes",
+ "complete": false,
+ "episodes": [
+  {
+   "mal_id": 1,
+   "title": "Bulma and Son Goku "
+  },
+  {
+   "mal_id": 2,
+   "title": "What the...?! No Balls! "
+  },
+  {
+   "mal_id": 3,
+   "title": "The Turtle Hermit's Kinto Un "
+  },
+  {
+   "mal_id": 4,
+   "title": "Oolong, the Kidnapping Monster "
+  },
+  {
+   "mal_id": 5,
+   "title": "Yamcha, The Strong Yet Cruel Desert Bandit "
+  },
+  {
+   "mal_id": 6,
+   "title": "Midnight Callers "
+  },
+  {
+   "mal_id": 7,
+   "title": "Mt. Frypan's Gyumao "
+  },
+  {
+   "mal_id": 8,
+   "title": "The Turtle Hermit's Kamehameha "
+  },
+  {
+   "mal_id": 9,
+   "title": "The Rabbit Boss' Special Technique "
+  },
+  {
+   "mal_id": 10,
+   "title": "The Dragon Balls are Stolen!! "
+  },
+  {
+   "mal_id": 11,
+   "title": "At Last the Dragon Appears! "
+  },
+  {
+   "mal_id": 12,
+   "title": "The Wish to Shen Long "
+  },
+  {
+   "mal_id": 13,
+   "title": "Goku's Great Transformation "
+  },
+  {
+   "mal_id": 14,
+   "title": "Goku's Rival? Appears!!"
+  },
+  {
+   "mal_id": 15,
+   "title": "The Peculiar Girl, Lunch "
+  },
+  {
+   "mal_id": 16,
+   "title": "Training — The Rock Hunt"
+  },
+  {
+   "mal_id": 17,
+   "title": "With Life at Stake! Milk Delivery"
+  },
+  {
+   "mal_id": 18,
+   "title": "The Turtle Hermit's Inte~nse Training"
+  },
+  {
+   "mal_id": 19,
+   "title": "The Tenkaichi Tournament Begins! "
+  },
+  {
+   "mal_id": 20,
+   "title": "Will it Appear!? The Power From the Training "
+  },
+  {
+   "mal_id": 21,
+   "title": "Watch Out! Kuririn "
+  },
+  {
+   "mal_id": 22,
+   "title": "Yamucha vs. Jackie Chun "
+  },
+  {
+   "mal_id": 23,
+   "title": "He's Here! The Mighty Foe Giran "
+  },
+  {
+   "mal_id": 24,
+   "title": "Kuririn's Desperate Offensive and Defensive Battle "
+  },
+  {
+   "mal_id": 25,
+   "title": "Get Up, Goku! The Fearsome Tenku Pekeji-ken "
+  },
+  {
+   "mal_id": 26,
+   "title": "The Final Round!! Kamehameha "
+  },
+  {
+   "mal_id": 27,
+   "title": "Goku's Greatest Pinch "
+  },
+  {
+   "mal_id": 28,
+   "title": "Clash!! Power vs. Power "
+  },
+  {
+   "mal_id": 29,
+   "title": "Another Adventure, The Wandering Lake "
+  },
+  {
+   "mal_id": 30,
+   "title": "Pilaf and the Mysterious Army"
+  },
+  {
+   "mal_id": 31,
+   "title": "Yikes! A Fake Goku Appears!!"
+  },
+  {
+   "mal_id": 32,
+   "title": "Vanished!? The Flying Fortress in the Sky"
+  },
+  {
+   "mal_id": 33,
+   "title": "Legend of the Dragon"
+  },
+  {
+   "mal_id": 34,
+   "title": "The Heartless Red Ribbon "
+  },
+  {
+   "mal_id": 35,
+   "title": "Suno, Girl of the North"
+  },
+  {
+   "mal_id": 36,
+   "title": "The Terror of Muscle Tower "
+  },
+  {
+   "mal_id": 37,
+   "title": "Enter Ninja Murasaki "
+  },
+  {
+   "mal_id": 38,
+   "title": "Be Afraid!! The Split-Image Technique "
+  },
+  {
+   "mal_id": 39,
+   "title": "The Mysterious Cyborg No. 8 "
+  },
+  {
+   "mal_id": 40,
+   "title": "What Now, Goku!!? The Horrible Buyon "
+  },
+  {
+   "mal_id": 41,
+   "title": "The End of Muscle Tower "
+  },
+  {
+   "mal_id": 42,
+   "title": "Imminent Danger!! Go for it, Ha-chan "
+  },
+  {
+   "mal_id": 43,
+   "title": "Bulma's House in Metro West "
+  },
+  {
+   "mal_id": 44,
+   "title": "Goku and Friends and Tons of Danger "
+  },
+  {
+   "mal_id": 45,
+   "title": "Watch Out! A Mid-Air Trap"
+  },
+  {
+   "mal_id": 46,
+   "title": "Bulma's Big Failure "
+  },
+  {
+   "mal_id": 47,
+   "title": "Kame House is Discovered!! "
+  },
+  {
+   "mal_id": 48,
+   "title": "General Blue Begins Attacking!! "
+  },
+  {
+   "mal_id": 49,
+   "title": "Lunch-san in Danger"
+  },
+  {
+   "mal_id": 50,
+   "title": "The Pirates' Traps "
+  },
+  {
+   "mal_id": 51,
+   "title": "The Security Guard at the Bottom of the Ocean "
+  },
+  {
+   "mal_id": 52,
+   "title": "We Did It! Treasure Discovered "
+  },
+  {
+   "mal_id": 53,
+   "title": "The Eyes that Sparkle with Terror "
+  },
+  {
+   "mal_id": 54,
+   "title": "Run! Run! The Great Escape"
+  },
+  {
+   "mal_id": 55,
+   "title": "Lo! Chased to Penguin Village"
+  },
+  {
+   "mal_id": 56,
+   "title": "Woohoo! Arale Rides the Cloud "
+  },
+  {
+   "mal_id": 57,
+   "title": "A Face-off! Arale vs. Blue "
+  },
+  {
+   "mal_id": 58,
+   "title": "The Sacred, Yet Ominous Land of Karin "
+  },
+  {
+   "mal_id": 59,
+   "title": "It's Him! The World's Greatest Assassin, Taopaipai"
+  },
+  {
+   "mal_id": 60,
+   "title": "A Battle!! The Kamehameha vs. the Dodonpa "
+  },
+  {
+   "mal_id": 61,
+   "title": "Karin-sama of Karin Tower "
+  },
+  {
+   "mal_id": 62,
+   "title": "What Will the Effect of the Super Spirit Water Be!? "
+  },
+  {
+   "mal_id": 63,
+   "title": "Son Goku's Revenge "
+  },
+  {
+   "mal_id": 64,
+   "title": "The End of Taopaipai "
+  },
+  {
+   "mal_id": 65,
+   "title": "Go, Goku! Commence Assault "
+  },
+  {
+   "mal_id": 66,
+   "title": "The Red Ribbon Army Desperately Fights Back "
+  },
+  {
+   "mal_id": 67,
+   "title": "Commander Red Perishes!! "
+  },
+  {
+   "mal_id": 68,
+   "title": "The Last Dragon Ball "
+  },
+  {
+   "mal_id": 69,
+   "title": "The Possibly Cute Fortuneteller Baba "
+  },
+  {
+   "mal_id": 70,
+   "title": "Attack! We Five Fighters "
+  },
+  {
+   "mal_id": 71,
+   "title": "A Bloody and Desperate Battle! "
+  },
+  {
+   "mal_id": 72,
+   "title": "Meet Son Goku! The Demons' Toilet "
+  },
+  {
+   "mal_id": 73,
+   "title": "What is the Deadly Devil Might Beam!? "
+  },
+  {
+   "mal_id": 74,
+   "title": "The Mysterious Fifth Man "
+  },
+  {
+   "mal_id": 75,
+   "title": "A Clash!! Powerful Adversaries "
+  },
+  {
+   "mal_id": 76,
+   "title": "The Identity of the Masked Man "
+  },
+  {
+   "mal_id": 77,
+   "title": "Pilaf's Great Strategy "
+  },
+  {
+   "mal_id": 78,
+   "title": "Shen Long, Again"
+  },
+  {
+   "mal_id": 79,
+   "title": "Kinkaku and Ginkaku's Man-Eating Gourd"
+  },
+  {
+   "mal_id": 80,
+   "title": "Imperial Match! Goku vs. Ten Long"
+  },
+  {
+   "mal_id": 81,
+   "title": "Goku Goes to the Demon World"
+  },
+  {
+   "mal_id": 82,
+   "title": "The Ferocious Beast, Inoshi Kacho"
+  },
+  {
+   "mal_id": 83,
+   "title": "Hurry to the Tenkaichi Martial Arts Tournament, Goku!"
+  },
+  {
+   "mal_id": 84,
+   "title": "Aim to Be the World's Best Martial Artist!! "
+  },
+  {
+   "mal_id": 85,
+   "title": "Devoted to Victory!! Qualifier Survival"
+  },
+  {
+   "mal_id": 86,
+   "title": "It's Decided!! Eight Brave Men"
+  },
+  {
+   "mal_id": 87,
+   "title": "Showdown!! Yamcha vs. Tenshinhan"
+  },
+  {
+   "mal_id": 88,
+   "title": "Onwards, Yamcha! The Incredible Tenshinhan"
+  },
+  {
+   "mal_id": 89,
+   "title": "Scary!! The Full Moon's Grudge "
+  },
+  {
+   "mal_id": 90,
+   "title": "Nanana!! What, a Dodon Wave? "
+  },
+  {
+   "mal_id": 91,
+   "title": "A Sudden Reversal!! Kuririn's Great Strategy "
+  },
+  {
+   "mal_id": 92,
+   "title": "Hang on! Son Goku is here!! "
+  },
+  {
+   "mal_id": 93,
+   "title": "Evenly Matched!! Tenshinhan vs. Jackie "
+  },
+  {
+   "mal_id": 94,
+   "title": "Gegege!! The New Crane Hermit School Technique:Taiyoken"
+  },
+  {
+   "mal_id": 95,
+   "title": "Fight!! Goku vs. Kuririn "
+  },
+  {
+   "mal_id": 96,
+   "title": "Really, Goku?! Kuririn's Great Strategy "
+  },
+  {
+   "mal_id": 97,
+   "title": "The Finals!! The World's Greatest Martial Artist is...?! "
+  },
+  {
+   "mal_id": 98,
+   "title": "The Secret Technique Haikyuuken vs. Fighting Power "
+  },
+  {
+   "mal_id": 99,
+   "title": "Tenshinhan in Distress!! "
+  },
+  {
+   "mal_id": 100,
+   "title": "Life?! Death?! A Last Resort "
+  },
+  {
+   "mal_id": 101,
+   "title": "The Martial Arts Tournament Comes to an End! And Then...!! "
+  },
+  {
+   "mal_id": 102,
+   "title": "The Terrifying Conspiracy of Kuririn's Death!! "
+  },
+  {
+   "mal_id": 103,
+   "title": "The Terror of Piccolo-Daimao! "
+  },
+  {
+   "mal_id": 104,
+   "title": "Come Back to Life, Son Goku!! "
+  },
+  {
+   "mal_id": 105,
+   "title": "A Mysterious Man: Enter Yajirobe!! "
+  },
+  {
+   "mal_id": 106,
+   "title": "Demon Beast Tambourine is Coming!! "
+  },
+  {
+   "mal_id": 107,
+   "title": "Son Goku: Explosive Rage!! "
+  },
+  {
+   "mal_id": 108,
+   "title": "Piccolo-Daimao Descends!!"
+  },
+  {
+   "mal_id": 109,
+   "title": "Son Goku vs. Piccolo-Daimao"
+  },
+  {
+   "mal_id": 110,
+   "title": "Keep at it! Son Goku!! "
+  },
+  {
+   "mal_id": 111,
+   "title": "The Turtle Hermit's Last Mafuba "
+  },
+  {
+   "mal_id": 112,
+   "title": "Newfound Youth?! Piccolo-Daimao"
+  },
+  {
+   "mal_id": 113,
+   "title": "King Castle, on Offense and Defense!! "
+  },
+  {
+   "mal_id": 114,
+   "title": "Goku's Wish!! Even Karin-sama is worried "
+  },
+  {
+   "mal_id": 115,
+   "title": "Go Get It! The Mysterious Super God Water "
+  },
+  {
+   "mal_id": 116,
+   "title": "The Turtle Hermit Lives?! "
+  },
+  {
+   "mal_id": 117,
+   "title": "Son Goku Finally Departs!! "
+  },
+  {
+   "mal_id": 118,
+   "title": "Tenshinhan's Determination "
+  },
+  {
+   "mal_id": 119,
+   "title": "Will it Work?! The Legendary Mafuba "
+  },
+  {
+   "mal_id": 120,
+   "title": "Goku: Rage at Full Power!! "
+  },
+  {
+   "mal_id": 121,
+   "title": "Son Goku's Greatest Crisis "
+  },
+  {
+   "mal_id": 122,
+   "title": "The Final Gamble "
+  },
+  {
+   "mal_id": 123,
+   "title": "The Nyoibo's Secret "
+  },
+  {
+   "mal_id": 124,
+   "title": "Temple Above the Clouds "
+  },
+  {
+   "mal_id": 125,
+   "title": "Kami-sama Appears!! "
+  },
+  {
+   "mal_id": 126,
+   "title": "Shen Long is Resurrected!! "
+  },
+  {
+   "mal_id": 127,
+   "title": "Faster than Lightning!!"
+  },
+  {
+   "mal_id": 128,
+   "title": "Quiet as the Sky"
+  },
+  {
+   "mal_id": 129,
+   "title": "Time Traveler Goku"
+  },
+  {
+   "mal_id": 130,
+   "title": "Goku's Opponent is... Goku?!"
+  },
+  {
+   "mal_id": 131,
+   "title": "Each on Their Own Way"
+  },
+  {
+   "mal_id": 132,
+   "title": "Hotter than Magma"
+  },
+  {
+   "mal_id": 133,
+   "title": "Reunion Before the Storm "
+  },
+  {
+   "mal_id": 134,
+   "title": "Trouble at the Tenkaichi Tournament "
+  },
+  {
+   "mal_id": 135,
+   "title": "The Chosen Eight "
+  },
+  {
+   "mal_id": 136,
+   "title": "The Assassin Taopaipai's Counterattack "
+  },
+  {
+   "mal_id": 137,
+   "title": "Son Goku's Marriage"
+  },
+  {
+   "mal_id": 138,
+   "title": "The Mysterious Man, Shen "
+  },
+  {
+   "mal_id": 139,
+   "title": "Another Fierce Fight! Goku vs. Tenshinhan "
+  },
+  {
+   "mal_id": 140,
+   "title": "True Strength "
+  },
+  {
+   "mal_id": 141,
+   "title": "Four Tenshinhans "
+  },
+  {
+   "mal_id": 142,
+   "title": "Who is Stronger?! Kami vs. Piccolo-Daimao"
+  },
+  {
+   "mal_id": 143,
+   "title": "A Gamble on the Fate of the Earth! "
+  },
+  {
+   "mal_id": 144,
+   "title": "Let Loose! The Ultimate Super Kamehameha "
+  },
+  {
+   "mal_id": 145,
+   "title": "Piccolo-Daimao's Super Giant-Body Technique "
+  },
+  {
+   "mal_id": 146,
+   "title": "Son Goku's Trap "
+  },
+  {
+   "mal_id": 147,
+   "title": "Nothing More That Can Be Done!!"
+  },
+  {
+   "mal_id": 148,
+   "title": "Hooray! The Earth's Strongest Man "
+  },
+  {
+   "mal_id": 149,
+   "title": "Wedding Dress in Flames"
+  },
+  {
+   "mal_id": 150,
+   "title": "The Phantom Fire-Eating Bird"
+  },
+  {
+   "mal_id": 151,
+   "title": "Thanks to Chi Chi's Homemaker Training..."
+  },
+  {
+   "mal_id": 152,
+   "title": "Hurry, Goku! The Mysterious Mountain of Five Elements"
+  },
+  {
+   "mal_id": 153,
+   "title": "Mt. Frypan is Burning! An Instant Do-or-Die Journey"
+  }
+ ]
+}
