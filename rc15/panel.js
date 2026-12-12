@@ -2,10 +2,14 @@
 let seq=0;
 const original=openDetail;
 openDetail=async function(item,...args){
- const token=++seq,id=Number(item?.mal_id),host=document.querySelector('#detailPage');
- host.querySelector('.rc15-episodes')?.remove();
+ const token=++seq,id=Number(item?.mal_id);
+ document.querySelector('#detailPage .rc15-episodes')?.remove();
  const result=await original.call(this,item,...args);
  if(token!==seq||!Number.isSafeInteger(id)||id<1)return result;
+ // openDetail may replace the detail DOM; always mount into the live host after it resolves.
+ const host=document.querySelector('#detailPage');
+ if(!host||!host.isConnected)return result;
+ host.querySelector('.rc15-episodes')?.remove();
  function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
  const panel=add(host,'section','');panel.className='rc15-episodes';
  add(panel,'h2','Episodi');
