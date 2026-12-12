@@ -236,3 +236,9 @@ Il 12 dicembre sono visibili in produzione 12 corti in sette generi. Verificata 
 ## RC32 · Ultimi aggiunti e player
 
 Il filtro /film/?ordine=recenti#count mostra per primi gli ultimi inserimenti. Quattro copie mute del 1896 hanno superato i controlli locali su formato e integrità. Verificare online la presenza dei 16 video ammessi e la sospensione del diciassettesimo titolo. Il player esterno apre la copia già scelta in una scheda del browser, mentre Video su Wikimedia apre il file ospitato dal fornitore. I collegamenti di visione richiedono almeno cinque copie confermate. La fonte resta consultabile.
+
+## RC32.1 · Collaudo del 12 dicembre
+
+- Sul sito risultano 16 corti disponibili, 7 generi e una scheda sospesa. Verificati il percorso dalla home a Vita quotidiana e l’ordine dei cinque ultimi arrivi.
+- Risolto il taglio dell’immagine dopo il tocco su CC nelle prove orizzontali 740×360 e 851×393. A 320 px la firma resta separata dal pulsante di chiusura. Rimosso il doppio pulsante delle preferenze e aggiunto lo stato esplicito di blocco.
+- Su Chrome desktop verificati la selezione degli episodi per tempo e l’ordine cronologico nelle schede anime. Restano da verificare un telefono fisico, Cast e AirPlay con ricevitore, accessibilità con lettore di schermo e revisione dei testi legali.

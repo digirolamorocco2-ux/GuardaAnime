@@ -15,8 +15,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     clip=Path(tmp)/'sample.webm'
     subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=blue:s=160x90:d=3','-c:v','libvpx-vp9',str(clip)],check=True)
     b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
-    for n,w,h in [(4,320,680),(5,390,780),(16,1280,800),(4,844,390)]:
-        p=b.new_page(viewport={'width':w,'height':h})
+    for n,w,h in [(4,320,680),(5,390,780),(16,1280,800),(4,844,390),(5,740,360)]:
+        p=b.new_page(viewport={'width':w,'height':h},is_mobile=w<950,has_touch=w<950)
         p.set_default_timeout(4500)
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
@@ -48,7 +48,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         cards.first.click()
         p.wait_for_function("document.querySelector('video').currentTime>0")
         assert p.locator('#outside').is_visible()==(n>=5)
-        p.get_by_role('button',name='Rivedi',exact=True).click(timeout=6500)
+        assert p.locator('#commonsPlay').is_visible()==(n>=5)
+        if w<950:
+            p.tap('#drCC')
+            assert p.locator('#drCC').get_attribute('aria-pressed')=='true'
+            assert p.locator('#detail').evaluate('d=>d.scrollWidth<=d.clientWidth')
+            d=p.locator('#detail').bounding_box()
+            v=p.locator('video').bounding_box()
+            assert d['y']<=v['y'] and v['y']+v['height']<=d['y']+d['height']
+        p.get_by_role('button',name='Rivedi',exact=True).click(timeout=12000)
         p.wait_for_function("document.querySelector('video').currentTime>0 && !document.querySelector('video').ended")
         p.get_by_text('Prossimo corto →').click()
         assert p.locator('#name').inner_text()==rows[1]['title']

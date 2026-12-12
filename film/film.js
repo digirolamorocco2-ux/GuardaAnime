@@ -13,7 +13,7 @@ try{
  by('activate').textContent='Riprova';by('activate').onclick=()=>location.reload();return
 }
 const vault=document.createElement('details');
-vault.innerHTML='<summary>Archivio diritti · accesso riservato</summary><p>Seleziona il file chiave personale. La chiave resta sul dispositivo. L’archivio si blocca dopo 10 minuti o uscendo dalla pagina.</p><input type="file" accept=".txt" aria-label="File chiave"><p role="status"></p><div hidden><button>Scarica registro completo</button> <button>Blocca</button></div>';
+vault.innerHTML='<summary>Archivio diritti · accesso riservato</summary><p>Seleziona il file chiave personale. La chiave resta sul dispositivo. L’archivio si blocca dopo 10 minuti o uscendo dalla pagina.</p><input type="file" accept=".txt" aria-label="File chiave"><p role="status">Archivio bloccato.</p><div hidden><button>Scarica registro completo</button> <button>Blocca</button></div>';
 by('cin').querySelector('footer').before(vault);vault.id='archivio';
 if(location.hash==='#archivio'){vault.open=true}
 const input=vault.querySelector('input'),note=vault.querySelector('[role=status]'),actions=vault.querySelector('div');
@@ -86,7 +86,7 @@ report.onclick=()=>{if(stillOpen())save('GuardaAnime - Registro stampabile',prin
 let records=[],generation=0,expiry;
 const record=()=>records.find(d=>d.sha===selected?.sha256);
 function lock(){
- pdfKey=null;pdfButton.disabled=false;clearTimeout(expiry);until=0;items.replaceChildren();lookup.value="";index.hidden=true;generation++;records=[];one.hidden=actions.hidden=true;input.value='';input.disabled=false;note.textContent='';
+ pdfKey=null;pdfButton.disabled=false;clearTimeout(expiry);until=0;items.replaceChildren();lookup.value="";index.hidden=true;generation++;records=[];one.hidden=actions.hidden=true;input.value='';input.disabled=false;note.textContent='Archivio bloccato.';
 }
 function save(name,body,format='txt'){
  const a=document.createElement('a');

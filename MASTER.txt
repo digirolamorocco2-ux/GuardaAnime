@@ -223,3 +223,6 @@ RC30.2 online con 12 corti, 7 generi, traccia CC provata. Le schede anime RC31 u
 
 RC32 · Catalogo e diritti
 Il registro riservato passa a 17 schede. Nuove copie mute di Promio e Lumière con quiz e descrizioni italiane sincronizzate. Il limite di acquisizione sale a 21.000.000 byte per le copie ammesse per nome e impronta SHA-256. Test con 3, 4, 5 e 16 copie. Nessuna modifica alla chiave di accesso. Il file scaricato è in chiaro e va custodito. Il registro documenta le fonti pubbliche e non certifica diritti contrattuali.
+
+RC32.1 · 12 dicembre 2026
+Versione RC32 vista online con 16 copie locali e 17 schede. Nessun accesso all’archivio durante il collaudo finale. Verificati il filtro Vita quotidiana dalla home, Ultimi aggiunti e Solo necessari. In Chromium locale con interazione touch e una copia muta reale, controllati il comando CC, +10 s, la ripresa dopo ricarica e la revoca a 320×680, 393×851, 740×360 e 851×393. Il server di prova supporta richieste parziali del video. Le verifiche mobili sono simulate. Corretto il ritaglio in orizzontale. Restano aperti i test hardware e la revisione complessiva dei diritti.
