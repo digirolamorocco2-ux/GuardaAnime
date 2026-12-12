@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 
 # Match the exact reviewed copy and source name. Unlisted titles stay on hold.
 APPROVED = {
+    "5e33bde394cb8a2023a635a5f391ce2e8de68aac4b0992643c74b6cea31080e0": "Partie d’écarté - Film 1896.webm",
     "8455ee33c70569b3b54dce45b035e8534c9301534baba9f415394cf2a0d8dce4": "L'Homme orchestre (1900) par Georges Méliès.webm",
     "fda04b7cccb3f100507868d8349254efd284dff87e9c094057c80a68e907a3a3": "Venise Panorama du Grand Canal 1896.webm",
     "d7c658e97b1da390440fcfbba762351bee321933b9adb4bed54fb017492586d1": "Danse serpentine (Lumière, 1897).webm",

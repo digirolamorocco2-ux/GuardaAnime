@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const {model,questions}=require('../film/guida.js')
 const films=require('../film/catalog.json').filter(f=>questions[f.sha256.slice(0,8)])
-assert.equal(films.length,11)
+assert.equal(films.length,12)
 for(const f of films)assert.equal(new Set(questions[f.sha256.slice(0,8)]).size,4)
 const guide=model(films)
 for(const query of ['viaggiare in 2 minuti','90 secondi','famiglia','Voglio divertirmi','40 s','31 secondi','mondo','musica','Melies']){

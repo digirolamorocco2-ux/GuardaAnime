@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const themes={
+ '5e33bde3':'carte gioco amici giardino vita quotidiana divertimento relax',
  '8455ee33':'musica spettacolo ridere divertente magia fantasia allegria',
  fda04b7c:'viaggio viaggiare italia venezia acqua relax rilassante tranquillo panorama',
  d7c658e9:'ballo danza colori arte spettacolo divertente fantasia',
@@ -15,6 +16,7 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ '5e33bde3':['Che cosa tengono in mano i due giocatori?','Carte','Ventagli','Fotografie'],
  '8455ee33':['Quante sedie compongono l’orchestra?','Sette','Tre','Nove'],
  fda04b7c:['Da dove viene ripreso il canale?','Da una barca','Da una torre','Da un ponte'],
  d7c658e9:['Che cosa forma le spirali colorate?','Il vestito','Una lanterna','La pioggia'],

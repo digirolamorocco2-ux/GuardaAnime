@@ -221,3 +221,10 @@ Nessuna di queste segnalazioni autorizza in automatico una nuova proiezione.
 - **Riprendere.** Continua nella pagina e, se si sceglie il salvataggio, nella stessa sessione del browser. Verificare revoca, Dimentica, ricaricamento e isolamento dei profili.
 - **Privacy.** Cookie e privacy, Solo necessari, Salva scelta, termini e diritti. Prima di dichiarare la conformità completa, verificare i flussi delle altre pagine, i contatti del titolare, i tempi di conservazione dei fornitori e le basi giuridiche.
 - **Sala con amici.** Invito di un’ora per otto connessioni, reazioni e invio facoltativo del punto di visione. Testare tra due schede, uscita e mancato avvio automatico. Evitare identificativi di profilo e messaggi liberi.
+
+## RC30.2 · Cinema di Digirolamo Rocco
+
+- La sala RC30.1 ha superato la prova su due schede online. Invito, applausi, proposta al secondo 4, avvio volontario e uscita verificati.
+- Aggiunta «Una partita a carte» di Louis Lumière nel genere Vita quotidiana. La copia muta ha cinque descrizioni italiane sincronizzate oltre al titolo. Estendere questo lavoro agli altri corti dopo la visione.
+- 13 schede nel registro cifrato, 12 copie ammesse e una sospesa. Per «Assiettes tournantes» verificare la colonna sonora prima di qualunque distribuzione della copia sonora.
+- Prossimo collaudo su Redmi Note 9 Pro e televisore compatibile. Controllare i comandi in orizzontale, la leggibilità dei sottotitoli e il ritorno dal Cast.
