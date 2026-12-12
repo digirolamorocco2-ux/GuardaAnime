@@ -38,7 +38,7 @@ setImmediate(async()=>{
  cards()[2].onclick();assert(get('verify').hidden&&get('screen').hidden&&get('outside').hidden);get('close').onclick()
  cards()[0].onclick();assert.equal(get('outside').hidden,count<5)
  get('screen').onplaying();assert(again.hidden);get('screen').onended();assert(!again.hidden&&again.textContent==='Rivedi');again.onclick();assert.equal(get('screen').currentTime,0)
- get('detail').children[0].onclick();assert.equal(get('name').textContent,films[1].title);get('close').onclick()
+ get('drSequence').children[0].onclick();assert.equal(get('name').textContent,films[1].title);get('close').onclick()
  if(count<12){
   cards().at(-1).onclick();await get('verify').onclick()
   assert(!get('screen').hidden);assert.equal(get('outside').hidden,count<4);get('close').onclick()

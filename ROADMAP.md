@@ -228,3 +228,7 @@ Nessuna di queste segnalazioni autorizza in automatico una nuova proiezione.
 - Aggiunta «Una partita a carte» di Louis Lumière nel genere Vita quotidiana. La copia muta ha cinque descrizioni italiane sincronizzate oltre al titolo. Estendere questo lavoro agli altri corti dopo la visione.
 - 13 schede nel registro cifrato, 12 copie ammesse e una sospesa. Per «Assiettes tournantes» verificare la colonna sonora prima di qualunque distribuzione della copia sonora.
 - Prossimo collaudo su Redmi Note 9 Pro e televisore compatibile. Controllare i comandi in orizzontale, la leggibilità dei sottotitoli e il ritorno dal Cast.
+
+## RC31 · Schede interattive
+
+Il 12 dicembre sono visibili in produzione 12 corti in sette generi. Verificata la traccia descrittiva di Una partita a carte durante la visione. La scheda RC31 separa la regia dalla direzione artistica, affianca informazioni e video sugli schermi ampi e porta avanti le scelte di visione. Sulle schede anime con dati sufficienti provare tempo disponibile, salto a dati e fonti e ordinamento dei titoli collegati. I collegamenti esterni restano separati dalla disponibilità interna.

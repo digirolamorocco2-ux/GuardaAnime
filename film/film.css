@@ -82,3 +82,28 @@ body:has(#detail[open]){overflow:hidden}
 #cin .roomBar strong,#cin #room strong{color:#8dd9bc;font-size:15px;margin-right:8px}
 #cin #room [role=status],#cin .roomBar [role=status]{min-height:1.6em;margin:4px 0}
 #cin #room [role=status]:empty{display:none}
+/* Sala DR */
+#cin #detail [hidden]{display:none!important}
+#cin .drColumns>*{min-width:0}
+#cin #drAuthor{font-size:14px;color:#ebce9f;margin:14px 0 6px}
+#cin #detail #desc{margin:0 0 14px}
+#cin #drSequence{display:flex;flex-direction:column;gap:8px}
+#cin #drSequence .feedback{margin:0 0 6px;padding-top:10px}
+#cin #drSequence #drNext{border:0;border-radius:12px;background:#f4d398;color:#142033;text-align:left;font-weight:bold;font-size:15px;line-height:1.45}
+#cin .drLinks{margin-top:14px;border-top:1px solid #3b4651;padding-top:12px;font-size:14px}
+#cin .drLinks p{margin:6px 0}
+#cin .drLinks #source{display:inline-flex;align-items:center;min-height:44px}
+#cin .drStage:has(#screen[hidden]){display:none}
+#cin #detail #screen:not([hidden]){display:block;aspect-ratio:4/3;object-fit:contain}
+#cin #detail .challenge button{margin:3px}
+#cin #detail .challenge{scroll-margin:44px}
+#cin #detail .roomBar{margin-top:10px}
+@media(min-width:950px){
+ #cin #detail:has(#screen:not([hidden])){width:min(95vw,1180px);padding:22px 26px}
+ #cin #detail:has(#screen:not([hidden])) .drColumns{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(288px,1fr);gap:24px;align-items:start}
+ #cin #detail #screen:not([hidden]){max-height:calc(90dvh - 255px);min-height:190px}
+ #cin #detail .signature{margin-bottom:8px}
+ #cin #detail #drAuthor{margin-top:0}
+ #cin #detail .drStage{position:sticky;top:0}
+}
+@media(max-height:590px){#cin #detail .drStage{position:static}}

@@ -217,3 +217,6 @@ RC30.1 · Sala con amici. Wrapper Worker in rc30/rooms.mjs con passaggio delle r
 
 RC30.2 · 12 dicembre 2026
 Sala provata in produzione su due schede Chrome con proposta al secondo 4 e reazioni. Nuova scheda Vita quotidiana, Una partita a carte, dal file muto di Commons, revisione 1000741877. Registro cifrato aggiornato con la stessa chiave, 13 schede e indice PDF. La scheda del treno rimane sospesa. Test locali di integrità, download cifrati, logica del catalogo, quiz e soglia del visualizzatore esterno. Cast su dispositivo fisico e revisione legale complessiva restano aperti.
+
+RC31 · Schede interattive
+RC30.2 online con 12 corti, 7 generi, traccia CC provata. Le schede anime RC31 usano durata e numero di episodi disponibili per calcolare quante puntate entrano nel tempo scelto. L’ordine per anno riguarda l’uscita, non la cronologia della trama. Il player interno presenta contenuti, fonti e azioni in colonne su desktop, una sola colonna su telefono.

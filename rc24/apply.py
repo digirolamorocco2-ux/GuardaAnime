@@ -6,8 +6,8 @@ shared=(src/'sheet.js').read_text()
 cards=(src/'card.js').read_text()
 (dest/'base.js').write_text('window.catalog24='+db+';\n'+shared+'\nwindow.sheetTools24=createSheet24(window.catalog24);\n'+cards)
 for name in ['sheet.css','client.js']:shutil.copy(src/name,dest)
-style='<link rel="stylesheet" href="/schede24/sheet.css">'
-client='<script src="/schede24/client.js"></script>'
+style='<link rel="stylesheet" href="/schede24/sheet.css?v=31">'
+client='<script src="/schede24/client.js?v=31"></script>'
 filters='''<select id="provider24" aria-label="Guida o piattaforma"><option value="">Tutte le schede</option><option value="guides">Con guida</option><option value="official">Link episodi</option><option value="Crunchyroll">Crunchyroll</option><option value="Netflix">Netflix</option><option value="notes">Con trama</option></select><select id="length24" aria-label="Durata singola"><option value="">Tutte le durate</option><option value="short">Fino a 15 minuti</option><option value="medium">Oltre 15–30 min</option><option value="long">Oltre 30 minuti</option></select>'''
 def once(s,frm,to):
  assert s.count(frm)==1,(frm[:70],s.count(frm))

@@ -55,7 +55,7 @@ function createSheet24(db){
   const sources=list(a.sources).map(s=>{const u=safe(s);if(!u)return '';const label=known[u.hostname.replace(/^www[.]/,'')];return label?'<a href="'+e(u.href)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>':''}).join('');
   const relatives=(a.near24||[]).filter(r=>/^(?:[0-9]+|x[a-f0-9]{8})$/.test(r.id)).map(r=>'<a class="near24" href="/anime/'+r.id+'"><span>'+e(r.name)+'</span><small>'+[kinds[r.type],r.year].filter(Boolean).map(e).join(' · ')+' ↗</small></a>').join('');
   const chars=note.people?.length?'<section class="people24"><h3>Personaggi principali</h3><div>'+note.people.map(n=>'<a href="/?catalogo=1&amp;q='+encodeURIComponent(n)+'">'+e(n)+'</a>').join('')+'</div></section>':'';
-  return '<article class="sheet24" data-key="'+e(key)+'"><div class="head24"><div class="cover24"><span>'+e(display)+'</span>'+(pic?'<img alt="" referrerpolicy="no-referrer" src="'+e(pic.href)+'">':'')+'</div>'+
+  return '<article class="sheet24" data-seconds="'+e(secs||0)+'" data-episodes="'+e(film?1:ep||1)+'" data-key="'+e(key)+'"><div class="head24"><div class="cover24"><span>'+e(display)+'</span>'+(pic?'<img alt="" referrerpolicy="no-referrer" src="'+e(pic.href)+'">':'')+'</div>'+
    '<div class="intro24"><div class="eyebrow24">'+meta+'</div><'+headings+'>'+e(display)+'</'+headings+'>'+
    (jp?'<p class="jpTitle24" lang="ja">'+e(jp)+'</p>':'')+
    '<div class="tags24">'+genres.map(g=>'<span>'+e(g)+'</span>').join('')+'</div></div>'+

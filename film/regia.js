@@ -54,7 +54,7 @@ v.addEventListener('loadedmetadata',()=>{
   }
   sub.mode='hidden';
   for(const cue of Array.from(sub.cues||[]))sub.removeCue(cue);
-  const title=by('name').textContent,description=by('desc').textContent.replace(/^[^.]+\. /,'');
+  const title=by('name').textContent,description=by('desc').textContent;
   sub.addCue(new VTTCue(0,3.8,title+' · Film muto'));
   if(title==='Una partita a carte'){
    const scenes=[

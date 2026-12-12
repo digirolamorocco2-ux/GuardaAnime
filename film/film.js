@@ -137,7 +137,7 @@ again.onclick=()=>{
  video.currentTime=0;
  video.play().catch(()=>{by('status').textContent='Premi ▶︎ per ripartire.'})
 };
-nextFilm.textContent='Prossimo corto →';modal.append(nextFilm);
+nextFilm.textContent='Prossimo corto →';nextFilm.id='drNext';by('drSequence').append(nextFilm);
 let guide,room;
 const following=f=>{
  const guided=guide?.next(f);if(guided!==undefined)return guided;
@@ -274,6 +274,12 @@ async function play(f){
  video.onended=()=>{
   if(!current())return;
   again.textContent='Rivedi';again.hidden=false;
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{
+   if(current()&&video.ended&&!document.fullscreenElement&&!document.pictureInPictureElement&&document.hasFocus()){
+    const target=modal.querySelector('.challenge:not([hidden])')||again;
+    target.scrollIntoView({block:'nearest'})
+   }
+  });
   by('status').textContent='Fine del corto. '+(following(f)?'A seguire, '+following(f).title+'.':'Hai raggiunto la fine della selezione.')
  };
  video.onerror=()=>{
@@ -290,7 +296,9 @@ function openFilm(f,from=0,route=false){
  nextFilm.hidden=!after;
  nextFilm.textContent=after?'Prossimo corto → '+after.title:'Prossimo corto →';
  selected=f;one.hidden=!record();by('name').textContent=f.title;by('meta').textContent=f.year+' · '+f.genre+' · '+duration(f);
- by('desc').textContent=f.author+'. '+f.desc;
+ by('drAuthor').textContent='Regia · '+f.author;
+ by('desc').textContent=f.desc;
+ by('drSide').scrollTop=0;
  by('source').href=commons+'/wiki/File:'+encodeURIComponent(f.file.replaceAll(' ','_'));
  ext.hidden=video.hidden=true;ext.removeAttribute('href');by('verify').hidden=false;
  by('status').textContent='La verifica e il video richiedono una connessione a Wikimedia Commons.';

@@ -64,10 +64,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             p.wait_for_function("document.querySelector('#status').innerText.includes('bloccata')")
             assert p.locator('video').is_hidden() and p.locator('#outside').is_hidden()
             p.keyboard.press('Escape')
-        p.click('summary')
+        p.click('#archivio summary')
         p.locator('input[type=file]').set_input_files({'name':'test.txt','mimeType':'text/plain','buffer':b'invalid'})
         p.wait_for_selector('details :text("Archivio bloccato")')
-        assert p.locator('details button').first.is_hidden() and not errors,errors
+        assert p.locator('#archivio button').first.is_hidden() and not errors,errors
         print(w,h,n,'OK')
         p.close()
     b.close()

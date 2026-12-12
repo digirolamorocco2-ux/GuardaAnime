@@ -2,8 +2,49 @@
  const $=s=>document.querySelector(s);
  const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{}};
  const text=(tag,str,cls)=>{const a=document.createElement(tag);a.textContent=str;a.className=cls||'';return a};
+ function organize(sheet){
+  if(sheet.dataset.organized)return;
+  sheet.dataset.organized='1';
+  const find=s=>sheet.querySelector(s),watch=find('.watch24');
+  const button=(label,fn)=>{const b=text('button',label);b.type='button';b.onclick=fn;return b};
+  const facts=find('.facts24'),related=find('.related24');
+  const line=text('div','','plan31'),secs=Number(sheet.dataset.seconds),episodes=Number(sheet.dataset.episodes);
+  if(secs>0){
+   const label=text('label','Tempo a disposizione ');
+   const select=document.createElement('select');
+   for(const n of [15,30,45,60,90,120,150,180])select.add(new Option(n+' min',n,false,n===60));
+   const output=text('output','');output.setAttribute('aria-live','polite');
+   const refresh=()=>{
+    const available=Number(select.value)*60;
+    const count=Math.min(Math.floor(available/secs),episodes||1);
+    output.textContent=count?(episodes>1?count+(count===1?' episodio':' episodi'):'Ci sta')+' · circa '+Math.ceil(count*secs/60)+' min':'Servono altri '+Math.ceil((secs-available)/60)+' min';
+   };
+   select.onchange=refresh;label.append(select);line.append(label,output);refresh();
+  }
+  if(!watch.querySelector('.main24,.provider24,a[target="_blank"]'))watch.prepend(text('span','Solo scheda · nessun video indicato','notice31'));
+  if(line.children.length)watch.after(line);
+  const links=text('nav','','jump31');links.setAttribute('aria-label','In questa scheda');
+  for(const [label,target] of [['Dati',facts],['Personaggi',find('.people24')],['Collegati',related],['Fonti',find('details:last-child')]]){
+   if(!target||!target.children.length)continue;
+   links.append(button(label,()=>{if(target.tagName==='DETAILS')target.open=true;target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}))
+  }
+  const title=text('h3','Informazioni');facts.before(links,title);
+  const order=['Durata','Episodi','Uscita','Formato','Studio','Stato','Voto medio','Fascia'];
+  const rank=item=>{const i=order.findIndex(k=>item.querySelector('dt').textContent.startsWith(k));return i===-1?99:i};
+  facts.append(...Array.from(facts.children).sort((a,b)=>rank(a)-rank(b)));
+  if(related){
+   const list=related.querySelector('div'),items=Array.from(list.children);
+   if(items.length>1){
+    const year=a=>Number(a.querySelector('small')?.textContent.match(/\b\d{4}\b/)?.[0]||9999);
+    const sort=text('select','');sort.setAttribute('aria-label','Ordina titoli collegati');
+    for(const name of ['Ordine originale','Anno di uscita','Titolo A–Z'])sort.add(new Option(name));
+    sort.onchange=()=>list.append(...[...items].sort((a,b)=>sort.selectedIndex===1?year(a)-year(b):sort.selectedIndex===2?a.textContent.localeCompare(b.textContent,'it'):0));
+    list.before(sort)
+   }
+  }
+ }
  const progress=()=>{
-  const sheet=$('.sheet24');if(!sheet)return;
+  const sheet=$('.sheet24');if(!sheet)return;organize(sheet);
   const id=sheet.dataset.key,img=sheet.querySelector('.cover24 img');
   if(img){const fail=()=>img.remove();img.onerror=fail;if(img.complete&&img.naturalWidth<16)fail()}
   const next=sheet.querySelector('.seen24'),guide=sheet.querySelector('.main24');

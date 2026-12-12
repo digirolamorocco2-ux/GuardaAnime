@@ -82,3 +82,12 @@ body #detailPage .rc15-episodes p:empty{display:none}
 body #detailPage .rc15-episodes .open19{display:inline-flex;align-items:center;min-height:44px}
 body #detail .sheet24 .intro24 h2{font-style:normal!important;text-transform:none!important}
 .sheet24 .facts24{background:transparent;gap:3px}
+.sheet24 .jump31,.sheet24 .plan31{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+.sheet24 .jump31 button,.sheet24 .plan31 select,.sheet24 .related24 select{font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid var(--stroke24);padding:9px 14px;min-height:44px;border-radius:12px;cursor:pointer}
+.sheet24 .jump31 button:is(:hover,:focus-visible),.sheet24 select:focus-visible{border-color:currentColor}
+.sheet24 select option{background:#151d22;color:#fff}
+.sheet24 .plan31{font-size:14px;margin-bottom:0}
+.sheet24 .plan31 output{font-weight:bold}
+.sheet24 .notice31{font-size:14px;align-self:center}
+.sheet24 .related24 select{margin-bottom:14px}
+.sheet24 [tabindex="-1"]{scroll-margin-top:110px}

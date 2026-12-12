@@ -68,7 +68,7 @@ window.createFilmRoom=({films,open,video,modal})=>{
  tools.prepend(copy);tools.append(respond);
  detail.prepend(button('Proponi da qui',propose));detail.append(reply,alert);
  status.setAttribute('role','status');alert.setAttribute('role','status');
- root.append(join,status,tools);modal.append(detail);detail.className='roomBar';
+ root.append(join,status,tools);(document.getElementById('drSocial')||modal).append(detail);detail.className='roomBar';
  root.hidden=false;
  if(invitation){root.open=true;requestAnimationFrame(()=>root.scrollIntoView({block:'center'}))}
  window.addEventListener('pagehide',leave);
