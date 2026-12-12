@@ -39,7 +39,7 @@ with sync_playwright() as pw:
   p.locator('.toggle281').first.wait_for()
   assert p.locator('.head281').count()==2
   p.locator('.recent19').scroll_into_view_if_needed()
-  p.screenshot(path='/dev/shm/ga27/recent%d.png'%w)
+  p.screenshot(path=os.environ.get('GA_SCREENSHOTS','/tmp')+'/recent%d.png'%w)
   p.locator('.toggle281').first.click()
   assert p.locator('.head281').count()==1
   assert p.evaluate("JSON.parse(gaStore27.getItem('ga.video.bunny')).time===24")

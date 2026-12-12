@@ -52,3 +52,36 @@ body.watch28{margin:0;background:#101414;color:#f5f4ed;font:500 16px/1.45 DMStud
 @media(max-width:850px){#stage28:not([hidden]){grid-template-columns:minmax(0,1fr)}.watch28 :is(a,button){scroll-margin-block:72px 96px}.watch28{padding-bottom:100px}}
 #play28 span{font-size:0}
 #play28 span::before{content:'';border-block:12px solid transparent;border-left:20px solid #142121}
+.watch28 [hidden]{display:none!important}
+#filters283{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#filters283 label{font-size:15px;font-weight:750}
+#filters283 input,#filters283 select{background:#1b2222;color:#fff;border:1px solid #ffffff4f;border-radius:12px;padding:12px;font:inherit;min-height:48px;min-width:0}
+#filters283 input{flex:1}
+#filters283 :is(input,select):focus-visible{outline:2px solid #89f0d7;outline-offset:3px}
+#filters283 input::placeholder{color:#c2ccca}
+#filters283 button:disabled{opacity:.63;cursor:default}
+.watch28 button.chip28{font-family:inherit;cursor:pointer}
+.watch28 button.chip28:enabled:hover{border-color:var(--mint)}
+#result283{font-size:14px;color:#c5d6d4;margin:12px 0 25px}
+#guides283{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin-bottom:32px}
+#guides283 a{display:flex;flex-direction:column;align-items:start;gap:8px;min-width:0;background:#1a2222;border-radius:14px;border:1px solid #ffffff1f;padding:18px}
+#guides283 a:hover{background:#232e2e;border-color:#ff9979}
+#guides283 small{color:#ffa082}
+#guides283 strong{font:800 clamp(25px,2.4vw,36px)/1.07 BarlowInk,Impact,sans-serif}
+#guides283 span{font-size:14px;color:#cbd9d5}
+#guides283 b{font-size:14px;color:#dcfc65;margin-top:auto;padding-top:12px}
+#notice283,.copy283{font-size:14px;color:#92e7d4;overflow-wrap:anywhere}
+#notice283:empty,.copy283:empty{display:none}
+@media(max-width:680px){
+ #filters283 label{width:100%}
+ #filters283 input{flex-basis:100%}
+ #filters283 select{flex:1;font-size:14px}
+ .watch28 #steps28 .chip28{justify-content:center;min-height:46px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #screen28{max-width:max(356px,calc((100svh - 24px) * 16 / 9));margin-inline:auto}
+ .watch28 header nav{min-height:44px}
+ .watch28 #return28{margin:0}
+ .watch28 h1{font-size:32px}
+ .intro28{margin:0 0 10px}
+}

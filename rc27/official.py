@@ -20,6 +20,7 @@ def replace(s):
  s=s[:start]+"""<script>(()=>{
  function navigate(url){
   try{gaTemp27.setItem('ga.return28',JSON.stringify({url:location.pathname+location.search+location.hash,at:Date.now(),scroll:scrollY}))}catch{}
+  if(url.includes('player=1'))try{gaTemp27.setItem('ga.intent283',JSON.stringify({url,at:Date.now()}))}catch{}
   location.assign(url)
  }
  document.getElementById('legalOpen').onclick=()=>navigate('/guarda/');
@@ -43,3 +44,16 @@ def replace(s):
   else document.dispatchEvent(new CustomEvent('startOfficial19',{detail:a.mal_id===37345?'Plunderer':'Fire Force'}))
  };""")
  return s
+
+def guides(root):
+ s=(root/'index.html').read_text()
+ series=json.loads(re.search('id="seriesData20">(.*?)</script>',s,re.S)[1])
+ out=[]
+ for entry in series:
+  if not entry['links'] or entry['id']==2224:continue
+  rows=json.loads((root/'episode-catalog'/f"{entry['id']}.json").read_text())['episodes']
+  links=[x for x in rows if re.fullmatch(r'https://www\.crunchyroll\.com/(?:(?:it|es|id)/)?watch/[A-Z0-9]+/[a-z0-9-]+',x.get('url') or '')]
+  assert len(links)==entry['links']
+  out.append({**entry,'start':links[0]['mal_id']})
+ assert len(out)==8 and sum(x['links'] for x in out)==108
+ return out

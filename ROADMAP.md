@@ -156,3 +156,9 @@ Prossima priorità. Rendere la home indipendente dall’indice completo per dimi
 
 ### RC28.2
 La home ora usa una selezione di 51 schede. L’indice completo si apre su richiesta e viene letto a blocchi. Verificare su Cloudflare il passaggio da Plunderer alla stessa posizione della home, la ricerca con cache vuota e la navigazione su smartphone in orizzontale.
+
+### RC28.3
+Le serie con link ufficiali sono raccolte in una pagina con filtri. YouTube viene caricato solo dopo la scelta dell’utente. Il pulsante di condivisione copia un collegamento senza avvio automatico.
+
+- [Parametri del player YouTube e preferenze dei sottotitoli](https://developers.google.com/youtube/player_parameters)
+- [web.dev · Caricamento dei componenti esterni](https://web.dev/articles/efficiently-load-third-party-javascript)

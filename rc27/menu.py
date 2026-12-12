@@ -38,7 +38,7 @@ with sync_playwright() as pw:
   p.locator('#nav19 a').first.wait_for()
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth&&!document.querySelector('dialog[open]')&&document.activeElement===document.querySelector('#nav19 a')")
   assert p.locator('#nav19 a[aria-current=page]').inner_text()=='Profilo'
-  p.screenshot(path='/dev/shm/ga27/menu%d.png'%w)
+  p.screenshot(path=os.environ.get('GA_SCREENSHOTS','/tmp')+'/menu%d.png'%w)
   p.keyboard.press('Escape')
   assert p.evaluate("document.activeElement===document.querySelector('.all19')&&document.querySelector('#nav19').hidden")
   p.locator('.all19').click()
