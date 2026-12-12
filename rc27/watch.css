@@ -85,3 +85,13 @@ body.watch28{margin:0;background:#101414;color:#f5f4ed;font:500 16px/1.45 DMStud
  .watch28 h1{font-size:32px}
  .intro28{margin:0 0 10px}
 }
+.top284{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px}
+.watch28 .top284 #open28{width:auto;min-height:44px;padding:8px 13px;white-space:nowrap;line-height:1.15}
+.watch28 .top284 #open28:hover{background:#83f3dc;color:#0c1a17}
+.watch28 .top284 #return28{line-height:1.15}
+.watch28 #stop284{flex:none}
+@media(max-width:480px){
+ .watch28 .top284 #open28{font-size:12px;padding:8px 9px}
+ .watch28 .top284 #return28{font-size:12px}
+ .top284{margin-bottom:6px}
+}

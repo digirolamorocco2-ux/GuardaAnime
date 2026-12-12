@@ -96,18 +96,28 @@
  const stage=$('#screen28'),episodes=$('#episodes28');
  $('#subtitle28').textContent=visibleTitle(chosen)||chosen.name+' · Ep. '+number;
  $('#host28').textContent='Yamato Animation  /  YouTube';
+ $('#open28').hidden=false;
  $('#open28').href='https://www.youtube.com/watch?v='+id;
  const button=$('#play28');
- let frame;
+ const stop=$('#stop284'),notice=$('#notice283');
+ let frame,timer;
+ function unload(){
+  if(!frame)return;
+  clearTimeout(timer);
+  frame.onload=frame.onerror=null;
+  stage.replaceChildren(button);frame=null;stop.hidden=true;notice.textContent=''
+ }
+ stop.onclick=()=>{unload();button.focus()};
+
  function load(){
   if(frame||(S.available&&!S.valid()))return;
   frame=create('iframe');frame.title=chosen.name+' · Episodio '+number;
   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0'+cc;
   frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
-  const notice=$('#notice283');
+  stop.hidden=false;
   notice.textContent='Collegamento a YouTube…';
-  const timer=setTimeout(()=>{if(frame&&!notice.hidden)notice.textContent='Se il player non risponde, usa Apri su YouTube.'},8500);
+  timer=setTimeout(()=>{if(frame&&!notice.hidden)notice.textContent='Se il player non risponde, usa Apri su YouTube.'},8500);
   frame.onload=()=>{clearTimeout(timer);notice.textContent=''};
   frame.onerror=()=>{clearTimeout(timer);notice.textContent='Collegamento non riuscito. Prova Apri su YouTube.'};
   stage.replaceChildren(frame);frame.focus({preventScroll:true});
@@ -151,5 +161,5 @@
   requested=consent&&consent.url===location.pathname+location.search&&Date.now()-consent.at<60000
  }catch{}
  if(requested&&page.get('player')==='1'&&document.referrer.startsWith(location.origin+'/'))load();
- addEventListener('pagehide',()=>{if(frame){stage.replaceChildren(button);frame=null}});
+ addEventListener('pagehide',unload);
 })();

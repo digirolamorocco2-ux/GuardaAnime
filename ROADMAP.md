@@ -162,3 +162,10 @@ Le serie con link ufficiali sono raccolte in una pagina con filtri. YouTube vien
 
 - [Parametri del player YouTube e preferenze dei sottotitoli](https://developers.google.com/youtube/player_parameters)
 - [web.dev · Caricamento dei componenti esterni](https://web.dev/articles/efficiently-load-third-party-javascript)
+
+### RC28.4 e controlli successivi
+
+1. Ricontrollare la riproduzione effettiva di Plunderer su dispositivo fisico in Italia. Mantenere sempre visibile Apri su YouTube e la possibilità di scollegare il player.
+2. Portare il catalogo locale oltre 27 capitoli solo dopo aver verificato le attribuzioni, le pagine e la disponibilità in ciascuna lingua. Valutare nuove serie animate con distribuzione autorizzata.
+3. Proseguire con ricerca e navigazione su reti lente, misurando anche il tempo di risposta della prima ricerca e il consumo di memoria.
+4. Ampliare i test di accessibilità con tastiera, ingrandimento, lettori di schermo e orientamento orizzontale.

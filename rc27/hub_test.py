@@ -63,6 +63,13 @@ with sync_playwright() as pw:
   if w==844:
    box=p.locator('iframe').bounding_box()
    assert box['y']>=-1 and box['y']+box['height']<=h+1,box
+  assert 'youtube.com/watch?v=' in p.locator('#open28').get_attribute('href')
+  assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+  p.locator('#stop284').click()
+  assert not p.locator('iframe').count()
+  assert p.evaluate("document.activeElement===document.querySelector('#play28')")
+  p.locator('#play28').click()
+  assert p.locator('iframe').count()==1
   p.get_by_text('Successivo →').click()
   assert 'ep=2' in p.url and not p.locator('iframe').count()
   assert not errors,errors[:4]
