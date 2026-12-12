@@ -25,7 +25,7 @@ module.write_text(shared+'\nconst tools24=createSheet24('+db+');\n'+s)
 for f in [root/'index.html',*root.glob('*/index.html')]:
  s=f.read_text()
  if 'id="ga17home"' not in s:continue
- s=s.replace('GuardaAnime 3.0 RC23 — Professional Search &amp; TV Casting','GuardaAnime · Anime, episodi e film | RC25')
+ s=s.replace('GuardaAnime 3.0 RC23 — Professional Search &amp; TV Casting','GuardaAnime · Anime, episodi e film | RC26')
  s=once(s,'</head>',style+'<script src="/schede24/base.js"></script></head>')
  s=once(s,'</body>',client+'</body>')
  s=once(s,'<select id="searchSource"',filters+'<select id="searchSource"')

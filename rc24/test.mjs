@@ -21,7 +21,7 @@ for(const key of refs)assert(keys.has(key));
 const db=JSON.parse(read(root+'/schede24/catalog.json'));
 assert.equal(Object.keys(db.notes).length,74);
 assert.equal(Object.keys(db.providers).length,53);
-assert.equal(Object.values(db.guides).reduce((n,g)=>n+g.links,0),91);
+assert.equal(Object.values(db.guides).reduce((n,g)=>n+g.links,0),127);
 for(const [id,note] of Object.entries(db.notes)){
  const response=await get(id);
  const body=await response.text();

@@ -58,7 +58,7 @@ for aid,label in re.findall(r'<option value="(\d+)">([^<>]+)</option>',home.spli
  series.append(dict(id=int(aid),name=name,n=len(rows),links=sum(bool(r.get('url')) for r in rows)))
 series.sort(key=lambda i:(-i['links'],i['name'].lower()))
 link_count=sum(i['links'] for i in series)
-assert len(series)==30 and link_count==91
+assert len(series)==30 and link_count==127
 header=catalog.read_text().split('<main>')[0].replace('Guarda qui · GuardaAnime','Episodi · GuardaAnime').replace('</nav>','<a href="./catalogo.html">Video locali</a></nav>').replace('</head>','<link rel="stylesheet" href="./style19.css"></head>')
 guide=header+(src/'guide.html').read_text().replace('Link ufficiali · 30',f'Link ufficiali · {link_count}').replace('SERIES_JSON',json.dumps(series,ensure_ascii=False).replace('<','\\u003c'))
 (folder/'episodi.html').write_text(guide)

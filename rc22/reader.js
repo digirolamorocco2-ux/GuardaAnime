@@ -9,7 +9,7 @@
  if(!item){
   for(const [i,b] of books.entries()){
    const n=i+1,pos=read('ga.page22.'+n),a=link('','?ep='+n);
-   a.append(photo('it-'+n+'-1.jpg'),el('small','EP. '+String(n).padStart(2,'0')+(pos?' · Pag. '+pos:n>12?' · Nuovo':'')),el('strong',b.title));
+   a.append(photo('it-'+n+'-1.jpg'),el('small','EP. '+String(n).padStart(2,'0')+(pos?' · Pag. '+pos:n>16?' · Nuovo':'')),el('strong',b.title));
    $('.books22').append(a);
    const p=el('p','Ep. '+n+' · '+b.langs.it.credit+' ');p.append(link('Originale ↗',b.langs.it.url));$('#authors22').append(p)
   }

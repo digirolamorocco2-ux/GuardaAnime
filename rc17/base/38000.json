@@ -1,1 +1,188 @@
-{"anime_id": 38000, "episodes": [{"mal_id": 1, "title": "Cruelty", "metadata_source": "Kitsu", "url": "https://www.crunchyroll.com/it/watch/GRG5JD92R/cruelty", "provider": "Crunchyroll"}, {"mal_id": 2, "title": "Trainer Sakonji Urokodaki", "metadata_source": "Kitsu"}, {"mal_id": 3, "title": "Sabito and Makomo", "metadata_source": "Kitsu"}, {"mal_id": 4, "title": "Final Selection", "metadata_source": "Kitsu"}, {"mal_id": 5, "title": "My Own Steel", "metadata_source": "Kitsu"}, {"mal_id": 6, "title": "Swordsman Accompanying a Demon", "metadata_source": "Kitsu"}, {"mal_id": 7, "title": "Muzan Kibutsuji", "metadata_source": "Kitsu"}, {"mal_id": 8, "title": "The Smell of Enchanting Blood", "metadata_source": "Kitsu"}, {"mal_id": 9, "title": "Temari Demon and Arrow Demon", "metadata_source": "Kitsu"}, {"mal_id": 10, "title": "Together Forever", "metadata_source": "Kitsu"}, {"mal_id": 11, "title": "Tsuzumi Mansion", "metadata_source": "Kitsu"}, {"mal_id": 12, "title": "The Boar Bares Its Fangs, Zenitsu Sleeps", "metadata_source": "Kitsu"}, {"mal_id": 13, "title": "Something More Important Than Life", "metadata_source": "Kitsu"}, {"mal_id": 14, "title": "The House with the Wisteria Family Crest", "metadata_source": "Kitsu"}, {"mal_id": 15, "title": "Mount Natagumo", "metadata_source": "Kitsu"}, {"mal_id": 16, "title": "Letting Someone Else Go First", "metadata_source": "Kitsu"}, {"mal_id": 17, "title": "You Must Master a Single Thing", "metadata_source": "Kitsu"}, {"mal_id": 18, "title": "A Forged Bond", "metadata_source": "Kitsu"}, {"mal_id": 19, "title": "Hinokami", "metadata_source": "Kitsu"}, {"mal_id": 20, "title": "Pretend Family", "metadata_source": "Kitsu"}, {"mal_id": 21, "title": "Against Corps Rules", "metadata_source": "Kitsu"}, {"mal_id": 22, "title": "Master of the Mansion", "metadata_source": "Kitsu"}, {"mal_id": 23, "title": "Hashira Meeting", "metadata_source": "Kitsu"}, {"mal_id": 24, "title": "Rehabilitation Training", "metadata_source": "Kitsu"}, {"mal_id": 25, "title": "Tsuguko, Kanao Tsuyuri", "metadata_source": "Kitsu"}, {"mal_id": 26, "title": "New Mission", "metadata_source": "Kitsu"}], "complete": true}
+{
+  "anime_id": 38000,
+  "episodes": [
+    {
+      "mal_id": 1,
+      "title": "Cruelty",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GRG5JD92R/cruelty",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 2,
+      "title": "Trainer Sakonji Urokodaki",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GX9UQKWE0/trainer-sakonji-urokodaki",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 3,
+      "title": "Sabito and Makomo",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GE00058848ZHCN/sabito-and-makomo",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 4,
+      "title": "Final Selection",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GZ7UVPGME/final-selection",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 5,
+      "title": "My Own Steel",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GQJUMNZ93/my-own-steel",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 6,
+      "title": "Swordsman Accompanying a Demon",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GEVUWJQ71/swordsman-accompanying-a-demon",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 7,
+      "title": "Muzan Kibutsuji",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GEVUZ871N/muzan-kibutsuji",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 8,
+      "title": "The Smell of Enchanting Blood",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G9DUED0ZK/the-smell-of-enchanting-blood",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 9,
+      "title": "Temari Demon and Arrow Demon",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G64PQ0VWR/temari-demon-and-arrow-demon",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 10,
+      "title": "Together Forever",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GMKUE931K/together-forever",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 11,
+      "title": "Tsuzumi Mansion",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G4VUWK7NV/tsuzumi-mansion",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 12,
+      "title": "The Boar Bares Its Fangs, Zenitsu Sleeps",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GX9UQKE2E/the-boar-bares-its-fangs-zenitsu-sleeps",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 13,
+      "title": "Something More Important Than Life",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GVWU0P772/something-more-important-than-life",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 14,
+      "title": "The House with the Wisteria Family Crest",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GY3K35NQY/the-house-with-the-wisteria-family-crest",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 15,
+      "title": "Mount Natagumo",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GZ7UVPGQE/mount-natagumo",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 16,
+      "title": "Letting Someone Else Go First",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GPWUK092W/letting-someone-else-go-first",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 17,
+      "title": "You Must Master a Single Thing",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GWDU8P273/you-must-master-a-single-thing",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 18,
+      "title": "A Forged Bond",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GEVUZ8730/a-forged-bond",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 19,
+      "title": "Hinokami",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G7PU4W73N/hinokami",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 20,
+      "title": "Pretend Family",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G4VUQM503/pretend-family",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 21,
+      "title": "Against Corps Rules",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GJWU2JW7X/against-corps-rules",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 22,
+      "title": "Master of the Mansion",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G65PM3ZP6/master-of-the-mansion",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 23,
+      "title": "Hashira Meeting",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G50UZE0M9/hashira-meeting",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 24,
+      "title": "Rehabilitation Training",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G63KN5X96/rehabilitation-training",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 25,
+      "title": "Tsuguko, Kanao Tsuyuri",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GMKUX51N0/tsuguko-kanao-tsuyuri",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 26,
+      "title": "New Mission",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G6MEWWP8R/new-mission",
+      "provider": "Crunchyroll"
+    }
+  ],
+  "complete": true
+}

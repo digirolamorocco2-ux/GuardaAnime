@@ -50,12 +50,12 @@ with sync_playwright() as pw:
   p.screenshot(path='/tmp/chapters25-'+str(w)+'.png')
   p.locator('.fresh25 a').last.click()
   p.wait_for_function("document.querySelector('#paper22 img[lang=it]')?.naturalWidth>0")
-  assert 'ep=16' in p.url
-  for key,ep,slug in [(40748,24,'accomplices'),(50265,9,'show-off-how-in-love-you-are'),(50265,12,'penguin-park')]:
+  assert 'ep=20' in p.url
+  for key,ep,slug in [(38000,26,'new-mission'),(44511,12,'katana-vs-chainsaw'),(40748,24,'accomplices'),(50265,9,'show-off-how-in-love-you-are'),(50265,12,'penguin-park')]:
    p.goto(url+f'local-video/episodi.html?serie={key}&tipo=link&ep={ep}')
    p.wait_for_selector('#featured19 .controls19 a')
    assert slug in p.locator('#featured19 .controls19 a').get_attribute('href')
-   assert ('24 link' if key==40748 else '12 link') in p.locator('#subtitle19').inner_text()
+   assert ('26 link' if key==38000 else '24 link' if key==40748 else '12 link') in p.locator('#subtitle19').inner_text()
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
   print(w,'chapters and links PASS',flush=True)

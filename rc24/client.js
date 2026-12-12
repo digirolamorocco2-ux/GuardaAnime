@@ -35,7 +35,7 @@
    if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   }
   paint(model);
-  if(!/^(?:[0-9]+|x[a-f0-9]{8})$/.test(key)||!(a.relatedSources?.length||a.sources?.length))return;
+  if(a.hasRelations26===false||!/^(?:[0-9]+|x[a-f0-9]{8})$/.test(key)||!(a.relatedSources?.length||a.sources?.length))return;
   const num=key.startsWith('x')?parseInt(key.slice(1),16):Number(key),bucket=num%128;
   if(!cache.has(bucket)){
    if(cache.size>=4)cache.delete(cache.keys().next().value);

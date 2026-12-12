@@ -1,0 +1,379 @@
+{
+  "episodes": [
+    {
+      "title": "Un nuovo inizio",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep17_A-Fresh-Start.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-17-0.jpg",
+            "it-17-1.jpg",
+            "it-17-2.jpg",
+            "it-17-3.jpg",
+            "it-17-4.jpg",
+            "it-17-5.jpg",
+            "it-17-6.jpg",
+            "it-17-7.jpg",
+            "it-17-8.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep17_A-Fresh-Start.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-17-0.jpg",
+            "en-17-1.jpg",
+            "en-17-2.jpg",
+            "en-17-3.jpg",
+            "en-17-4.jpg",
+            "en-17-5.jpg",
+            "en-17-6.jpg",
+            "en-17-7.jpg",
+            "en-17-8.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep17_A-Fresh-Start.html",
+          "credit": "(version originale) Correction : Rémi Rampin , Sophie Lecocq .",
+          "pages": [
+            "fr-17-0.jpg",
+            "fr-17-1.jpg",
+            "fr-17-2.jpg",
+            "fr-17-3.jpg",
+            "fr-17-4.jpg",
+            "fr-17-5.jpg",
+            "fr-17-6.jpg",
+            "fr-17-7.jpg",
+            "fr-17-8.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep17_A-Fresh-Start.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-17-0.jpg",
+            "es-17-1.jpg",
+            "es-17-2.jpg",
+            "es-17-3.jpg",
+            "es-17-4.jpg",
+            "es-17-5.jpg",
+            "es-17-6.jpg",
+            "es-17-7.jpg",
+            "es-17-8.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep17_A-Fresh-Start.html",
+          "credit": "Übersetzung: Philipp (hapit) Hemmer. Korrekturlesen: colognella, GunChleoc .",
+          "pages": [
+            "de-17-0.jpg",
+            "de-17-1.jpg",
+            "de-17-2.jpg",
+            "de-17-3.jpg",
+            "de-17-4.jpg",
+            "de-17-5.jpg",
+            "de-17-6.jpg",
+            "de-17-7.jpg",
+            "de-17-8.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep17_A-Fresh-Start.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-17-0.jpg",
+            "pt-17-1.jpg",
+            "pt-17-2.jpg",
+            "pt-17-3.jpg",
+            "pt-17-4.jpg",
+            "pt-17-5.jpg",
+            "pt-17-6.jpg",
+            "pt-17-7.jpg",
+            "pt-17-8.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "L’incontro",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep18_The-Encounter.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-18-0.jpg",
+            "it-18-1.jpg",
+            "it-18-2.jpg",
+            "it-18-3.jpg",
+            "it-18-4.jpg",
+            "it-18-5.jpg",
+            "it-18-6.jpg",
+            "it-18-7.jpg",
+            "it-18-8.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep18_The-Encounter.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-18-0.jpg",
+            "en-18-1.jpg",
+            "en-18-2.jpg",
+            "en-18-3.jpg",
+            "en-18-4.jpg",
+            "en-18-5.jpg",
+            "en-18-6.jpg",
+            "en-18-7.jpg",
+            "en-18-8.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep18_The-Encounter.html",
+          "credit": "(version originale)",
+          "pages": [
+            "fr-18-0.jpg",
+            "fr-18-1.jpg",
+            "fr-18-2.jpg",
+            "fr-18-3.jpg",
+            "fr-18-4.jpg",
+            "fr-18-5.jpg",
+            "fr-18-6.jpg",
+            "fr-18-7.jpg",
+            "fr-18-8.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep18_The-Encounter.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-18-0.jpg",
+            "es-18-1.jpg",
+            "es-18-2.jpg",
+            "es-18-3.jpg",
+            "es-18-4.jpg",
+            "es-18-5.jpg",
+            "es-18-6.jpg",
+            "es-18-7.jpg",
+            "es-18-8.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep18_The-Encounter.html",
+          "credit": "Übersetzung: Philipp (hapit) Hemmer. Korrekturlesen: GunChleoc , colognella.",
+          "pages": [
+            "de-18-0.jpg",
+            "de-18-1.jpg",
+            "de-18-2.jpg",
+            "de-18-3.jpg",
+            "de-18-4.jpg",
+            "de-18-5.jpg",
+            "de-18-6.jpg",
+            "de-18-7.jpg",
+            "de-18-8.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep18_The-Encounter.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-18-0.jpg",
+            "pt-18-1.jpg",
+            "pt-18-2.jpg",
+            "pt-18-3.jpg",
+            "pt-18-4.jpg",
+            "pt-18-5.jpg",
+            "pt-18-6.jpg",
+            "pt-18-7.jpg",
+            "pt-18-8.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Inquinamento",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep19_Pollution.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-19-0.jpg",
+            "it-19-1.jpg",
+            "it-19-2.jpg",
+            "it-19-3.jpg",
+            "it-19-4.jpg",
+            "it-19-5.jpg",
+            "it-19-6.jpg",
+            "it-19-7.jpg",
+            "it-19-8.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep19_Pollution.html",
+          "credit": "Translation: Alex Gryson . Proofreading: GunChleoc .",
+          "pages": [
+            "en-19-0.jpg",
+            "en-19-1.jpg",
+            "en-19-2.jpg",
+            "en-19-3.jpg",
+            "en-19-4.jpg",
+            "en-19-5.jpg",
+            "en-19-6.jpg",
+            "en-19-7.jpg",
+            "en-19-8.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep19_Pollution.html",
+          "credit": "(version originale) Correction : Nicolas Artance .",
+          "pages": [
+            "fr-19-0.jpg",
+            "fr-19-1.jpg",
+            "fr-19-2.jpg",
+            "fr-19-3.jpg",
+            "fr-19-4.jpg",
+            "fr-19-5.jpg",
+            "fr-19-6.jpg",
+            "fr-19-7.jpg",
+            "fr-19-8.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep19_Pollution.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-19-0.jpg",
+            "es-19-1.jpg",
+            "es-19-2.jpg",
+            "es-19-3.jpg",
+            "es-19-4.jpg",
+            "es-19-5.jpg",
+            "es-19-6.jpg",
+            "es-19-7.jpg",
+            "es-19-8.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep19_Pollution.html",
+          "credit": "Übersetzung: Leonie Ain. Korrekturlesen: GunChleoc , colognella.",
+          "pages": [
+            "de-19-0.jpg",
+            "de-19-1.jpg",
+            "de-19-2.jpg",
+            "de-19-3.jpg",
+            "de-19-4.jpg",
+            "de-19-5.jpg",
+            "de-19-6.jpg",
+            "de-19-7.jpg",
+            "de-19-8.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep19_Pollution.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-19-0.jpg",
+            "pt-19-1.jpg",
+            "pt-19-2.jpg",
+            "pt-19-3.jpg",
+            "pt-19-4.jpg",
+            "pt-19-5.jpg",
+            "pt-19-6.jpg",
+            "pt-19-7.jpg",
+            "pt-19-8.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Il Picnic",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep20_The-Picnic.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-20-0.jpg",
+            "it-20-1.jpg",
+            "it-20-2.jpg",
+            "it-20-3.jpg",
+            "it-20-4.jpg",
+            "it-20-5.jpg",
+            "it-20-6.jpg",
+            "it-20-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep20_The-Picnic.html",
+          "credit": "Translation: David Revoy . Proofreading: Alex Gryson .",
+          "pages": [
+            "en-20-0.jpg",
+            "en-20-1.jpg",
+            "en-20-2.jpg",
+            "en-20-3.jpg",
+            "en-20-4.jpg",
+            "en-20-5.jpg",
+            "en-20-6.jpg",
+            "en-20-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep20_The-Picnic.html",
+          "credit": "(version originale)",
+          "pages": [
+            "fr-20-0.jpg",
+            "fr-20-1.jpg",
+            "fr-20-2.jpg",
+            "fr-20-3.jpg",
+            "fr-20-4.jpg",
+            "fr-20-5.jpg",
+            "fr-20-6.jpg",
+            "fr-20-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep20_The-Picnic.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-20-0.jpg",
+            "es-20-1.jpg",
+            "es-20-2.jpg",
+            "es-20-3.jpg",
+            "es-20-4.jpg",
+            "es-20-5.jpg",
+            "es-20-6.jpg",
+            "es-20-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep20_The-Picnic.html",
+          "credit": "Übersetzung: Carlo Gandolfi .",
+          "pages": [
+            "de-20-0.jpg",
+            "de-20-1.jpg",
+            "de-20-2.jpg",
+            "de-20-3.jpg",
+            "de-20-4.jpg",
+            "de-20-5.jpg",
+            "de-20-6.jpg",
+            "de-20-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep20_The-Picnic.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-20-0.jpg",
+            "pt-20-1.jpg",
+            "pt-20-2.jpg",
+            "pt-20-3.jpg",
+            "pt-20-4.jpg",
+            "pt-20-5.jpg",
+            "pt-20-6.jpg",
+            "pt-20-7.jpg"
+          ]
+        }
+      }
+    }
+  ],
+  "sha": "3d54300214bc2b831d7631c1826cd14da31ff8bdbe76adb8e513604f2132dc99"
+}

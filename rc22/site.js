@@ -10,7 +10,7 @@
  if(target){
   const featured=link(books,'','seriesLink22');
   const img=make('img');img.src=books+'it-1-1.jpg';img.alt='';
-  const t=make('div');t.append(make('small','','SERIE LOCALI'),make('strong','','Pepper & Carrot'),make('span','','16 episodi da leggere · 6 lingue'));
+  const t=make('div');t.append(make('small','','SERIE LOCALI'),make('strong','','Pepper & Carrot'),make('span','','20 episodi da leggere · 6 lingue'));
   featured.append(img,t,make('b','','→'));if($('.jp21'))$('.jp21').before(featured);else target.after(featured)
  }
  if($('.jp21')){
@@ -71,9 +71,9 @@
  const row=document.createElement('nav');
  row.className='fresh25';
  row.setAttribute('aria-label','Nuovi capitoli di Pepper & Carrot');
- ['Pigiama party','Il Dente di Drago','La sfera di cristallo','Il Saggio della montagna'].forEach((title,i)=>{
+ ['Un nuovo inizio','L’incontro','Inquinamento','Il Picnic'].forEach((title,i)=>{
   const link=document.createElement('a'),num=document.createElement('b');
-  link.href='/serie-locali/?ep='+(13+i);num.textContent='Ep. '+(13+i);
+  link.href='/serie-locali/?ep='+(17+i);num.textContent='Ep. '+(17+i);
   link.append(num,title);row.append(link);
  });
  shelf.after(row)

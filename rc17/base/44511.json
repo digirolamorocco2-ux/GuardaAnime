@@ -1,1 +1,90 @@
-{"anime_id": 44511, "episodes": [{"mal_id": 1, "title": "DOG & CHAINSAW", "metadata_source": "Kitsu", "url": "https://www.crunchyroll.com/it/watch/GEVUZM77J/dog--chainsaw", "provider": "Crunchyroll"}, {"mal_id": 2, "title": "ARRIVAL IN TOKYO", "metadata_source": "Kitsu"}, {"mal_id": 3, "title": "MEOWY'S WHEREABOUTS", "metadata_source": "Kitsu"}, {"mal_id": 4, "title": "RESCUE", "metadata_source": "Kitsu"}, {"mal_id": 5, "title": "GUN DEVIL", "metadata_source": "Kitsu"}, {"mal_id": 6, "title": "KILL DENJI", "metadata_source": "Kitsu"}, {"mal_id": 7, "title": "TASTE OF A KISS", "metadata_source": "Kitsu"}, {"mal_id": 8, "title": "GUNFIRE", "metadata_source": "Kitsu"}, {"mal_id": 9, "title": "FROM KYOTO", "metadata_source": "Kitsu"}, {"mal_id": 10, "title": "BRUISED & BATTERED", "metadata_source": "Kitsu"}, {"mal_id": 11, "title": "MISSION START", "metadata_source": "Kitsu"}, {"mal_id": 12, "title": "KATANA VS. CHAINSAW", "metadata_source": "Kitsu"}], "complete": true}
+{
+  "anime_id": 44511,
+  "episodes": [
+    {
+      "mal_id": 1,
+      "title": "DOG & CHAINSAW",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GEVUZM77J/dog--chainsaw",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 2,
+      "title": "ARRIVAL IN TOKYO",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G7PU4E772/arrival-in-tokyo",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 3,
+      "title": "MEOWY'S WHEREABOUTS",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GVWU0KJ03/meowys-whereabouts",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 4,
+      "title": "RESCUE",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G4VUQNJG5/rescue",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 5,
+      "title": "GUN DEVIL",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GK9U3XK79/gun-devil",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 6,
+      "title": "KILL DENJI",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G14U4M7GK/kill-denji",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 7,
+      "title": "TASTE OF A KISS",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GJWU23WWD/the-taste-of-a-kiss",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 8,
+      "title": "GUNFIRE",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G2XU0QX32/gunfire",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 9,
+      "title": "FROM KYOTO",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GVWU0480M/from-kyoto",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 10,
+      "title": "BRUISED & BATTERED",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GQJUG2M1D/bruised--battered",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 11,
+      "title": "MISSION START",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G31UXZJ73/mission-start",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 12,
+      "title": "KATANA VS. CHAINSAW",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GVWU09DZ3/katana-vs-chainsaw",
+      "provider": "Crunchyroll"
+    }
+  ],
+  "complete": true
+}

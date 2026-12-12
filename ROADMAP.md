@@ -96,3 +96,9 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 - Proseguire la raccolta dei capitoli dal 17, verificando le sei traduzioni e le attribuzioni.
 - Cercare altre serie animate distribuibili con licenza esplicita, dando priorità alle opere giapponesi.
 - Ampliare le guide ufficiali di Demon Slayer e Chainsaw Man, verificando numerazione e varianti linguistiche.
+
+## Dopo RC26
+
+- Valutare nuove serie animate con distribuzione autorizzata, poi proseguire con i capitoli di Pepper & Carrot dal 21.
+- Ampliare le guide ufficiali di Naruto e My Hero Academia. Controllare numerazione, regioni e lingue disponibili.
+- Misurare i tempi su rete mobile e valutare un Web Worker per evitare pause durante la digitazione immediata.
