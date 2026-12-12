@@ -21,6 +21,7 @@ jobs:
           test -f "$root/public/index.html"
           python3 rc13/apply.py "$root/public/index.html"
           python3 rc14/apply.py "$root/public/index.html"
+          python3 rc14/sections.py "$root/public/index.html"
           echo "GA_PUBLIC=$root/public" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
@@ -29,3 +30,4 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python rc13/test_navigation.py
       - run: python rc14/test.py
+      - run: python rc14/test_sections.py
