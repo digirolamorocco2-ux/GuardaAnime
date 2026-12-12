@@ -16,6 +16,19 @@ for patch in rc13/apply.py rc14/apply.py rc14/sections.py rc15/apply.py; do
   python3 "$repo/$patch" public/index.html
 done
 python3 "$repo/rc15/seed.py" .
+if [ ! -d "$repo/catalog-output" ]; then
+  python3 "$repo/rc16/import_catalog.py" "$repo/catalog-output"
+fi
+python3 - "$repo/catalog-output" <<'PY'
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1])
+for aid in [1,20,21,1535,5114,16498,31964,38000,40748,44511]:
+    d=json.loads((p/f'{aid}.json').read_text())
+    assert d['anime_id']==aid
+    ids=[e['mal_id'] for e in d['episodes']]
+    assert ids and ids==sorted(set(ids))
+PY
 if [ -d "$repo/catalog-output" ]; then
 python3 - "$repo/catalog-output" public/episode-catalog <<'PY'
 import json,sys
