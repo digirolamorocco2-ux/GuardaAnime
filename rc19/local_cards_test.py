@@ -41,8 +41,8 @@ with sync_playwright() as pw:
   p.wait_for_timeout(200)
   p.screenshot(path='/tmp/film20-'+str(w)+'.png')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  assert p.locator('.film17:visible').count()==19
-  assert p.locator('.film17 b:visible').count()==19
+  assert p.locator('.film17:visible').count()==20
+  assert p.locator('.film17 b:visible').count()==20
   assert p.locator('.ga17 .tools select').evaluate('e=>e.clientWidth>=115')
   assert p.evaluate("[...document.querySelectorAll('.film17 a')].every(a=>a.scrollWidth<=a.clientWidth+1&&a.scrollHeight<=a.clientHeight+1)")
   p.locator('.film17 .bookmark19').first.click()

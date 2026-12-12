@@ -93,5 +93,22 @@
     "keywords": "bosco creature animazione horror",
     "story": "Una gita nel bosco prende una piega macabra. Contiene violenza animata e sangue.",
     "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm"
+  },
+  {
+    "slug": "cosmos",
+    "duration": 731,
+    "sha256": "9bceac43e9406f34226e2415954a9b94fd52bb34a9a98f0f8332630a5b8d7f43",
+    "original_sha256": "2005b86dcfa46a0fb2d78bb9954c56dd4638366d625ac456ad45693f461f2b93",
+    "title": "Cosmos Laundromat · First Cycle",
+    "mood": "Incanto",
+    "kind": "3d",
+    "info": "13+ · Temi sensibili · Inglese · 12:11",
+    "credit": "© Blender Foundation · Blender Institute · Regia di Mathieu Auvray",
+    "license": "sa-3.0",
+    "poster": "cosmos.webp",
+    "keywords": "fantasy isola pecora Franck Victor",
+    "story": "Su un’isola battuta dal vento, Franck riceve una proposta inattesa. Dai 13 anni. Contiene scene legate al suicidio.",
+    "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+    "original_variant": "Wikimedia Commons VP9 480p"
   }
 ]

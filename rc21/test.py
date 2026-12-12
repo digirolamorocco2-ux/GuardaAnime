@@ -50,7 +50,7 @@ with sync_playwright() as pw:
   p.locator('.plan21 button').click()
   assert p.locator('.queue21 a').count()
   p.locator('.ga17 .tools select').select_option('new21')
-  assert p.locator('.film17:visible').count()==6
+  assert p.locator('.film17:visible').count()==7
   p.goto(url+'profilo/')
   p.locator('.langpref21 select').select_option('es')
   p.locator('.avatars21 span').nth(1).click()
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
   p.reload()
   assert p.locator('.langpref21 select').input_value()=='es'
   assert p.locator('.circle19').inner_text()=='★'
-  with p.expect_download() as dl:p.locator('.export21').click()
+  with p.expect_download() as dl:p.locator('a.export21[download], a.export21').first.click()
   assert dl.value.suggested_filename.endswith('.json')
   assert not errors,errors
   print(w,'PASS',flush=True)

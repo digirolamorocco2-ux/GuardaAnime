@@ -49,7 +49,7 @@
  function reset(){bag=[];result.hidden=true;result.replaceChildren()}
  mood.onchange=time.onchange=sort.onchange=()=>{reset();if(local)filter.dispatchEvent(new Event('change'))};
  $('.magic19').onclick=()=>{
-  const pool=films.filter(f=>(!local||!grid.querySelector('[data-slug="'+f.slug+'"]').hidden)&&(!mood.value||mood.value===f.mood)&&f.duration<=Number(time.value));
+  const pool=films.filter(f=>!['cosmos','sprite-fright'].includes(f.slug)&&(!local||!grid.querySelector('[data-slug="'+f.slug+'"]').hidden)&&(!mood.value||mood.value===f.mood)&&f.duration<=Number(time.value));
   result.replaceChildren();result.hidden=false;
   if(!pool.length){result.textContent='Nessun corto per questa combinazione. Prova con più tempo.';return}
   if(!bag.length)bag=pool.filter(f=>!done(f));

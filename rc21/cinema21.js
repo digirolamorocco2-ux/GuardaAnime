@@ -52,7 +52,7 @@
    for(const t of tabs)t.onerror=()=>{if(languages.value===t.srclang)notice.textContent='Sottotitoli non disponibili. Riprova o scegli un’altra lingua.'};
    for(const t of tabs)t.onload=()=>notice.textContent='';
    box.append(chapters);
-   const times=v.dataset.slug==='fuel'?[[0,'Venerdì'],[5,'L’invito'],[18,'Ai magazzini'],[30,'Il via'],[45,'Titoli']]:[[0,'Inizio'],[30,'0:30'],[60,'1:00']];
+   const times=v.dataset.slug==='fuel'?[[0,'Venerdì'],[5,'L’invito'],[18,'Ai magazzini'],[30,'Il via'],[45,'Titoli']] : v.dataset.slug==='namakura-gatana'?[[0,'Inizio'],[48,'La bottega'],[128,'In città'],[208,'Le ombre']]:v.dataset.slug==='kobutori-jiisan'?[[0,'Inizio'],[68,'Il bosco'],[148,'La notte'],[268,'La danza'],[468,'I vicini']]:[[0,'Inizio'],[30,'0:30'],[60,'1:00']];
    for(const [sec,label] of times){
     const b=make('button','',v.dataset.slug==='fuel'?'0:'+String(sec).padStart(2,'0')+'  '+label:label);b.dataset.at=sec;
     b.onclick=()=>{v.dispatchEvent(new CustomEvent('ga-seek',{detail:sec}));v.scrollIntoView({block:'nearest'})};chapters.append(b)
@@ -85,13 +85,13 @@
   time.setAttribute('aria-label','Tempo per la serata');
   for(const n of [10,20,30,45,60])time.add(new Option(n+' minuti',n));
   time.value='20';out.setAttribute('aria-live','polite');
-  const label=make('p','','Scegli una durata. Usiamo i filtri attivi e diamo precedenza ai video ancora da vedere.');
+  const label=make('p','','Scegli una durata. Escludiamo i due corti con avviso sui contenuti, usiamo i filtri attivi e diamo precedenza ai video ancora da vedere.');
   form.append(time,draw);play.append(summary,label,form,out);shelf.querySelector('.films').before(play);
   const clear=()=>out.replaceChildren();shelf.addEventListener('change',clear);$('.ga17 input').addEventListener('input',clear);
   draw.onclick=()=>{
    clear();
    const limit=Number(time.value)*60;
-   const pool=films.filter(f=>!shelf.querySelector('[data-slug="'+f.slug+'"]').hidden);
+   const pool=films.filter(f=>!['cosmos','sprite-fright'].includes(f.slug)&&!shelf.querySelector('[data-slug="'+f.slug+'"]').hidden);
    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
    const states=Array(limit+1);states[0]={items:[],score:0};
    for(const f of pool)for(let i=limit;i>=f.duration;i--){
@@ -139,12 +139,54 @@
   const exportLink=make('a','export21','Esporta lista e progressi ↓');exportLink.href='#';
   let previous;
   exportLink.onclick=()=>{
-   const snapshot={version:1,subtitles:read("ga.lang21"),profile:read('ga.profile'),avatar:read('ga.avatar21'),cover:read('ga.cover19'),favorites:Object.keys(read('ga-favorites')||{}),films:{},series:{}};
+   const snapshot={version:1,pages:Object.fromEntries([1,2,3,4,5,6].map(n=>[n,read('ga.page22.'+n)])),subtitles:read("ga.lang21"),profile:read('ga.profile'),avatar:read('ga.avatar21'),cover:read('ga.cover19'),favorites:Object.keys(read('ga-favorites')||{}),films:{},series:{}};
    for(const f of films)snapshot.films[f.slug]={saved:read('ga.watch.'+f.slug),done:read('ga.done.'+f.slug),position:read('ga.video.'+f.slug)};
    for(const s of JSON.parse($('#seriesData20').textContent))snapshot.series[s.id]={follow:read('ga.follow20.'+s.id),seen:read('ga.seen.'+s.id),episode:read('ga.cursor.'+s.id)};
    if(previous)URL.revokeObjectURL(previous);
    previous=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));exportLink.href=previous;exportLink.download='GuardaAnime-progressi.json'
   };
-  form.after(exportLink,status)
+  form.after(exportLink,status);
+  const importer=make('label','export21','Importa progressi JSON'),file=make('input'),confirm=make('a','export21','Unisci progressi');
+  file.type='file';file.accept='.json,application/json';file.style.maxWidth='100%';
+  importer.style.display='grid';importer.style.gap='8px';importer.append(file);
+  confirm.href='#';confirm.hidden=true;confirm.style.display='none';
+  const restore=make('output');restore.style.display='block';restore.setAttribute('aria-live','polite');
+  status.after(importer,restore,confirm);
+  let changes=[];
+  file.onchange=async()=>{
+   changes=[];confirm.style.display='none';
+   try{
+    const f=file.files[0];if(!f||f.size>1500000)throw Error();
+    const data=JSON.parse(await f.text());
+    if(data?.version!==1||!data.films||!data.series)throw Error();
+    const add=(key,value)=>{if(localStorage.getItem(key)===null)changes.push([key,value])};
+    for(const film of films){
+     const slug=film.slug,value=data.films[slug];if(!value)continue;
+     if(value.saved===1)add('ga.watch.'+slug,1);
+     if(value.done===true)add('ga.done.'+slug,true);
+     const t=value.position?.time;
+     if(Number.isFinite(t)&&t>0&&t<film.duration-2&&!value.done&&!read('ga.done.'+slug))add('ga.video.'+slug,{time:t,duration:film.duration,at:Date.now()})
+    }
+    for(const s of JSON.parse($('#seriesData20').textContent)){
+     const value=data.series[s.id];if(!value)continue;
+     const valid=n=>Number.isSafeInteger(n)&&n>=1&&n<=s.n;
+     if(Number.isSafeInteger(value.follow)&&value.follow>0)add('ga.follow20.'+s.id,Date.now());
+     if(valid(value.episode))add('ga.cursor.'+s.id,value.episode);
+     if(Array.isArray(value.seen)&&value.seen.some(valid))add('ga.seen.'+s.id,[...new Set(value.seen.filter(valid))])
+    }
+    for(let i=1;i<=6;i++){
+     const n=data.pages?.[i];if(Number.isInteger(n)&&n>0&&n<=9)add('ga.page22.'+i,n)
+    }
+    restore.textContent=changes.length?'Voci da aggiungere alla lista e ai progressi: '+changes.length+'. Profilo e preferiti anime restano invariati.':'Nessun progresso nuovo da aggiungere.';
+    confirm.hidden=!changes.length;confirm.style.display=changes.length?'inline-flex':'none'
+   }catch{restore.textContent='File non valido. Scegli un backup GuardaAnime.'}
+  };
+  confirm.onclick=e=>{
+   e.preventDefault();let n=0;
+   try{for(const [k,v] of changes)if(localStorage.getItem(k)===null){localStorage.setItem(k,JSON.stringify(v));n++}}
+   catch{restore.textContent='Spazio insufficiente. Voci aggiunte: '+n;return}
+   location.reload()
+  };
+
  }else if(['★','☾','♞','⚡'].includes(read('ga.avatar21'))&&$('.avatar19'))$('.avatar19').textContent=read('ga.avatar21');
 })();

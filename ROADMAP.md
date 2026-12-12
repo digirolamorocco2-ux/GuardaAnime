@@ -71,3 +71,9 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 2. Revisionare le tracce con madrelingua, ampliare le descrizioni delle scene e collaudare un Redmi fisico.
 3. Per la verifica email servono un mittente autorizzato e un servizio transazionale. Prevedere codici monouso con scadenza, limiti ai tentativi, cancellazione e consenso marketing separato.
 4. Aggiungere importazione sicura del backup e raccolte condivisibili su richiesta.
+
+## Dopo RC22
+
+- Altri episodi animati locali con permessi di distribuzione documentati e crediti.
+- Revisione linguistica, guida completa dei cartelli giapponesi, supporto per lettori di schermo.
+- Verifica email dopo la configurazione di un mittente autorizzato. Test su dispositivi Android fisici.

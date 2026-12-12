@@ -1,0 +1,527 @@
+{
+  "episodes": [
+    {
+      "title": "La pozione per volare",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep01_Potion-of-Flight.html",
+          "credit": "Traduzione: Antonio Parisi.",
+          "pages": [
+            "it-1-0.jpg",
+            "it-1-1.jpg",
+            "it-1-2.jpg",
+            "it-1-3.jpg",
+            "it-1-4.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep01_Potion-of-Flight.html",
+          "credit": "(original version) Proofreading: Amireeti, Alex Gryson .",
+          "pages": [
+            "en-1-0.jpg",
+            "en-1-1.jpg",
+            "en-1-2.jpg",
+            "en-1-3.jpg",
+            "en-1-4.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep01_Potion-of-Flight.html",
+          "credit": "Traduction : David Revoy . Correction : Sissile.",
+          "pages": [
+            "fr-1-0.jpg",
+            "fr-1-1.jpg",
+            "fr-1-2.jpg",
+            "fr-1-3.jpg",
+            "fr-1-4.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep01_Potion-of-Flight.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-1-0.jpg",
+            "es-1-1.jpg",
+            "es-1-2.jpg",
+            "es-1-3.jpg",
+            "es-1-4.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep01_Potion-of-Flight.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-1-0.jpg",
+            "de-1-1.jpg",
+            "de-1-2.jpg",
+            "de-1-3.jpg",
+            "de-1-4.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep01_Potion-of-Flight.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-1-0.jpg",
+            "pt-1-1.jpg",
+            "pt-1-2.jpg",
+            "pt-1-3.jpg",
+            "pt-1-4.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Pozioni arcobaleno",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep02_Rainbow-potions.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-2-0.jpg",
+            "it-2-1.jpg",
+            "it-2-2.jpg",
+            "it-2-3.jpg",
+            "it-2-4.jpg",
+            "it-2-5.jpg",
+            "it-2-6.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep02_Rainbow-potions.html",
+          "credit": "(original version) Proofreading: Amireeti, Alex Gryson .",
+          "pages": [
+            "en-2-0.jpg",
+            "en-2-1.jpg",
+            "en-2-2.jpg",
+            "en-2-3.jpg",
+            "en-2-4.jpg",
+            "en-2-5.jpg",
+            "en-2-6.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep02_Rainbow-potions.html",
+          "credit": "Traduction : David Revoy . Correction : Cfdev.",
+          "pages": [
+            "fr-2-0.jpg",
+            "fr-2-1.jpg",
+            "fr-2-2.jpg",
+            "fr-2-3.jpg",
+            "fr-2-4.jpg",
+            "fr-2-5.jpg",
+            "fr-2-6.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep02_Rainbow-potions.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-2-0.jpg",
+            "es-2-1.jpg",
+            "es-2-2.jpg",
+            "es-2-3.jpg",
+            "es-2-4.jpg",
+            "es-2-5.jpg",
+            "es-2-6.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep02_Rainbow-potions.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-2-0.jpg",
+            "de-2-1.jpg",
+            "de-2-2.jpg",
+            "de-2-3.jpg",
+            "de-2-4.jpg",
+            "de-2-5.jpg",
+            "de-2-6.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep02_Rainbow-potions.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-2-0.jpg",
+            "pt-2-1.jpg",
+            "pt-2-2.jpg",
+            "pt-2-3.jpg",
+            "pt-2-4.jpg",
+            "pt-2-5.jpg",
+            "pt-2-6.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Gli ingredienti segreti",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep03_The-secret-ingredients.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-3-0.jpg",
+            "it-3-1.jpg",
+            "it-3-2.jpg",
+            "it-3-3.jpg",
+            "it-3-4.jpg",
+            "it-3-5.jpg",
+            "it-3-6.jpg",
+            "it-3-7.jpg",
+            "it-3-8.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep03_The-secret-ingredients.html",
+          "credit": "(original version) Proofreading: Amireeti, Alex Gryson .",
+          "pages": [
+            "en-3-0.jpg",
+            "en-3-1.jpg",
+            "en-3-2.jpg",
+            "en-3-3.jpg",
+            "en-3-4.jpg",
+            "en-3-5.jpg",
+            "en-3-6.jpg",
+            "en-3-7.jpg",
+            "en-3-8.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep03_The-secret-ingredients.html",
+          "credit": "Traduction : David Revoy . Correction : sitelen , Antonio Parisi, eingousef, CalimeroTeknik .",
+          "pages": [
+            "fr-3-0.jpg",
+            "fr-3-1.jpg",
+            "fr-3-2.jpg",
+            "fr-3-3.jpg",
+            "fr-3-4.jpg",
+            "fr-3-5.jpg",
+            "fr-3-6.jpg",
+            "fr-3-7.jpg",
+            "fr-3-8.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep03_The-secret-ingredients.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-3-0.jpg",
+            "es-3-1.jpg",
+            "es-3-2.jpg",
+            "es-3-3.jpg",
+            "es-3-4.jpg",
+            "es-3-5.jpg",
+            "es-3-6.jpg",
+            "es-3-7.jpg",
+            "es-3-8.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep03_The-secret-ingredients.html",
+          "credit": "Übersetzung: Helmar Suschka, Name. Korrekturlesen: colognella, GunChleoc .",
+          "pages": [
+            "de-3-0.jpg",
+            "de-3-1.jpg",
+            "de-3-2.jpg",
+            "de-3-3.jpg",
+            "de-3-4.jpg",
+            "de-3-5.jpg",
+            "de-3-6.jpg",
+            "de-3-7.jpg",
+            "de-3-8.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep03_The-secret-ingredients.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-3-0.jpg",
+            "pt-3-1.jpg",
+            "pt-3-2.jpg",
+            "pt-3-3.jpg",
+            "pt-3-4.jpg",
+            "pt-3-5.jpg",
+            "pt-3-6.jpg",
+            "pt-3-7.jpg",
+            "pt-3-8.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Colpo di genio",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep04_Stroke-of-genius.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-4-0.jpg",
+            "it-4-1.jpg",
+            "it-4-2.jpg",
+            "it-4-3.jpg",
+            "it-4-4.jpg",
+            "it-4-5.jpg",
+            "it-4-6.jpg",
+            "it-4-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep04_Stroke-of-genius.html",
+          "credit": "(original version) Proofreading: Alex Gryson , Amireeti, Willem Sonke , Luke Bertot, Rémi Rampin .",
+          "pages": [
+            "en-4-0.jpg",
+            "en-4-1.jpg",
+            "en-4-2.jpg",
+            "en-4-3.jpg",
+            "en-4-4.jpg",
+            "en-4-5.jpg",
+            "en-4-6.jpg",
+            "en-4-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep04_Stroke-of-genius.html",
+          "credit": "Traduction : sitelen . Correction : eingousef, Guillaume Lestringant.",
+          "pages": [
+            "fr-4-0.jpg",
+            "fr-4-1.jpg",
+            "fr-4-2.jpg",
+            "fr-4-3.jpg",
+            "fr-4-4.jpg",
+            "fr-4-5.jpg",
+            "fr-4-6.jpg",
+            "fr-4-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep04_Stroke-of-genius.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-4-0.jpg",
+            "es-4-1.jpg",
+            "es-4-2.jpg",
+            "es-4-3.jpg",
+            "es-4-4.jpg",
+            "es-4-5.jpg",
+            "es-4-6.jpg",
+            "es-4-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep04_Stroke-of-genius.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-4-0.jpg",
+            "de-4-1.jpg",
+            "de-4-2.jpg",
+            "de-4-3.jpg",
+            "de-4-4.jpg",
+            "de-4-5.jpg",
+            "de-4-6.jpg",
+            "de-4-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep04_Stroke-of-genius.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-4-0.jpg",
+            "pt-4-1.jpg",
+            "pt-4-2.jpg",
+            "pt-4-3.jpg",
+            "pt-4-4.jpg",
+            "pt-4-5.jpg",
+            "pt-4-6.jpg",
+            "pt-4-7.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Speciale di Natale",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep05_Special-holiday-episode.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-5-0.jpg",
+            "it-5-1.jpg",
+            "it-5-2.jpg",
+            "it-5-3.jpg",
+            "it-5-4.jpg",
+            "it-5-5.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep05_Special-holiday-episode.html",
+          "credit": "(original version) Proofreading: Alex Gryson , Amireeti, Jihoon Kim .",
+          "pages": [
+            "en-5-0.jpg",
+            "en-5-1.jpg",
+            "en-5-2.jpg",
+            "en-5-3.jpg",
+            "en-5-4.jpg",
+            "en-5-5.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep05_Special-holiday-episode.html",
+          "credit": "Traduction : David Revoy . Correction : sitelen .",
+          "pages": [
+            "fr-5-0.jpg",
+            "fr-5-1.jpg",
+            "fr-5-2.jpg",
+            "fr-5-3.jpg",
+            "fr-5-4.jpg",
+            "fr-5-5.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep05_Special-holiday-episode.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-5-0.jpg",
+            "es-5-1.jpg",
+            "es-5-2.jpg",
+            "es-5-3.jpg",
+            "es-5-4.jpg",
+            "es-5-5.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep05_Special-holiday-episode.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-5-0.jpg",
+            "de-5-1.jpg",
+            "de-5-2.jpg",
+            "de-5-3.jpg",
+            "de-5-4.jpg",
+            "de-5-5.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep05_Special-holiday-episode.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-5-0.jpg",
+            "pt-5-1.jpg",
+            "pt-5-2.jpg",
+            "pt-5-3.jpg",
+            "pt-5-4.jpg",
+            "pt-5-5.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "La gara delle pozioni",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep06_The-Potion-Contest.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-6-0.jpg",
+            "it-6-1.jpg",
+            "it-6-2.jpg",
+            "it-6-3.jpg",
+            "it-6-4.jpg",
+            "it-6-5.jpg",
+            "it-6-6.jpg",
+            "it-6-7.jpg",
+            "it-6-8.jpg",
+            "it-6-9.jpg",
+            "it-6-10.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep06_The-Potion-Contest.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-6-0.jpg",
+            "en-6-1.jpg",
+            "en-6-2.jpg",
+            "en-6-3.jpg",
+            "en-6-4.jpg",
+            "en-6-5.jpg",
+            "en-6-6.jpg",
+            "en-6-7.jpg",
+            "en-6-8.jpg",
+            "en-6-9.jpg",
+            "en-6-10.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep06_The-Potion-Contest.html",
+          "credit": "(version originale) Correction : Aurélien Gâteau, sitelen , eingousef.",
+          "pages": [
+            "fr-6-0.jpg",
+            "fr-6-1.jpg",
+            "fr-6-2.jpg",
+            "fr-6-3.jpg",
+            "fr-6-4.jpg",
+            "fr-6-5.jpg",
+            "fr-6-6.jpg",
+            "fr-6-7.jpg",
+            "fr-6-8.jpg",
+            "fr-6-9.jpg",
+            "fr-6-10.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep06_The-Potion-Contest.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-6-0.jpg",
+            "es-6-1.jpg",
+            "es-6-2.jpg",
+            "es-6-3.jpg",
+            "es-6-4.jpg",
+            "es-6-5.jpg",
+            "es-6-6.jpg",
+            "es-6-7.jpg",
+            "es-6-8.jpg",
+            "es-6-9.jpg",
+            "es-6-10.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep06_The-Potion-Contest.html",
+          "credit": "Übersetzung: Helmar Suschka. Korrekturlesen: GunChleoc , colognella.",
+          "pages": [
+            "de-6-0.jpg",
+            "de-6-1.jpg",
+            "de-6-2.jpg",
+            "de-6-3.jpg",
+            "de-6-4.jpg",
+            "de-6-5.jpg",
+            "de-6-6.jpg",
+            "de-6-7.jpg",
+            "de-6-8.jpg",
+            "de-6-9.jpg",
+            "de-6-10.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep06_The-Potion-Contest.html",
+          "credit": "Tradução: Frederico Batista. Correção: Alexandre E. Almeida .",
+          "pages": [
+            "pt-6-0.jpg",
+            "pt-6-1.jpg",
+            "pt-6-2.jpg",
+            "pt-6-3.jpg",
+            "pt-6-4.jpg",
+            "pt-6-5.jpg",
+            "pt-6-6.jpg",
+            "pt-6-7.jpg",
+            "pt-6-8.jpg",
+            "pt-6-9.jpg",
+            "pt-6-10.jpg"
+          ]
+        }
+      }
+    }
+  ],
+  "sha": "009835aabe8657e3a730f5f6f9a714a36157e4b22c4e35f618b52f6a71d3f656"
+}

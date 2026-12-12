@@ -6,8 +6,8 @@ folder=root/'local-video'
 library=json.loads((src/'manifest.json').read_text())
 extra=src.parent/'rc21'
 new=json.loads((extra/'additions.json').read_text())
-library=[new[0],library[0],new[1],library[1],new[2],*library[2:5],new[3],*library[5:9],new[4],*library[9:],new[5]]
-assert len(set(d['slug'] for d in library))==19
+library=[new[0],library[0],new[1],library[1],new[2],*library[2:5],new[3],*library[5:9],new[4],*library[9:],new[5],new[6]]
+assert len(set(d['slug'] for d in library))==20
 for file in [*src.glob('*.css'),*src.glob('*.js'),src/'manifest.json',*src.glob('posters/*'),*extra.glob('posters/*'),*extra.glob('tracks/*')]:
  shutil.copy(file,folder)
 (folder/'manifest.json').write_text(json.dumps(library,ensure_ascii=False,indent=2))
@@ -27,7 +27,7 @@ for d in library:
  s=s[:s.index('<section>')]+f"""<section><h2>Crediti e licenza</h2><p>{esc(d['credit'])}</p>
  <p>Film completo ricodificato in WebM, con audio Opus. Anteprima ricavata da un fotogramma ridimensionato. Film e anteprima sono distribuiti con licenza <a href="https://creativecommons.org/licenses/by/{d['license']}/">CC BY {d['license']}</a>.</p>
  <p><a href="{d['source']}">Originale, attribuzione e licenza su Wikimedia Commons ↗</a></p>"""+s[s.index('</section>'):]
- if d['license']=='sa-2.5':s=s.replace('by/sa-2.5','by-sa/2.5').replace('CC BY sa-2.5','CC BY-SA 2.5')
+ if d['license'].startswith('sa-'):s=s.replace('by/sa-','by-sa/').replace('CC BY sa-','CC BY-SA ')
  (folder/(slug+'.html')).write_text(s)
 def page(d):
  return ('index' if d['slug']=='morevna-3' else d['slug'])+'.html'
