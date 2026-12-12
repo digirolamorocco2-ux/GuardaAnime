@@ -1,0 +1,21 @@
+name: RC15 episode import
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'rc15/**'
+      - '.github/workflows/rc15-episodes.yml'
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 rc15/import_episodes.py episode-catalog 21 20 1535 223 813 16498 11061 38000 40748 5114 269 1735
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc15-episode-catalog
+          path: episode-catalog/
+          retention-days: 7
