@@ -1,0 +1,40 @@
+name: RC16 catalog QA
+on:
+  push:
+    branches: [dev/rc16]
+    paths:
+      - 'rc16/**'
+      - '.github/workflows/rc16-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .rc16-cache
+          key: rc16-pages-${{ github.run_id }}
+          restore-keys: rc16-pages-
+      - run: python3 -m py_compile rc16/import_catalog.py
+      - run: python3 rc16/import_catalog.py catalog-output
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib
+          files=list(pathlib.Path('catalog-output').glob('*.json'))
+          assert len(files)==10
+          total=0
+          for f in files:
+              d=json.loads(f.read_text())
+              ids=[e['mal_id'] for e in d['episodes']]
+              assert ids and ids==sorted(set(ids))
+              total+=len(ids)
+          print('Anime:',len(files),'Episode metadata:',total)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc16-catalog
+          path: catalog-output/
+          retention-days: 3

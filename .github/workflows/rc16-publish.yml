@@ -1,0 +1,36 @@
+name: RC16 verified publication
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rc16-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc16-catalog
+          run-id: 48965879510
+          github-token: ${{ github.token }}
+          path: catalog-output
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          files=list(Path('catalog-output').glob('*.json'))
+          assert len(files)==10
+          for f in files:
+              d=json.loads(f.read_text())
+              ids=[e['mal_id'] for e in d['episodes']]
+              assert ids and ids==sorted(set(ids))
+          PY
+      - run: bash scripts/deploy-release.sh
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
