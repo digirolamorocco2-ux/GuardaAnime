@@ -106,3 +106,34 @@
   filter.addEventListener('change',paint);paint();
  }
 })();
+(()=>{
+ const shelf=document.querySelector('#ga17home .ga17');
+ if(!shelf)return;
+ const data=JSON.parse(document.getElementById('data19').textContent);
+ const rail=shelf.querySelector('.films'),heading=shelf.querySelector('.line h2');
+ heading.textContent='Video locali';
+ for(const f of data){
+  const card=rail.querySelector('[data-slug="'+f.slug+'"]'),link=card.querySelector('a');
+  const label=link.querySelector('small'),title=link.querySelector('h3');
+  const chapter=f.info.split(' · ')[0];
+  const series=f.slug.startsWith('caminandes-');
+  label.textContent=series?'Caminandes   /   Ep. '+f.slug.slice(-1):chapter;
+  if(series)title.textContent=f.title.replace(/^Caminandes\s*·\s*/,'');
+  const time=card.querySelector('.time19');link.append(time);
+  link.setAttribute('aria-label',f.title+' · '+chapter+' · '+time.textContent);
+  link.querySelector('progress').setAttribute('aria-label','Progresso '+f.title);
+ }
+ const controls=shelf.querySelectorAll('.scroll18');
+ function bounds(){
+  controls[0].disabled=rail.scrollLeft<2;
+  controls[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+ }
+ for(const [i,b] of controls.entries())b.onclick=()=>{
+  const first=rail.querySelector('.film17:not([hidden])');if(!first)return;
+  rail.scrollBy({left:(i?1:-1)*(first.offsetWidth+parseFloat(getComputedStyle(rail).columnGap)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ };
+ rail.addEventListener('scroll',bounds);new ResizeObserver(bounds).observe(rail);
+ new MutationObserver(bounds).observe(rail,{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
+ rail.setAttribute('aria-label','Video locali');rail.setAttribute('role','region');rail.tabIndex=0;
+ bounds();
+})();
