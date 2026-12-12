@@ -1,0 +1,52 @@
+(()=>{
+'use strict';
+if(document.getElementById('drChoices'))return;
+const store=()=>window.gaTemp27||window.sessionStorage;
+const consent='ga.film.preference.1',resume='ga.cineteca.resume.1';
+const read=()=>{try{return store().getItem(consent)==='yes'}catch{return false}};
+const area=document.createElement('div');area.id='drChoices';
+area.innerHTML=`<button type="button" class="drOpen">Cookie e privacy</button> <button type="button" class="drTerms">Termini e diritti</button>
+<dialog aria-labelledby="drTitle">
+<button class="drDismiss" aria-label="Chiudi preferenze">Chiudi</button>
+<h2 id="drTitle">Cookie e privacy</h2>
+<p>GuardaAnime usa il browser per le funzioni che richiedi, tra cui accesso ai profili locali, preferiti, stato della lettura e catalogo offline. Le impostazioni del profilo si gestiscono anche da <a href="/profilo">Profilo</a>.</p>
+<h3>Film dal vero</h3>
+<p>Puoi vedere i corti senza attivare il salvataggio facoltativo. La guida elabora richieste e voti nella pagina. Senza salvataggio, «Continua» funziona finché questa pagina resta aperta.</p>
+<label><input type="checkbox" id="drResume"> Ricorda il film e il secondo di ripresa dopo il ricaricamento, in questa scheda del browser.</label>
+<p>Il browser conserva la scelta per la sessione. Puoi cambiarla qui. Disattivandola cancelli il punto di ripresa salvato. «Dimentica» elimina anche il punto in memoria.</p>
+<div class="drRow"><button class="drOff">Solo necessari</button><button class="drSave">Salva scelta</button></div>
+<p role="status"></p>
+<h3>Rete e servizi esterni</h3>
+<p>Cloudflare distribuisce le pagine e riceve dati tecnici di connessione. Alcune copertine e fonti del catalogo anime possono provenire da altri siti. Player esterni, collegamenti a mappe e guide e richieste di verifica su Wikimedia possono comunicare il tuo indirizzo IP ai rispettivi fornitori. Le preferenze di questa pagina riguardano il salvataggio dei film, non le impostazioni dei siti esterni.</p>
+<p><a href="https://www.cloudflare.com/it-it/privacypolicy/" rel="noreferrer" target="_blank">Cloudflare</a> · <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/it" rel="noreferrer" target="_blank">Wikimedia</a> · <a href="https://policies.google.com/privacy?hl=it" rel="noreferrer" target="_blank">Google e YouTube</a></p>
+<h3 id="drRights" tabindex="-1">Termini e diritti</h3>
+<p>GuardaAnime · Direzione artistica di Digirolamo Rocco. Le opere mantengono i rispettivi crediti. Verifica nella singola scheda fonte, licenza e condizioni prima di riutilizzare i materiali. La disponibilità per la visione non concede di per sé autorizzazioni per altre forme di utilizzo.</p>
+<p>I film storici sono selezionati in base alle indicazioni di Wikimedia Commons sulla specifica copia. In caso di dubbi la proiezione può essere sospesa. I documenti personali sono accessibili tramite la chiave del proprietario. Chi conserva la chiave può aprirli. I download non sono cifrati.</p>
+<p>Nei collegamenti esterni valgono le condizioni dei rispettivi gestori. Per segnalare un problema indica il titolo, il link alla scheda e la motivazione. Per la protezione dei dati puoi rivolgerti al <a href="https://www.garanteprivacy.it/" rel="noreferrer" target="_blank">Garante</a>.</p>
+<button class="drEnd">Chiudi</button></dialog>`;
+document.body.append(area);
+const get=s=>area.querySelector(s),d=get('dialog'),check=get('input'),status=get('[role=status]');
+function open(terms=false){check.checked=read();status.textContent='';d.showModal();d.scrollTop=0;if(terms)get('#drRights').focus()}
+get('.drOpen').onclick=()=>open();get('.drTerms').onclick=()=>open(true);
+get('.drDismiss').onclick=get('.drEnd').onclick=()=>d.close();
+function choose(value){
+ check.checked=value;
+ try{
+  store().setItem(consent,value?'yes':'no');
+  if(!value)store().removeItem(resume);
+  window.dispatchEvent(new CustomEvent('ga-film-choice',{detail:value}));
+  status.textContent=value?'Ripresa salvata per questa sessione.':'Solo funzioni necessarie. Punto salvato eliminato.'
+ }catch{status.textContent='Salvataggio non disponibile in questo browser.'}
+}
+get('.drOff').onclick=()=>choose(false);
+get('.drSave').onclick=()=>choose(check.checked);
+window.drFilmChoices={read,open};
+const shortcut=document.getElementById('drPrivacy');if(shortcut)shortcut.onclick=()=>open();
+const film=document.getElementById('drHome');
+if(film){
+ const hero=document.querySelector('.mast18 .spot18');
+ if(hero)hero.before(film);
+ const show=()=>{film.hidden=!['/','/index.html','/cinema','/cinema/'].includes(location.pathname)};
+ show();window.addEventListener('popstate',show);document.addEventListener('click',()=>setTimeout(show,50))
+}
+})();

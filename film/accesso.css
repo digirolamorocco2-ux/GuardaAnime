@@ -1,0 +1,19 @@
+#drChoices{font:15px/1.55 system-ui,sans-serif;max-width:1120px;padding:24px 12px 48px;text-align:center;margin:auto;color:inherit}
+#drChoices button,#drPrivacy{font:inherit;border:1px solid currentColor;color:inherit;background:transparent;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:20px;margin:4px}
+#drChoices dialog{width:min(92vw,640px);max-height:85dvh;box-sizing:border-box;padding:20px 24px;color:#f9f4e9;background:#15202e;border:1px solid #6c7484;border-radius:18px;text-align:left;overscroll-behavior:contain}
+#drChoices dialog::backdrop{background:#050a12db}
+#drChoices :is(h2,h3){font:normal 24px Georgia,serif;color:#ffddac;margin:16px 0}
+#drChoices a{color:#ffdc9e;text-decoration:underline}
+#drChoices .drDismiss{float:right;position:sticky;top:0;background:#172b3b}
+#drChoices .drRow{display:flex;flex-wrap:wrap}
+#drChoices .drRow button{background:#ffdfaa;color:#181d25;font-weight:600;flex:auto}
+#drChoices label{display:flex;align-items:flex-start;gap:12px}
+#drChoices input{width:20px;height:20px;flex-shrink:0;accent-color:#ffc471}
+#drHome{margin:12px auto;width:min(94%,1500px);font:15px/1.35 system-ui,sans-serif;color:#f6f1e8;background:linear-gradient(110deg,#101d2e,#26364a);border:1px solid #405068;border-radius:16px;padding:12px 18px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#drHome[hidden]{display:none}
+#drHome a{display:inline-flex!important;align-items:center;min-height:44px;color:#faf3e6!important;text-decoration:none;padding:0 12px;border:1px solid #637186;border-radius:24px;flex-shrink:0}
+#drHome .drTitle{font:bold 20px Georgia,serif;border:0;padding:0 8px;color:#ffdb9c!important}
+#drHome .drGenres{flex:1 1 400px;display:flex;gap:8px;overflow:auto;min-width:0;padding:3px}
+#drHome a:is(:hover,:focus-visible){background:#344963;outline:2px solid #fbd397}
+#drHome span{font-size:13px;color:#e0e5ee}
+@media(max-width:640px){#drHome{padding:9px 10px;gap:2px 6px}#drHome .drTitle{font-size:18px}#drHome .drGenres{flex-basis:100%}#drHome a{font-size:14px}}

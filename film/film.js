@@ -138,12 +138,15 @@ again.onclick=()=>{
  video.play().catch(()=>{by('status').textContent='Premi ▶︎ per ripartire.'})
 };
 nextFilm.textContent='Prossimo corto →';modal.append(nextFilm);
+let guide;
 const following=f=>{
+ const guided=guide?.next(f);if(guided!==undefined)return guided;
  const n=visible.indexOf(f);
  return n<0?undefined:visible.slice(n+1).find(x=>local.has(x))
 };
-nextFilm.onclick=()=>{const f=following(selected);if(f)openFilm(f)};
+nextFilm.onclick=()=>{const f=following(selected);if(f)openFilm(f,0,guide?.inRoute())};
 function cleanup(){
+ guide?.beforeClose();
  session++;cancel?.abort();cancel=null;
  video.onerror=video.onplaying=video.onended=video.onwaiting=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
  ext.hidden=true;ext.removeAttribute('href');
@@ -181,6 +184,8 @@ function render(){
 for(const g of new Set(['Tutti',...films.map(f=>f.genre)])){
  const b=document.createElement('button');b.textContent=g;b.onclick=()=>{genre=g;render()};by('genres').append(b)
 }
+const requestedGenre=new URLSearchParams(location.search).get('genere');
+if(films.some(f=>f.genre===requestedGenre))genre=requestedGenre;
 const local=new Map(allowed.filter(f=>f.local==='/film/'+f.sha256.slice(0,20)+'.webm').map(f=>[f,{url:f.local}]));
 const confirmed=new Set([...local.keys()].map(f=>f.sha256));
 verified=new Map(local);
@@ -190,6 +195,9 @@ if(local.size){
  by('activate').textContent=local.size===allowed.length&&local.size>0?'▶︎  Guarda il primo corto':'Attiva le altre copie';
 }
 by('query').oninput=render;render();
+try{guide=window.cinetecaGuide?.({films:[...local.keys()],open:openFilm,video,modal,format:duration,nextButton:nextFilm})}
+catch{const root=by('guide');if(root)root.hidden=true}
+if(genre!=='Tutti')requestAnimationFrame(()=>by('genres').scrollIntoView({block:'start'}));
 if(vault.open)requestAnimationFrame(()=>vault.scrollIntoView());
 async function verify(){
  if(waiting)return waiting;
@@ -274,8 +282,8 @@ async function play(f){
  };
  video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶︎ per avviare il film muto.'})
 }
-function openFilm(f){
- cleanup();modal.scrollTop=0;
+function openFilm(f,from=0,route=false){
+ cleanup();guide?.enter(f,from,route);modal.scrollTop=0;
  const after=following(f);
  nextFilm.hidden=!after;
  nextFilm.textContent=after?'Prossimo corto → '+after.title:'Prossimo corto →';

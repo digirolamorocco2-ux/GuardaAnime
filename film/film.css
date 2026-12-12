@@ -35,3 +35,42 @@ body:has(#detail[open]){overflow:hidden}
 #cin #detail #again,#cin #detail #outside{vertical-align:middle}
 @media(min-width:900px){#cin #genres{display:inline-flex;vertical-align:middle;margin-right:20px}#cin .filters{display:inline-flex;vertical-align:middle;margin:8px 0}}
 @media(max-width:390px){#cin #genres button{font-size:13px;padding:8px 10px}#cin .filters{gap:6px}#cin #reset{font-size:13px}#cin #sort{max-width:100%}}
+#cin #guide{margin:20px auto 0;padding:20px 24px;border:1px solid #49484d;background:linear-gradient(120deg,#212329,#1a1b21);border-radius:20px;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:12px}
+#cin #guide h2{margin:2px 0;font-size:clamp(23px,3vw,32px)}
+#cin #guide form,#cin #ideas,#cin #guideResults,#cin #progressFilm,#cin .feedback{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cin #guide form input{flex:1 1 200px;min-width:0;background:#111216}
+#cin #guide form button,#cin #continueFilm{background:#ffbf62;color:#211915;font-weight:bold}
+#cin #guideResults,#cin #ideas,#cin #guideHint{grid-column:1/-1}
+#cin #guideHint,#cin #progressFilm span,#cin .feedback span{font-size:14px;color:#d1ceca;max-width:none;margin:0}
+#cin #guideResults:empty{display:none}
+#cin #ideas button,#cin .feedback button,#cin .challenge button{font-size:14px;padding:8px 14px}
+#cin #guideResults button:not(:last-child){background:#243732;color:#d8fff1;border-color:#58736b}
+#cin #progressFilm{margin:14px 0}
+#cin #progressFilm span{margin-left:auto}
+#cin .challenge{padding:16px;border-radius:16px;background:#282c32;margin:14px 0}
+#cin .challenge p{margin:6px 0}
+#cin .feedback{border-top:1px solid #45474a;margin-top:12px;padding-top:12px}
+@media(max-width:800px){#cin #guide{display:block;padding:16px}#cin #guide form,#cin #ideas,#cin #guideHint,#cin #guideResults{margin-top:12px}#cin #guide form button{flex-grow:1}#cin #ideas{gap:6px}#cin #ideas button{flex:auto;font-size:13px;padding:8px 10px}#cin #progressFilm span{margin-left:0}#cin #guideResults button{width:100%;text-align:left}}
+#cin #world,#cin .discover{grid-column:1/-1;background:transparent;border:none;border-top:1px solid #49484d;border-radius:0;padding:4px 0;margin-top:8px}
+#cin #world summary,#cin .discover summary{color:#ffd39e}
+#cin #world p,#cin .discover p{font-size:14px;margin:6px 0}
+#cin #cities{display:flex;flex-wrap:wrap;gap:8px}
+#cin #cities button{font-size:14px;padding:8px 14px}
+#cin .discover a{display:inline-block;margin-right:16px;line-height:44px}
+#cin #detail{background:radial-gradient(ellipse at 92% 0%,#233447 0,transparent 36%),linear-gradient(145deg,#101d2b,#10151e 75%);color:#faf4e9;border-color:#536170;box-shadow:0 20px 80px #000b}
+#cin .signature{font:italic 14px Georgia,serif;color:#e3c698;margin-bottom:16px;line-height:1.55}
+#cin .signature b{display:inline-block;font:20px Georgia,serif;letter-spacing:-3px;border-right:1px solid #aa956a;padding-right:14px;margin-right:8px;color:#ffdf9a}
+#cin #detail #name{font:normal clamp(23px,3vw,34px)/1.15 Georgia,serif;margin:6px 0 16px}
+#cin #detail #meta{color:#d9c198}
+#cin #screen{border-radius:8px 8px 0 0;background:#030609}
+#cin #drControls{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;background:#0b121b;border-bottom:1px solid #8e7753;border-radius:0 0 8px 8px}
+#cin #drControls :is(button,select){border-radius:8px;font-size:14px;min-height:44px;padding:8px 10px;margin:0;background:#182636;border:1px solid #324252}
+#cin #drControls [aria-pressed=true]{color:#102031;background:#f1d5a5}
+#cin #drNotice:empty{display:none}
+#cin #drNotice{font-size:14px;color:#ffe1a3;padding:6px 10px}
+#cin #detail #desc{font:17px/1.5 Georgia,serif;max-width:60ch}
+#cin #detail :is(#close,#outside){background:#172536;border-color:#576778}
+#cin #detail #outside{display:inline-flex;align-items:center}
+#cin #detail #outside[hidden]{display:none}
+#cin #screen::cue{color:#fffaf0;background:rgba(10,17,28,.88)}
+@media(max-width:480px){#cin #detail{padding:14px}#cin .signature{font-size:12px;padding-right:30px}#cin #drControls{gap:4px;padding:6px 4px}#cin #drControls :is(button,select){font-size:13px;padding:6px 8px;flex:auto}}
