@@ -17,6 +17,9 @@ for patch in rc13/apply.py rc14/apply.py rc14/sections.py rc15/apply.py; do
 done
 python3 "$repo/rc15/seed.py" .
 sed -i 's/GuardaAnime 3.0 RC10/GuardaAnime 3.0 RC15/g' public/index.html
+python3 "$repo/rc16/media.py" public
+python3 "$repo/rc16/apply.py" public
+grep -q 'ga16-shelf' public/index.html
 grep -q 'rc15-panel' public/index.html
 test -s public/episode-catalog/21.json
 test -s public/episode-catalog/2224.json

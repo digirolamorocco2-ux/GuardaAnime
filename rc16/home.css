@@ -1,0 +1,31 @@
+body>header:has(.hero){background:#100f1a;padding:0;position:relative;overflow:visible}
+body>header .hero,.wave,body:not(.gaHome) :is(.gaSpot,#ga16-shelf){display:none!important}
+body>header nav{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;max-width:1450px;padding:12px 4%;margin:auto;background:none;border:0}
+body>header nav :is(a,button){white-space:nowrap;font-size:14px;color:#eeeaf6;padding:10px 12px;text-decoration:none}
+body>header nav button:first-child{background:none!important;color:#ffd65a!important;font-size:21px;padding-left:0;letter-spacing:-1px}
+body>header #search{margin:0 auto;width:92%;max-width:1340px;display:flex;z-index:6;border-radius:12px;background:#282736;padding:4px;box-shadow:none}
+body>header #q{background:transparent;color:white;min-width:0;flex:1;padding:10px}
+#q::placeholder{color:#c3bfd0}#search button{border-radius:8px}
+.gaSpot{background:linear-gradient(90deg,#100f1a 4%,#100f1aeb 24%,transparent 72%),linear-gradient(0deg,#100f1a,transparent 30%),url('/ga16/cover.webp') right 35% center/cover no-repeat;color:#fff;padding:clamp(54px,7vw,112px) 5%;max-width:1600px;margin:12px auto 0}
+.gaSpot small{color:#ffd75a;font-size:12px;font-weight:800;letter-spacing:2px}
+.gaSpot h1{color:white;font-size:clamp(38px,5vw,82px);letter-spacing:-.055em;line-height:1.04;margin:16px 0 4px}
+.gaSpot em{color:#ffd75a;font-style:normal}.gaSpot p{font-size:clamp(18px,2vw,27px);color:white;margin:0;font-weight:600}.gaSub{font-size:14px;margin:6px 0 22px;color:#e3dee9}
+.gaSpot button,#gaNext{background:#ffcf37;color:#181527;font-weight:750;border:none;padding:14px 21px;border-radius:10px;margin-right:10px;cursor:pointer}
+#gaAll{background:#ffffff24;color:white;backdrop-filter:blur(8px)}
+#ga16-shelf{background:#100f1a;color:white;padding:12px 4% 28px}
+.gaHead{display:flex;align-items:center;justify-content:space-between;margin:0 auto 14px;max-width:1340px}
+.gaHead h2{color:white;font-size:clamp(20px,2vw,28px);margin:0;letter-spacing:-.04em}
+.gaHead button{border:1px solid #ffffff36;background:#252431;color:white;width:44px;height:44px;border-radius:50%;font-size:20px;margin-left:6px;cursor:pointer}
+.gaRow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;max-width:1340px;margin:auto;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+#ga16-shelf .gaCard{scroll-snap-align:start;text-align:left;background:none;border:0;display:block;padding:0;color:white;cursor:pointer;min-width:0;white-space:normal}
+.gaStill{display:block;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/9}
+.gaStill img{width:100%;height:100%;object-fit:cover;transition:transform .25s}.gaCard:hover img{transform:scale(1.05)}
+.gaStill b{position:absolute;bottom:10px;right:9px;background:#090812d9;font-size:12px;padding:3px 7px;border-radius:6px}
+.gaStill progress{position:absolute;bottom:0;left:0;width:100%;height:4px;accent-color:#ffd65a}.gaStill progress[value="0"]{display:none}
+.gaCard small{display:block;color:#cbc6d7;margin:12px 0 4px;font-size:13px}.gaCard strong{font-size:17px}
+#gaPlayer{width:min(94vw,940px);max-height:94dvh;padding:18px;border:1px solid #484257;background:#151420;color:white;border-radius:18px}
+#gaPlayer::backdrop{background:#060611e8}#gaPlayer video{width:100%;max-height:64vh;background:black}#gaPlayer a{color:#ffdc76}#gaPlayer p{font-size:13px;color:#d9d4e4}
+@media(max-width:850px){.gaRow{grid-auto-columns:42%}.gaSpot{background-position:center,center,62% center}}
+@media(max-width:600px){.gaRow{grid-auto-columns:76%}.gaSpot{background:linear-gradient(0deg,#100f1a 34%,transparent 83%),url('/ga16/cover.webp') center top/100% auto no-repeat;padding:40vw 4% 24px}.gaSpot button{padding:14px;font-size:14px}.gaSpot h1{font-size:clamp(30px,9vw,46px)}.gaSpot small{font-size:10px}.gaHead button{width:40px;height:40px}.gaHead h2{max-width:75%}body>header nav{padding:6px 4%}}
+body.gaHome .rc14-page{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;margin:0}
+body>header nav button:first-child strong::after{display:none}
