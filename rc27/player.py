@@ -49,10 +49,12 @@ def improve(root):
   if(document.querySelector('.lineup27'))return;""")
  text=text.replace("const pick=trilogy?next:","const pick=trilogy?(next?.pathname.includes('caminandes-')?next:null):")
  text=text.replace("trilogy?(next?'Prossimo episodio'", "trilogy?(pick?'Prossimo episodio'")
+ text=text.replace("Scegli il punto di partenza. Per il primo salto potrebbe servire il video completo.","Usa la barra del video o i pulsanti per saltare di 10 secondi.")
  js.write_text(text)
  for file in assets.glob('*.html'):
   html=file.read_text()
   if '<video data-slug=' in html:
+   html=html.replace('</head>','<style>.controlsPlayer19 .seek19,.controlsPlayer19 input[type=range][aria-label="Vai al minuto"]{display:none!important}</style></head>')
    html=html.replace('</body>','<script defer src="/spazio27/video.js?v=272"></script></body>')
    html=html.replace('id="player-message" role="status" hidden>Impossibile caricare il video.','id="player-message" role="status" hidden>Problemi di riproduzione.')
    file.write_text(html)

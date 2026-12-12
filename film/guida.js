@@ -2,6 +2,9 @@
 (()=>{
 'use strict';
 const themes={
+ "553fcff7":"lione francia lavoro storia citta fabbrica cinema",
+ "75a840c8":"viaggio viaggiare animali strada cammelli avventura",
+ "f2d5ad81":"lavoro viaggio spagna porto mare barcellona",
  "57e86e82":"scrittura arte teatro gioco spettacolo fantasia",
  "9f1d5924":"viaggio viaggiare strada partenza carrozza amici",
  "20589cdd":"gioco amici relax tavolo",
@@ -20,6 +23,9 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ "553fcff7":["Da dove escono le persone?", "Dalle officine", "Da una scuola", "Dal teatro"],
+ "75a840c8":["Come avanzano gli animali?", "In fila", "In cerchio", "A coppie su una pista"],
+ "f2d5ad81":["Dove si svolge la scena?", "Al porto", "In una stazione", "In un cortile"],
  "57e86e82":["Su che cosa scrive l’artista?", "Una lavagna", "Uno specchio", "Un giornale"],
  "9f1d5924":["Dove vengono sistemati i bagagli?", "Sul tetto", "Sotto la carrozza", "Su una panchina"],
  "20589cdd":["Dove si svolge la partita?", "All’aperto", "In un teatro", "In treno"],
@@ -118,6 +124,7 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
  }
  document.getElementById('askForm').onsubmit=e=>{e.preventDefault();propose()};
 const places={
+ '553fcff7':['Lione','Europe/Paris','Rue du Premier Film Lyon','Lione','https://www.visiterlyon.com/'],
  fda04b7c:['Venezia','Europe/Rome','Canal Grande','Canal_Grande','https://www.veneziaunica.it/'],
  a09a51ec:['Giza','Africa/Cairo','Necropoli di Giza','Necropoli_di_Giza','https://egymonuments.gov.eg/'],
  '87dc4b7f':['New York','America/New_York','Broadway Manhattan','Broadway','https://www.nyctourism.com/'],

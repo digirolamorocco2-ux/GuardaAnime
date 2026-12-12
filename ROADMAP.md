@@ -246,3 +246,10 @@ Il filtro /film/?ordine=recenti#count mostra per primi gli ultimi inserimenti. Q
 ## RC32.2 · Salto e ripresa
 
 Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo ricercabile pari a zero. Il recupero usa il file locale completo verificato tramite SHA-256 per Continua e per i salti personalizzati fuori dall’intervallo disponibile. Il Cast richiede l’URL diretto. Verificare nuovamente questo caso in produzione al termine della distribuzione. Gli ultimi quattro titoli sono arrivati ai rispettivi quiz in produzione.
+
+## RC33 · Scopri e player nativo
+
+- Home con animazione in primo piano e cineteca storica dopo la selezione locale. Scopri separa i servizi esterni dai contenuti ospitati.
+- Ricerca per nomi e personaggi, sette serie esterne e tre nuove copie mute ammesse per nome e impronta. Solo barra temporale nativa nei video locali.
+- Registro stampabile e TXT estesi dopo sblocco. PDF storico limitato alle prime 17 schede.
+- Recupero dell’indice in parti verificate se il caricamento intero fallisce. Da controllare su rete mobile reale insieme a Cast.

@@ -9,9 +9,9 @@ with tempfile.TemporaryDirectory() as t:
  with patch('subprocess.run',return_value=SimpleNamespace(stdout=b'wrong')) as run:
   films.install(Path('film'),root)
   rows=json.loads((root/'film/catalog.json').read_text())
-  assert run.call_count==16
-  assert sum(r['reviewed'] for r in rows)==16
+  assert run.call_count==19
+  assert sum(r['reviewed'] for r in rows)==19
   assert not any('local' in r for r in rows)
   assert all(k not in rows[2] for k in ('local','video','poster'))
   assert not list(root.rglob('*.webm'))
-  print('16 screened, one hold, mismatches refused')
+  print('19 screened, one hold, mismatches refused')

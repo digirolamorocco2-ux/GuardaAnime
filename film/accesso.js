@@ -43,10 +43,36 @@ get('.drOff').onclick=()=>choose(false);
 get('.drSave').onclick=()=>choose(check.checked);
 window.drFilmChoices={read,open};
 const shortcut=document.getElementById('drPrivacy');if(shortcut)shortcut.onclick=()=>open();
+const first=['spring','wing-it','caminandes-3','pepper-carrot-6','dweebs','coffee-run','glass-half'];
+for(const row of document.querySelectorAll('.films')){
+ const cards=[...row.querySelectorAll(':scope > .film17')];
+ if(cards.length<10)continue;
+ const rank=c=>first.includes(c.dataset.slug)?first.indexOf(c.dataset.slug):100;
+ cards.sort((a,b)=>rank(a)-rank(b));row.append(...cards);
+}
+for(const select of document.querySelectorAll('select')){
+ const options=[...select.options];
+ if(options.some(x=>x.value==='japan22'))options.find(x=>x.value==='classic'&&x.textContent==='Classici giapponesi')?.remove()
+}
+if(document.querySelector('main video[data-slug]')){
+ const video=document.querySelector('main video[data-slug]');video.controls=true;
+}
+if(!document.querySelector('#ga17home')&&!location.pathname.startsWith('/scopri')){
+ const nav=document.createElement('nav');nav.className='short33';nav.setAttribute('aria-label','Altre raccolte');
+ nav.innerHTML='<a href="/scopri/">Scopri tutto</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/film/">Cinema storico</a>';
+ area.before(nav)
+}
 const film=document.getElementById('drHome');
 if(film){
  const hero=document.querySelector('.mast18 .spot18');
- if(hero)hero.before(film);
+ const collection=document.getElementById('ga17home');
+ if(collection)collection.after(film);
+ else if(hero)hero.after(film);
+ if(collection){
+  const shortcuts=document.createElement('nav');shortcuts.className='short33';shortcuts.setAttribute('aria-label','Scopri le raccolte');
+  shortcuts.innerHTML='<a href="/scopri/">Scopri tutto →</a><a href="/scopri/#locali">Video locali</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/film/">Cinema storico</a>';
+  collection.prepend(shortcuts)
+ }
  const show=()=>{film.hidden=!['/','/index.html','/cinema','/cinema/'].includes(location.pathname)};
  show();window.addEventListener('popstate',show);document.addEventListener('click',()=>setTimeout(show,50))
 }

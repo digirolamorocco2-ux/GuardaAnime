@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     clip=Path(tmp)/'sample.webm'
     subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=blue:s=160x90:d=3','-c:v','libvpx-vp9',str(clip)],check=True)
     b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
-    for n,w,h in [(4,320,680),(5,390,780),(16,1280,800),(4,844,390),(5,740,360)]:
+    for n,w,h in [(4,320,680),(5,390,780),(19,1280,800),(4,844,390),(5,740,360)]:
         p=b.new_page(viewport={'width':w,'height':h},is_mobile=w<950,has_touch=w<950)
         p.set_default_timeout(4500)
         errors=[]
@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         for f in good[:n]:
             f['local']='/film/'+f['sha256'][:20]+'.webm'
         remote=good[-1]
-        if n<16: remote['sha256']=hashlib.sha256(clip.read_bytes()).hexdigest()
+        if n<19: remote['sha256']=hashlib.sha256(clip.read_bytes()).hexdigest()
         data=[dict(title='File:'+f['file'],imageinfo=[dict(timestamp=f['stamp'],mime='video/webm',size=f['bytes'],url='https://upload.wikimedia.org/wikipedia/commons/a/ab/'+urllib.parse.quote(f['file'].replace(' ','_')))]) for f in rows]
         p.route('**/film/catalog.json',lambda r:r.fulfill(json=rows))
         p.route('**/film/*.webm',lambda r:r.fulfill(path=clip,content_type='video/webm'))
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.goto('http://127.0.0.1:%s/film/'%server.server_port)
         p.wait_for_selector('.card')
         cards=p.locator('.card')
-        assert cards.count()==17 and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert cards.count()==20 and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
         p.fill('#query','melies')
         assert cards.count()==1
         p.click('#reset')
@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.get_by_text('Prossimo corto →').click()
         assert p.locator('#name').inner_text()==rows[1]['title']
         p.keyboard.press('Escape')
-        if n<16:
+        if n<19:
             cards.last.click()
             p.click('#verify')
             p.wait_for_function("document.querySelector('video').currentTime>0")

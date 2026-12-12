@@ -27,7 +27,7 @@ index.append(lookup);index.append(items);vault.append(index);
 const report=document.createElement('button');
 report.textContent='Versione stampabile';actions.append(report);
 const pdfButton=document.createElement('button');
-pdfButton.textContent='Scarica PDF';actions.append(pdfButton);
+pdfButton.textContent='PDF storico · prime 17 schede';actions.append(pdfButton);
 let pdfKey;
 pdfButton.onclick=async()=>{
  if(!stillOpen()||!pdfKey)return;
@@ -108,6 +108,10 @@ input.onchange=async()=>{
   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
   if(id!==generation)return;
   records=JSON.parse(new TextDecoder().decode(raw)).filter(d=>films.some(f=>f.sha256===d.sha));
+  for(const f of films.filter(x=>x.revision&&eligible(x)&&!records.some(r=>r.sha===x.sha))){
+   const body=['GuardaAnime   /   Film dal vero','Scheda dei diritti • 12 dicembre 2026','',f.title+' ('+f.year+')',f.author+' • Film muto','','Pubblico dominio indicato da Wikimedia Commons. Sintesi delle fonti pubbliche, senza garanzia per ogni territorio.','','File di origine',f.file,commons+'/w/index.php?oldid='+f.revision,'Versione • '+f.stamp,'Dimensione • '+f.bytes+' byte',f.video,'SHA-256',f.sha256].join('\n');
+   records.push({sha:f.sha256,title:f.title,body})
+  }
   pdfKey=key;until=Date.now()+600000;
   expiry=setTimeout(()=>{lock();note.textContent='Archivio bloccato dopo 10 minuti.'},600000);
   actions.hidden=!records.length;one.hidden=!record();
@@ -195,6 +199,8 @@ if(local.size){
  info.textContent=local.size+' corti disponibili direttamente su GuardaAnime.'+(local.size<allowed.length?' Per gli altri puoi attivare Wikimedia Commons.':'');
  by('activate').textContent=local.size===allowed.length&&local.size>0?'▶︎  Guarda il primo corto':'Attiva le altre copie';
 }
+const titleQuery=new URLSearchParams(location.search).get('titolo');
+if(titleQuery)by('query').value=titleQuery.slice(0,130);
 by('query').oninput=render;render();
 try{guide=window.cinetecaGuide?.({films:[...local.keys()],open:openFilm,video,modal,format:duration,nextButton:nextFilm})}
 catch{const root=by('guide');if(root)root.hidden=true}
@@ -242,7 +248,7 @@ async function play(f,jump=null){
   const controller=cancel,timer=setTimeout(()=>controller.abort(),30000);
   try{
    const r=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'omit',redirect:'error'});
-   const max=21000000;
+   const max=24000000;
    if(!r.ok||!r.body||Number(r.headers.get('Content-Length'))>max)throw Error();
    const reader=r.body.getReader(),chunks=[];let size=0;
    while(true){

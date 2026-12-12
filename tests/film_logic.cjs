@@ -1,4 +1,4 @@
-// Node 22+. Simulates UI and media bytes. Run for n in 3 4 5 16 with node tests/film_logic.cjs $n.
+// Node 22+. Simulates UI and media bytes. Run for n in 3 4 5 19 with node tests/film_logic.cjs $n.
 global.location={hash:""};
 const assert=require('assert'),films=require('../film/catalog.json');
 let saved,els={};
@@ -16,7 +16,7 @@ const count=Number(process.argv[2]??4)
 const approved=films.filter((f,i)=>i!==2)
 approved.slice(0,count).forEach(f=>f.local='/film/'+f.sha256.slice(0,20)+'.webm')
 const remote=approved.at(-1)
-if(count<16)remote.sha256=crypto.createHash('sha256').update(clip).digest('hex')
+if(count<19)remote.sha256=crypto.createHash('sha256').update(clip).digest('hex')
 E.prototype.showModal=function(){this.open=true}
 E.prototype.close=function(){this.open=false;this.onclose()}
 E.prototype.focus=function(){}
@@ -30,7 +30,7 @@ global.fetch=async url=>{
 require('../film/film.js')
 setImmediate(async()=>{
  const cards=()=>get('grid').children
- assert.equal(cards().length,17)
+ assert.equal(cards().length,20)
  get('ready').onclick();assert.equal(cards().length,count);get('reset').onclick()
  get('query').value='melies';get('query').oninput();assert.equal(cards().length,1);get('reset').onclick()
  get('sort').onchange({target:{value:'sec'}});cards()[0].onclick();assert.equal(get('name').textContent,'Un bagno in mare')
@@ -39,7 +39,7 @@ setImmediate(async()=>{
  cards()[0].onclick();assert.equal(get('outside').hidden,count<5);assert.equal(get('commonsPlay').hidden,count<5)
  get('screen').onplaying();assert(again.hidden);get('screen').onended();assert(!again.hidden&&again.textContent==='Rivedi');again.onclick();assert.equal(get('screen').currentTime,0)
  get('drSequence').children[0].onclick();assert.equal(get('name').textContent,films[1].title);get('close').onclick()
- if(count<16){
+ if(count<19){
   cards().at(-1).onclick();await get('verify').onclick()
   assert(!get('screen').hidden);assert.equal(get('outside').hidden,count<4);get('close').onclick()
   cards()[9].onclick();await get('verify').onclick();assert(get('screen').hidden&&get('outside').hidden&&get('status').textContent.includes('bloccata'));get('close').onclick()

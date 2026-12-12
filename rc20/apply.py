@@ -38,13 +38,13 @@ a=s.index(' const titles=[');b=s.index(' let active=',a)
 s=s[:a]+""" const titles=[
   ['Spring','spring','spring','Fantasy · 7 min 44 s','Una giovane pastora e il suo cane risvegliano gli spiriti della montagna. Il loro viaggio porta con sé la primavera.'],
   ['Wing It!','wing-it','wing-it','Commedia · 3 min 58 s','Un ingegnere e un aspirante pilota decollano per errore su una navetta fuori controllo.'],
-  ['Charge','charge','charge','Fantascienza · 4 min 23 s','In un mondo a corto di energia, un uomo entra in una fabbrica sorvegliata da un robot.']
+  ['Caminandes · Llamigos','caminandes-3','caminandes-3','Commedia · 2 min 30 s','Un lama e un piccolo pinguino si contendono l’ultima bacca nella neve.']
  ];
 """+s[b:]
 s=s.replace("'/cinema18/'+pic","'/local-video/'+pic").replace('let start;',"""choose(0);
  let start;""")
 s=s.replace("const [name,pic,file,meta,story]=titles[active];","""const [name,pic,file,meta,story]=titles[active];
-  spot.dataset.issue=active;spot.querySelector('.stamp18').textContent=['In copertina  /  01','Pausa comica  /  02','Alta tensione  /  03'][active];""")
+  spot.dataset.issue=active;spot.querySelector('.stamp18').textContent=['In copertina  /  01','Pausa comica  /  02','Sulla neve  /  03'][active];""")
 f.write_text(s)
 for f in [root/'index.html',*root.glob('*/index.html'),*(root/'local-video').glob('*.html')]:
  s=f.read_text()
@@ -54,7 +54,7 @@ for f in [root/'index.html',*root.glob('*/index.html'),*(root/'local-video').glo
  s=s.replace('</head>','<link rel="stylesheet" href="/studio20/studio.css"></head>')
  if 'id="ga17home"' in s:
   s=s.replace('src="/cinema18/scene504.webp"','src="/local-video/spring.webp"').replace('id="name18">Morevna','id="name18">Spring')
-  s=s.replace('Mostra Morevna','Mostra Spring').replace('Mostra Pepper e Carrot','Mostra Wing It!').replace('Mostra Caminandes','Mostra Charge')
+  s=s.replace('Mostra Morevna','Mostra Spring').replace('Mostra Pepper e Carrot','Mostra Wing It!').replace('Mostra Caminandes','Mostra Llamigos')
   s=s.replace('id="watch18" href="/local-video/index.html"','id="watch18" href="/local-video/spring.html"')
   s=s.replace("section.classList.add(type?'shelf19':'official19');","section.classList.add(type?'shelf19':'official19');section.dataset.edition=type||'live';")
   s=s.replace("const c=animeCard(a);","""const c=animeCard(a);

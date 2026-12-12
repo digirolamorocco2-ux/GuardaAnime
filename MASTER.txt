@@ -229,3 +229,6 @@ Versione RC32 vista online con 16 copie locali e 17 schede. Nessun accesso all�
 
 RC32.2 · 12 dicembre 2026
 Confermati fine video e quiz per Scrittura al contrario, Partenza in carrozza, Una partita di tric-trac e Ritorno alla stalla. Riprodotto il salto verso zero con server senza supporto Range. Corretto il pulsante ±10 e Continua con una copia temporanea verificata in memoria. Superate le prove touch di salto, ripresa e revoca senza Range a 320, 393, 740 e 851 px. Le copie in memoria richiedono il caricamento intero e non consentono Cast diretto. Riaprire dall’inizio per tornare alla sorgente diretta.
+
+RC33 · 12 dicembre 2026
+/scopri/ riunisce in sezioni distinte video locali, serie su piattaforme ufficiali e cinema storico. Tre nuovi corti documentati dalle revisioni Commons 1114409287, 1225431321 e 1000175728. Nessuna copia locale dei sette anime commerciali. Non presumere lingua italiana o gratuità dei collegamenti. Sono state provate ricerca e apertura a 320, 393, 851 e 1366 px con Chromium. Intervallo massimo per copia 24 MB. La scheda sospesa resta esclusa dalla visione. Barra secondaria rimossa dalla vista sui player locali.

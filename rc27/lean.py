@@ -14,10 +14,16 @@ def generate(root):
  after=hashlib.sha256(payload).hexdigest()
  new=root/('index26-'+after[:12]+'.json.gz')
  if not new.exists():new.write_bytes(payload)
- return before,after
+ parts=[]
+ for pos in range(0,len(payload),850000):
+  chunk=payload[pos:pos+850000]
+  name='catalog-'+hashlib.sha256(chunk).hexdigest()[:20]+'.bin'
+  (root/name).write_bytes(chunk)
+  parts.append('/'+name)
+ return before,after,parts
 def patch(text,pair):
  if 'const release = \'index26-' not in text:return text
- before,after=pair
+ before,after,parts=pair
  text=text.replace(before,after).replace(before[:12],after[:12])
  text=text.replace("bucket.delete('2026-27-rc11');","bucket.delete('2026-27-rc11');bucket.delete('index26-"+before[:12]+".json.gz');")
  # Only decode the generated, checksummed bundle in batches. Manual imports use the original validator.
@@ -36,7 +42,7 @@ def patch(text,pair):
     let end;
     while((end=buffer.indexOf('\n'))!==-1){
      const line=buffer.slice(0,end);buffer=buffer.slice(end+1);
-     if(!header){header=true;continue}
+     if(!header){Object.assign(raw,JSON.parse(line+']}'));header=true;continue}
      raw.data.push(...JSON.parse('['+(line.endsWith(',')?line.slice(0,-1):line)+']'));
     }
    }
@@ -47,4 +53,29 @@ def patch(text,pair):
  text=text.replace('doc.words.has(term)',"term.length>1&&[doc.titleText,...doc.aliasesText].some(t=>t.split(' ').includes(term))")
  text=text.replace('function importDatabase(raw){','function importDatabase(raw){const tags28=new Map();function genre28(name){if(!tags28.has(name))tags28.set(name,{name});return tags28.get(name)}')
  text=text.replace("r.tags.filter(x=>typeof x==='string'):[]).map(name=>({name}))","r.tags.filter(x=>typeof x==='string'):[]).map(genre28)")
- return text
+ # Rebuild the same gzip file in small transfers, keeping the original integrity check.
+ hook='async function bundled(cached26) {'
+ fallback="""async function bundled(cached26){
+  if(cached26)return unpack33(cached26);
+  try{return await unpack33()}
+  catch(first){
+   const files=PARTS33;
+   let cursor=0;
+   const chunks=[];
+   async function loadPart(){
+    while(cursor<files.length){
+     const n=cursor++;
+     const r=await fetch(files[n],{signal:AbortSignal.timeout(18000)});
+     if(!r.ok)throw first;
+     chunks[n]=await r.arrayBuffer()
+    }
+   }
+   await Promise.all([loadPart(),loadPart(),loadPart()]);
+   const bytes=await new Blob(chunks).arrayBuffer();
+   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(digest!=='DIGEST33')throw first;
+   return unpack33(bytes)
+  }
+ }
+ async function unpack33(cached26) {""".replace('PARTS33',json.dumps(parts)).replace('DIGEST33',after)
+ return text.replace(hook,fallback)

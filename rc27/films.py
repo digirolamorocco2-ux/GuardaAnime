@@ -5,6 +5,9 @@ from urllib.parse import urlparse
 
 # Match the exact reviewed copy and source name. Unlisted titles stay on hold.
 APPROVED = {
+    "553fcff70a9a10632e5dbd5d3ed26b2647f8b2530b354646b7fe2db91409bb31": "La Sortie de l'Usine Lumière à Lyon (le Premier Film) (1895).webm",
+    "75a840c8bd20d4e996bd8b28ffb46a98e77e1e0b17a646a425076ea28ea6263b": "Caravane de chameaux - Film 1897.webm",
+    "f2d5ad813816cfb3a3ecf78d9473aaeda6bcc3bbadef0f4a6e66d276fac7bf51": "Déchargement d’un navire - Film 1896.webm",
     "57e86e82a2bd94d74d97cf2a0f7f53cf31e80311013c124cb0e978c4120152ab": "Écriture à l’envers - Film 1896.webm",
     "9f1d59245f42a14e0597937db8947eba53db72a6645488b601c1b4d753a9a3c3": "Départ en voiture - Film 1896.webm",
     "20589cdd6f069252cd8f7064d9eac114b32fedfca5ee4e5641bfb7296b0dddfa": "Partie de tric-trac - Film 1896.webm",
@@ -39,7 +42,7 @@ def install(source,root):
         assert urlparse(f['video']).hostname=='upload.wikimedia.org' and f['video'].startswith('https://')
         name=f['sha256'][:20]+'.webm'
         try:
-            result=subprocess.run(['curl','-fsS','--retry','2','--retry-delay','1','--retry-max-time','38','--max-time','30','--max-filesize','21000000',f['video']],stdout=subprocess.PIPE,timeout=55,check=True)
+            result=subprocess.run(['curl','-fsS','--retry','2','--retry-delay','1','--retry-max-time','38','--max-time','30','--max-filesize','24000000',f['video']],stdout=subprocess.PIPE,timeout=55,check=True)
             if hashlib.sha256(result.stdout).hexdigest()==f['sha256']:
                 (dest/name).write_bytes(result.stdout)
                 f['local']='/film/'+name
