@@ -65,11 +65,32 @@
  }
  source.addEventListener('change',sync,true);sync();
  for(const field of [length,provider])field.addEventListener('change',()=>go('search'));
- const params=new URLSearchParams(location.search);
- if(params.has('catalogo')&&params.has('q')){
-  input.value=params.get('q').slice(0,100);input.dispatchEvent(new Event('input'));
-  if(view!=='search')go('search')
- }
+ const fields24=['genre','type','year','state','minimum','provider24','length24','sort'];
+ // Preserve search state on this history entry only. No search terms sent to the server.
+ const remember24=()=>{
+  if(view!=='search'||source.value!=='local')return;
+  const filters=Object.fromEntries(fields24.map(k=>[k,document.getElementById(k).value]));
+  history.replaceState({...history.state,search24:{q:input.value.slice(0,160),filters}},'',location.pathname==='/anime'?'/anime/'+location.search+location.hash:location.href);
+ };
+ const restore24=()=>{
+  const params=new URLSearchParams(location.search);
+  const saved=history.state?.search24;
+  const direct=params.has('catalogo')&&params.has('q');
+  if(!direct&&(!saved||!/^\/anime\/?$/.test(location.pathname)))return;
+  if(saved?.filters)for(const id of fields24){
+   const el=document.getElementById(id);
+   if([...el.options].some(o=>o.value===saved.filters[id]))el.value=saved.filters[id];
+  }
+  input.value=String(direct?params.get('q'):saved.q||'').slice(0,160);
+  if(view!=='search')go('search');else load();
+  remember24()
+ };
+ restore24();
+ window.addEventListener('popstate',restore24);
+ document.addEventListener('click',event=>{
+  if(event.target.closest('a[href],.detailNav20 button,.card .open,.card .art19'))remember24()
+ },true);
+ window.addEventListener('pagehide',remember24);
  const detail=$('#detailPage');
 
  const old=window.searchUI19;
