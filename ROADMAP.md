@@ -257,3 +257,9 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - Calcio su servizi esterni separato dal player locale. Verificare sempre la licenza di riprese e telecronaca prima di ospitare una partita.
 
 - RC34 · Passaggio dalla ricerca parziale a Scopri. Rimane aperta la verifica di caricamento completo su rete reale.
+
+## RC35 · 13 dicembre 2026
+- [x] Filtri genere e durata in Scopri, ricerca per parole, ripristino dei filtri e collegamenti One Piece 3 e 4.
+- [x] Firma del player locale e schede Calcio leggibili su schermi stretti.
+- [x] Verifica delle singole parti dell’indice, recupero selettivo e prove locali con dati sintetici.
+- [ ] Confermare caricamento delle 41.546 schede in produzione, anche dopo ricarica. Continuare la ricerca di diritti espliciti per riprese e telecronaca.

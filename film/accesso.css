@@ -27,3 +27,5 @@ nav.short33 a:is(:hover,:focus-visible){outline:2px solid currentColor;outline-o
 
 a.drSearch:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:4px 10px}
 @media(max-width:600px){nav.short33 a:last-child:nth-child(odd){grid-column:1/-1}}
+
+.drCredit{display:block;font:500 13px/1.5 system-ui,sans-serif;letter-spacing:.015em;margin:4px 0 10px;overflow-wrap:anywhere;color:inherit;opacity:.88}

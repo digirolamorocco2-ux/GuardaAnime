@@ -1,4 +1,4 @@
-import gzip,hashlib,json,re
+import base64,gzip,hashlib,json,re
 def generate(root):
  old=root/re.search(r"const release = '(index26-[a-f0-9]{12}\.json\.gz)'",(root/'index.html').read_text())[1]
  before=hashlib.sha256(old.read_bytes()).hexdigest()
@@ -15,10 +15,10 @@ def generate(root):
  new=root/('index26-'+after[:12]+'.json.gz')
  if not new.exists():new.write_bytes(payload)
  parts=[]
- for pos in range(0,len(payload),850000):
-  chunk=payload[pos:pos+850000]
-  name='catalog-'+hashlib.sha256(chunk).hexdigest()[:20]+'.bin'
-  (root/name).write_bytes(chunk)
+ for pos in range(0,len(payload),384000):
+  chunk=payload[pos:pos+384000]
+  name='catalog-'+hashlib.sha256(chunk).hexdigest()+'.json'
+  (root/name).write_text(json.dumps(base64.b64encode(chunk).decode('ascii')))
   parts.append('/'+name)
  return before,after,parts
 def patch(text,pair):
@@ -60,22 +60,39 @@ def patch(text,pair):
   try{return await unpack33()}
   catch(first){
    const files=PARTS33;
-   let cursor=0;
+   let cursor=0,stopped=false,finished=0;
+   const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+   async function piece(path,retry){
+    const res=await fetch(path,{cache:retry?'reload':'default',signal:AbortSignal.timeout(15000)});
+    if(!res.ok)throw first;
+    const raw=await res.json();
+    if(typeof raw!=='string'||raw.length>512000)throw first;
+    const str=atob(raw),out=new Uint8Array(str.length);
+    for(let i=0;i<str.length;i++)out[i]=str.charCodeAt(i);
+    if(path!=='/catalog-'+await hash(out)+'.json')throw first;
+    return out
+   }
    const chunks=[];
    async function loadPart(){
-    while(cursor<files.length){
+    while(!stopped&&cursor<files.length){
      const n=cursor++;
-     const r=await fetch(files[n],{signal:AbortSignal.timeout(18000)});
-     if(!r.ok)throw first;
-     chunks[n]=await r.arrayBuffer()
+     try{chunks[n]=await piece(files[n],false)}
+     catch{
+      if(stopped)return;
+      try{chunks[n]=await piece(files[n],true)}
+      catch(err){stopped=true;throw err}
+     }
+     if(stopped)return;
+     const progress=document.getElementById('status');
+     if(progress)progress.textContent='Recupero catalogo · '+(++finished)+' / '+files.length
     }
    }
    await Promise.all([loadPart(),loadPart(),loadPart()]);
    const bytes=await new Blob(chunks).arrayBuffer();
-   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   const digest=await hash(bytes);
    if(digest!=='DIGEST33')throw first;
-   return unpack33(bytes)
+   return unpack33(bytes,true)
   }
  }
- async function unpack33(cached26) {""".replace('PARTS33',json.dumps(parts)).replace('DIGEST33',after)
- return text.replace(hook,fallback)
+ async function unpack33(cached26,recovered35=false) {""".replace('PARTS33',json.dumps(parts)).replace('DIGEST33',after)
+ return text.replace(hook,fallback).replace('if(packed26&&!cached26){','if(packed26&&(!cached26||recovered35)){')

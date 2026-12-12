@@ -1,0 +1,51 @@
+"""Offline catalog checks with synthetic metadata only. Pass a Chromium path in argv[1]."""
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+html=(root/'rc27/scopri.html').read_text().replace('</head>', '<script defer src="/film/accesso.js"></script><link rel="stylesheet" href="/film/accesso.css"></head>')
+rows=[dict(title='Uscita dalle officine Lumière',year=1895,genre='Città',sec=40,author='Louis Lumière',poster='/test',local=True,reviewed=True),
+      dict(title='Escluso',local=False,reviewed=False)]
+def serve(route):
+ path=route.request.url.split('test.invalid')[-1]
+ if path=='/scopri/':route.fulfill(body=html,content_type='text/html; charset=utf-8')
+ elif path=='/film/catalog.json':route.fulfill(json=rows)
+ elif path in ['/film/accesso.js','/film/accesso.css']:route.fulfill(path=root/path[1:])
+ elif path=='/local-video/spring.html':route.fulfill(body=html[:html.index('<body>')]+'<body><main><h1>Spring</h1><video controls></video></main></body></html>',content_type='text/html; charset=utf-8')
+ else:route.fulfill(status=204)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(**({'executable_path':sys.argv[1]} if len(sys.argv)>1 else {}))
+ for w,h in [(320,640),(393,851),(851,393),(1366,800)]:
+  p=b.new_page(viewport=dict(width=w,height=h),is_mobile=w<950,has_touch=w<950)
+  p.route('**/*',serve)
+  p.set_default_timeout(5000)
+  errors=[]
+  p.on('pageerror',lambda e: errors.append(str(e)))
+  p.goto('https://test.invalid/scopri/#cerca=Lumi%C3%A8re%20officine')
+  p.wait_for_selector('#cinema a')
+  assert p.locator('#cinema a').count()==1
+  p.click('#reset')
+  assert p.locator('#locali a').count()==21
+  for query in ['Kenshiro','Goku','Ichigo','Gon','yugioh','Naruto','Rufy','Shanks']:
+   p.fill('#search',query)
+   assert p.locator('.external:visible').count()==1,query
+  for section in ['calcio','anime','locali','cinema']:
+   p.click('#reset')
+   p.click('button[data-type='+section+']')
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,section)
+  p.select_option('#genre','Città')
+  p.select_option('#duration','60')
+  p.reload()
+  p.wait_for_selector('#cinema a')
+  assert p.input_value('#genre')=='Città' and p.input_value('#duration')=='60'
+  p.click('button[data-type=locali]')
+  p.select_option('#genre','Commedia')
+  p.select_option('#duration','60')
+  assert p.locator('#locali a:visible').count()==1
+  p.click('button[data-type=calcio]')
+  assert p.locator('#calcio a:visible').count()==2
+  p.goto('https://test.invalid/local-video/spring.html')
+  assert 'Digirolamo Rocco' in p.inner_text('.drCredit') and not errors,errors
+  print(w,'OK')
+  p.close()
+ b.close()

@@ -1,11 +1,22 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scopri · GuardaAnime</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#0d1316;color:#f8f6ec;width:min(92%,1190px);font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 0}header b{font-size:22px}b span,.tag{color:#dfff72}header a,nav a{padding:10px 0}main{padding:clamp(12px,3vw,34px) 0}h1{font:normal clamp(38px,6vw,65px)/1.08 Georgia;margin:6px 0 22px}h2{font-size:24px;margin:26px 0 6px}p,small,output{color:#becac9}input,button,select,.pill{min-height:44px;background:#1a252b;color:inherit;padding:11px 16px;font:inherit;border:1px solid #415156;border-radius:12px;cursor:pointer}input{flex:1;min-width:0;width:100%;cursor:text}button[aria-pressed=true]{color:#102015;background:#dfff72;border-color:#dfff72;font-weight:650}nav{gap:8px;margin:15px 0}nav button{font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px 16px}.poster{position:relative;background:#1e2b30;border-radius:15px;overflow:hidden;aspect-ratio:16/9}.poster img{width:100%;height:100%;object-fit:cover}.poster span{position:absolute;bottom:10px;right:10px;border-radius:6px;padding:3px 8px;background:#071116eb;color:white;font-size:13px}.grid strong{display:block;font-size:18px;margin:9px 0 2px}.external{background:linear-gradient(130deg,#1d2c37,#161d29);padding:20px;border:1px solid #344757;border-radius:17px}.external h3{margin:5px 0 10px;font:26px Georgia}.external a{display:block;border-top:1px solid #3c4855;padding:12px 0;color:#ffdf9a}.external small{letter-spacing:.08em;font-size:11px}.row output{font-size:14px}a:hover{color:#e2fa84}:focus-visible{outline:3px solid #ffdc97;outline-offset:3px}.grid a:hover img{filter:brightness(1.13)}[hidden]{display:none!important}.tag{font-size:12px;letter-spacing:.16em;font-weight:700}#empty{margin:36px 0}section>p{margin:3px 0 18px}.grid>a{min-width:0}#shelves section{margin-bottom:38px}#cinema .poster img{object-fit:contain;background:#06080b}@media(max-width:570px){header{font-size:14px;gap:4px}header b{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.grid strong{font-size:16px}.grid small{font-size:13px}#anime .grid{grid-template-columns:1fr}nav button{flex:auto;padding:8px}input{flex-basis:100%}.poster span{bottom:4px;right:4px}}
+*{box-sizing:border-box}body{margin:auto;background:#0d1316;color:#f8f6ec;width:min(92%,1190px);font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 0}header b{font-size:22px}b span,.tag{color:#dfff72}header a,nav a{padding:10px 0}main{padding:clamp(12px,3vw,34px) 0}h1{font:normal clamp(38px,6vw,65px)/1.08 Georgia;margin:6px 0 22px}h2{font-size:24px;margin:26px 0 6px}p,small,output{color:#becac9}input,button,select,.pill{min-height:44px;background:#1a252b;color:inherit;padding:11px 16px;font:inherit;border:1px solid #415156;border-radius:12px;cursor:pointer}input{flex:1;min-width:0;width:100%;cursor:text}button[aria-pressed=true]{color:#102015;background:#dfff72;border-color:#dfff72;font-weight:650}nav{gap:8px;margin:15px 0}nav button{font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px 16px}.poster{position:relative;background:#1e2b30;border-radius:15px;overflow:hidden;aspect-ratio:16/9}.poster img{width:100%;height:100%;object-fit:cover}.poster span{position:absolute;bottom:10px;right:10px;border-radius:6px;padding:3px 8px;background:#071116eb;color:white;font-size:13px}.grid strong{display:block;font-size:18px;margin:9px 0 2px}.external{background:linear-gradient(130deg,#1d2c37,#161d29);padding:20px;border:1px solid #344757;border-radius:17px}.external h3{margin:5px 0 10px;font:26px Georgia}.external a{display:block;border-top:1px solid #3c4855;padding:12px 0;color:#ffdf9a}.external small{letter-spacing:.08em;font-size:11px}.row output{font-size:14px}a:hover{color:#e2fa84}:focus-visible{outline:3px solid #ffdc97;outline-offset:3px}.grid a:hover img{filter:brightness(1.13)}[hidden]{display:none!important}.tag{font-size:12px;letter-spacing:.16em;font-weight:700}#empty{margin:36px 0}section>p{margin:3px 0 18px}.grid>a{min-width:0}#shelves section{margin-bottom:38px}#cinema .poster img{object-fit:contain;background:#06080b}@media(max-width:570px){header{font-size:14px;gap:4px}header b{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.grid strong{font-size:16px}.grid small{font-size:13px}#anime .grid,#calcio .grid{grid-template-columns:1fr}nav button{flex:auto;padding:8px}input{flex-basis:100%}.poster span{bottom:4px;right:4px}}
+
+#refine{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#refine select{min-width:0;max-width:100%;font-size:16px;flex:0 1 auto}
+.pill{display:inline-flex;align-items:center;max-width:100%}
+.grid a,.external{overflow-wrap:anywhere}
+@media(max-width:570px){#refine select{flex:1 1 125px;padding:8px}.grid .external{padding:16px}}
 </style></head>
 <body><header><a href="/"><b>Guarda<span>Anime</span></b></a><a href="/anime">Catalogo anime</a><a href="/local-video/episodi.html">Episodi</a></header>
 <main><div class="tag">GUARDAANIME　/　SELEZIONE</div><h1>Cosa guardiamo?</h1>
-<div class="row"><input type="search" id="search" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere"><button id="reset">Azzera</button><output id="count"></output></div>
+<div class="row"><input type="search" id="search" maxlength="100" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere"><button id="reset">Azzera</button><output id="count"></output></div>
 <nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button></nav>
+<div id="refine" hidden>
+<select id="genre" aria-label="Genere"><option value="">Tutti i generi</option></select>
+<select id="duration" aria-label="Durata massima"><option value="">Ogni durata</option><option value="60">Entro 1 min</option><option value="180">Entro 3 min</option><option value="300">Entro 5 min</option><option value="600">Entro 10 min</option></select>
+</div>
+<p id="notice" role="status" hidden></p>
 <div id="shelves"></div><p id="empty" hidden>Nessuna corrispondenza. Prova con un altro titolo o azzera i filtri.</p>
 <a class="pill" href="/local-video/catalogo.html">Apri i video con la tua lista →</a></main>
 <script>
@@ -15,7 +26,7 @@ const local=[
 ];
 const cr='https://www.crunchyroll.com/';
 const series=[
-['One Piece','Rufy Luffy Zoro pirati',['Episodio 1 · Rufy',cr+'it/watch/GR3VWXP96/im-luffy-the-man-whos-gonna-be-king-of-the-pirates'],['Episodio 2 · Zoro',cr+'it/watch/G8WUNXV2Z/enter-the-great-swordsman-pirate-hunter-roronoa-zoro']],
+['One Piece','Rufy Luffy Zoro pirati',['Episodio 1 · Rufy',cr+'it/watch/GR3VWXP96/im-luffy-the-man-whos-gonna-be-king-of-the-pirates'],['Episodio 2 · Zoro',cr+'it/watch/G8WUNXV2Z/enter-the-great-swordsman-pirate-hunter-roronoa-zoro'],['Episodio 3 · Morgan',cr+'it/watch/GYZX4ZW86/morgan-versus-luffy-whos-the-mysterious-pretty-girl'],['Episodio 4 · Shanks',cr+'it/watch/GRQ49Z2GY/luffys-past-enter-red-haired-shanks']],
 ['Naruto','Uzumaki ninja Konohamaru',['Episodio 1 · Naruto',cr+'it/watch/GYK5PJV7R/enter-naruto-uzumaki'],['Episodio 2 · Konohamaru',cr+'it/watch/GYP8130KY/my-name-is-konohamaru']],
 ['Hunter × Hunter','hunter hunter hunter x hunter hxh Gon Killua',['Episodio 1 · Partenza',cr+'watch/G62P49XM6/departure-x-and-x-friends'],['Serie del 2011',cr+'it/series/GY3VKX1MR/hunter-x-hunter']],
 ['Yu-Gi-Oh!','yugioh yugi carte kaiba',['Episodio 1 · Il cuore delle carte','https://www.yugioh.com/yu-gi-oh/the-heart-of-the-cards/210'],['Serie su Crunchyroll',cr+'it/series/G6P8DV7V6/yu-gi-oh']],
@@ -29,7 +40,11 @@ if(location.hash)scrollTo(0,0);
 const controls=[...document.querySelectorAll('button[data-type]')];
 let mode=controls.some(b=>b.dataset.type===location.hash.slice(1))?location.hash.slice(1):'tutto';
 function shelf(key,title,desc){let s=el('section');s.id=key;let grid=el('div','','grid');s.append(el('h2',title),el('p',desc),grid);id('shelves').append(s);return grid}
-function tile(grid,title,desc,time,src,url){const a=el('a'),box=el('div','','poster'),img=el('img');img.alt='';img.loading='lazy';img.src=src;box.append(img);if(time)box.append(el('span',time));a.href=url;a.append(box,el('strong',title),el('small',desc));grid.append(a)}
+function tile(grid,title,desc,time,src,url){const a=el('a'),box=el('div','','poster'),img=el('img');img.alt='';img.loading='lazy';img.src=src;box.append(img);if(time)box.append(el('span',time));a.href=url;a.append(box,el('strong',title),el('small',desc));grid.append(a);
+ const tags=desc.split(' · ');
+ a.dataset.genre=grid.parentElement.id==='cinema'?tags[1]:tags[0].replace(/^Commedia spaziale$/,'Commedia').replace(/^Animazione 2D$/,'Animazione');
+ if(time){const [m,sec]=time.split(':');a.dataset.seconds=sec===undefined?parseInt(m):Number(m)*60+Number(sec)}
+}
 const locals=shelf('locali','Da vedere qui','Video locali · Player GuardaAnime');
 for(const [slug,title,genre,time,cover] of local)tile(locals,title,genre,time,cover||'/local-video/'+slug+(['namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2'].includes(slug)?'.jpg':'.webp'),'/local-video/'+(slug==='morevna-3'?'index':slug)+'.html');
 const anime=shelf('anime','Episodi e serie ufficiali','I link aprono schede o player ufficiali su altri servizi. Disponibilità, lingua, età e abbonamento dipendono dal Paese e dal fornitore. Alcune serie contengono violenza.');
@@ -43,26 +58,76 @@ for(const [match,date,note,path,label] of [
  const link=el('a',label+' ↗');link.href='https://www.inter.it/it/'+path;link.target='_blank';link.rel='noopener noreferrer';
  card.append(el('small','SERIE A · '+date),el('h3',match),el('p',note),link);calcio.append(card)
 }
+
+const genre=id('genre'),duration=id('duration'),search=id('search');
+let loading=true,failed=false;
+function refine(){
+ const group=mode==='locali'||mode==='cinema'?id(mode):null;
+ id('refine').hidden=!group;
+ genre.length=1;
+ if(!group)return;
+ const genres=new Set([...group.querySelectorAll('a[data-genre]')].map(a=>a.dataset.genre));
+ for(const name of [...genres].sort((a,b)=>a.localeCompare(b,'it')))genre.add(new Option(name,name))
+}
+function match(item,q,terms){
+ if(!q)return true;
+ const label=item.querySelector('h3,strong').textContent+' '+(item.dataset.alias||'');
+ const full=label+' '+[...item.children].map(c=>c.textContent).join(' ');
+ if(q.length<=3&&item.dataset.alias)return label.split(/\s+/).some(t=>norm(t).startsWith(q));
+ const corpus=norm(full);
+ return corpus.includes(q)||terms.every(t=>corpus.includes(t))
+}
 function filter(){
- let n=0;const q=norm(id('search').value);
+ let n=0;
+ const q=norm(search.value),terms=search.value.split(/\s+/).map(norm).filter(Boolean);
+ const showCinema=mode==='cinema'||mode==='tutto';
  for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.type===mode));
- for(const section of id('shelves').children){let count=0;for(const item of section.lastChild.children){
- item.hidden=!(mode==='tutto'||section.id===mode)||!(q&&q.length<=3&&item.dataset.alias?(item.querySelector('h3').textContent+' '+item.dataset.alias).split(/\s+/).some(t=>norm(t).startsWith(q)):norm(item.textContent+' '+(item.dataset.alias||'')).includes(q));
- if(!item.hidden)count++
- }section.hidden=count===0;n+=count}
- id('count').textContent=n+(n===1?' risultato':' risultati');id('empty').hidden=!!n
+ for(const section of id('shelves').children){
+  let count=0;
+  for(const item of section.lastChild.children){
+   item.hidden=!(mode==='tutto'||section.id===mode)||
+    !!(genre.value&&item.dataset.genre!==genre.value)||
+    !!(duration.value&&!(Number(item.dataset.seconds)<=Number(duration.value)))||!match(item,q,terms);
+   if(!item.hidden)count++
+  }
+  section.hidden=count===0;n+=count
+ }
+ id('count').textContent=n+(n===1?' risultato':' risultati');
+ id('notice').hidden=!showCinema||(!failed&&!loading);
+ id('notice').textContent=failed?'Cinema storico non disponibile. Ricarica la pagina per riprovare.':'Caricamento del cinema storico…';
+ id('empty').hidden=!!n||!id('notice').hidden
 }
+function sync(){
+ const params=new URLSearchParams();
+ if(search.value)params.set('cerca',search.value);
+ if(genre.value)params.set('genere',genre.value);
+ if(duration.value)params.set('durata',duration.value);
+ history.replaceState(null,'','#'+mode+(params.size?'&'+params:''));
+ filter()
+}
+function restore(){
+ const [first,...rest]=location.hash.slice(1).split('&');
+ mode=controls.some(b=>b.dataset.type===first)?first:'tutto';
+ const params=new URLSearchParams(first.startsWith('cerca=')?location.hash.slice(1):rest.join('&'));
+ search.value=(params.get('cerca')||'').slice(0,100);
+ refine();
+ genre.value=params.get('genere')||'';
+ duration.value=id('refine').hidden?'':params.get('durata')||'';
+ if(!genre.value)genre.selectedIndex=0;
+ if(!duration.value)duration.selectedIndex=0;
+ filter()
+}
+window.addEventListener('hashchange',restore);
 window.addEventListener('load',()=>{if(location.hash)scrollTo(0,0)},{once:true});
-function choose(next){mode=next;history.replaceState(null,'','#'+next);filter()}
+function choose(next){if(mode!==next||next==='tutto'){mode=next;refine();duration.value=''}sync()}
 for(const b of controls)b.onclick=()=>choose(b.dataset.type);
-id('reset').onclick=()=>{id('search').value='';choose('tutto');id('search').focus()};
-if(location.hash.startsWith('#cerca=')){
- try{id('search').value=decodeURIComponent(location.hash.slice(7)).slice(0,100)}catch{}
-}
-id('search').oninput=filter;filter();
-fetch('/film/catalog.json').then(r=>r.json()).then(data=>{
+id('reset').onclick=()=>{search.value='';choose('tutto');search.focus()};
+search.oninput=genre.onchange=duration.onchange=sync;
+restore();
+fetch('/film/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ if(!Array.isArray(data))throw Error();
  const grid=shelf('cinema','Cinema storico','Cortometraggi muti · Player GuardaAnime');
  for(const f of data.slice().reverse())if(f.reviewed&&f.local)tile(grid,f.title,f.year+' · '+f.genre+' · '+f.author,f.sec+' s',f.poster,'/film/?titolo='+encodeURIComponent(f.title)+'#count');
- filter()
-}).catch(()=>{id('empty').textContent='Cinema storico non raggiungibile. Riprova tra poco.'})
+ loading=false;restore()
+}).catch(()=>{loading=false;failed=true;filter()})
 </script></body></html>

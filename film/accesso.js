@@ -61,6 +61,14 @@ rankShelves();
 const collectionRoot=document.querySelector('#ga17home');
 if(collectionRoot)new MutationObserver(rankShelves).observe(collectionRoot,{childList:true,subtree:true});
 window.addEventListener('load',rankShelves,{once:true});
+if(location.pathname.startsWith('/local-video/')&&document.querySelector('main video')){
+ const title=document.querySelector('main h1');
+ if(title&&!document.querySelector('.drCredit')){
+  const credit=document.createElement('small');credit.className='drCredit';
+  credit.textContent='Direzione artistica del player · Digirolamo Rocco';
+  title.after(credit)
+ }
+}
 if(document.querySelector('main video[data-slug]')){
  const video=document.querySelector('main video[data-slug]');video.controls=true;
 }
