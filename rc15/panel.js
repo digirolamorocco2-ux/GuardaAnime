@@ -4,9 +4,10 @@ const cache=new Map();
 const original=openDetail;
 openDetail=async function(item,...args){
  controller?.abort();controller=new AbortController();const signal=controller.signal;
- const token=++seq,id=Number(item?.mal_id),host=document.querySelector('#detailPage');
- host?.querySelector('.rc15-episodes')?.remove();
+ const token=++seq,id=Number(item?.mal_id);
  const result=await original.call(this,item,...args);
+ const host=document.querySelector('#detailPage');
+ host?.querySelector('.rc15-episodes')?.remove();
  if(!host||token!==seq||!Number.isSafeInteger(id)||id<1)return result;
  function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
  const panel=add(host,'section','');panel.className='rc15-episodes';
