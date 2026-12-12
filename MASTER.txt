@@ -1,0 +1,57 @@
+GUARDAANIME — MASTER CUMULATIVO RC16
+Castle House Game Studio
+Autore: Digirolamo Rocco
+Data aggiornamento: 12 dicembre 2026
+
+1. IDENTITÀ E URL
+Repository: https://github.com/digirolamorocco2-ux/GuardaAnime
+Branch di lavoro: dev/rc16
+Worker originale LIVE da preservare: https://guardaanime.digirolamorocco.workers.dev/
+Nessuna spesa. Nessuna pubblicazione Cloudflare senza backup verificato e collaudo positivo.
+
+2. STATO VERIFICATO
+HEAD branch dev/rc16 prima della correzione: 11a103f2fda9b836764ab89783b0a692e72bbce7.
+I workflow 48969032664 e 48969032594 erano stati avviati su main al commit c966faceb020d0bd895aa4315133d798f98e7ea2, non sulla branch RC16.
+48969032664: RC15 browser validation, failure.
+48969032594: RC15 episode import, risultava in_progress all'ultima lettura.
+Browser job: navigazione 390px e 1280px PASS; RC14 routes PASS; RC14 sections/local persistence PASS; RC15 detail episodes FAIL.
+Errore: Playwright attende .rc15-episodes article, che non viene montato.
+Causa probabile individuata nel codice: panel.js conservava #detailPage prima di await original.openDetail; l'apertura può sostituire il DOM, lasciando un riferimento detached.
+
+3. CORREZIONE APPLICATA
+File rc15/panel.js: il contenitore #detailPage viene ora recuperato dopo la risoluzione di original.openDetail; viene controllato che esista e sia ancora connesso, e il pannello precedente viene rimosso dal contenitore attivo.
+Commit correzione: 59e037a5c0aec82f1051142963e11f376cbf8269.
+La correzione è stata applicata a dev/rc16; attendere e verificare il workflow Chromium attivato dal push. Non considerare la patch collaudata fino al completamento del workflow.
+
+4. CATALOGO E DIRITTI
+Il catalogo episodi è metadato e navigazione, non un archivio di video protetti.
+Fonti da mantenere separate:
+- Jikan / MyAnimeList e Kitsu: metadati; non conferiscono diritti sui video.
+- Yamato Animation: link e playlist ufficiali; verificare disponibilità e singoli episodi prima di etichettarli come riproducibili.
+- Morevna Project: contenuti indicati CC BY-SA 4.0, verificare attribuzione e condizioni per ogni risorsa.
+- Pepper&Carrot: contenuti indicati CC BY 4.0, verificare l'asset e la pagina ufficiale.
+Non aggiungere stream non autorizzati, mirror o video redistribuiti.
+Il workflow RC15 episode import usa Jikan, retry e conservazione dei dati precedenti se l'import è incompleto.
+RC16 importer elenca 10 ID anime e usa Jikan con fallback Kitsu; genera metadati JSON, non video.
+
+5. STRUTTURA REPOSITORY E LIMITAZIONI
+Il branch dev/rc16 contiene workflow, script di overlay/import, fonti, licenze, test e documentazione; non contiene nella root l'intero pacchetto Worker completo. La base RC12 viene recuperata dal workflow come release ZIP.
+RC16 workflows presenti: rc16-catalog.yml e rc16-publish.yml.
+Il workflow di pubblicazione attuale fa riferimento a un run/artifact ID fisso 48965879510: prima di usarlo verificare che artifact esista, sia integro, corrisponda al commit corrente e superi i test. Non lanciare il deploy con artifact stale.
+Il file MASTER.txt non esisteva sul branch prima di questo aggiornamento; questo file diventa il registro cumulativo.
+
+6. COLLAUDO RICHIESTO
+- Eseguire i workflow su dev/rc16, non usare esiti main come certificazione RC16.
+- Chromium desktop 1280x844 e mobile 390x844.
+- Verificare Home, schede, navigazione, apertura/chiusura dettaglio, ricerca, link ufficiali, paginazione episodi, stato vuoto, fallback offline, localStorage/progressi e overflow orizzontale.
+- Controllare console errori, richieste fallite e tempi di caricamento.
+- Verificare catalogo: JSON valido, ID univoci e ordinati, fonti dichiarate, distinzione tra metadati e video, completezza pagine.
+- Eseguire backup verificato del Worker/source e controllare che il Worker LIVE rimanga raggiungibile.
+
+7. PUBBLICAZIONE
+Non pubblicare finché tutti i test non sono verdi e il backup non è verificato.
+Nessuna spesa. Nessuna modifica a segreti, account o database senza necessità e autorizzazione.
+Dopo deploy, verificare URL originale, commit/deployment e smoke test live.
+
+8. PULSANTE DI CONTINUAZIONE
+Completa nel migliore dei modi GuardaAnime RC16: controlla i workflow 48969032664 e 48969032594, collauda la patch sulla branch dev/rc16, correggi altri errori, amplia soltanto il catalogo con contenuti e link autorizzati, migliora Home e navigazione sulla base dei sorgenti completi, esegui Chromium desktop/mobile, aggiorna questo MASTER e il TXT cumulativo. Backup prima di ogni pubblicazione; deploy solo dopo test positivi. Nessuna spesa.
