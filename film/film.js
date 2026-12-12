@@ -4,26 +4,98 @@ const by=id=>document.getElementById(id), modal=by('detail'),video=by('screen'),
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,' ');
 const commons='https://commons.wikimedia.org',upload='https://upload.wikimedia.org/wikipedia/commons/';
 let films,genre='Tutti',selected,waiting,verified=new Map();
-try{films=await (await fetch('/film/catalog.json')).json()}catch{info.textContent='Catalogo non disponibile. Ricarica la pagina.';by('activate').hidden=true;return}
+try{
+ const response=await fetch('/film/catalog.json',{cache:'no-cache'});
+ films=await response.json();
+ if(!Array.isArray(films)||!films.length)throw Error()
+}catch{
+ info.textContent='Catalogo temporaneamente non disponibile.';
+ by('activate').textContent='Riprova';by('activate').onclick=()=>location.reload();return
+}
 const vault=document.createElement('details');
 vault.innerHTML='<summary>Archivio diritti · accesso riservato</summary><p>Seleziona il file chiave personale. La chiave resta sul dispositivo. L’archivio si blocca dopo 10 minuti o uscendo dalla pagina.</p><input type="file" accept=".txt" aria-label="File chiave"><p role="status"></p><div hidden><button>Scarica registro completo</button> <button>Blocca</button></div>';
-by('cin').querySelector('footer').before(vault);
+by('cin').querySelector('footer').before(vault);vault.id='archivio';
+if(location.hash==='#archivio'){vault.open=true}
 const input=vault.querySelector('input'),note=vault.querySelector('[role=status]'),actions=vault.querySelector('div');
 const one=document.createElement('button');
 one.hidden=true;one.textContent='Scarica scheda diritti';by('source').parentElement.after(one);
+const index=document.createElement('section'),items=document.createElement('div'),lookup=document.createElement('input');
+index.className='archive-list';index.hidden=true;
+lookup.type='search';lookup.placeholder='Cerca una scheda per titolo o autore';
+lookup.setAttribute('aria-label','Cerca nelle schede dei diritti');
+index.append(lookup);index.append(items);vault.append(index);
+const report=document.createElement('button');
+report.textContent='Versione stampabile';actions.append(report);
+const pdfButton=document.createElement('button');
+pdfButton.textContent='Scarica PDF';actions.append(pdfButton);
+let pdfKey;
+pdfButton.onclick=async()=>{
+ if(!stillOpen()||!pdfKey)return;
+ const id=generation;
+ pdfButton.disabled=true;
+ try{
+  const r=await fetch('/film/registro.enc?v=20261212',{credentials:'omit',signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw Error();if(id!==generation)return;
+  const bytes=decode((await r.text()).trim());
+  if(id!==generation||!stillOpen())return;
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode('GuardaAnime/registro/2026-12-12')},pdfKey,bytes.slice(12));
+  if(id!==generation||!stillOpen())return;
+  save('GuardaAnime-Registro-Diritti',data,'pdf')
+ }catch{
+  if(id===generation)note.textContent='PDF non disponibile. Riprova o scarica il registro in formato testo.'
+ }finally{if(id===generation)pdfButton.disabled=false}
+};
+let until=0;
+function stillOpen(){
+ if(!records.length)return false;
+ if(Date.now()<until)return true;
+ lock();note.textContent='Archivio bloccato dopo 10 minuti.';return false
+}
+function downloadOne(d){
+ if(stillOpen()&&records.includes(d))save('Diritti - '+d.title,d.body)
+}
+function displayRecords(){
+ if(!stillOpen())return;
+ items.replaceChildren();
+ const q=norm(lookup.value.trim());
+ for(const d of records){
+  const film=films.find(f=>f.sha256===d.sha);
+  if(!norm([d.title,film.author,film.year].join(' ')).includes(q))continue;
+  const row=document.createElement('div'),title=document.createElement('span'),btn=document.createElement('button');
+  title.textContent=d.title+' · '+film.year+(eligible(film)?'':' · In verifica');
+  btn.textContent='Scarica TXT';btn.setAttribute('aria-label','Scarica TXT per '+d.title);
+  btn.onclick=()=>downloadOne(d);row.append(title);row.append(btn);items.append(row)
+ }
+ note.textContent=items.children.length+' di '+records.length+' schede. I file scaricati restano leggibili senza chiave.'
+}
+lookup.oninput=displayRecords;
+function printable(){
+ const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const pages=records.map(d=>{
+  const lines=d.body.trim().split('\n').slice(3);
+  const title=lines.shift();
+  const content=lines.map(line=>{
+   const url=/^https:\/\/(?:commons|upload)\.wikimedia\.org\//.test(line);
+   return url?'<a href="'+esc(line)+'" rel="noreferrer">'+esc(decodeURI(line))+'</a>':esc(line)
+  }).join('\n');
+  return '<article><header>GUARDAANIME　 /　 ARCHIVIO DIRITTI　 /　 '+esc(d.body.split('\n')[1])+'</header><h1>'+esc(title)+'</h1><div>'+content+'</div></article>'
+ }).join('');
+ return '<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>GuardaAnime · Registro diritti</title><style>@page{size:A4;margin:18mm}body{margin:0;color:#242429;background:#efefeb;font:16px/1.45 system-ui}article{max-width:740px;padding:5%;margin:1rem auto;background:white}header{font-weight:bold;font-size:12px;letter-spacing:1px;color:#88532b;border-bottom:1px solid;padding-bottom:12px}h1{font:2rem Georgia}div{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#145473}@media print{body{background:white;font:10pt/1.32 Arial}article{padding:0;margin:0;max-width:none;break-after:page}article:last-child{break-after:auto}h1{font-size:19pt}}</style><body>'+pages+'</body></html>'
+}
+report.onclick=()=>{if(stillOpen())save('GuardaAnime - Registro stampabile',printable(),'html')};
 let records=[],generation=0,expiry;
 const record=()=>records.find(d=>d.sha===selected?.sha256);
 function lock(){
- clearTimeout(expiry);generation++;records=[];one.hidden=actions.hidden=true;input.value='';input.disabled=false;note.textContent='';
+ pdfKey=null;pdfButton.disabled=false;clearTimeout(expiry);until=0;items.replaceChildren();lookup.value="";index.hidden=true;generation++;records=[];one.hidden=actions.hidden=true;input.value='';input.disabled=false;note.textContent='';
 }
-function save(name,body){
+function save(name,body,format='txt'){
  const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob(['\ufeff',body],{type:'text/plain;charset=utf-8'}));
- a.download=name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ a.href=URL.createObjectURL(format==='pdf'?new Blob([body],{type:'application/pdf'}):new Blob(['\ufeff',body],{type:format==='html'?'text/html;charset=utf-8':'text/plain;charset=utf-8'}));
+ a.download=name+'.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
-one.onclick=()=>{const d=record();if(d)save('Diritti - '+d.title,d.body)};
-actions.children[0].onclick=()=>{if(records.length)save('GuardaAnime - Registro diritti',records.map(d=>d.body).join('\n\n────────────\n\n'))};
-actions.children[1].onclick=lock;
+one.onclick=()=>{const d=record();if(d)downloadOne(d)};
+actions.children[0].onclick=()=>{if(stillOpen())save('GuardaAnime - Registro diritti',records.map(d=>d.body).join('\n\n────────────\n\n'))};
+actions.children[1].onclick=()=>{lock();note.textContent='Archivio bloccato.';input.focus()};
 window.addEventListener('pagehide',lock);
 const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 input.onchange=async()=>{
@@ -36,9 +108,11 @@ input.onchange=async()=>{
   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12));
   if(id!==generation)return;
   records=JSON.parse(new TextDecoder().decode(raw)).filter(d=>films.some(f=>f.sha256===d.sha));
+  pdfKey=key;until=Date.now()+600000;
   expiry=setTimeout(()=>{lock();note.textContent='Archivio bloccato dopo 10 minuti.'},600000);
   actions.hidden=!records.length;one.hidden=!record();
-  note.textContent=records.length+' schede disponibili. Apri un film per scaricare la singola scheda.';
+  index.hidden=!records.length;
+  if(records.length)displayRecords();else note.textContent='Nessuna corrispondenza con questa edizione del catalogo.';
  }catch{if(id===generation)note.textContent='Archivio bloccato. Controlla il file chiave.'}
  finally{if(id===generation)input.disabled=false}
 };
@@ -85,7 +159,7 @@ function render(){
   b.querySelector('.art span').textContent=f.year;
   const poster=eligible(f)&&f.poster;
   if(poster){const img=new Image();img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=poster;b.querySelector('i').before(img)}
-  b.querySelector('i').textContent='▶ '+duration(f);b.querySelector('strong').textContent=f.title;
+  b.querySelector('i').textContent=(eligible(f)?'▶ ':'')+duration(f);b.querySelector('strong').textContent=f.title;
   b.lastChild.textContent=f.genre+' · '+f.author;const badge=document.createElement('span');badge.className='availability';
   badge.textContent=!eligible(f)?'Diritti in verifica':local.has(f)?'Sul sito':'Da Wikimedia';
   b.append(badge);visible.push(f);b.onclick=()=>openFilm(f);grid.append(b)
@@ -105,6 +179,7 @@ if(local.size){
  by('activate').textContent=local.size===allowed.length&&local.size>0?'▶  Guarda il primo corto':'Attiva le altre copie';
 }
 by('query').oninput=render;render();
+if(vault.open)requestAnimationFrame(()=>vault.scrollIntoView());
 async function verify(){
  if(waiting)return waiting;
  waiting=(async()=>{
@@ -124,7 +199,7 @@ async function verify(){
    }
    info.textContent=next.size+' copie individuate su '+allowed.length+'. Verifica del file remoto prima della visione.';
   }catch{info.textContent='Wikimedia non raggiungibile. Riprova per verificare le copie.'}
-  verified=next;render();by('activate').hidden=next.size===allowed.length;by('activate').textContent='Riprova verifica';
+  verified=next;by('activate').hidden=next.size===allowed.length;by('activate').textContent='Riprova verifica';
   by('activate').disabled=by('verify').disabled=false;
  })().finally(()=>waiting=null);
  return waiting

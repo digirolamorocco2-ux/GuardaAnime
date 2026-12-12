@@ -188,3 +188,9 @@ Il filtro conserva il titolo inserito durante il caricamento. Ripetere la prova 
 - Privilegiare film non violenti di famiglia, musica, viaggio e commedia. Verificare integralmente contenuto e versione proposta, compresi restauri, audio, sottotitoli e anteprime. Documentare la fonte, condizioni, territori e scadenza prima di ogni pubblicazione.
 - Aggiungere i nuovi riferimenti al registro cifrato senza inserire la chiave nel codice. Prevedere un controllo delle scadenze se saranno disponibili contratti a termine.
 - Completare la revisione editoriale dei corti storici finora controllati a campione. Ripetere i test su Android fisico, anche su rete mobile.
+
+### RC29.1 · Archivio del proprietario
+
+- Confermata la presenza online dell’archivio bloccato alle 22:00. In assenza della chiave appare il selettore del file. Il test di decrittazione è locale.
+- Aggiunti nel codice un indice ricercabile senza avviare i film, i download singoli, un registro HTML stampabile e un PDF di 13 pagine. Il PDF è cifrato separatamente e viene richiesto solo al clic.
+- Controllare sul sito /film/#archivio, l’assenza di pulsanti di esportazione prima dello sblocco e il ritorno al catalogo. Non digitare o trasmettere la chiave durante il collaudo pubblico.
