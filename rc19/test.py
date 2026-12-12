@@ -52,7 +52,7 @@ with sync_playwright() as pw:
   assert p.locator('.film17:visible').count()==3
   p.locator('[data-slug="caminandes-2"] a').click()
   p.locator('.pager19 a').last.click()
-  assert 'Llamigos' in p.locator('h1').inner_text()
+  assert 'Llamigos' in p.locator('h1').text_content()
   assert p.locator('.rail19 a').count()==3
   p.locator('.mark19').click()
   shot('player')

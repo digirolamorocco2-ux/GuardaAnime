@@ -41,9 +41,9 @@ with sync_playwright() as pw:
    print(w,name,p.evaluate('document.documentElement.scrollWidth'),errors,flush=True)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth') and not errors
   check('show')
-  for title in ['Pepper & Carrot','Caminandes','Morevna']:
+  for title in ['Wing It!','Charge','Spring']:
    p.locator('.arrows18 button').last.click()
-   assert p.locator('#name18').inner_text()==title
+   assert p.locator('#name18').text_content()==title
    p.wait_for_function('document.querySelector("#cover18").naturalWidth>0')
   p.locator('#watch18').click()
   assert p.locator('video').count()==1

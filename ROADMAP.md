@@ -50,3 +50,17 @@ RC9–RC12 hanno introdotto ricerca, franchise, riproduzione e controlli di qual
 1. **Catalogo giapponese**. Verificare nuovi corti e serie giapponesi, recuperare permessi scritti o licenze esplicite e provare i link ufficiali dall’Italia. Tenere separati i contenuti ospitati dai collegamenti.
 2. **Accessibilità del player**. Aggiungere sottotitoli italiani autorizzati, preferenze per dimensioni e contrasto e controlli su telefono fisico, connessioni lente e secondo browser.
 3. **Profilo portatile**. Esportare preferiti, lista, serie seguite e progressi in un file locale. Mostrare un’anteprima prima di importare e preservare i dati esistenti.
+
+## RC20 · Tema e affidabilità dei dati
+
+Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. Il collaudo su dispositivo fisico e su un secondo browser rimane da eseguire.
+
+| Direzione successiva | Primo risultato da verificare |
+|---|---|
+| 1 · Catalogo giapponese | Nuovi episodi con provenienza, permessi, durata e disponibilità in Italia verificati. |
+| 2 · Player | Sottotitoli italiani autorizzati, resa su reti lente e prova Android fisica. |
+| 3 · Database e ricerca | Titoli italiani verificati, deduplicazione delle stagioni e suggerimenti per personaggi, studi e autori. |
+| 4 · Schede e saghe | Ordine di visione, spin-off, speciali e collegamenti tra stagioni senza anticipazioni. |
+| 5 · Profilo | Esportazione e ripristino dei progressi con controllo dei duplicati e anteprima. |
+| 6 · Scoperta | Serata a tema con più corti entro il tempo disponibile e proposte basate sui gusti salvati sul dispositivo. |
+| 7 · Interfaccia | Tema giorno completo, accessibilità da tastiera, contrasto e controlli da telecomando. |
