@@ -1,18 +1,25 @@
 import json,time,urllib.request,urllib.parse,sys,os,hashlib
 from pathlib import Path
 IDS=[1,20,21,1535,5114,16498,31964,38000,40748,44511]
+failures={}
+
 def get(path,base='https://api.jikan.moe/v4/') :
     cache=Path(os.environ.get('RC16_CACHE','.rc16-cache')) / (hashlib.sha256((base+path).encode()).hexdigest()+'.json')
     if cache.exists(): return json.loads(cache.read_text())
-    for attempt in range(3):
+    if failures.get(base,0)>=2:
+        raise RuntimeError('Source temporarily unavailable: '+base)
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'GuardaAnime metadata importer','Accept':'application/vnd.api+json' if 'kitsu' in base else 'application/json'}),timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'GuardaAnime metadata importer','Accept':'application/vnd.api+json' if 'kitsu' in base else 'application/json'}),timeout=8) as r:
                 data=json.load(r)
                 cache.parent.mkdir(parents=True,exist_ok=True)
                 cache.write_text(json.dumps(data))
+                failures[base]=0
                 return data
         except Exception:
-            if attempt==2: raise
+            if attempt==1:
+                failures[base]=failures.get(base,0)+1
+                raise
             time.sleep(3*(attempt+1))
 def kitsu(aid,rows):
     base='https://kitsu.io/api/edge/'
