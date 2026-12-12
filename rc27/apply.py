@@ -28,11 +28,17 @@ def scope(s):
  return s
 def html(s):
  s=re.sub(r'(<script [^>]*?src="(?:/|\./)[^"]+\.js)"',r'\1?v=27"',s)
- return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28')
+ return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28.1')
 for path in root.rglob('*.js'):
  if path.parent!=target:path.write_text(scope(path.read_text()))
+profile=root/'local-video/profile.js'
+old=profile.read_text()
+start=old.index(' function refresh(){',old.index(' const recent='))
+end=old.index('})();',start)
+profile.write_text(old[:start]+(src/'resume.js').read_text()+old[end:])
 for path in root.rglob('*.html'):
  s=html(scope(official.replace(path.read_text())))
+ s=s.replace("filter.value==='resume'?!active:","filter.value==='resume'?(!active||(p?.at&&window.gaStore27.getItem('ga.hide28.'+card.dataset.slug)===String(p.at))):")
  if path.parent.name=='profilo':
   s=s.replace('id="cover18" src=', 'id="cover18" loading="lazy" src=').replace('fetchpriority="high"', 'fetchpriority="low"')
   s=re.sub('<script async src="https://www.gstatic.com/[^"]+"></script>','',s)
@@ -75,6 +81,12 @@ s=s.replace('Episodio 3 · 10 min · Audio inglese</div>','Fantasy · 7 min 44 s
 s=s.replace('Una fiaba russa tra officine e giganti d’acciaio. Nel cuore della notte, Ivan affronta una macchina fuori controllo.</p>','Una giovane pastora e il suo cane risvegliano gli spiriti della montagna. Il loro viaggio porta con sé la primavera.</p>',1)
 s=s.replace('<div class="stamp18">In evidenza','<div class="stamp18">In copertina  /  01',1)
 s=s.replace('<div class="copy18"','<div class="arrival27" aria-hidden="true"><span><img src="/studio20/sign.svg" alt=""><b>Si va in scena</b></span></div><div class="flash27" aria-hidden="true"></div><div class="copy18"',1)
+navigation=root/'local-video/navigation.js'
+old=navigation.read_text()
+old=old.replace("get('ga.video.'+f.slug)?.time>=2","get('ga.video.'+f.slug)?.time>=2&&(!get('ga.hide28.'+f.slug)||get('ga.hide28.'+f.slug)!==get('ga.video.'+f.slug)?.at)").replace("refresh();window.addEventListener('pageshow',refresh)","refresh();window.addEventListener('resume281',refresh);window.addEventListener('pageshow',refresh)")
+navigation.write_text('(()=>{\n'+(src/'menu.js').read_text()+old[old.index(' const form=document.querySelector'):])
+site=root/'serie-locali/site.js'
+site.write_text(site.read_text().replace("path.startsWith(local+'episodi')?4","(path.startsWith(local+'episodi')||path.startsWith('/guarda'))?4").replace("[books,'Serie',","[books,'Leggi',"))
 theme=(root/'cinema18/theme.js').read_text()
 start=theme.index(' const spot=')
 end=theme.index(' const shelf=',start)
@@ -131,3 +143,9 @@ for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
 
 watch=target/'watch.js'
 watch.write_text(watch.read_text().replace('OFFICIAL28',json.dumps(rows28,ensure_ascii=False)))
+
+for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
+ text=path.read_text()
+ for name in ('navigation.js','profile.js','site.js','profile.css','interface.js','watch.css','watch.js'):
+  text=re.sub(re.escape(name)+r'\?v=\d+',name+'?v=281',text)
+ path.write_text(text)

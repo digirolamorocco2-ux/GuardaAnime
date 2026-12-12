@@ -101,12 +101,6 @@ function security(remove=false){
  (pinOn?old:next).focus()
 }
 const profile=$('.profile19'),quick=$('.avatar19');
-const menu=$('#nav19');
-if(menu){
- const shelf=menu.querySelector('div:last-child');
- shelf?.append(link('Fumetti','/serie-locali/#leggi'));
- if($('#legalOpen'))shelf?.append(button('Streaming ufficiale',()=>{menu.close();$('#legalOpen').click()}))
-}
 if(quick){
  quick.title=S.label(me);if(guest)quick.textContent='O';
  if(pinOn)quick.after(button('Blocca',S.lock,'lock27'))

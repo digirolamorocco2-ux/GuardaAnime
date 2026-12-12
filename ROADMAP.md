@@ -144,3 +144,12 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 3. Controllare le azioni da tastiera, il menu su schermi bassi e i percorsi tra serie, guida e catalogo.
 4. Ridurre le ripetizioni nelle schede. Rendere modificabile la fila dei contenuti da riprendere.
 5. Collaudare prestazioni iniziali e blocco dopo la pausa video. Tenere separati i dati del browser e le funzioni che richiedono un account remoto.
+
+### RC28.1
+Menu nella pagina e gestione reversibile di Riprendi. Riferimenti consultati per le scelte di navigazione e le liste
+
+- [W3C · Visibilità dei controlli raggiunti con la tastiera](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110)
+- [Netflix · Gestire Continua a guardare](https://help.netflix.com/en/node/115312/)
+- [Crunchyroll · Watchlist e Crunchylist](https://help.crunchyroll.com/hc/en-us/articles/18184740052628-How-do-I-add-shows-to-my-Watchlist-Crunchylist)
+
+Prossima priorità. Rendere la home indipendente dall’indice completo per diminuire il costo del ritorno dal player e conservare l’accesso a tutte le schede in ricerca.

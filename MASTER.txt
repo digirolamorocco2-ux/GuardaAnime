@@ -166,3 +166,7 @@ RC28 · 12 dicembre 2026
 Pepper & Carrot di David Revoy (CC BY 4.0) arriva a 27 capitoli locali. Capitoli 24–27 in IT, EN, FR, DE, PT, ES con crediti delle traduzioni e 216 immagini. Controllo SHA-256 prima della pubblicazione.
 La finestra Streaming legale è sostituita da /guarda/ con collegamenti diretti agli episodi, selezione, ritorno, collegamento YouTube e caricamento su richiesta. Nessuna copia dei video YouTube. Disponibilità a discrezione del distributore.
 Verifiche ripetibili con GA_PUBLIC e GA_CHROMIUM e gli script rc27/nav.py e rc27/reading.py. Il repository usa Worker Cloudflare e risorse statiche.
+
+RC28.1 · Menu e profilo
+RC28 verificata online il 12 dicembre. Dimensioni del player di Plunderer a 1250 × 650 e 360 × 650, rispettivamente 800 × 450 e 331 × 200. Riproduzione di YouTube da verificare separatamente. Lettura, profilo, video locale e salto di dieci secondi verificati sul sito pubblico alle larghezze 390 e 1250.
+In RC28.1 il menu si espande nel documento con quattro gruppi, chiusura tramite Esc e ritorno del focus. Nel profilo si può nascondere e ripristinare un video in Riprendi senza perdere il punto salvato. Una nuova visione lo rende di nuovo visibile. Il filtro e il contatore rispettano la stessa scelta. I titoli salvati sono distinti dai video iniziati. Test rc27/menu.py e rc27/resume.py.
