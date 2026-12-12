@@ -234,3 +234,7 @@ body.local18 .ga17 .film17 h3{font-size:clamp(16px,1.3vw,21px)}
  #home-collections .sub19{font-size:12px}
  #home-collections .collection{margin:26px 0}
 }
+.art19:not(.loaded19) .fallback19{display:flex}
+.art19:not(.loaded19) img.poster{visibility:hidden}
+.seek19:not([hidden]){display:flex;align-items:center;gap:12px;flex:0 0 100%;font-size:13px;font-variant-numeric:tabular-nums;color:#ffda8b}
+.seek19 input{flex:1;min-width:0;height:36px;accent-color:#ffcd69;cursor:pointer;margin:0}

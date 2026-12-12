@@ -19,7 +19,7 @@
    const blob=await res.blob();objectURL=URL.createObjectURL(blob);
    const playing=!v.paused;fallback=true;
    v.addEventListener('loadedmetadata',()=>{
-    v.currentTime=Math.min(pending,v.duration-.1);apply();
+    bar.hidden=true;v.currentTime=Math.min(pending,v.duration-.1);apply();
     if(playing)v.play().catch(()=>{output.textContent='Premi Riproduci per proseguire.'});
     output.textContent='';
    },{once:true});
@@ -32,11 +32,27 @@
   if(!playable()&&!fallback&&location.protocol!=='file:')return buffer(t);
   v.currentTime=t;output.textContent='';
  }
+ const bar=document.createElement('div');bar.className='seek19';bar.hidden=true;
+ bar.innerHTML='<input aria-label="Vai al minuto" type="range" min="0" value="0" step="1"><span></span>';
+ panel.prepend(bar);
+ const slider=bar.firstChild,clock=bar.lastChild;
+ let dragging=false;
+ function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+ function displayTime(t){
+  slider.value=t;clock.textContent=stamp(t)+' / '+stamp(v.duration);
+  slider.setAttribute('aria-valuetext',clock.textContent);
+ }
+ slider.oninput=()=>{dragging=true;displayTime(slider.valueAsNumber)};
+ slider.onchange=()=>{dragging=false;buffer(slider.valueAsNumber)};
+ slider.onblur=()=>{dragging=false};
+ v.addEventListener('timeupdate',()=>{if(!bar.hidden&&!dragging&&!working)displayTime(v.currentTime)});
  function ready(){
   apply();
   if(!playable()&&!fallback&&location.protocol!=='file:'){
+   if(!Number.isFinite(v.duration))return;
+   slider.max=Math.floor(v.duration);bar.hidden=false;displayTime(v.currentTime);
    if(initial>=2&&initial<v.duration-3)buffer(initial);
-   else output.textContent='Usa i pulsanti ±10 s per abilitare i salti.';
+   else output.textContent='Sposta la barra dorata per scegliere il punto di partenza.';
   }
  }
  if(v.readyState)ready();else v.addEventListener('loadedmetadata',ready,{once:true});

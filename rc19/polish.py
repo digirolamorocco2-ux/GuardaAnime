@@ -67,3 +67,10 @@ for f in [root/'index.html',*root.glob('*/index.html')]:
 });
 function playEpisode(episode, series) {""")
  f.write_text(s)
+for f in [root/'index.html',*root.glob('*/index.html')]:
+ s=f.read_text()
+ if "art.append(poster,fallback)" not in s:continue
+ s=s.replace("art.append(poster,fallback);","""art.append(poster,fallback);
+ const reveal19=()=>{if(poster.naturalWidth>=16&&!poster.classList.contains('posterUnavailable'))art.classList.add('loaded19')};
+ poster.addEventListener('load',reveal19);reveal19();""")
+ f.write_text(s)
