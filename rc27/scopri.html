@@ -56,6 +56,9 @@ window.addEventListener('load',()=>{if(location.hash)scrollTo(0,0)},{once:true})
 function choose(next){mode=next;history.replaceState(null,'','#'+next);filter()}
 for(const b of controls)b.onclick=()=>choose(b.dataset.type);
 id('reset').onclick=()=>{id('search').value='';choose('tutto');id('search').focus()};
+if(location.hash.startsWith('#cerca=')){
+ try{id('search').value=decodeURIComponent(location.hash.slice(7)).slice(0,100)}catch{}
+}
 id('search').oninput=filter;filter();
 fetch('/film/catalog.json').then(r=>r.json()).then(data=>{
  const grid=shelf('cinema','Cinema storico','Cortometraggi muti · Player GuardaAnime');

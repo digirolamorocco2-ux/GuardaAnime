@@ -24,3 +24,6 @@ nav.short33 a:first-child{background:#deff67;color:#182011;font-weight:700}
 nav.short33 a:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:2px}
 #status button{margin-inline-start:10px}
 @media(max-width:600px){nav.short33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}nav.short33 a{justify-content:center;text-align:center;padding:8px}}
+
+a.drSearch:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:4px 10px}
+@media(max-width:600px){nav.short33 a:last-child:nth-child(odd){grid-column:1/-1}}

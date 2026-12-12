@@ -69,6 +69,22 @@ if(!document.querySelector('#ga17home')&&!location.pathname.startsWith('/scopri'
  nav.innerHTML='<a href="/scopri/">Scopri tutto</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/scopri/#calcio">Calcio ↗</a><a href="/film/">Cinema storico</a>';
  area.before(nav)
 }
+const indexStatus=document.querySelector('#status'),query=document.querySelector('#q');
+if(indexStatus&&query){
+ const bridge=document.createElement('a');
+ bridge.textContent='Cerca anche in Scopri →';
+ bridge.className='drSearch';
+ function updateBridge(){
+  const q=query.value.trim().slice(0,100);
+  bridge.href='/scopri/'+(q?'#cerca='+encodeURIComponent(q):'');
+  bridge.hidden=!/indice locale parziale|catalogo online non raggiungibile/i.test(indexStatus.textContent);
+ }
+ indexStatus.after(bridge);
+ query.addEventListener('input',updateBridge);
+ bridge.addEventListener('click',updateBridge);
+ new MutationObserver(updateBridge).observe(indexStatus,{childList:true,subtree:true,characterData:true});
+ updateBridge()
+}
 const film=document.getElementById('drHome');
 if(film){
  const hero=document.querySelector('.mast18 .spot18');

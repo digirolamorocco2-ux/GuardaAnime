@@ -236,3 +236,5 @@ RC33 · 12 dicembre 2026
 RC33.1 · Aggiunti il filtro Calcio e due rinvii ufficiali Inter.it. Nessuna copia di immagini, audio o riprese sportive. Telecronaca del derby attestata dal club, audio Plus di Inter-Sampdoria da verificare. Estesi i collegamenti agli episodi di Bleach, Dragon Ball e Ken. Filtri provati in Chromium su quattro misure da 320 a 1366 px.
 
 Verifica RC33 in produzione · Scopri ha mostrato 21 video locali, 7 serie esterne e 19 corti. Test Spring con controlli nativi, seconda barra nascosta e avanzamento di 10 s riuscito. Corretto in seguito il riordino tardivo in home con prova locale di doppio rendering. Aggiunto accesso Calcio dalla home.
+
+RC34 · In caso di indice ridotto, la home offre il passaggio a Scopri con il testo cercato nel frammento URL. La selezione resta distinta dal catalogo completo. Prova di comparsa e trasferimento locale e collaudo a quattro larghezze.
