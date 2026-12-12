@@ -50,7 +50,7 @@ with sync_playwright() as pw:
   p.screenshot(path='/tmp/chapters25-'+str(w)+'.png')
   p.locator('.fresh25 a').last.click()
   p.wait_for_function("document.querySelector('#paper22 img[lang=it]')?.naturalWidth>0")
-  assert 'ep=20' in p.url
+  assert 'ep=27' in p.url
   for key,ep,slug in [(38000,26,'new-mission'),(44511,12,'katana-vs-chainsaw'),(40748,24,'accomplices'),(50265,9,'show-off-how-in-love-you-are'),(50265,12,'penguin-park')]:
    p.goto(url+f'local-video/episodi.html?serie={key}&tipo=link&ep={ep}')
    p.wait_for_selector('#featured19 .controls19 a')

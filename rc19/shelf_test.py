@@ -42,12 +42,12 @@ with sync_playwright() as pw:
   row=p.locator('.shelf19 .collection-row').first
   row.evaluate('e=>e.scrollBy({left:600,behavior:"instant"})')
   p.wait_for_function("document.querySelector('.shelf19 .collection-row').scrollLeft>0")
-  for i,vid in [(1,'QU6Ez3_2G6o'),(2,'v0uLPa_yPL8')]:
-   cards.nth(i).click()
-   p.wait_for_selector('#legalStream[open]')
-   assert vid in p.locator('#legalPlayer iframe').get_attribute('src')
-   p.keyboard.press('Escape')
-  cards.first.click()
+  for i,vid in [('Plunderer','QU6Ez3_2G6o'),('Fire','v0uLPa_yPL8')]:
+   p.locator(f'.playOfficial19[aria-label*={i}]').click()
+   p.wait_for_selector('#screen28 iframe')
+   assert vid in p.locator('#screen28 iframe').get_attribute('src')
+   p.locator('#return28').click();cards.first.wait_for()
+  p.locator('.playOfficial19[aria-label*=Hikari]').click()
   p.wait_for_selector('#featured19 h3')
   assert p.locator('#list19 button').count()==19
   assert not errors,errors

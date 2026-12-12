@@ -1,0 +1,385 @@
+{
+  "episodes": [
+    {
+      "title": "L’Albero dell’Unità",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep24_The-Unity-Tree.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-24-0.jpg",
+            "it-24-1.jpg",
+            "it-24-2.jpg",
+            "it-24-3.jpg",
+            "it-24-4.jpg",
+            "it-24-5.jpg",
+            "it-24-6.jpg",
+            "it-24-7.jpg",
+            "it-24-8.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep24_The-Unity-Tree.html",
+          "credit": "(original version) Proofreading: Midgard , Craig Maloney , Jookia, CalimeroTeknik .",
+          "pages": [
+            "en-24-0.jpg",
+            "en-24-1.jpg",
+            "en-24-2.jpg",
+            "en-24-3.jpg",
+            "en-24-4.jpg",
+            "en-24-5.jpg",
+            "en-24-6.jpg",
+            "en-24-7.jpg",
+            "en-24-8.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep24_The-Unity-Tree.html",
+          "credit": "Traduction : CalimeroTeknik , Nicolas Artance . Correction : Valvin , David Revoy .",
+          "pages": [
+            "fr-24-0.jpg",
+            "fr-24-1.jpg",
+            "fr-24-2.jpg",
+            "fr-24-3.jpg",
+            "fr-24-4.jpg",
+            "fr-24-5.jpg",
+            "fr-24-6.jpg",
+            "fr-24-7.jpg",
+            "fr-24-8.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep24_The-Unity-Tree.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-24-0.jpg",
+            "es-24-1.jpg",
+            "es-24-2.jpg",
+            "es-24-3.jpg",
+            "es-24-4.jpg",
+            "es-24-5.jpg",
+            "es-24-6.jpg",
+            "es-24-7.jpg",
+            "es-24-8.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep24_The-Unity-Tree.html",
+          "credit": "Übersetzung: Ret Samys . Korrekturlesen: burner, GunChleoc .",
+          "pages": [
+            "de-24-0.jpg",
+            "de-24-1.jpg",
+            "de-24-2.jpg",
+            "de-24-3.jpg",
+            "de-24-4.jpg",
+            "de-24-5.jpg",
+            "de-24-6.jpg",
+            "de-24-7.jpg",
+            "de-24-8.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep24_The-Unity-Tree.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-24-0.jpg",
+            "pt-24-1.jpg",
+            "pt-24-2.jpg",
+            "pt-24-3.jpg",
+            "pt-24-4.jpg",
+            "pt-24-5.jpg",
+            "pt-24-6.jpg",
+            "pt-24-7.jpg",
+            "pt-24-8.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Non ci sono scorciatoie",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep25_There-are-no-Shortcuts.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-25-0.jpg",
+            "it-25-1.jpg",
+            "it-25-2.jpg",
+            "it-25-3.jpg",
+            "it-25-4.jpg",
+            "it-25-5.jpg",
+            "it-25-6.jpg",
+            "it-25-7.jpg",
+            "it-25-8.jpg",
+            "it-25-9.jpg",
+            "it-25-10.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep25_There-are-no-Shortcuts.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-25-0.jpg",
+            "en-25-1.jpg",
+            "en-25-2.jpg",
+            "en-25-3.jpg",
+            "en-25-4.jpg",
+            "en-25-5.jpg",
+            "en-25-6.jpg",
+            "en-25-7.jpg",
+            "en-25-8.jpg",
+            "en-25-9.jpg",
+            "en-25-10.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep25_There-are-no-Shortcuts.html",
+          "credit": "Traduction : Nicolas Artance . Correction : Valvin , CalimeroTeknik .",
+          "pages": [
+            "fr-25-0.jpg",
+            "fr-25-1.jpg",
+            "fr-25-2.jpg",
+            "fr-25-3.jpg",
+            "fr-25-4.jpg",
+            "fr-25-5.jpg",
+            "fr-25-6.jpg",
+            "fr-25-7.jpg",
+            "fr-25-8.jpg",
+            "fr-25-9.jpg",
+            "fr-25-10.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep25_There-are-no-Shortcuts.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-25-0.jpg",
+            "es-25-1.jpg",
+            "es-25-2.jpg",
+            "es-25-3.jpg",
+            "es-25-4.jpg",
+            "es-25-5.jpg",
+            "es-25-6.jpg",
+            "es-25-7.jpg",
+            "es-25-8.jpg",
+            "es-25-9.jpg",
+            "es-25-10.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep25_There-are-no-Shortcuts.html",
+          "credit": "Übersetzung: Ret Samys , colognella. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-25-0.jpg",
+            "de-25-1.jpg",
+            "de-25-2.jpg",
+            "de-25-3.jpg",
+            "de-25-4.jpg",
+            "de-25-5.jpg",
+            "de-25-6.jpg",
+            "de-25-7.jpg",
+            "de-25-8.jpg",
+            "de-25-9.jpg",
+            "de-25-10.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep25_There-are-no-Shortcuts.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-25-0.jpg",
+            "pt-25-1.jpg",
+            "pt-25-2.jpg",
+            "pt-25-3.jpg",
+            "pt-25-4.jpg",
+            "pt-25-5.jpg",
+            "pt-25-6.jpg",
+            "pt-25-7.jpg",
+            "pt-25-8.jpg",
+            "pt-25-9.jpg",
+            "pt-25-10.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "I libri sono fantastici",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep26_Books-Are-Great.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-26-0.jpg",
+            "it-26-1.jpg",
+            "it-26-2.jpg",
+            "it-26-3.jpg",
+            "it-26-4.jpg",
+            "it-26-5.jpg",
+            "it-26-6.jpg",
+            "it-26-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep26_Books-Are-Great.html",
+          "credit": "(original version) Proofreading: Craig Maloney , CalimeroTeknik .",
+          "pages": [
+            "en-26-0.jpg",
+            "en-26-1.jpg",
+            "en-26-2.jpg",
+            "en-26-3.jpg",
+            "en-26-4.jpg",
+            "en-26-5.jpg",
+            "en-26-6.jpg",
+            "en-26-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep26_Books-Are-Great.html",
+          "credit": "Traduction : Valvin , CalimeroTeknik . Correction : Midgard , David Revoy , Nicolas Artance .",
+          "pages": [
+            "fr-26-0.jpg",
+            "fr-26-1.jpg",
+            "fr-26-2.jpg",
+            "fr-26-3.jpg",
+            "fr-26-4.jpg",
+            "fr-26-5.jpg",
+            "fr-26-6.jpg",
+            "fr-26-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep26_Books-Are-Great.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Midgard , Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-26-0.jpg",
+            "es-26-1.jpg",
+            "es-26-2.jpg",
+            "es-26-3.jpg",
+            "es-26-4.jpg",
+            "es-26-5.jpg",
+            "es-26-6.jpg",
+            "es-26-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep26_Books-Are-Great.html",
+          "credit": "Übersetzung: Ret Samys . Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-26-0.jpg",
+            "de-26-1.jpg",
+            "de-26-2.jpg",
+            "de-26-3.jpg",
+            "de-26-4.jpg",
+            "de-26-5.jpg",
+            "de-26-6.jpg",
+            "de-26-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep26_Books-Are-Great.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-26-0.jpg",
+            "pt-26-1.jpg",
+            "pt-26-2.jpg",
+            "pt-26-3.jpg",
+            "pt-26-4.jpg",
+            "pt-26-5.jpg",
+            "pt-26-6.jpg",
+            "pt-26-7.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "L’invenzione di Coriandolo",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep27_Coriander-s-Invention.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-27-0.jpg",
+            "it-27-1.jpg",
+            "it-27-2.jpg",
+            "it-27-3.jpg",
+            "it-27-4.jpg",
+            "it-27-5.jpg",
+            "it-27-6.jpg",
+            "it-27-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep27_Coriander-s-Invention.html",
+          "credit": "(original version) Proofreading: CalimeroTeknik , Craig Maloney , Martin Disch , Midgard .",
+          "pages": [
+            "en-27-0.jpg",
+            "en-27-1.jpg",
+            "en-27-2.jpg",
+            "en-27-3.jpg",
+            "en-27-4.jpg",
+            "en-27-5.jpg",
+            "en-27-6.jpg",
+            "en-27-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep27_Coriander-s-Invention.html",
+          "credit": "Traduction : CalimeroTeknik , Midgard , Nicolas Artance , Valvin . Correction : David Revoy .",
+          "pages": [
+            "fr-27-0.jpg",
+            "fr-27-1.jpg",
+            "fr-27-2.jpg",
+            "fr-27-3.jpg",
+            "fr-27-4.jpg",
+            "fr-27-5.jpg",
+            "fr-27-6.jpg",
+            "fr-27-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep27_Coriander-s-Invention.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-27-0.jpg",
+            "es-27-1.jpg",
+            "es-27-2.jpg",
+            "es-27-3.jpg",
+            "es-27-4.jpg",
+            "es-27-5.jpg",
+            "es-27-6.jpg",
+            "es-27-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep27_Coriander-s-Invention.html",
+          "credit": "Übersetzung: Martin Disch . Korrekturlesen: GunChleoc , Bernhard M. Wiedemann, Andrej Ficko .",
+          "pages": [
+            "de-27-0.jpg",
+            "de-27-1.jpg",
+            "de-27-2.jpg",
+            "de-27-3.jpg",
+            "de-27-4.jpg",
+            "de-27-5.jpg",
+            "de-27-6.jpg",
+            "de-27-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep27_Coriander-s-Invention.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-27-0.jpg",
+            "pt-27-1.jpg",
+            "pt-27-2.jpg",
+            "pt-27-3.jpg",
+            "pt-27-4.jpg",
+            "pt-27-5.jpg",
+            "pt-27-6.jpg",
+            "pt-27-7.jpg"
+          ]
+        }
+      }
+    }
+  ],
+  "sha": "2ecf2a2e42b2a741fd11dfd084257db7203a39096d9c7400f8131bde56764260"
+}

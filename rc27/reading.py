@@ -37,8 +37,8 @@ with sync_playwright() as pw:
    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,p.url,p.evaluate("document.documentElement.scrollWidth"))
   p.goto(url+'serie-locali/#leggi')
   p.locator('.filters27 select').select_option('nuovi')
-  assert p.locator('.book27:visible').count()==3
-  p.locator('.filters27 input').fill('22')
+  assert p.locator('.book27:visible').count()==4
+  p.locator('.filters27 input').fill('25')
   assert p.locator('.book27:visible').count()==1
   p.locator('.book27:visible button').click()
   p.locator('.filters27 input').fill('')
@@ -46,30 +46,35 @@ with sync_playwright() as pw:
   assert p.locator('.book27:visible').count()==1
   width()
   p.locator('.book27:visible a').click()
-  p.locator('.strip27 select').select_option('10')
-  p.wait_for_selector('#paper22 img[src="it-22-10.jpg"]')
+  p.locator('.strip27 select').select_option('9')
+  p.wait_for_selector('#paper22 img[src="it-25-9.jpg"]')
   p.locator('.toolbar22 select').last.select_option('fr')
-  p.wait_for_selector('#paper22 img[src="fr-22-10.jpg"]')
+  p.wait_for_selector('#paper22 img[src="fr-25-9.jpg"]')
   p.get_by_role('button',name='Solo tavola').click()
   assert not p.locator('.toolbar22').is_visible()
   width()
+  p.locator('#prev22').click()
+  p.wait_for_selector('#paper22 img[src="fr-25-8.jpg"]')
+  assert not p.locator('.toolbar22').is_visible()
+  p.locator('#next22').click()
+  p.wait_for_selector('#paper22 img[src="fr-25-9.jpg"]')
   p.keyboard.press('Escape')
   assert p.locator('.toolbar22').is_visible()
   p.locator('#next22').click()
-  p.wait_for_selector('#paper22 img[src="fr-23-1.jpg"]')
+  p.wait_for_selector('#paper22 img[src="fr-26-1.jpg"]')
   p.locator('#reader22>a').click()
   p.locator('.filters27').wait_for()
   assert p.locator('.filters27 select').input_value()=='salvati'
   p.goto(url+'profilo/')
   p.locator('.reading27 .resumeBook27').click()
-  p.wait_for_selector('#paper22 img[src="fr-23-1.jpg"]')
+  p.wait_for_selector('#paper22 img[src="fr-26-1.jpg"]')
   p.goto(url+'serie-locali/?ep=6')
   p.locator('.readTools27 a').click()
   p.locator('.chapter27').click()
   p.wait_for_selector('#paper22 img[lang=fr]')
   width()
   if w==390:
-   for n in (21,22,23):
+   for n in (21,22,23,24,25,26,27):
     for lang in ('it','fr','en','de','es','pt'):
      p.goto(url+f'serie-locali/?ep={n}&lang={lang}')
      p.wait_for_function("document.querySelector('#paper22 img[lang]')?.naturalWidth>0")

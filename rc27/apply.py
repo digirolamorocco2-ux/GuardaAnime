@@ -6,6 +6,8 @@ target=root/'spazio27'
 target.mkdir(exist_ok=True)
 from chapters import append
 chapters=append(root)
+import official
+rows28=official.prepare(src,root)
 head='<style>html.locked27 body>:not(.gate27):not(.modal27),html.leaving27 body{display:none!important}</style><script src="/spazio27/session.js?v=272"></script><link rel="stylesheet" href="/spazio27/profile.css?v=272">'
 foot='<script src="/spazio27/interface.js?v=272"></script><script defer src="/spazio27/evening.js?v=272"></script>' 
 def scope(s):
@@ -26,11 +28,11 @@ def scope(s):
  return s
 def html(s):
  s=re.sub(r'(<script [^>]*?src="(?:/|\./)[^"]+\.js)"',r'\1?v=27"',s)
- return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC27.2')
+ return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28')
 for path in root.rglob('*.js'):
  if path.parent!=target:path.write_text(scope(path.read_text()))
 for path in root.rglob('*.html'):
- s=html(scope(path.read_text()))
+ s=html(scope(official.replace(path.read_text())))
  if path.parent.name=='profilo':
   s=s.replace('id="cover18" src=', 'id="cover18" loading="lazy" src=').replace('fetchpriority="high"', 'fetchpriority="low"')
   s=re.sub('<script async src="https://www.gstatic.com/[^"]+"></script>','',s)
@@ -120,3 +122,12 @@ for path in [root/'studio20/studio.css',root/'serie-locali/site.css',root/'sched
  for font in ['barlowcondensed','dmsans']:
   css=css.replace('/studio20/'+font+'.ttf','/spazio27/'+font+'.woff')
  path.write_text(css)
+
+for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
+ text=path.read_text()
+ for name in ['site.js','reading.js','reader.js','controls.js','cinema21.js']:
+  text=re.sub(re.escape(name)+r'\?v=27(?:2)?(?=")',name+'?v=273',text)
+ path.write_text(text)
+
+watch=target/'watch.js'
+watch.write_text(watch.read_text().replace('OFFICIAL28',json.dumps(rows28,ensure_ascii=False)))

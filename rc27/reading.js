@@ -52,6 +52,7 @@
   paint();return b
  }
  if(!library.hidden){
+  try{gaTemp27.removeItem('ga.focus27')}catch{}
   const grid=$('.books22'),cards=[...grid.children],filters=node('div',null,'filters27');
   const find=node('input');find.type='search';find.placeholder='Titolo o numero del capitolo';find.setAttribute('aria-label','Cerca un capitolo');
   const filter=node('select');filter.setAttribute('aria-label','Filtra i capitoli');
@@ -67,19 +68,20 @@
   const entries=cards.map((a,i)=>{
    const n=i+1,total=books[i].length,p=position(n),box=node('article',null,'book27');
    const img=a.querySelector('img');img.alt='';img.decoding='async';
-   a.querySelector('small').textContent='CAP. '+String(n).padStart(2,'0')+(p===total?' · Letto':p?' · Pagina '+p:n>20?' · Nuovo':'');
+   a.querySelector('small').textContent='CAP. '+String(n).padStart(2,'0')+(p===total?' · Letto':p?' · Pagina '+p:n>23?' · Nuovo':'');
    const progress=node('progress');progress.value=p;progress.max=total;progress.setAttribute('aria-label','Capitolo '+n+' · '+p+' di '+total);
    const actions=node('div',null,'bookActions27');
    actions.append(node('span',total+' pag.'),pin(n,render));
    box.append(a,progress,actions);return {box,n,p,total,title:normalize(books[i].title)}
   });
   const reader=$('#continue22');
+  if(query.get('filtro')||query.get('cerca'))document.querySelector('#leggi').scrollIntoView({block:'start'});
   if(position(current))reader.textContent='Riprendi · Cap. '+current+' · Pag. '+position(current);
   function render(){
    const value=normalize(find.value.trim()),mode=filter.value;
    let hits=0;
    for(const {box,n,p,total,title} of entries){
-    const show=(!value||(/^\d+$/.test(value)?n===Number(value):title.includes(value)))&&({tutti:true,nuovi:n>20,salvati:bookmark(n),attivi:p>0&&p<total,letti:p===total,inediti:!p})[mode];
+    const show=(!value||(/^\d+$/.test(value)?n===Number(value):title.includes(value)))&&({tutti:true,nuovi:n>23,salvati:bookmark(n),attivi:p>0&&p<total,letti:p===total,inediti:!p})[mode];
     box.hidden=!show;if(show)hits++;
    }
    const orderCards=reverse?[...entries].reverse():entries;
@@ -106,11 +108,13 @@
  choose.value=page;choose.onchange=()=>location.assign('?ep='+ep+'&p='+choose.value+'&lang='+img.lang);
  const focus=btn('Solo tavola',()=>{
   const on=document.body.classList.toggle('focus27');focus.textContent=on?'Mostra menu':'Solo tavola';focus.setAttribute('aria-pressed',String(on));
+  try{gaTemp27.setItem('ga.focus27',on?'1':'0')}catch{}
   paper.scrollIntoView({block:'start'})
  });
  const strip=node('div',null,'strip27');
  strip.append(choose,pin(ep),focus);
  tools.append(strip);$('.toolbar22').after(tools);
+ try{if(gaTemp27.getItem('ga.focus27')==='1')focus.click()}catch{}
  if(ep===6)tools.append(link('Guarda la versione animata →','/local-video/pepper-carrot-6.html','b27 alt27'));
  const bottom=$('.pages22');
  bottom.querySelector('output').setAttribute('aria-live','polite');

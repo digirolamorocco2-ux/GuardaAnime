@@ -8,12 +8,12 @@ Il primo obiettivo è trovare rapidamente qualcosa da vedere. Per ogni titolo bi
 |---|---|---|---|
 | 1 | Profili e accesso | Sei profili sul browser, Ospite, PIN, blocco fra schede, copie cifrate | RC27 e RC27.1 pubblicate. Mantenere separati cataloghi, segnalibri e cronologie |
 | 2 | Home | Dati corretti già nel primo HTML, copertina interattiva, animazione ridotta, caratteri più piccoli da scaricare | Confrontare caricamento e stabilità del layout su telefono e desktop a ogni modifica |
-| 3 | Catalogo locale | Aggiungere i capitoli 21–23 di Pepper & Carrot in sei lingue | Controllare le 180 immagini, le attribuzioni e le 18 combinazioni di capitolo e lingua |
+| 3 | Catalogo locale | Aggiungere i capitoli 21–27 di Pepper & Carrot in sei lingue | Controllare le 396 immagini, le attribuzioni e le 42 combinazioni di capitolo e lingua |
 | 4 | Lettura | Cerca, salva, filtra e riprendi. Modalità Solo tavola e selettore pagina | Passare dalla home al capitolo, cambiare lingua, tornare all’indice filtrato e aprire la versione animata del capitolo 6 |
 | 5 | Divertimento | Durata e atmosfera personali, scaletta riordinabile, cinque traguardi | Verificare che un cambio profilo separi progressi e programmi. Lasciare manuale il passaggio al prossimo titolo |
 | 6 | Player | Stato, tempo trascorso, buffer e recupero dopo errori. Gestire anche i server che inviano il file intero | Provare ripresa, salti, interruzione e fine video. Controllare il comportamento HTTP sul dispositivo reale |
 | 7 | Performance | Ridurre il lavoro iniziale del browser e la memoria usata dai profili. Conservare il caricamento su richiesta | Misurare separatamente primo contenuto, immagine principale, comandi e fine inizializzazione |
-| 8 | Prossimi contenuti | Verificare i diritti dei capitoli dal 24 e di nuove opere animate. Ampliare i link ufficiali per lingua e regione | Pubblicare solo dopo verifica di fonte, licenza, lingua e funzionamento |
+| 8 | Prossimi contenuti | Verificare i diritti dei capitoli dal 28 e di nuove opere animate. Ampliare i link ufficiali per lingua e regione | Pubblicare solo dopo verifica di fonte, licenza, lingua e funzionamento |
 
 ### Tre direzioni per la prossima versione
 
@@ -129,3 +129,18 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 - Verificare su dispositivi condivisi il blocco, il cambio profilo e il ripristino protetto.
 - Ampliare le proposte per il tempo disponibile e le preferenze personali.
 - Valutare strumenti di gestione dei profili secondari e cancellazione selettiva dei dati.
+
+## RC27.2 e RC27.3 · Risultati del collaudo
+
+- Verificati in locale i 23 capitoli, il passaggio dal capitolo 6 al corto e il ritorno, le lingue dei tre nuovi capitoli, i filtri e la ripresa della lettura.
+- Controllato il riordino della scaletta a 320, 390 e 1366 pixel. Il prossimo corto si avvia solo su richiesta.
+- Controllati il ripristino da interruzione, la selezione del punto di riproduzione e i timer a 5, 15 e 30 minuti. Rimane da completare una prova video ininterrotta di 30 minuti in un ambiente stabile.
+- Il prossimo ampliamento del catalogo richiede verifica della fonte e dei diritti per ogni nuova opera. Il conteggio dei fumetti va mantenuto separato da quello dei corti.
+
+## Navigazione e lettura · RC28
+
+1. Aprire Plunderer e Fire Force in una pagina dedicata e conservare la posizione della home al ritorno.
+2. Verificare su desktop e telefono la visibilità del player, il ritorno alla selezione e il collegamento al distributore.
+3. Controllare le azioni da tastiera, il menu su schermi bassi e i percorsi tra serie, guida e catalogo.
+4. Ridurre le ripetizioni nelle schede. Rendere modificabile la fila dei contenuti da riprendere.
+5. Collaudare prestazioni iniziali e blocco dopo la pausa video. Tenere separati i dati del browser e le funzioni che richiedono un account remoto.
