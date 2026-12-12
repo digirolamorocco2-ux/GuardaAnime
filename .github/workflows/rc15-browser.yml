@@ -1,0 +1,35 @@
+name: RC15 browser validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rc15-browser.yml'
+      - 'rc15/**'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve RC12 base and RC13 overlay
+        run: |
+          curl -fL --retry 3 https://github.com/digirolamorocco2-ux/GuardaAnime/releases/download/RC12/GuardaAnime_RC12_Smart_Filters.zip -o /tmp/base.zip
+          unzip -q /tmp/base.zip -d /tmp/base
+          root="$(dirname "$(find /tmp/base -name wrangler.toml -print -quit)")"
+          test -f "$root/public/index.html"
+          python3 rc13/apply.py "$root/public/index.html"
+          python3 rc14/apply.py "$root/public/index.html"
+          python3 rc14/sections.py "$root/public/index.html"
+          python3 rc15/apply.py "$root/public/index.html"
+          echo "GA_PUBLIC=$root/public" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python rc13/test_navigation.py
+      - run: python rc14/test.py
+      - run: python rc14/test_sections.py
+      - run: python rc15/test.py
