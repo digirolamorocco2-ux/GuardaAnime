@@ -153,3 +153,6 @@ Menu nella pagina e gestione reversibile di Riprendi. Riferimenti consultati per
 - [Crunchyroll · Watchlist e Crunchylist](https://help.crunchyroll.com/hc/en-us/articles/18184740052628-How-do-I-add-shows-to-my-Watchlist-Crunchylist)
 
 Prossima priorità. Rendere la home indipendente dall’indice completo per diminuire il costo del ritorno dal player e conservare l’accesso a tutte le schede in ricerca.
+
+### RC28.2
+La home ora usa una selezione di 51 schede. L’indice completo si apre su richiesta e viene letto a blocchi. Verificare su Cloudflare il passaggio da Plunderer alla stessa posizione della home, la ricerca con cache vuota e la navigazione su smartphone in orizzontale.

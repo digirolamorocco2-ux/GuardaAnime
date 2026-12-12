@@ -7,6 +7,8 @@ target.mkdir(exist_ok=True)
 from chapters import append
 chapters=append(root)
 import official
+import lean
+indexes=lean.generate(root)
 rows28=official.prepare(src,root)
 head='<style>html.locked27 body>:not(.gate27):not(.modal27),html.leaving27 body{display:none!important}</style><script src="/spazio27/session.js?v=272"></script><link rel="stylesheet" href="/spazio27/profile.css?v=272">'
 foot='<script src="/spazio27/interface.js?v=272"></script><script defer src="/spazio27/evening.js?v=272"></script>' 
@@ -28,7 +30,7 @@ def scope(s):
  return s
 def html(s):
  s=re.sub(r'(<script [^>]*?src="(?:/|\./)[^"]+\.js)"',r'\1?v=27"',s)
- return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28.1')
+ return s.replace('<meta charset="utf-8">','',1).replace('<head>','<head><meta charset="utf-8">'+head,1).replace('</body>',foot+'</body>').replace('| RC26','| RC28.2')
 for path in root.rglob('*.js'):
  if path.parent!=target:path.write_text(scope(path.read_text()))
 profile=root/'local-video/profile.js'
@@ -37,7 +39,7 @@ start=old.index(' function refresh(){',old.index(' const recent='))
 end=old.index('})();',start)
 profile.write_text(old[:start]+(src/'resume.js').read_text()+old[end:])
 for path in root.rglob('*.html'):
- s=html(scope(official.replace(path.read_text())))
+ s=lean.patch(html(scope(official.replace(path.read_text()))),indexes)
  s=s.replace("filter.value==='resume'?!active:","filter.value==='resume'?(!active||(p?.at&&window.gaStore27.getItem('ga.hide28.'+card.dataset.slug)===String(p.at))):")
  if path.parent.name=='profilo':
   s=s.replace('id="cover18" src=', 'id="cover18" loading="lazy" src=').replace('fetchpriority="high"', 'fetchpriority="low"')
@@ -72,7 +74,8 @@ def bundle(name,body,ext):
  (root/path).write_text(body)
  return '/'+path
 home=root/'index.html'
-s=home.read_text()
+import quick
+s=quick.home(root,home.read_text())
 preloads='<link rel="preload" as="image" href="/local-video/spring.webp" fetchpriority="high">'+''.join(f'<link rel="preload" href="/spazio27/{font}.woff" as="font" type="font/woff" crossorigin fetchpriority="low">' for font in ['barlowcondensed','dmsans'])
 s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">'+preloads,1)
 s=s.replace('<html lang="it">','<html lang="it" data-ga-home>',1)
