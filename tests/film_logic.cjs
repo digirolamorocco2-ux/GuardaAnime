@@ -4,7 +4,7 @@ const assert=require('assert'),films=require('../film/catalog.json');
 let saved,els={};
 class E{
  children=[];style={setProperty(){}};lastChild={};value='';
- querySelector(s){return get(s)} append(e){this.children.push(e)} after(x){global.btn=x} before(){} replaceChildren(){this.children=[]} setAttribute(){} removeAttribute(){} showModal(){} close(){this.onclose()} pause(){} load(){} click(){saved=this.href}
+ querySelector(s){return get(s)} append(e){this.children.push(e)} after(x){if(x.id==="again")global.again=x;else global.btn=x} before(){} replaceChildren(){this.children=[]} setAttribute(){} removeAttribute(){} showModal(){} close(){this.onclose()} pause(){} load(){} click(){saved=this.href}
 }
 function get(s){return els[s]??=new E()}
 get('source').parentElement=new E()
@@ -37,6 +37,7 @@ setImmediate(async()=>{
  get('close').onclick();get('reset').onclick()
  cards()[2].onclick();assert(get('verify').hidden&&get('screen').hidden&&get('outside').hidden);get('close').onclick()
  cards()[0].onclick();assert.equal(get('outside').hidden,count<5)
+ get('screen').onplaying();assert(again.hidden);get('screen').onended();assert(!again.hidden&&again.textContent==='Rivedi');again.onclick();assert.equal(get('screen').currentTime,0)
  get('detail').children[0].onclick();assert.equal(get('name').textContent,films[1].title);get('close').onclick()
  if(count<11){
   cards().at(-1).onclick();await get('verify').onclick()

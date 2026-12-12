@@ -129,7 +129,14 @@ by('ready').onclick=()=>{availableOnly=!availableOnly;render()};
 by('sort').onchange=e=>{order=e.target.value;render()};
 by('reset').onclick=()=>{by('query').value='';availableOnly=false;genre='Tutti';by('sort').value=order='default';render();by('query').focus()};
 by('count').setAttribute('aria-live','polite');
-const nextFilm=document.createElement('button');
+const again=document.createElement('button'),nextFilm=document.createElement('button');
+again.id='again';again.hidden=true;by('status').after(again);
+again.onclick=()=>{
+ if(!selected||(!local.has(selected)&&video.error))return;
+ if(video.error){openFilm(selected);return}
+ video.currentTime=0;
+ video.play().catch(()=>{by('status').textContent='Premi ▶︎ per ripartire.'})
+};
 nextFilm.textContent='Prossimo corto →';modal.append(nextFilm);
 const following=f=>{
  const n=visible.indexOf(f);
@@ -138,7 +145,7 @@ const following=f=>{
 nextFilm.onclick=()=>{const f=following(selected);if(f)openFilm(f)};
 function cleanup(){
  session++;cancel?.abort();cancel=null;
- video.onerror=null;video.pause();video.removeAttribute('src');video.load();
+ video.onerror=video.onplaying=video.onended=video.onwaiting=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
  ext.hidden=true;ext.removeAttribute('href');
  if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
 }
@@ -153,17 +160,21 @@ function render(){
  list.forEach((f,i)=>{
   if(availableOnly&&!local.has(f))return;
   if((genre!=='Tutti'&&genre!==f.genre)||!norm([f.title,f.author,f.year,f.genre,f.file].join(' ')).includes(q))return;
-  const b=document.createElement('button');b.className='card';
+  const b=document.createElement('button');b.className=local.has(f)?'card local':'card';
   b.innerHTML='<span class="art"><span></span><i></i></span><strong></strong><span class="credit"></span>';
   b.style.setProperty('--tone',['#b05335','#217379','#86603d','#833663','#577343','#424b99'][i%6]);
-  b.querySelector('.art span').textContent=f.year;
+  b.querySelector('.art span').textContent=f.year;b.querySelector('.art span').setAttribute('aria-hidden','true');
   const poster=eligible(f)&&f.poster;
   if(poster){const img=new Image();img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=poster;b.querySelector('i').before(img)}
-  b.querySelector('i').textContent=(eligible(f)?'▶ ':'')+duration(f);b.querySelector('strong').textContent=f.title;
-  b.lastChild.textContent=f.genre+' · '+f.author;const badge=document.createElement('span');badge.className='availability';
+  b.querySelector('i').textContent=(eligible(f)?'▶︎ ':'')+duration(f);b.querySelector('strong').textContent=f.title;
+  b.lastChild.textContent=f.year+' · '+f.genre+' · '+f.author;const badge=document.createElement('span');badge.className='availability';
   badge.textContent=!eligible(f)?'Diritti in verifica':local.has(f)?'Sul sito':'Da Wikimedia';
   b.append(badge);visible.push(f);b.onclick=()=>openFilm(f);grid.append(b)
  });
+ if(local.size&&local.size===allowed.length){
+  const first=visible.find(f=>local.has(f));by('activate').disabled=!first;
+  by('activate').textContent=first?'▶︎  Guarda il primo corto':'Nessun corto disponibile';
+ }
  by('count').textContent=grid.children.length+' film';
  if(!grid.children.length)grid.textContent='Nessun risultato. Prova un altro titolo o genere.'
 }
@@ -176,7 +187,7 @@ verified=new Map(local);
 if(!local.size){info.textContent="Attiva le copie per contattare Wikimedia Commons. I film in verifica restano sospesi."}
 if(local.size){
  info.textContent=local.size+' corti disponibili direttamente su GuardaAnime.'+(local.size<allowed.length?' Per gli altri puoi attivare Wikimedia Commons.':'');
- by('activate').textContent=local.size===allowed.length&&local.size>0?'▶  Guarda il primo corto':'Attiva le altre copie';
+ by('activate').textContent=local.size===allowed.length&&local.size>0?'▶︎  Guarda il primo corto':'Attiva le altre copie';
 }
 by('query').oninput=render;render();
 if(vault.open)requestAnimationFrame(()=>vault.scrollIntoView());
@@ -204,13 +215,17 @@ async function verify(){
  })().finally(()=>waiting=null);
  return waiting
 }
-by('activate').onclick=local.size===allowed.length&&local.size>0?()=>openFilm(local.keys().next().value):verify;
+by('activate').onclick=local.size===allowed.length&&local.size>0?()=>{
+ const first=visible.find(f=>local.has(f));
+ if(first)openFilm(first)
+}:verify;
 async function play(f){
  const copy=verified.get(f),id=session;
  if(!eligible(f)||!copy){by('status').textContent='Copia non confermata. Riproduzione bloccata. '+info.textContent;return}
  by('verify').hidden=true;
  let url=copy.url;
  if(!local.has(f)){
+  if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
   by('status').textContent='Controllo della copia video in corso…';
   cancel=new AbortController();
   const controller=cancel,timer=setTimeout(()=>controller.abort(),30000);
@@ -239,16 +254,31 @@ async function play(f){
  video.hidden=false;video.poster=f.poster||'';video.src=url;
  confirmed.add(f.sha256);
  if(confirmed.size>=5){ext.href=url;ext.hidden=false}
- by('status').textContent='Film muto · Wikimedia Commons';
+ const current=()=>modal.open&&session===id&&selected===f;
+ by('status').textContent='Caricamento del film muto…';
+ video.onplaying=()=>{
+  if(!current())return;
+  again.hidden=true;by('status').textContent='Film muto · Wikimedia Commons'
+ };
+ video.onwaiting=()=>{if(current()&&!video.paused)by('status').textContent='Caricamento del film muto…'};
+ video.onended=()=>{
+  if(!current())return;
+  again.textContent='Rivedi';again.hidden=false;
+  by('status').textContent='Fine del corto. '+(following(f)?'A seguire, '+following(f).title+'.':'Hai raggiunto la fine della selezione.')
+ };
  video.onerror=()=>{
   if(!modal.open||selected!==f||!video.hasAttribute('src'))return;
-  by('status').textContent='Il browser non riesce a caricare il film. Riprova più tardi.'
+  by('status').textContent='Il browser non riesce a caricare il film.';
+  if(local.has(f)){again.textContent='Riprova';again.hidden=false}
+  else by('verify').hidden=false
  };
- video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶ per avviare il film muto.'})
+ video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶︎ per avviare il film muto.'})
 }
 function openFilm(f){
  cleanup();modal.scrollTop=0;
- nextFilm.hidden=!following(f);
+ const after=following(f);
+ nextFilm.hidden=!after;
+ nextFilm.textContent=after?'Prossimo corto → '+after.title:'Prossimo corto →';
  selected=f;one.hidden=!record();by('name').textContent=f.title;by('meta').textContent=f.year+' · '+f.genre+' · '+duration(f);
  by('desc').textContent=f.author+'. '+f.desc;
  by('source').href=commons+'/wiki/File:'+encodeURIComponent(f.file.replaceAll(' ','_'));

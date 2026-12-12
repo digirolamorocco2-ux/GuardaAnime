@@ -194,3 +194,21 @@ Il filtro conserva il titolo inserito durante il caricamento. Ripetere la prova 
 - Confermata la presenza online dell’archivio bloccato alle 22:00. In assenza della chiave appare il selettore del file. Il test di decrittazione è locale.
 - Aggiunti nel codice un indice ricercabile senza avviare i film, i download singoli, un registro HTML stampabile e un PDF di 13 pagine. Il PDF è cifrato separatamente e viene richiesto solo al clic.
 - Controllare sul sito /film/#archivio, l’assenza di pulsanti di esportazione prima dello sblocco e il ritorno al catalogo. Non digitare o trasmettere la chiave durante il collaudo pubblico.
+
+### RC29.2 · Prove sul sito e prossimi controlli
+
+Il 12 dicembre alle 22:06 italiane il sito con RC29 ha mostrato 12 schede, 11 copie locali riproducibili e 1 sospesa. Per tutti gli 11 video sono stati osservati avanzamento del tempo e disponibilità di fotogrammi in Chrome desktop. Verificati chiusura, cambio titolo, ordinamento breve, ricerca senza accenti e filtro locale. La verifica di avvio è distinta dalla visione integrale.
+
+- **Player.** Mostrare l’attesa di rete, consentire di riprovare, proporre Rivedi solo alla fine e indicare il nome del prossimo film nei risultati. Il primo corto segue i filtri. Testare la riproduzione fino al termine e il riavvio.
+- **Accessibilità.** Controllare da tastiera la chiusura e il ritorno alla scheda. Confermare il contrasto della ricerca, il titolo a due righe e il passaggio verticale/orizzontale su telefono.
+- **Documenti.** Conservare il PDF cifrato di RC29.1 e la chiave separata. Il link diretto /film/#archivio deve aprire la sezione senza sbloccarla.
+
+#### Candidati da valutare, esclusi dal catalogo attivo
+
+| Opera | Interesse per il catalogo | Controllo mancante |
+| --- | --- | --- |
+| [Assiettes tournantes](https://commons.wikimedia.org/w/index.php?oldid=1067092239) | Spettacolo, 1896 | Esaminare tutto il film e controllare la traccia sonora. |
+| [Partie d’écarté](https://commons.wikimedia.org/w/index.php?oldid=1000741877) | Vita quotidiana, 1896 | Verificare che questa edizione non contenga aggiunte e che sia adatta al pubblico previsto. |
+| [Viaggio in Italia](https://commons.wikimedia.org/wiki/File:Visual_tour_of_Italy-_Milan,_Venice_and_visit_with_Pope_Leo_XIII,_Summer_1896.webm) | Milano e Venezia | La fonte cita sonoro aggiunto. Cercare copie mute distinte e controllare i singoli spezzoni prima di procedere. |
+
+Nessuna di queste segnalazioni autorizza in automatico una nuova proiezione.

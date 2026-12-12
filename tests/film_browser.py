@@ -48,6 +48,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         cards.first.click()
         p.wait_for_function("document.querySelector('video').currentTime>0")
         assert p.locator('#outside').is_visible()==(n>=5)
+        p.get_by_role('button',name='Rivedi',exact=True).click(timeout=6500)
+        p.wait_for_function("document.querySelector('video').currentTime>0 && !document.querySelector('video').ended")
         p.get_by_text('Prossimo corto →').click()
         assert p.locator('#name').inner_text()==rows[1]['title']
         p.keyboard.press('Escape')

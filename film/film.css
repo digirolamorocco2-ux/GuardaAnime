@@ -22,3 +22,16 @@ body:has(#detail[open]){overflow:hidden}
 #cin .archive-list button{font-size:14px;padding:8px 14px}
 #cin .archive-list input{margin-bottom:14px}
 #cin details input::file-selector-button{min-height:44px;background:#ffca81;border-radius:8px;color:#26201d;border:0;padding:8px 14px;font-weight:bold}
+#cin #again{background:#ffbf62;color:#211915;font-weight:bold}
+#cin dialog button{max-width:100%;overflow-wrap:anywhere}
+#cin button:disabled{opacity:.62;cursor:default}
+#cin input::placeholder{color:#c3bfb9;opacity:1}
+#cin .availability{display:inline-flex;align-items:center;gap:6px;color:#dfdbd4}
+#cin .availability:before{content:'';width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#fbbe70}
+#cin .local .availability:before{background:#80d2b2}
+#cin .card{min-width:0;overflow-wrap:anywhere}
+#cin .tools>*{min-width:0}
+#cin dialog #status{min-height:1.5em}
+#cin #detail #again,#cin #detail #outside{vertical-align:middle}
+@media(min-width:900px){#cin #genres{display:inline-flex;vertical-align:middle;margin-right:20px}#cin .filters{display:inline-flex;vertical-align:middle;margin:8px 0}}
+@media(max-width:390px){#cin #genres button{font-size:13px;padding:8px 10px}#cin .filters{gap:6px}#cin #reset{font-size:13px}#cin #sort{max-width:100%}}
