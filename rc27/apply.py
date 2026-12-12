@@ -6,6 +6,7 @@ target=root/'spazio27'
 target.mkdir(exist_ok=True)
 from chapters import append
 chapters=append(root)
+shutil.copytree(src.parent/"film",root/"film",dirs_exist_ok=True)
 import official
 import lean
 indexes=lean.generate(root)
@@ -150,5 +151,5 @@ watch.write_text(watch.read_text().replace('OFFICIAL28',json.dumps(rows28,ensure
 for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
  text=path.read_text()
  for name in ('navigation.js','profile.js','site.js','profile.css','interface.js','watch.css','watch.js'):
-  text=re.sub(re.escape(name)+r'\?v=\d+',name+'?v=283',text)
+  text=re.sub(re.escape(name)+r'\?v=\d+',name+('?v=284' if name=='navigation.js' else '?v=283'),text)
  path.write_text(text)

@@ -5,7 +5,7 @@
  panel.setAttribute('aria-label','Tutte le sezioni');
  document.querySelector('.mast18').after(panel);
  for(const [label,links] of [
-  ['Guarda',[['Video locali','/local-video/catalogo.html'],['Episodi ufficiali','/guarda/'],['Guida episodi','/local-video/episodi.html'],['Link ai distributori','/local-video/episodi.html?tipo=link']]],
+  ['Guarda',[['Film dal vero','/film/'],['Video locali','/local-video/catalogo.html'],['Episodi ufficiali','/guarda/'],['Guida episodi','/local-video/episodi.html'],['Link ai distributori','/local-video/episodi.html?tipo=link']]],
   ['Leggi',[['Fumetti','/serie-locali/#leggi'],['Serie locali','/serie-locali/']]],
   ['Scopri',[['Home','/'],['Catalogo anime','/anime'],['Cinema','/cinema'],['Serie TV','/serie-tv'],['Novità','/novita'],['In arrivo','/prossimamente'],['Calendario','/calendario']]],
   ['La tua area',[['Profilo','/profilo'],['Riprendi','/local-video/catalogo.html?tipo=resume'],['La mia lista','/local-video/catalogo.html?tipo=saved'],['Preferiti','/preferiti']]]
