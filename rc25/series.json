@@ -1,0 +1,373 @@
+{
+  "episodes": [
+    {
+      "title": "Pigiama party",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep13_The-Pyjama-Party.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-13-0.jpg",
+            "it-13-1.jpg",
+            "it-13-2.jpg",
+            "it-13-3.jpg",
+            "it-13-4.jpg",
+            "it-13-5.jpg",
+            "it-13-6.jpg",
+            "it-13-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep13_The-Pyjama-Party.html",
+          "credit": "Translation: Alex Gryson .",
+          "pages": [
+            "en-13-0.jpg",
+            "en-13-1.jpg",
+            "en-13-2.jpg",
+            "en-13-3.jpg",
+            "en-13-4.jpg",
+            "en-13-5.jpg",
+            "en-13-6.jpg",
+            "en-13-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep13_The-Pyjama-Party.html",
+          "credit": "(version originale) Correction : Jo, frémo, sitelen .",
+          "pages": [
+            "fr-13-0.jpg",
+            "fr-13-1.jpg",
+            "fr-13-2.jpg",
+            "fr-13-3.jpg",
+            "fr-13-4.jpg",
+            "fr-13-5.jpg",
+            "fr-13-6.jpg",
+            "fr-13-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep13_The-Pyjama-Party.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-13-0.jpg",
+            "es-13-1.jpg",
+            "es-13-2.jpg",
+            "es-13-3.jpg",
+            "es-13-4.jpg",
+            "es-13-5.jpg",
+            "es-13-6.jpg",
+            "es-13-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep13_The-Pyjama-Party.html",
+          "credit": "Übersetzung: Philipp (hapit) Hemmer. Korrekturlesen: Bernhard M. Wiedemann, colognella, GunChleoc , Martin Disch .",
+          "pages": [
+            "de-13-0.jpg",
+            "de-13-1.jpg",
+            "de-13-2.jpg",
+            "de-13-3.jpg",
+            "de-13-4.jpg",
+            "de-13-5.jpg",
+            "de-13-6.jpg",
+            "de-13-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep13_The-Pyjama-Party.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-13-0.jpg",
+            "pt-13-1.jpg",
+            "pt-13-2.jpg",
+            "pt-13-3.jpg",
+            "pt-13-4.jpg",
+            "pt-13-5.jpg",
+            "pt-13-6.jpg",
+            "pt-13-7.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Il Dente di Drago",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep14_The-Dragon-s-Tooth.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Matteo Bertini.",
+          "pages": [
+            "it-14-0.jpg",
+            "it-14-1.jpg",
+            "it-14-2.jpg",
+            "it-14-3.jpg",
+            "it-14-4.jpg",
+            "it-14-5.jpg",
+            "it-14-6.jpg",
+            "it-14-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep14_The-Dragon-s-Tooth.html",
+          "credit": "Translation: Alex Gryson . Proofreading: Rémi Rampin .",
+          "pages": [
+            "en-14-0.jpg",
+            "en-14-1.jpg",
+            "en-14-2.jpg",
+            "en-14-3.jpg",
+            "en-14-4.jpg",
+            "en-14-5.jpg",
+            "en-14-6.jpg",
+            "en-14-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep14_The-Dragon-s-Tooth.html",
+          "credit": "(version originale) Correction : Xavier Dolques.",
+          "pages": [
+            "fr-14-0.jpg",
+            "fr-14-1.jpg",
+            "fr-14-2.jpg",
+            "fr-14-3.jpg",
+            "fr-14-4.jpg",
+            "fr-14-5.jpg",
+            "fr-14-6.jpg",
+            "fr-14-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep14_The-Dragon-s-Tooth.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-14-0.jpg",
+            "es-14-1.jpg",
+            "es-14-2.jpg",
+            "es-14-3.jpg",
+            "es-14-4.jpg",
+            "es-14-5.jpg",
+            "es-14-6.jpg",
+            "es-14-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep14_The-Dragon-s-Tooth.html",
+          "credit": "Übersetzung: Philipp (hapit) Hemmer. Korrekturlesen: GunChleoc , colognella, Bernhard M. Wiedemann.",
+          "pages": [
+            "de-14-0.jpg",
+            "de-14-1.jpg",
+            "de-14-2.jpg",
+            "de-14-3.jpg",
+            "de-14-4.jpg",
+            "de-14-5.jpg",
+            "de-14-6.jpg",
+            "de-14-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep14_The-Dragon-s-Tooth.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-14-0.jpg",
+            "pt-14-1.jpg",
+            "pt-14-2.jpg",
+            "pt-14-3.jpg",
+            "pt-14-4.jpg",
+            "pt-14-5.jpg",
+            "pt-14-6.jpg",
+            "pt-14-7.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "La sfera di cristallo",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep15_The-Crystal-Ball.html",
+          "credit": "Traduzione: Carlo Gandolfi .",
+          "pages": [
+            "it-15-0.jpg",
+            "it-15-1.jpg",
+            "it-15-2.jpg",
+            "it-15-3.jpg",
+            "it-15-4.jpg",
+            "it-15-5.jpg",
+            "it-15-6.jpg",
+            "it-15-7.jpg",
+            "it-15-8.jpg",
+            "it-15-9.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep15_The-Crystal-Ball.html",
+          "credit": "Translation: David Revoy . Proofreading: Rémi Rampin .",
+          "pages": [
+            "en-15-0.jpg",
+            "en-15-1.jpg",
+            "en-15-2.jpg",
+            "en-15-3.jpg",
+            "en-15-4.jpg",
+            "en-15-5.jpg",
+            "en-15-6.jpg",
+            "en-15-7.jpg",
+            "en-15-8.jpg",
+            "en-15-9.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep15_The-Crystal-Ball.html",
+          "credit": "(version originale)",
+          "pages": [
+            "fr-15-0.jpg",
+            "fr-15-1.jpg",
+            "fr-15-2.jpg",
+            "fr-15-3.jpg",
+            "fr-15-4.jpg",
+            "fr-15-5.jpg",
+            "fr-15-6.jpg",
+            "fr-15-7.jpg",
+            "fr-15-8.jpg",
+            "fr-15-9.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep15_The-Crystal-Ball.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-15-0.jpg",
+            "es-15-1.jpg",
+            "es-15-2.jpg",
+            "es-15-3.jpg",
+            "es-15-4.jpg",
+            "es-15-5.jpg",
+            "es-15-6.jpg",
+            "es-15-7.jpg",
+            "es-15-8.jpg",
+            "es-15-9.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep15_The-Crystal-Ball.html",
+          "credit": "Übersetzung: Philipp (hapit) Hemmer. Korrekturlesen: GunChleoc .",
+          "pages": [
+            "de-15-0.jpg",
+            "de-15-1.jpg",
+            "de-15-2.jpg",
+            "de-15-3.jpg",
+            "de-15-4.jpg",
+            "de-15-5.jpg",
+            "de-15-6.jpg",
+            "de-15-7.jpg",
+            "de-15-8.jpg",
+            "de-15-9.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep15_The-Crystal-Ball.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-15-0.jpg",
+            "pt-15-1.jpg",
+            "pt-15-2.jpg",
+            "pt-15-3.jpg",
+            "pt-15-4.jpg",
+            "pt-15-5.jpg",
+            "pt-15-6.jpg",
+            "pt-15-7.jpg",
+            "pt-15-8.jpg",
+            "pt-15-9.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Il Saggio della montagna",
+      "langs": {
+        "it": {
+          "url": "https://www.peppercarrot.com/it/webcomic/ep16_The-Sage-of-the-Mountain.html",
+          "credit": "Traduzione: Carlo Gandolfi . Correzione bozze: Antonio Parisi.",
+          "pages": [
+            "it-16-0.jpg",
+            "it-16-1.jpg",
+            "it-16-2.jpg",
+            "it-16-3.jpg",
+            "it-16-4.jpg",
+            "it-16-5.jpg",
+            "it-16-6.jpg",
+            "it-16-7.jpg"
+          ]
+        },
+        "en": {
+          "url": "https://www.peppercarrot.com/en/webcomic/ep16_The-Sage-of-the-Mountain.html",
+          "credit": "Translation: Alex Gryson . Proofreading: Irina.",
+          "pages": [
+            "en-16-0.jpg",
+            "en-16-1.jpg",
+            "en-16-2.jpg",
+            "en-16-3.jpg",
+            "en-16-4.jpg",
+            "en-16-5.jpg",
+            "en-16-6.jpg",
+            "en-16-7.jpg"
+          ]
+        },
+        "fr": {
+          "url": "https://www.peppercarrot.com/fr/webcomic/ep16_The-Sage-of-the-Mountain.html",
+          "credit": "(version originale) Correction : Bruno Bord, sitelen , Rémi Rampin , Lionel Salabartan.",
+          "pages": [
+            "fr-16-0.jpg",
+            "fr-16-1.jpg",
+            "fr-16-2.jpg",
+            "fr-16-3.jpg",
+            "fr-16-4.jpg",
+            "fr-16-5.jpg",
+            "fr-16-6.jpg",
+            "fr-16-7.jpg"
+          ]
+        },
+        "es": {
+          "url": "https://www.peppercarrot.com/es/webcomic/ep16_The-Sage-of-the-Mountain.html",
+          "credit": "Traducción: Juanjo Faico . Contribución: Andrej Ficko , Hồ Nhựt Châu .",
+          "pages": [
+            "es-16-0.jpg",
+            "es-16-1.jpg",
+            "es-16-2.jpg",
+            "es-16-3.jpg",
+            "es-16-4.jpg",
+            "es-16-5.jpg",
+            "es-16-6.jpg",
+            "es-16-7.jpg"
+          ]
+        },
+        "de": {
+          "url": "https://www.peppercarrot.com/de/webcomic/ep16_The-Sage-of-the-Mountain.html",
+          "credit": "Übersetzung: Philipp (hapit) Hemmer. Korrekturlesen: colognella, GunChleoc .",
+          "pages": [
+            "de-16-0.jpg",
+            "de-16-1.jpg",
+            "de-16-2.jpg",
+            "de-16-3.jpg",
+            "de-16-4.jpg",
+            "de-16-5.jpg",
+            "de-16-6.jpg",
+            "de-16-7.jpg"
+          ]
+        },
+        "pt": {
+          "url": "https://www.peppercarrot.com/pt/webcomic/ep16_The-Sage-of-the-Mountain.html",
+          "credit": "Tradução: Alexandre E. Almeida .",
+          "pages": [
+            "pt-16-0.jpg",
+            "pt-16-1.jpg",
+            "pt-16-2.jpg",
+            "pt-16-3.jpg",
+            "pt-16-4.jpg",
+            "pt-16-5.jpg",
+            "pt-16-6.jpg",
+            "pt-16-7.jpg"
+          ]
+        }
+      }
+    }
+  ],
+  "sha": "4e5ed4df3474c608ffa93c5d41a8e5883423f21b98dd0969f27aaf77928c5504"
+}

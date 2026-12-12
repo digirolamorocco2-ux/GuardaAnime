@@ -52,7 +52,7 @@ with sync_playwright() as pw:
   p.locator('#mood19').select_option('Incanto')
   assert cards.count()==0
   p.locator('.empty19').click()
-  assert cards.count()==20
+  assert cards.count()==21
   assert p.locator('#time19').input_value()=='999'
   p.goto(url+'local-video/episodi.html?serie=2224&tipo=link')
   p.locator('#featured19 h3').wait_for()

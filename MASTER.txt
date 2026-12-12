@@ -122,3 +122,10 @@ Build di prova tramite GA_BASE e GA_STAGE con bash scripts/deploy-release.sh. Im
 
 RC24.1 · Ritorno dalla guida
 Verificata online la RC24 f950372 su desktop e mobile. Corretto il ritorno dalla guida in presenza del reindirizzamento da /anime a /anime/. La ricerca locale conserva testo e filtri nella voce di cronologia del browser. Verifica con la ricerca Satoru Gojo, un episodio segnato e ripresa del secondo.
+
+12 dicembre 2026 · RC25 · Espansione del catalogo
+Base RC24.1 a6b80e06c67dd8feda6e3a53023b3060853ff448. Nessuna modifica a Digirolamorocco.
+21 video ospitati. Tears of Steel, cortometraggio in inglese con attori e VFX di Blender Foundation, licenza CC BY 3.0, da Wikimedia Commons. Ricodifica WebM con VP9 e Opus, miniatura estratta a 330 secondi. Categoria Effetti visivi. Collegamenti alla fonte e alla licenza nella pagina video.
+16 capitoli locali di Pepper & Carrot di David Revoy (CC BY 4.0), incluse 204 immagini aggiuntive per i capitoli 13–16 in italiano, inglese, francese, spagnolo, tedesco e portoghese. Crediti delle traduzioni per edizione, accesso rapido dal catalogo e progressi inclusi nel backup del profilo.
+91 collegamenti ufficiali per 3.636 schede episodio. Aggiunti 23 per Jujutsu Kaisen e 11 per Spy × Family. Le destinazioni internazionali sono segnalate, inclusa la pagina in indonesiano per il nono episodio di Spy × Family. Nessun video dei servizi esterni è stato copiato. Le pagine delle piattaforme possono richiedere abbonamento e variano per Paese.
+74 schede con testi originali e personaggi, 53 titoli con scheda Netflix o Crunchyroll. Otto nuovi approfondimenti Netflix su titoli già indicizzati. Restano 41.546 record. Verifiche aggiuntive tramite python rc25/test.py e node rc24/test.mjs con GA_PUBLIC e GA_CHROMIUM configurati come indicato sopra.

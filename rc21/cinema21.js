@@ -132,7 +132,7 @@
   const exportLink=make('a','export21','Esporta lista e progressi ↓');exportLink.href='#';
   let previous;
   exportLink.onclick=()=>{
-   const snapshot={version:1,pages:Object.fromEntries([1,2,3,4,5,6,7,8,9,10,11,12].map(n=>[n,read('ga.page22.'+n)])),subtitles:read("ga.lang21"),profile:read('ga.profile'),avatar:read('ga.avatar21'),cover:read('ga.cover19'),favorites:Object.keys(read('ga-favorites')||{}),films:{},series:{}};
+   const snapshot={version:1,pages:Object.fromEntries([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>[n,read('ga.page22.'+n)])),subtitles:read("ga.lang21"),profile:read('ga.profile'),avatar:read('ga.avatar21'),cover:read('ga.cover19'),favorites:Object.keys(read('ga-favorites')||{}),films:{},series:{}};
    for(const f of films)snapshot.films[f.slug]={saved:read('ga.watch.'+f.slug),done:read('ga.done.'+f.slug),position:read('ga.video.'+f.slug)};
    for(const s of JSON.parse($('#seriesData20').textContent))snapshot.series[s.id]={follow:read('ga.follow20.'+s.id),seen:read('ga.seen.'+s.id),episode:read('ga.cursor.'+s.id)};
    if(previous)URL.revokeObjectURL(previous);
@@ -167,7 +167,7 @@
      if(valid(value.episode))add('ga.cursor.'+s.id,value.episode);
      if(Array.isArray(value.seen)&&value.seen.some(valid))add('ga.seen.'+s.id,[...new Set(value.seen.filter(valid))])
     }
-    for(let i=1;i<=12;i++){
+    for(let i=1;i<=16;i++){
      const n=data.pages?.[i];if(Number.isInteger(n)&&n>0&&n<=9)add('ga.page22.'+i,n)
     }
     restore.textContent=changes.length?'Voci da aggiungere alla lista e ai progressi: '+changes.length+'. Profilo e preferiti anime restano invariati.':'Nessun progresso nuovo da aggiungere.';

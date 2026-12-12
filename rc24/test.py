@@ -60,7 +60,7 @@ with sync_playwright() as pw:
   p.locator('#toggle19').click()
   p.locator('#provider24').select_option('platforms')
   print(w,'providers',p.evaluate('filteredLocal().length'),flush=True)
-  assert p.evaluate('filteredLocal().length')==45
+  assert p.evaluate('filteredLocal().length')==53
   p.locator('#length24').select_option('long')
   assert p.evaluate('filteredLocal().every(a=>a.sec24>1800) && filteredLocal().length>0')
   assert p.locator('#activeFilters button').count()==2
@@ -71,7 +71,7 @@ with sync_playwright() as pw:
   p.wait_for_selector('#featured19 .controls19 a')
   assert 'future-enemies' in p.locator('#featured19 .controls19 a').get_attribute('href')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  for n,lang in [(10,'de'),(11,'fr'),(12,'it')]:
+  for n,lang in [(10,'de'),(11,'fr'),(12,'it'),(13,'pt'),(14,'es'),(15,'en'),(16,'it')]:
    p.goto(url+f'serie-locali/?ep={n}&lang={lang}')
    p.wait_for_function(f"document.querySelector('#paper22 img[lang={lang}]')?.naturalWidth>0")
   p.goto(url+'?catalogo=1&q=Satoru%20Gojo',wait_until='domcontentloaded')

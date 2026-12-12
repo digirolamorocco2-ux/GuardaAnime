@@ -50,7 +50,7 @@ with sync_playwright() as pw:
   p.locator('.plan21 button').click()
   assert p.locator('.queue21 a').count()
   p.locator('.ga17 .tools select').select_option('new21')
-  assert p.locator('.film17:visible').count()==7
+  assert p.locator('.film17:visible').count()==8
   p.goto(url+'profilo/')
   p.locator('.langpref21 select').select_option('es')
   p.locator('.avatars21 span').nth(1).click()

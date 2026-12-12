@@ -1,1 +1,79 @@
-{"anime_id": 50265, "metadata_source": "https://kitsu.app/api/edge/anime/45398/episodes", "complete": false, "episodes": [{"mal_id": 1, "title": "OPERATION STRIX", "url": "https://www.crunchyroll.com/it/watch/GQJUGKNQG/operation-strix", "provider": "Crunchyroll"}, {"mal_id": 2, "title": "SECURE A WIFE"}, {"mal_id": 3, "title": "PREPARE FOR THE INTERVIEW"}, {"mal_id": 4, "title": "THE PRESTIGIOUS SCHOOL'S INTERVIEW"}, {"mal_id": 5, "title": "WILL THEY PASS OR FAIL?"}, {"mal_id": 6, "title": "THE FRIENDSHIP SCHEME"}, {"mal_id": 7, "title": "THE TARGET'S SECOND SON"}, {"mal_id": 8, "title": "COUNTER-STRATEGIC CAMOUFLAGE AGAINST SECRET POLICE SURVEILLANCE"}, {"mal_id": 9, "title": "SHOW OFF HOW IN LOVE YOU ARE"}, {"mal_id": 10, "title": "THE GREAT DODGEBALL PLAN"}, {"mal_id": 11, "title": "STELLA"}, {"mal_id": 12, "title": "PENGUIN PARK"}]}
+{
+  "anime_id": 50265,
+  "metadata_source": "https://kitsu.app/api/edge/anime/45398/episodes",
+  "complete": false,
+  "episodes": [
+    {
+      "mal_id": 1,
+      "title": "OPERATION STRIX",
+      "url": "https://www.crunchyroll.com/it/watch/GQJUGKNQG/operation-strix",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 2,
+      "title": "SECURE A WIFE",
+      "url": "https://www.crunchyroll.com/watch/G4VUQEG0Z/secure-a-wife",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 3,
+      "title": "PREPARE FOR THE INTERVIEW",
+      "url": "https://www.crunchyroll.com/watch/GVWU0QGW1/prepare-for-the-interview",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 4,
+      "title": "THE PRESTIGIOUS SCHOOL'S INTERVIEW",
+      "url": "https://www.crunchyroll.com/watch/G9DUE1EM1/the-prestigious-schools-interview",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 5,
+      "title": "WILL THEY PASS OR FAIL?",
+      "url": "https://www.crunchyroll.com/watch/GN7UDPZWN/will-they-pass-or-fail",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 6,
+      "title": "THE FRIENDSHIP SCHEME",
+      "url": "https://www.crunchyroll.com/watch/G4VUQEQV9/the-friendship-scheme",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 7,
+      "title": "THE TARGET'S SECOND SON",
+      "url": "https://www.crunchyroll.com/it/watch/G0DUN7PWX/the-targets-second-son",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 8,
+      "title": "COUNTER-STRATEGIC CAMOUFLAGE AGAINST SECRET POLICE SURVEILLANCE",
+      "url": "https://www.crunchyroll.com/watch/GJWU2520V/the-counter-secret-police-cover-operation",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 9,
+      "title": "SHOW OFF HOW IN LOVE YOU ARE",
+      "url": "https://www.crunchyroll.com/id/watch/GEVUZ4XXP/show-off-how-in-love-you-are",
+      "provider": "Crunchyroll (pagina in indonesiano)"
+    },
+    {
+      "mal_id": 10,
+      "title": "THE GREAT DODGEBALL PLAN",
+      "url": "https://www.crunchyroll.com/watch/G9DUE10VQ/the-great-dodgeball-plan",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 11,
+      "title": "STELLA",
+      "url": "https://www.crunchyroll.com/it/watch/GMKUX8XPP/stella",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 12,
+      "title": "PENGUIN PARK",
+      "url": "https://www.crunchyroll.com/watch/GVWU0Q07M/penguin-park",
+      "provider": "Crunchyroll (internazionale)"
+    }
+  ]
+}

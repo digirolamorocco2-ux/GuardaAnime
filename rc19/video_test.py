@@ -39,7 +39,7 @@ with sync_playwright() as pw:
   print(w,p.locator('#dbStatus').inner_text(),errors,flush=True)
   p.screenshot(path='/tmp/home%d.png'%w)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  assert p.locator('.film17:visible').count()==20
+  assert p.locator('.film17:visible').count()==21
   p.locator('.ga17 .tools select').select_option('3d')
   assert p.locator('.film17:visible').count()==14
   p.locator('.guide17 select').select_option('52991')
@@ -59,9 +59,9 @@ with sync_playwright() as pw:
   assert p.locator('.ga17').is_hidden()
   p.locator('nav [data-view="top"]').first.click()
   p.locator('.ga17 .line a').click()
-  assert p.locator('.film17').count()==20
+  assert p.locator('.film17').count()==21
   visited=set()
-  for i in range(20):
+  for i in range(21):
    card=p.locator('.film17 a').nth(i)
    href=card.get_attribute('href')
    assert href not in visited,href

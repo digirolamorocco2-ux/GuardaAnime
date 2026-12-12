@@ -25,7 +25,7 @@ module.write_text(shared+'\nconst tools24=createSheet24('+db+');\n'+s)
 for f in [root/'index.html',*root.glob('*/index.html')]:
  s=f.read_text()
  if 'id="ga17home"' not in s:continue
- s=s.replace('GuardaAnime 3.0 RC23 — Professional Search &amp; TV Casting','GuardaAnime · Anime, episodi e film | RC24')
+ s=s.replace('GuardaAnime 3.0 RC23 — Professional Search &amp; TV Casting','GuardaAnime · Anime, episodi e film | RC25')
  s=once(s,'</head>',style+'<script src="/schede24/base.js"></script></head>')
  s=once(s,'</body>',client+'</body>')
  s=once(s,'<select id="searchSource"',filters+'<select id="searchSource"')
@@ -51,7 +51,7 @@ for f in [root/'index.html',*root.glob('*/index.html')]:
  s=s.replace("const sub=E('span',type==='tv'?(a.episodes?a.episodes+' ep.':'Serie TV'):'Film'","const sub=E('span',type==='tv'?'Serie TV':'Film'")
  s=s.replace("info.querySelectorAll('.meta,.watch-meta,.page-link,.episodeLink19')","info.querySelectorAll('.meta,.watch-meta,.page-link,.episodeLink19,.genres24')")
  s=s.replace("['Serie da scoprire',pick([21,1,5114,16498,1535,11061,40748,52991],series),'tv'],","""['Serie da scoprire',pick([52991,21,1,5114,16498,1535,11061,40748,50265,20583,37521,44511],series),'tv'],
-  ['Su Netflix e Crunchyroll',inOrder([42310,57334,35737,39195,46352,33352,32182,34572,32995,13601]),'providers'],""")
+  ['Su Netflix e Crunchyroll',inOrder([52701,58939,38668,33489,40060,40052,34933,36904,32182,34572,32995,13601]),'providers'],""")
  s=s.replace("['Film anime',pick([199,32281,523,431,512,28851,37786],films)","['Film anime',pick([199,32281,523,431,512,28851,164,16664,2890,513,597,50594],films)")
  s=s.replace("   $('type').value=type;go('search');","   $('type').value=type==='providers'?'':type;if(type==='providers')$('provider24').value='platforms';go('search');")
  s=s.replace('<option value="guides">Con guida','<option value="platforms">Piattaforme</option><option value="guides">Con guida')
@@ -67,7 +67,7 @@ for f in [root/'index.html',*root.glob('*/index.html')]:
  s=s.replace("rows.length+' episodi censiti'+(data.complete?'':' · elenco parziale')+' · Metadati, non video'","rows.length+' episodi in guida'")
  s=s.replace("'Guida interattiva · Cerca e segna come visto →'","'Apri la guida e segna gli episodi visti →'").replace("?'Ultimo episodio aperto: '+progress.number:'Nessun episodio aperto'","?'Ultimo episodio aperto · '+progress.number:''")
  s=s.replace("risultati nel catalogo locale","schede trovate").replace("risultato nel catalogo locale","scheda trovata")
- s=s.replace(r'crunchyroll\.com\/it\/watch\/',r'crunchyroll\.com\/(?:(?:it|es)\/)?watch\/[A-Z0-9]+\/[a-z0-9-]+$')
+ s=s.replace(r'crunchyroll\.com\/it\/watch\/',r'crunchyroll\.com\/(?:(?:it|es|id)\/)?watch\/[A-Z0-9]+\/[a-z0-9-]+$')
  s=once(s,'const seed=seen.has(id)',"""const duplicate24=!match&&r.title.toLowerCase().includes('frieren')&&['x4f88c25d','xed6f613c','x0098e3f1','x279b9d25','x87785f04','xb320dab9'].includes(animeKey(id));
  const seed=seen.has(id)""")
  s=once(s,'const fullRecord={sec24:', 'const fullRecord={duplicate24,sec24:')
@@ -77,7 +77,7 @@ for f in [root/'index.html',*root.glob('*/index.html')]:
  s=s.replace("const genreText = [...(anime.studios||[]).map(window.sheetTools24.brand)","const genreText = [...(anime.studios||[])")
  s=s.replace("if (score) ranked.push({anime:doc.anime,score:score+", "if (score) ranked.push({anime:doc.anime,score:score+(window.catalog24.notes[doc.anime.mal_id]?60:0)+")
  s=s.replace("d.replaceChildren(E('p','Caricamento scheda…'));window.scrollTo({top:0,behavior:'smooth'})","d.replaceChildren(E('p','Caricamento scheda…'));window.scrollTo({top:0,behavior:'instant'})")
- s=s.replace("13 video locali","20 video locali")
+ s=s.replace("13 video locali","21 video locali")
  s=s.replace("+(doc.anime.score||0)*0.01", "+(doc.anime.status==='Not yet aired'?0:(doc.anime.score||0)*0.01)")
  s=s.replace("if(type)return c;", """if(type==='providers'){
    const names=Object.keys(window.catalog24.providers[a.mal_id]||{}).join(' · ');

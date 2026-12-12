@@ -35,9 +35,9 @@ with sync_playwright() as pw:
   p.route('https://**',lambda r:r.abort())
   p.set_default_timeout(25000)
   p.goto(url+'local-video/catalogo.html')
-  assert p.locator('.film17').count()==20
+  assert p.locator('.film17').count()==21
   p.locator('.quick23 button').first.click()
-  assert p.locator('.film17:visible').count()==7
+  assert p.locator('.film17:visible').count()==8
   p.locator('.film17[data-slug=singularity] a').click()
   p.locator('video').evaluate('v=>{v.muted=true;return v.play()}')
   p.wait_for_function("document.querySelector('video').currentTime>1.3")

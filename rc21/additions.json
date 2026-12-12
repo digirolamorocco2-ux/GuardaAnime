@@ -112,5 +112,22 @@
     "story": "Su un’isola battuta dal vento, Franck riceve una proposta inattesa. Dai 13 anni. Contiene scene legate al suicidio.",
     "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
     "original_variant": "Wikimedia Commons VP9 480p"
+  },
+  {
+    "slug": "tears",
+    "duration": 734,
+    "sha256": "6a9d690dc5e16e8c5d93e013501068455e319cc4a67a289508c6cbf49e12fed9",
+    "original_sha256": "01acde5a46b0dd7150b0d4e19083266cf95e17bdf0ee1932d323551ae4655d79",
+    "title": "Tears of Steel",
+    "kind": "vfx",
+    "info": "Fantascienza · Live action e VFX · 12:14",
+    "mood": "Azione",
+    "credit": "(CC) Blender Foundation | mango.blender.org · Regia di Ian Hubert",
+    "license": "3.0",
+    "poster": "tears.webp",
+    "keywords": "fantascienza robot amsterdam effetti visivi blender science fiction",
+    "story": "Ad Amsterdam, un gruppo di scienziati cerca di ricostruire un vecchio appuntamento. Dalla riuscita della scena dipende il destino di una città assediata dai robot. Cortometraggio con attori ed effetti digitali, in inglese.",
+    "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+    "original_variant": "Wikimedia Commons VP9 480p"
   }
 ]

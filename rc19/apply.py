@@ -6,8 +6,8 @@ folder=root/'local-video'
 library=json.loads((src/'manifest.json').read_text())
 extra=src.parent/'rc21'
 new=json.loads((extra/'additions.json').read_text())
-library=[new[0],library[0],new[1],library[1],new[2],*library[2:5],new[3],*library[5:9],new[4],*library[9:],new[5],new[6]]
-assert len(set(d['slug'] for d in library))==20
+library=[new[0],new[7],library[0],new[1],library[1],new[2],*library[2:5],new[3],*library[5:9],new[4],*library[9:],new[5],new[6]]
+assert len(set(d['slug'] for d in library))==21
 for file in [*src.glob('*.css'),*src.glob('*.js'),src/'manifest.json',*src.glob('posters/*'),*extra.glob('posters/*'),*extra.glob('tracks/*')]:
  shutil.copy(file,folder)
 (folder/'manifest.json').write_text(json.dumps(library,ensure_ascii=False,indent=2))
@@ -58,7 +58,7 @@ for aid,label in re.findall(r'<option value="(\d+)">([^<>]+)</option>',home.spli
  series.append(dict(id=int(aid),name=name,n=len(rows),links=sum(bool(r.get('url')) for r in rows)))
 series.sort(key=lambda i:(-i['links'],i['name'].lower()))
 link_count=sum(i['links'] for i in series)
-assert len(series)==30 and link_count==57
+assert len(series)==30 and link_count==91
 header=catalog.read_text().split('<main>')[0].replace('Guarda qui · GuardaAnime','Episodi · GuardaAnime').replace('</nav>','<a href="./catalogo.html">Video locali</a></nav>').replace('</head>','<link rel="stylesheet" href="./style19.css"></head>')
 guide=header+(src/'guide.html').read_text().replace('Link ufficiali · 30',f'Link ufficiali · {link_count}').replace('SERIES_JSON',json.dumps(series,ensure_ascii=False).replace('<','\\u003c'))
 (folder/'episodi.html').write_text(guide)
@@ -70,7 +70,7 @@ for f in [root/'index.html',*root.glob('*/index.html'),catalog]:
  s=s.replace('GuardaAnime 3.0 RC18','GuardaAnime 3.0 RC19')
  s=s.replace('</head>',f'<link rel="stylesheet" href="{prefix}style19.css"></head>')
  s=s.replace('</body>',f'<script src="{prefix}discover.js"></script></body>')
- s=s.replace('<option value="3d">','<option value="short">Corti animati</option><option value="3d">')
+ s=s.replace('<option value="3d">','<option value="vfx">Effetti visivi</option><option value="short">Corti animati</option><option value="3d">')
  start=s.index('<div class="films">')+len('<div class="films">')
  end=s.index('</div></div><script>',start)
  s=s[:start]+''.join(card(d,prefix) for d in library)+s[end:]

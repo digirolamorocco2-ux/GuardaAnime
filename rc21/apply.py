@@ -2,7 +2,7 @@ from pathlib import Path
 import sys,json,shutil,re,html
 root=Path(sys.argv[1]);local=root/'local-video';src=Path(__file__).parent
 films=json.loads((local/'manifest.json').read_text())
-assert len(films)==20
+assert len(films)==21
 for file in [*src.glob('*.css'),*src.glob('*.js')]:shutil.copy(file,local)
 for f in sorted({root/'index.html',*root.glob('*/index.html'),*local.glob('*.html')}):
  s=f.read_text()
@@ -13,7 +13,7 @@ for f in sorted({root/'index.html',*root.glob('*/index.html'),*local.glob('*.htm
  if 'id="data19"' in s:
   s=s.replace('!card.textContent.toLowerCase().includes(q.value.trim().toLowerCase())',"!((card.dataset.search20||'')+' '+card.textContent).toLowerCase().includes(q.value.trim().toLowerCase())")
   s=s.replace('<option value="resume">','<option value="multi22">6 lingue · sottotitoli o guide</option><option value="japan22">Classici giapponesi</option><option value="new21">Novità locali</option><option value="resume">')
-  s=s.replace("filter.value==='resume'?!active:","filter.value==='multi22'?!['namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2','caminandes-3'].includes(card.dataset.slug):filter.value==='japan22'?!['namakura-gatana','kobutori-jiisan'].includes(card.dataset.slug):filter.value==='new21'?!['cosmos','singularity','sprite-fright','bunny','dream','sintel','dweebs'].includes(card.dataset.slug):filter.value==='resume'?!active:")
+  s=s.replace("filter.value==='resume'?!active:","filter.value==='multi22'?!['namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2','caminandes-3'].includes(card.dataset.slug):filter.value==='japan22'?!['namakura-gatana','kobutori-jiisan'].includes(card.dataset.slug):filter.value==='new21'?!['tears','cosmos','singularity','sprite-fright','bunny','dream','sintel','dweebs'].includes(card.dataset.slug):filter.value==='resume'?!active:")
   s=s.replace('placeholder="Cerca video"','placeholder="Titolo o autore"')
  if f==local/'catalogo.html':
   s=s.replace('</main>','''<section class="jp21"><small>ARCHIVIO ESTERNO · GIAPPONE</small><h2>Alle origini degli anime</h2><p>Apri le schede del National Film Archive of Japan. La disponibilità delle opere dipende dall’archivio.</p><div>'''+''.join(f'<a href="https://animation.filmarchives.jp/en/works/view/{i}" target="_blank" rel="noopener noreferrer"><strong>{year}</strong>{title} ↗</a>' for i,year,title in [('42154',1924,'La lepre e la tartaruga'),('41061',1926,'Il re delle scimmie'),('41087',1928,'Momotaro'),('49032',1929,'Il treno di Taro')])+'</div></section></main>')

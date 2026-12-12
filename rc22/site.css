@@ -92,3 +92,8 @@ body .switch23 :is(a:hover,button[aria-pressed=true]){background:#dfff55;color:#
 .progress23{width:100%;height:5px;accent-color:#78f3d9;display:block;margin-bottom:8px}
 .provider23{color:#78f3d9;font:600 14px/1.45 DMStudio,sans-serif}
 @media(max-width:580px){body .switch23 :is(a,button){padding:6px 9px;font-size:12px;flex:auto}.switch23{gap:5px}}
+html body nav.fresh25{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:-8px 0 24px;padding:0;position:static;background:none;border:none;height:auto;width:100%;overflow:visible}
+html body nav.fresh25 a{display:grid;align-content:center;gap:3px;white-space:normal;overflow-wrap:anywhere;min-height:64px;background:#202927;color:#f5f3e7;padding:12px;border:1px solid #374744;border-radius:10px;font:700 15px/1.25 DMStudio,sans-serif;text-decoration:none}
+html body nav.fresh25 a b{color:#78f3d9;font-size:12px;text-transform:uppercase}
+html body nav.fresh25 a:is(:hover,:focus-visible){border-color:#dfff55;color:#dfff55}
+@media(max-width:720px){html body nav.fresh25{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,1 +1,174 @@
-{"anime_id": 40748, "episodes": [{"mal_id": 1, "title": "Ryomen Sukuna", "metadata_source": "Kitsu", "url": "https://www.crunchyroll.com/it/watch/G7PU4ZGX8/ryomen-sukuna", "provider": "Crunchyroll"}, {"mal_id": 2, "title": "For Myself", "metadata_source": "Kitsu"}, {"mal_id": 3, "title": "Girl of Steel", "metadata_source": "Kitsu"}, {"mal_id": 4, "title": "Fearsome Womb", "metadata_source": "Kitsu"}, {"mal_id": 5, "title": "Fearsome Womb, Part 2", "metadata_source": "Kitsu"}, {"mal_id": 6, "title": "After the Rain", "metadata_source": "Kitsu"}, {"mal_id": 7, "title": "Assault", "metadata_source": "Kitsu"}, {"mal_id": 8, "title": "Boring", "metadata_source": "Kitsu"}, {"mal_id": 9, "title": "Young Fish and Reverse Punishment", "metadata_source": "Kitsu"}, {"mal_id": 10, "title": "Idle Transfiguration", "metadata_source": "Kitsu"}, {"mal_id": 11, "title": "Narrow-Minded", "metadata_source": "Kitsu"}, {"mal_id": 12, "title": "To You Someday", "metadata_source": "Kitsu"}, {"mal_id": 13, "title": "Tomorrow", "metadata_source": "Kitsu"}, {"mal_id": 14, "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 0", "metadata_source": "Kitsu"}, {"mal_id": 15, "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 1", "metadata_source": "Kitsu"}, {"mal_id": 16, "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 2", "metadata_source": "Kitsu"}, {"mal_id": 17, "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 3", "metadata_source": "Kitsu"}, {"mal_id": 18, "title": "Sage", "metadata_source": "Kitsu"}, {"mal_id": 19, "title": "Black Flash", "metadata_source": "Kitsu"}, {"mal_id": 20, "title": "Nonstandard", "metadata_source": "Kitsu"}, {"mal_id": 21, "title": "Jujutsu Koshien", "metadata_source": "Kitsu"}, {"mal_id": 22, "title": "The Origin of Obedience", "metadata_source": "Kitsu"}, {"mal_id": 23, "title": "The Origin of Obedience, Part 2", "metadata_source": "Kitsu"}, {"mal_id": 24, "title": "Accomplices", "metadata_source": "Kitsu"}], "complete": true}
+{
+  "anime_id": 40748,
+  "episodes": [
+    {
+      "mal_id": 1,
+      "title": "Ryomen Sukuna",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G7PU4ZGX8/ryomen-sukuna",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 2,
+      "title": "For Myself",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G64G2V2VR/for-myself",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 3,
+      "title": "Girl of Steel",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G0DUN3X04/girl-of-steel",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 4,
+      "title": "Fearsome Womb",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G9DUEQQJW/curse-womb-must-die",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 5,
+      "title": "Fearsome Womb, Part 2",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G50UZ9178/curse-womb-must-die--ii-",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 6,
+      "title": "After the Rain",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GE00173876ARSA/after-rain",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 7,
+      "title": "Assault",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G7PU4E3VP/assault",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 8,
+      "title": "Boring",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G50UZ23ZE/boredom",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 9,
+      "title": "Young Fish and Reverse Punishment",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GREMEENG6/small-fry-and-reverse-retribution",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 10,
+      "title": "Idle Transfiguration",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/G31UX19J3/idle-transfiguration",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 11,
+      "title": "Narrow-Minded",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GZ7UVK2VQ/narrow-minded",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 12,
+      "title": "To You Someday",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GRWMGG7J6/to-you-someday",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 13,
+      "title": "Tomorrow",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GQJUGD213/tomorrow",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 14,
+      "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 0",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GQJUGK8XZ/kyoto-sister-school-exchange-event---group-battle-0--",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 15,
+      "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 1",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G2XU02737/kyoto-sister-school-exchange-event---group-battle-1--",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 16,
+      "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 2",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G50UZQ2XM/kyoto-sister-school-exchange-event---group-battle-2--",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 17,
+      "title": "Kyoto Sister School Goodwill Event - Team Battle, Part 3",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G7PU4W2EG/kyoto-sister-school-exchange-event---group-battle-3--",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 18,
+      "title": "Sage",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/G8WUN2NPV/sage",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 19,
+      "title": "Black Flash",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GWDU8P81M/black-flash",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 20,
+      "title": "Nonstandard",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GMKUX5E0V/nonstandard",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 21,
+      "title": "Jujutsu Koshien",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GVWU0P8QN/jujutsu-koshien",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 22,
+      "title": "The Origin of Obedience",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/it/watch/GMKUXZD0M/the-origin-of-blind-obedience",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 23,
+      "title": "The Origin of Obedience, Part 2",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GJWU2V7GG/the-origin-of-blind-obedience---2--",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 24,
+      "title": "Accomplices",
+      "metadata_source": "Kitsu",
+      "url": "https://www.crunchyroll.com/watch/GE00173894ARSA/accomplices",
+      "provider": "Crunchyroll (internazionale)"
+    }
+  ],
+  "complete": true
+}

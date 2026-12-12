@@ -90,3 +90,9 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 2. Verificare episodio per episodio la destinazione italiana di altre stagioni, iniziando da Jujutsu Kaisen e Spy × Family. Distinguere le lingue dei video da quelle delle pagine.
 3. Ampliare le trame originali italiane e le schede personaggio. Raggruppare le stagioni senza perdere i preferiti.
 4. Alleggerire la ricerca su telefoni con poca memoria e misurare i tempi a catalogo appena installato.
+
+## Dopo RC25
+
+- Proseguire la raccolta dei capitoli dal 17, verificando le sei traduzioni e le attribuzioni.
+- Cercare altre serie animate distribuibili con licenza esplicita, dando priorità alle opere giapponesi.
+- Ampliare le guide ufficiali di Demon Slayer e Chainsaw Man, verificando numerazione e varianti linguistiche.
