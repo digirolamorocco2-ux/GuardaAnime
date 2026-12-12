@@ -1,0 +1,59 @@
+GUARDAANIME — MASTER CUMULATIVO
+Aggiornamento: 12 dicembre 2026, ore 12:30 CET
+
+PROGETTO
+GuardaAnime — Castle House Game Studio
+Repository: https://github.com/digirolamorocco2-ux/GuardaAnime
+Branch: main
+Sito LIVE noto: https://guardaanime.digirolamorocco.workers.dev/
+Ultima versione LIVE verificata nel contesto: RC15 (deploy noto dal commit 30fa9b5).
+RC16: presente nei commit GitHub, ma NON dichiarata LIVE.
+
+STATO GIT
+Commit iniziale di questa ripresa: ea2c4f2f711e4abc6246306125f1e150d1d6b9fc
+Commit successivo: c966faceb020d0bd895aa4315133d798f98e7ea2
+Messaggio: Fix episode panel mounting after detail view opens.
+Modifica effettiva: in rc15/panel.js il riferimento a #detailPage viene acquisito dopo il completamento di original openDetail(), perché la vista dettaglio può essere creata dinamicamente. In precedenza il riferimento era acquisito prima e il pannello episodi non veniva montato quando l'elemento ancora non esisteva.
+
+RC16 — LAVORO PRESENTE
+- Home professionale con scaffali orizzontali, gerarchia visiva e responsive.
+- Identità viola/oro preservata.
+- Navigazione episodi più veloce, cancellazione richieste obsolete e cache dei metadati validati.
+- Correzione CSS del contenitore rotte RC14: rimosso lo stato Home-only che nascondeva la pagina.
+- Test precedenti riferiti in conversazione: Chromium mobile 390 px e desktop 1280 px superati per la Home RC16; non equivalgono a una validazione completa del commit più recente.
+
+COLLAUDO GITHUB ACTIONS — EVIDENZE
+Run 48968559801 — RC15 browser validation — FALLITO.
+- rc13/test_navigation.py: PASS a 390 e 1280 px.
+- rc14/test.py: PASS a 390 e 1280 px.
+- rc14/test_sections.py: PASS a 390 e 1280 px.
+- rc15/test.py: FAIL per timeout nell'attesa di .rc15-episodes article.
+- Causa individuata: rc15/panel.js cercava #detailPage prima di chiamare original openDetail(); la vista poteva essere montata soltanto dopo.
+- Correzione inviata nel commit c966faceb020d0bd895aa4315133d798f98e7ea2. Esecuzione di verifica della correzione ancora da confermare.
+
+Run 48968559793 — RC15 episode import — IN PROGRESS all'ultimo controllo.
+- Importazione avviata per ID anime: 21, 20, 1535, 223, 813, 16498, 11061, 38000, 40748, 5114, 269, 1735.
+- Non dichiarare l'importazione completata finché il workflow e gli artefatti non sono conclusi e verificati.
+
+CATALOGO E FONTI
+- I 23 collegamenti episodio noti in RC15 includono i cataloghi seed di One Piece (ID 21) e La leggenda di Hikari (ID 2224); distinguere sempre metadati/link da video effettivamente ospitati.
+- Usare esclusivamente fonti autorizzate e link legittimi.
+- Non inventare episodi, titoli, disponibilità o conteggi.
+- Non confondere record importati con video riproducibili.
+
+PRIORITÀ OPERATIVE
+1. Verificare che il commit c966faceb020d0bd895aa4315133d798f98e7ea2 attivi un nuovo workflow.
+2. Eseguire di nuovo test Chromium desktop 1280 px e mobile 390 px.
+3. Verificare apertura/chiusura scheda dettaglio, cambio anime, elenco episodi, ricerca, filtro link ufficiali, paginazione/Mostra altri e persistenza.
+4. Attendere la conclusione dell'importazione run 48968559793 e misurare i dati effettivi.
+5. Integrare nel catalogo soltanto episodi verificati e autorizzati; migliorare paginazione, stagioni, filtri e Continua a guardare.
+6. Aggiornare questo MASTER.txt con commit, esiti, conteggi e bug verificati.
+7. Eseguire backup prima di qualsiasi deploy; verificare build Cloudflare e Worker originale dopo pubblicazione.
+
+VINCOLI
+- Nessuna spesa.
+- Non eliminare account, progressi, database o contenuti esistenti.
+- Non pubblicare una build con test falliti o non conclusi.
+- Non dichiarare LIVE una revisione non verificata.
+- Conservare il Worker e l'identità originali.
+- Consegnare un TXT cumulativo autosufficiente ad ogni sessione di sviluppo.
