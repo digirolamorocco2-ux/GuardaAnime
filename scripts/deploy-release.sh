@@ -17,6 +17,7 @@ for patch in rc13/apply.py rc14/apply.py rc14/sections.py rc15/apply.py; do
   python3 "$repo/$patch" public/index.html
 done
 python3 "$repo/rc17/apply.py" public
+python3 "$repo/rc18/apply.py" public
 grep -q 'ga17home' public/index.html
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
