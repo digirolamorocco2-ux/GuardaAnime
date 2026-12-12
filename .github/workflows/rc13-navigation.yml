@@ -1,0 +1,30 @@
+name: RC13 navigation validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rc13-navigation.yml'
+      - 'rc13/**'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve RC12 base and RC13 overlay
+        run: |
+          curl -fL --retry 3 https://github.com/digirolamorocco2-ux/GuardaAnime/releases/download/RC12/GuardaAnime_RC12_Smart_Filters.zip -o /tmp/base.zip
+          unzip -q /tmp/base.zip -d /tmp/base
+          root="$(dirname "$(find /tmp/base -name wrangler.toml -print -quit)")"
+          test -f "$root/public/index.html"
+          test -f rc13/index.html
+          cp rc13/index.html "$root/public/index.html"
+          echo "GA_PUBLIC=$root/public" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python rc13/test_navigation.py
