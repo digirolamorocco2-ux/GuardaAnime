@@ -4,16 +4,16 @@ root=Path(sys.argv[1]);src=Path(__file__).parent;local=root/'local-video'
 dest=root/'serie-locali';dest.mkdir(exist_ok=True)
 for f in [*src.glob('*.css'),*src.glob('*.js')]:shutil.copy(f,dest)
 book={'episodes':[]}
-for batch in [src,src.parent/'rc23']:
+for batch in [src,src.parent/'rc23',src.parent/'rc24']:
  data=json.loads((batch/'series.json').read_text())
  raw=b''.join(f.read_bytes() for f in sorted(batch.glob('pages.part*')))
  assert hashlib.sha256(raw).hexdigest()==data['sha']
  with zipfile.ZipFile(io.BytesIO(raw)) as z:
   for name in z.namelist():
-   assert re.fullmatch('[a-z]{2}-[1-9]-[0-9]+[.]jpg',name)
+   assert re.fullmatch('[a-z]{2}-(?:[1-9]|1[0-2])-[0-9]+[.]jpg',name)
    (dest/name).write_bytes(z.read(name))
  book['episodes'].extend(data['episodes'])
-assert len(book['episodes'])==9
+assert len(book['episodes'])==12
 for n,comic in enumerate(book['episodes'],1):
  assert len(comic['langs'])==6
  for lang,version in comic['langs'].items():

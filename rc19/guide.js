@@ -4,7 +4,7 @@
  let links=params.get('tipo')==='link',series,rows=[],filtered=[],seen=new Set(),request=0,selected=0,page=0;
  const source=$('series19'),list=$('list19'),featured=$('featured19'),size=20;
  const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- const available=e=>/^https:\/\/www\.(youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$|crunchyroll\.com\/it\/watch\/)/.test(e.url);
+ const available=e=>/^https:\/\/www\.(youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$|crunchyroll\.com\/(?:(?:it|es)\/)?watch\/[A-Z0-9]+\/[a-z0-9-]+$)/.test(e.url);
  function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{}}
  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{$('note19').textContent='Salvataggio non disponibile in questo browser.'}}
  function node(parent,tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;parent.append(n);return n}

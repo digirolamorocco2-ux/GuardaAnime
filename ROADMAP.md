@@ -83,3 +83,10 @@ Il tema e la navigazione sono stati anticipati rispetto alla roadmap iniziale. I
 - Mantenere separati i contenuti originali di Digirolamorocco.
 - Proseguire con capitoli e corti distribuibili, distinguendo lettura locale, video ospitati ed episodi disponibili tramite servizi esterni.
 - Ampliare i link verificati oltre il primo episodio. Rivedere periodicamente la disponibilità regionale.
+
+## Dopo RC24
+
+1. Aggiungere altri capitoli locali in sei lingue dopo controllo di licenze, traduzioni e attribuzioni. Cercare nuove serie animate distribuibili.
+2. Verificare episodio per episodio la destinazione italiana di altre stagioni, iniziando da Jujutsu Kaisen e Spy × Family. Distinguere le lingue dei video da quelle delle pagine.
+3. Ampliare le trame originali italiane e le schede personaggio. Raggruppare le stagioni senza perdere i preferiti.
+4. Alleggerire la ricerca su telefoni con poca memoria e misurare i tempi a catalogo appena installato.

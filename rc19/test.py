@@ -59,7 +59,8 @@ with sync_playwright() as pw:
   p.locator('nav a[href="./episodi.html"]').click()
   p.locator('#links19').click()
   p.locator('#featured19 a').wait_for()
-  assert p.locator('#list19 button').count()==19
+  p.locator('#series19 [data-id="2224"]').click()
+  p.wait_for_function("document.querySelectorAll('#list19 button').length===19")
   shot('guide')
   p.locator('#series19 [data-id="21"]').click()
   p.wait_for_function('document.querySelectorAll("#list19 button").length===4')

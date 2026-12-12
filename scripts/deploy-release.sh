@@ -25,6 +25,8 @@ python3 "$repo/rc19/polish.py" public
 python3 "$repo/rc20/apply.py" public
 python3 "$repo/rc21/apply.py" public
 python3 "$repo/rc22/apply.py" public
+python3 "$repo/rc24/build_data.py" public
+python3 "$repo/rc24/apply.py" public
 grep -q 'ga17home' public/index.html
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"

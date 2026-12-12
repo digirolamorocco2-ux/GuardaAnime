@@ -1,1 +1,175 @@
-{"anime_id": 52991, "metadata_source": "https://kitsu.app/api/edge/anime/46474/episodes", "complete": false, "episodes": [{"mal_id": 1, "title": "The Journey's End", "url": "https://www.crunchyroll.com/it/watch/GJWU29Z8D/the-journeys-end", "provider": "Crunchyroll"}, {"mal_id": 2, "title": "It Didn't Have to Be Magic..."}, {"mal_id": 3, "title": "Killing Magic"}, {"mal_id": 4, "title": "The Land Where Souls Rest"}, {"mal_id": 5, "title": "Phantoms of the Dead"}, {"mal_id": 6, "title": "The Hero of the Village"}, {"mal_id": 7, "title": "Like a Fairy Tale"}, {"mal_id": 8, "title": "Frieren the Slayer"}, {"mal_id": 9, "title": "Aura the Guillotine"}, {"mal_id": 10, "title": "A Powerful Mage"}, {"mal_id": 11, "title": "Winter in the Northern Lands"}, {"mal_id": 12, "title": "A Real Hero"}, {"mal_id": 13, "title": "Aversion to One's Own Kind"}, {"mal_id": 14, "title": "Privilege of the Young"}, {"mal_id": 15, "title": "Smells Like Trouble"}, {"mal_id": 16, "title": "Long-Lived Friends"}, {"mal_id": 17, "title": "Take Care"}, {"mal_id": 18, "title": "First-Class Mage Exam"}, {"mal_id": 19, "title": "Well-Laid Plans"}, {"mal_id": 20, "title": "Necessary Killing"}, {"mal_id": 21, "title": "The World of Magic"}, {"mal_id": 22, "title": "Future Enemies"}, {"mal_id": 23, "title": "Conquering the Labyrinth"}, {"mal_id": 24, "title": "Perfect Replicas"}, {"mal_id": 25, "title": "A Fatal Vulnerability"}, {"mal_id": 26, "title": "The Height of Magic"}, {"mal_id": 27, "title": "An Era of Humans"}, {"mal_id": 28, "title": "It Would Be Embarrassing When We Met Again"}]}
+{
+  "anime_id": 52991,
+  "metadata_source": "https://kitsu.app/api/edge/anime/46474/episodes",
+  "complete": false,
+  "episodes": [
+    {
+      "mal_id": 1,
+      "title": "The Journey's End",
+      "url": "https://www.crunchyroll.com/it/watch/GJWU29Z8D/the-journeys-end",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 2,
+      "title": "It Didn't Have to Be Magic...",
+      "url": "https://www.crunchyroll.com/it/watch/GEVUZXG7J/it-didnt-have-to-be-magic",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 3,
+      "title": "Killing Magic",
+      "url": "https://www.crunchyroll.com/it/watch/G7PU4MV72/killing-magic",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 4,
+      "title": "The Land Where Souls Rest",
+      "url": "https://www.crunchyroll.com/watch/G50UZXQW1/the-land-where-souls-rest",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 5,
+      "title": "Phantoms of the Dead",
+      "url": "https://www.crunchyroll.com/watch/GE00324932ARSA/phantoms-of-the-dead",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 6,
+      "title": "The Hero of the Village",
+      "url": "https://www.crunchyroll.com/it/watch/GX9UQJ91Q/the-hero-of-the-village",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 7,
+      "title": "Like a Fairy Tale",
+      "url": "https://www.crunchyroll.com/watch/GG1U24Z8M/like-a-fairy-tale",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 8,
+      "title": "Frieren the Slayer",
+      "url": "https://www.crunchyroll.com/it/watch/G0DUN22X1/frieren-the-slayer",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 9,
+      "title": "Aura the Guillotine",
+      "url": "https://www.crunchyroll.com/it/watch/GE00324944PLPL/aura-the-guillotine",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 10,
+      "title": "A Powerful Mage",
+      "url": "https://www.crunchyroll.com/watch/GN7UD2GX8/a-powerful-mage",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 11,
+      "title": "Winter in the Northern Lands",
+      "url": "https://www.crunchyroll.com/it/watch/G4VUQ5571/winter-in-the-northern-lands",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 12,
+      "title": "A Real Hero",
+      "url": "https://www.crunchyroll.com/it/watch/GE00324953PLPL/a-real-hero",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 13,
+      "title": "Aversion to One's Own Kind",
+      "url": "https://www.crunchyroll.com/watch/GK9U3KWG4/aversion-to-ones-own-kind",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 14,
+      "title": "Privilege of the Young",
+      "url": "https://www.crunchyroll.com/it/watch/G2XU0GMNW/privilege-of-the-young",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 15,
+      "title": "Smells Like Trouble",
+      "url": "https://www.crunchyroll.com/watch/GVWU07D2W/smells-like-trouble",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 16,
+      "title": "Long-Lived Friends",
+      "url": "https://www.crunchyroll.com/it/watch/G9DUEMW8V/long-lived-friends",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 17,
+      "title": "Take Care",
+      "url": "https://www.crunchyroll.com/it/watch/G8WUNGE38/take-care",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 18,
+      "title": "First-Class Mage Exam",
+      "url": "https://www.crunchyroll.com/it/watch/G31UX4MG1/first-class-mage-exam",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 19,
+      "title": "Well-Laid Plans",
+      "url": "https://www.crunchyroll.com/watch/G4VUQV3JN/well-laid-plans",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 20,
+      "title": "Necessary Killing",
+      "url": "https://www.crunchyroll.com/it/watch/G8WUN14X3/necessary-killing",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 21,
+      "title": "The World of Magic",
+      "url": "https://www.crunchyroll.com/it/watch/GN7UD103W/the-world-of-magic",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 22,
+      "title": "Future Enemies",
+      "url": "https://www.crunchyroll.com/es/watch/GK9U3KJWM/future-enemies",
+      "provider": "Crunchyroll (pagina in spagnolo)"
+    },
+    {
+      "mal_id": 23,
+      "title": "Conquering the Labyrinth",
+      "url": "https://www.crunchyroll.com/it/watch/GMKUXPV29/conquering-the-labyrinth",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 24,
+      "title": "Perfect Replicas",
+      "url": "https://www.crunchyroll.com/it/watch/GK9U3KDQ9/perfect-replicas",
+      "provider": "Crunchyroll"
+    },
+    {
+      "mal_id": 25,
+      "title": "A Fatal Vulnerability",
+      "url": "https://www.crunchyroll.com/watch/GPWUKVV8M/a-fatal-vulnerability",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 26,
+      "title": "The Height of Magic",
+      "url": "https://www.crunchyroll.com/watch/GMKUXP1K0/the-height-of-magic",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 27,
+      "title": "An Era of Humans",
+      "url": "https://www.crunchyroll.com/watch/GEVUZD0V9/an-era-of-humans",
+      "provider": "Crunchyroll (internazionale)"
+    },
+    {
+      "mal_id": 28,
+      "title": "It Would Be Embarrassing When We Met Again",
+      "url": "https://www.crunchyroll.com/it/watch/GG1U2JJX3/it-would-be-embarrassing-when-we-met-again",
+      "provider": "Crunchyroll"
+    }
+  ]
+}

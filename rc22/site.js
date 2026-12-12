@@ -10,7 +10,7 @@
  if(target){
   const featured=link(books,'','seriesLink22');
   const img=make('img');img.src=books+'it-1-1.jpg';img.alt='';
-  const t=make('div');t.append(make('small','','SERIE LOCALI'),make('strong','','Pepper & Carrot'),make('span','','9 episodi da leggere · 6 lingue'));
+  const t=make('div');t.append(make('small','','SERIE LOCALI'),make('strong','','Pepper & Carrot'),make('span','','12 episodi da leggere · 6 lingue'));
   featured.append(img,t,make('b','','→'));if($('.jp21'))$('.jp21').before(featured);else target.after(featured)
  }
  if($('.jp21')){
