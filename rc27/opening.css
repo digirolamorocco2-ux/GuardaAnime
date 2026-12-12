@@ -1,0 +1,29 @@
+/* Reserve the final header and shortcuts while the catalog initializes. */
+html[data-ga-home] body>header.mast18:not(:has(.bar18)){padding:0;display:block;background:#101414}
+html[data-ga-home] body>header.mast18:not(:has(.bar18)) nav{display:flex;align-items:center;height:74px;margin:0;padding:0 var(--pad);border:0}
+html[data-ga-home] body>header.mast18:not(:has(.bar18)) :is(nav>:not(:first-child),form){display:none!important}
+html[data-ga-home] body>header.mast18:not(:has(.bar18)) nav>button:first-child{display:flex;align-items:center;gap:7px;background:transparent;color:#fff;font:800 24px BarlowInk,Impact,sans-serif;padding:0}
+html[data-ga-home] body>header.mast18:not(:has(.bar18)) strong span{color:#dfff55}
+html[data-ga-home] body #ga17home:not(:has(.jump20)):before{content:'';display:block;height:52px}
+html body .spot18{position:relative}
+html body .spot18 .arrival27{position:absolute;inset:0 0 0 auto;z-index:-1;display:grid;place-items:center;overflow:hidden;width:59%;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);background:repeating-conic-gradient(from 25deg at 54% 50%,#162728 0deg 7deg,#1d3535 7deg 12deg);pointer-events:none}
+html body .arrival27 span{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;transform:rotate(-3deg);border:2px solid #080f0e;box-shadow:4px 4px #0a1616;background:#dcfb5f;color:#101514;font:800 clamp(18px,2.1vw,32px)/1 BarlowInk,Impact,sans-serif;text-transform:uppercase}
+html body .arrival27 img{width:34px;height:34px}
+html body .spot18 .arrival27[hidden]{display:none}
+html body .spot18 .flash27{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+html body .spot18 .flash27:after{content:'';position:absolute;inset:-10% 0;width:18%;transform:translateX(-150%) skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff4a 42%,#fff5 50%,transparent 50% 56%,#fff4 56% 63%,transparent 63%)}
+@media(max-width:760px){
+ html[data-ga-home] body>header.mast18:not(:has(.bar18)) nav{height:102px;align-items:flex-start;padding-top:12px}
+ html body .spot18 .arrival27,html body .spot18 .flash27{inset:0 0 auto;width:100%;aspect-ratio:2.08;clip-path:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .arrival27 span{animation:stampLoad27 1.4s ease-in-out infinite alternate}
+ .spot18.arrived27 .flash27:after{animation:flash27 .68s cubic-bezier(.15,.55,.3,1) both}
+ .spot18.arrived27 .stamp18{animation:stampIn27 .42s cubic-bezier(.24,.86,.31,1.3)}
+ .spot18.arrived27 #name18{animation:titleIn27 .38s cubic-bezier(.24,.86,.31,1.15)}
+ .spot18 .actions18 a:hover{transform:translateY(-2px)}
+ @keyframes stampLoad27{to{transform:rotate(2deg) scale(1.055)}}
+ @keyframes flash27{to{transform:translateX(670%) skewX(-20deg)}}
+ @keyframes stampIn27{from{transform:translateY(7px) rotate(4deg) scale(.9)}to{transform:rotate(-2deg)}}
+ @keyframes titleIn27{from{transform:translateX(-12px)}to{transform:translateX(0)}}
+}

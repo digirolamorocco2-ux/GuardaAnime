@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   p.route('https://**',lambda r:r.abort())
   p.set_default_timeout(30000)
   p.goto(url+'serie-locali/')
-  assert p.locator('.books22 a').count()==20
+  assert p.locator('.books22 a').count()==23
   assert p.locator('#shows22 a').count()==5
   p.screenshot(path='/tmp/series'+str(w)+'.png')
   p.locator('.books22 a').first.click()

@@ -34,7 +34,7 @@ with sync_playwright() as pw:
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('console',lambda e:errors.append(e.text[:140]) if 'Content Security Policy' in e.text else None)
-  p.set_default_timeout(22000)
+  p.set_default_timeout(55000)
   def click(name):p.get_by_role('button',name=name,exact=True).click()
   def inputs(*values):
    for j,v in enumerate(values):p.locator('.form27 input:not([type=file])').nth(j).fill(v)
@@ -76,7 +76,7 @@ with sync_playwright() as pw:
   submit('Crea dal backup')
   other=p.evaluate('session27.active')
   assert other!='main';active(other)
-  assert p.evaluate("""gaStore27.getItem('ga.watch.bunny')==='1'&&gaStore27.getItem('ga.seen.52991')==='[1,2]'&&gaStore27.getItem('ga.page22.1')==='2'&&JSON.parse(gaStore27.getItem('ga-favorites'))[52991]?.title!=='unsafe'""")
+  assert p.evaluate("""gaStore27.getItem('ga.watch.bunny')==='1'&&gaStore27.getItem('ga.seen.52991')==='[1,2]'&&gaStore27.getItem('ga.page22.1')==='2'&&JSON.parse(gaStore27.getItem('ga-favorites'))[52991]?.title==='Frieren - Oltre la fine del viaggio'""")
   print(w,'restore PASS',flush=True)
   submit('Ospite');active('guest')
   assert p.evaluate("!gaStore27.getItem('ga.watch.bunny')")

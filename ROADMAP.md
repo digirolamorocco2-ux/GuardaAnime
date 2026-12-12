@@ -2,6 +2,27 @@
 
 Il primo obiettivo è trovare rapidamente qualcosa da vedere. Per ogni titolo bisogna distinguere il video ospitato, il link al distributore e la sola scheda. Le tappe future sono proposte, senza scadenze o spese approvate.
 
+## Percorso di sviluppo aggiornato · 12 dicembre
+
+| Priorità | Area | Intervento | Verifica |
+|---|---|---|---|
+| 1 | Profili e accesso | Sei profili sul browser, Ospite, PIN, blocco fra schede, copie cifrate | RC27 e RC27.1 pubblicate. Mantenere separati cataloghi, segnalibri e cronologie |
+| 2 | Home | Dati corretti già nel primo HTML, copertina interattiva, animazione ridotta, caratteri più piccoli da scaricare | Confrontare caricamento e stabilità del layout su telefono e desktop a ogni modifica |
+| 3 | Catalogo locale | Aggiungere i capitoli 21–23 di Pepper & Carrot in sei lingue | Controllare le 180 immagini, le attribuzioni e le 18 combinazioni di capitolo e lingua |
+| 4 | Lettura | Cerca, salva, filtra e riprendi. Modalità Solo tavola e selettore pagina | Passare dalla home al capitolo, cambiare lingua, tornare all’indice filtrato e aprire la versione animata del capitolo 6 |
+| 5 | Divertimento | Durata e atmosfera personali, scaletta riordinabile, cinque traguardi | Verificare che un cambio profilo separi progressi e programmi. Lasciare manuale il passaggio al prossimo titolo |
+| 6 | Player | Stato, tempo trascorso, buffer e recupero dopo errori. Gestire anche i server che inviano il file intero | Provare ripresa, salti, interruzione e fine video. Controllare il comportamento HTTP sul dispositivo reale |
+| 7 | Performance | Ridurre il lavoro iniziale del browser e la memoria usata dai profili. Conservare il caricamento su richiesta | Misurare separatamente primo contenuto, immagine principale, comandi e fine inizializzazione |
+| 8 | Prossimi contenuti | Verificare i diritti dei capitoli dal 24 e di nuove opere animate. Ampliare i link ufficiali per lingua e regione | Pubblicare solo dopo verifica di fonte, licenza, lingua e funzionamento |
+
+### Tre direzioni per la prossima versione
+
+1. **Catalogo locale** — nuovi corti con diritti di distribuzione, altri capitoli e raccolte per durata.
+2. **Lettura e continuità** — anteprime leggere, modalità a scorrimento e ritorno al punto preciso nella pagina.
+3. **Account facoltativo** — progettare prima un servizio lato server, il recupero verificato e le regole di cancellazione. Per ora profili e accesso sono locali.
+
+Le verifiche in Chromium con larghezza da smartphone sono simulazioni. Il collaudo sul Redmi Note 9 Pro e su Safari iOS resta separato. Per le prestazioni indicare sempre il contesto della misura.
+
 ## RC19 · Catalogo e navigazione
 
 | Area | Risultato della build | Verifica |

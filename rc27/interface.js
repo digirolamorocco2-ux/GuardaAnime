@@ -101,6 +101,12 @@ function security(remove=false){
  (pinOn?old:next).focus()
 }
 const profile=$('.profile19'),quick=$('.avatar19');
+const menu=$('#nav19');
+if(menu){
+ const shelf=menu.querySelector('div:last-child');
+ shelf?.append(link('Fumetti','/serie-locali/#leggi'));
+ if($('#legalOpen'))shelf?.append(button('Streaming ufficiale',()=>{menu.close();$('#legalOpen').click()}))
+}
 if(quick){
  quick.title=S.label(me);if(guest)quick.textContent='O';
  if(pinOn)quick.after(button('Blocca',S.lock,'lock27'))
@@ -195,11 +201,11 @@ function portable(get){
  const values={},put=(key,v)=>{values[key]=JSON.stringify(v)},num=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max;
  const p=get('ga.profile');
  put('ga.profile',{name:typeof p?.name==='string'?p.name.trim().slice(0,60):'',lang:p?.lang==='en'?'en':'it'});
- for(const [k,allowed] of Object.entries({'ga.lang21':[...languages,'off'],'ga.comiclang22':languages,'ga.avatar21':['','★','☾','♞','⚡'],'ga.cover19':['scene504','pepper','llama'],'ga.hideTitles20':[true,false],'ga-dark':[true,false]})){
+ for(const [k,allowed] of Object.entries({'ga.lang21':[...languages,'off'],'ga.size21':['normal','large','xl'],'ga.mood27':['Tutto','Azione','Incanto','Risate'],'ga.limit27':[0,3,5,10,15],'ga.comiclang22':languages,'ga.avatar21':['','★','☾','♞','⚡'],'ga.cover19':['scene504','pepper','llama'],'ga.hideTitles20':[true,false],'ga-dark':[true,false]})){
   const v=get(k);if(allowed.includes(v))put(k,v)
  }
  if(num(get('ga.book22'),pages.length))put('ga.book22',get('ga.book22'));
- pages.forEach((max,i)=>{const k='ga.page22.'+(i+1),n=get(k);if(num(n,max))put(k,n)});
+ pages.forEach((max,i)=>{if(get('ga.pin27.'+(i+1))===true)put('ga.pin27.'+(i+1),true);const k='ga.page22.'+(i+1),n=get(k);if(num(n,max))put(k,n)});
  for(const f of films){
   const k=f.slug,v=get('ga.video.'+k);
   if(get('ga.watch.'+k)===1)put('ga.watch.'+k,1);
@@ -238,7 +244,27 @@ async function recover(file,secret){
  }catch{throw Error('Frase errata oppure copia danneggiata. Nessun dato modificato.')}
  const values=portable(k=>{try{return JSON.parse(data.values[k])}catch{return null}});
  const ids=new Set(data.favorites.filter(x=>typeof x==='string'));
- if(ids.size)await window.catalog27?.();
+ // Small restores use the same local catalog shards as the individual anime pages.
+ const existing=new Set(localCatalog.map(a=>String(a.mal_id)));
+ const needed=[...ids].filter(id=>!existing.has(id));
+ if(needed.length&&needed.length<=6){
+  const shards=new Map(),rows=[];
+  for(const id of needed){
+   const key=animeKey(/^[1-9]\d{0,8}$/.test(id)?Number(id):id);
+   if(!/^(?:[1-9]\d{0,8}|x[0-9a-f]{8})$/.test(key))continue;
+   const index=(key.startsWith('x')?parseInt(key.slice(1),16):Number(key))%128;
+   try{
+    if(!shards.has(index)){
+     const res=await fetch('/data/anime-'+index+'.json',{signal:AbortSignal.timeout(8000)});
+     if(res.ok)shards.set(index,await res.json())
+    }
+    const row=shards.get(index)?.[key];
+    if(row)rows.push(row)
+   }catch{}
+  }
+  if(rows.length&&S.valid())importDatabase({data:rows})
+ }
+ if(needed.length&&needed.some(id=>!localCatalog.some(a=>String(a.mal_id)===id)))await window.catalog27?.();
  const favorites=Object.fromEntries(localCatalog.filter(a=>ids.has(String(a.mal_id))).map(a=>[a.mal_id,a]));
  values['ga-favorites']=JSON.stringify(favorites);
  return {values,missing:ids.size-Object.keys(favorites).length}
@@ -273,7 +299,14 @@ function backup(restore){
 function night(){
  const panel=el('section',null,'night27'),moods=row(),result=el('div',null,'result27');
  result.setAttribute('aria-live','polite');
- let last='',mood='Tutto';
+ const all=['Tutto','Risate','Azione','Incanto'];
+ let last='',mood=all.includes(read('ga.mood27'))?read('ga.mood27'):'Tutto';
+ const limit=el('select');limit.setAttribute('aria-label','Durata massima');
+ for(const n of [0,3,5,10,15])limit.add(new Option(n?'Entro '+n+' min':'Ogni durata',n));
+ limit.value=[3,5,10,15].includes(read('ga.limit27'))?read('ga.limit27'):0;
+ const chooseLength=el('div',null,'pick27');chooseLength.append(moods,limit);
+ const remember=()=>{try{gaStore27.setItem('ga.mood27',JSON.stringify(mood));gaStore27.setItem('ga.limit27',limit.value)}catch{}};
+ limit.onchange=()=>{remember();pick()};
  const done=films.filter(f=>read('ga.done.'+f.slug)),books=pages.filter((v,i)=>read('ga.page22.'+(i+1))===v);
  const badge=el('div',null,'badge27');
  const stamp=(n,max,txt,url)=>{
@@ -283,7 +316,10 @@ function night(){
  };
  stamp(done.length,films.length,'Corti visti','/local-video/catalogo.html');stamp(books.length,pages.length,'Capitoli finiti','/serie-locali/');
  function pick(){
-  const pool=films.filter(f=>!['cosmos','sprite-fright'].includes(f.slug)&&(mood==='Tutto'||f.mood===mood));
+  const pool=films.filter(f=>(!Number(limit.value)||f.duration<=Number(limit.value)*60)&&!['cosmos','sprite-fright'].includes(f.slug)&&(mood==='Tutto'||f.mood===mood));
+  if(!pool.length){
+   last='';result.replaceChildren(desc('Nessun corto per questo abbinamento. Scegli un altro genere oppure allunga la durata.'),button('Tutte le durate',()=>{limit.value=0;remember();pick()}));return
+  }
   const unseen=pool.filter(f=>!done.includes(f));
   const choices=(unseen.length?unseen:pool),others=choices.filter(f=>f.slug!==last);
   const items=others.length?others:choices,f=items[Math.floor(Math.random()*items.length)];
@@ -293,11 +329,25 @@ function night(){
   copy.append(el('small',f.info),el('h3',f.title),desc(f.story),row(link(read('ga.video.'+f.slug)?.time?'Riprendi':'Guarda',target,'primary27'),...(choices.length>1?[button('Un altro',pick)]:[])));
   result.replaceChildren(img,copy)
  }
- for(const m of ['Tutto','Risate','Azione','Incanto']){
-  const b=button(m,()=>{mood=m;for(const x of moods.children)x.setAttribute('aria-pressed',String(x===b));pick()});
+ for(const m of all){
+  const b=button(m,()=>{mood=m;remember();for(const x of moods.children)x.setAttribute('aria-pressed',String(x===b));pick()});
   b.setAttribute('aria-pressed',String(m===mood));moods.append(b)
  }
- panel.append(el('div','IL TUO CINEMA','cap27'),el('h2','Che serata ti va?'),moods,result,badge);pick();
+ panel.append(el('div','IL TUO CINEMA','cap27'),el('h2','Che serata ti va?'),chooseLength,result,badge);pick();
+ const goals=el('details',null,'goals27'),items=el('div',null,'goalList27');
+ const challenges=[
+  ['Primo ciak',done.length,1,'Completa il primo corto','/local-video/catalogo.html'],
+  ['Giro del mondo',new Set(done.map(f=>f.mood)).size,3,'Guarda un corto per ciascun genere','/local-video/catalogo.html'],
+  ['A spasso con Koro',done.filter(f=>f.slug.startsWith('caminandes-')).length,3,'Finisci i tre corti di Caminandes','/serie-locali/'],
+  ['Apprendista di magia',books.length,5,'Leggi cinque capitoli di Pepper & Carrot','/serie-locali/'],
+  ['Prima fila',series.filter(s=>read('ga.follow20.'+s.id)).length,3,'Segui tre serie dalle guide','/local-video/episodi.html']
+ ];
+ goals.append(el('summary','Traguardi · '+challenges.filter(([,n,t])=>n>=t).length+' di '+challenges.length),items);
+ for(const [name,n,t,detail,url] of challenges){
+  const card=el('a',null,n>=t?'earned27':'');card.href=url;
+  card.append(el('small',n>=t?'★ Raggiunto':n+' di '+t),el('strong',name),el('span',detail));items.append(card)
+ }
+ panel.append(goals);
  profile.querySelector('.stats19').after(panel)
 }
 night();
