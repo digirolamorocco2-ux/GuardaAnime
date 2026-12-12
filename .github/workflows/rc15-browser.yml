@@ -22,6 +22,8 @@ jobs:
           python3 rc13/apply.py "$root/public/index.html"
           python3 rc14/apply.py "$root/public/index.html"
           python3 rc14/sections.py "$root/public/index.html"
+          python3 rc15/seed.py "$root"
+          python3 rc15/test_import.py
           python3 rc15/apply.py "$root/public/index.html"
           echo "GA_PUBLIC=$root/public" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
