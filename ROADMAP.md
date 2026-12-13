@@ -301,3 +301,8 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Aggiungere La barca esce dal porto con copia muta verificata, descrizioni, quiz e La Ciotat. Verificare Continua dopo la ricarica e la rimozione della preferenza.
 - [x] Riconoscere tempi composti nella guida, rendere reversibili i voti, mostrare le scorciatoie da tastiera nel player.
 - [ ] TV fisica, telefono reale e sala con utenti remoti restano prove separate. Conservare il blocco del titolo sospeso. Per il calcio serve un’autorizzazione di riuso che includa la telecronaca.
+
+### RC40.1 · Affidabilità della cineteca
+- [x] Riprovare i trasferimenti non riusciti con connessioni separate e meno richieste simultanee. Scartare le copie con impronta diversa anche dopo un tentativo fallito.
+- [x] Verificare in produzione la sala con due connessioni temporanee e una reazione, senza pubblicare inviti. Verificare la copia pubblicata di La barca esce dal porto.
+- [ ] Controllare il conteggio dopo ogni distribuzione. L’indisponibilità di una fonte non autorizza sostituzioni.

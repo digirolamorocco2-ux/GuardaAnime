@@ -1,5 +1,5 @@
 """Install only pre-reviewed, byte-identical silent WebMs, with no runtime downloads on a cache hit."""
-import concurrent.futures, hashlib, json, shutil, subprocess
+import concurrent.futures, hashlib, json, shutil, subprocess, time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -43,14 +43,31 @@ def install(source,root):
             return
         assert urlparse(f['video']).hostname=='upload.wikimedia.org' and f['video'].startswith('https://')
         name=f['sha256'][:20]+'.webm'
+        # A fresh process for every attempt keeps partial responses out of the next download.
         try:
-            result=subprocess.run(['curl','-fsS','--retry','2','--retry-delay','1','--retry-max-time','38','--max-time','30','--max-filesize','24000000',f['video']],stdout=subprocess.PIPE,timeout=55,check=True)
-            if hashlib.sha256(result.stdout).hexdigest()==f['sha256']:
-                (dest/name).write_bytes(result.stdout)
-                f['local']='/film/'+name
-        except (OSError,subprocess.SubprocessError):
-            pass
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        list(pool.map(get,records))
+            result=subprocess.run(['curl','-fsS','--connect-timeout','10','--max-time','35',
+                                   '--max-filesize','24000000',f['video']],
+                                  stdout=subprocess.PIPE,timeout=40,check=True)
+        except subprocess.CalledProcessError as error:
+            print('Download non riuscito',name,'curl',error.returncode)
+            return f if error.returncode in (5,6,7,16,18,22,28,35,52,55,56,92) else None
+        except subprocess.TimeoutExpired:
+            print('Tempo scaduto',name)
+            return f
+        # 'bytes' describes the source original, even for smaller Commons transcodes.
+        original='/transcoded/' not in urlparse(f['video']).path
+        if (original and len(result.stdout)!=f['bytes']) or hashlib.sha256(result.stdout).hexdigest()!=f['sha256']:
+            print('Copia esclusa per integrità',name)
+            return
+        (dest/name).write_bytes(result.stdout)
+        f['local']='/film/'+name
+    pending=records
+    for attempt,workers in enumerate((4,2,2)):
+        if not pending:
+            break
+        if attempt:
+            time.sleep(2**attempt)
+        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+            pending=[f for f in pool.map(get,pending) if f is not None]
     print('Film dal vero, copie locali:',sum('local' in r for r in records))
     (dest/'catalog.json').write_text(json.dumps(records,ensure_ascii=False))
