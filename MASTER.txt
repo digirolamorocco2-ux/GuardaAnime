@@ -351,3 +351,6 @@ RC45 Player — commit f36e0f4e9b03b4e5c036bdc9bc406dcf083c59af. Buffering, stal
 RC45 fullscreen — commit d9dfc616070485e0d0295a4d07ceaa97ed2e3062. Pulsante nativo accessibile, fallback WebKit, messaggi di errore, aggiornamento etichetta fullscreenchange, visibilità dopo metadata e pulizia al cambio film. Sottotitoli e ripresa persistente invariati. Nessun test browser o playback eseguito. Nessuna spesa, merge o deploy.
 
 RC45 tracce descrittive — commit 3f0b6847211cca1719a0143699ce755a9cdc01f2. Scene italiane esistenti convertite in cue native VTTCue, opzionali e disattivate inizialmente; validazione tempi, rimozione cue precedenti. Nessun nuovo sottotitolo esterno o file VTT. Ripresa per profilo invariata. Test browser non eseguiti. Nessuna spesa, merge o deploy.
+
+
+RC46 Premium Interface — fase 1, ramo dev/rc46-premium-interface dalla RC45 70e5ae2eb12d3833f19cf8f1ef497038dd33a168. Commit fa173f1f33177566f374037ba919898b28faa0a7: CSS cineteca, schede, dialogo responsive, ricerca, controlli e reduced motion. Commit fd66be32daf9c8852976346574049a537ec5d0f7: cache bust CSS v46. Dati e JS invariati. Test Chromium non eseguiti; cataloghi anime locale/online e stagioni ancora da integrare. Nessuna spesa, merge o deploy.
