@@ -312,6 +312,14 @@ async function play(f,jump=null){
   video.onloadedmetadata=null;video.currentTime=jump.time;
   if(jump.paused)by('status').textContent='Film in pausa.'
  }:null;
+ if(video.drDescriptionTrack){const track=video.drDescriptionTrack;for(const cue of Array.from(track.cues||[]))track.removeCue(cue);track.mode='disabled'}
+ if(f.scenes?.length&&typeof VTTCue==='function'&&video.addTextTrack){
+  try{const track=video.drDescriptionTrack||(video.drDescriptionTrack=video.addTextTrack('captions','Scene descritte · Italiano','it'));
+   track.mode='hidden';
+   for(const [start,end,description] of f.scenes){if(Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&end>start&&typeof description==='string')track.addCue(new VTTCue(start,end,description))}
+   track.mode='disabled';
+  }catch{if(video.drDescriptionTrack)video.drDescriptionTrack.mode='disabled'}
+ }
  video.drScenes=f.scenes||null;video.hidden=false;video.poster=f.poster||'';video.src=url;
  confirmed.add(f.sha256);
  if(confirmed.size>=5){
