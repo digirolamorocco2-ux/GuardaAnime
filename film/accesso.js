@@ -79,18 +79,42 @@ if(!document.querySelector('#ga17home')&&!location.pathname.startsWith('/scopri'
 }
 const indexStatus=document.querySelector('#status'),query=document.querySelector('#q');
 if(indexStatus&&query){
- const bridge=document.createElement('a');
+ const bridge=document.createElement('a'),all=document.createElement('a');
+ const db=document.getElementById('dbStatus');
+ all.textContent='Sfoglia il catalogo completo →';
+ all.href='/anime';
+ all.className='drSearch';
  bridge.textContent='Cerca anche in Scopri →';
  bridge.className='drSearch';
+ const original=new WeakMap();
  function updateBridge(){
   const q=query.value.trim().slice(0,100);
   bridge.href='/scopri/'+(q?'#cerca='+encodeURIComponent(q):'');
-  bridge.hidden=!/indice locale parziale|catalogo online non raggiungibile/i.test(indexStatus.textContent);
+  const line=indexStatus.firstChild;
+  const text=line?.nodeType===3?line.data:'';
+  const previous=original.get(line);
+  const partial=/indice locale parziale|catalogo online non raggiungibile/i.test(text);
+  const fallback=partial||!!(previous&&previous.shown===text);
+  bridge.hidden=!fallback;
+  all.hidden=!fallback||!db||location.pathname.startsWith('/anime');
+  if(!fallback)return;
+  const initial=partial?text:previous.initial;
+  const state=db?.textContent||'';
+  const ready=state.match(/([0-9][0-9.,\s]*?)\s+schede ricercabili/i);
+  let shown=initial;
+  if(ready)shown='Fonte online non raggiungibile. '+ready[1]+' schede ricercabili nel catalogo locale.';
+  else if(/selezione della home pronta/i.test(state))
+   shown='Fonte online non raggiungibile. Apri la ricerca per caricare il catalogo locale.';
+  else if(/caricamento catalogo/i.test(state))
+   shown='Fonte online non raggiungibile. Caricamento del catalogo locale…';
+  original.set(line,{initial,shown});
+  if(text!==shown)line.data=shown
  }
- indexStatus.after(bridge);
+ indexStatus.after(all,bridge);
  query.addEventListener('input',updateBridge);
  bridge.addEventListener('click',updateBridge);
- new MutationObserver(updateBridge).observe(indexStatus,{childList:true,subtree:true,characterData:true});
+ const changes=new MutationObserver(updateBridge);
+ for(const target of [indexStatus,db])if(target)changes.observe(target,{childList:true,subtree:true,characterData:true});
  updateBridge()
 }
 const film=document.getElementById('drHome');

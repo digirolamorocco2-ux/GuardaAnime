@@ -271,3 +271,8 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 ## RC36.1 · Scopri
 - [x] Collegamenti a singoli episodi, ricerca per numero e distinzione fra amichevole e campionato. Nessun nuovo video locale senza autorizzazione.
 - [ ] Verificare la traccia audio di Inter – Monaco sulla registrazione integrale, distinta dalla differita TV.
+
+## RC37 · Ricerca
+- [x] Confermate 41.546 schede indicizzate in produzione attivando la ricerca e ricaricando /anime. Il limite di 75 segnalato nella home riguardava un avviso separato, rimasto obsoleto dopo il caricamento.
+- [x] Collegare l’avviso allo stato effettivo del database e conservare la riprova e i risultati. Test con quattro larghezze e simulazione di errore successivo.
+- [ ] Resta da controllare la disponibilità della fonte online distinta dal catalogo locale.

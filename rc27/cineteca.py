@@ -8,7 +8,7 @@ valid=[f for f in rows if f.get('reviewed') and f.get('local')]
 genres=sorted(set(f['genre'] for f in valid))
 links=''.join('<a href="/film/?genere='+urllib.parse.quote(g)+'">'+html.escape(g)+'</a>' for g in genres)
 strip='<section id="drHome" aria-label="Film dal vero per genere"><a class="drTitle" href="/film/">Cinema storico →</a><span>'+str(len(valid))+' corti sul sito</span><div class="drGenres">'+links+'</div></section>'
-head='<link rel="stylesheet" href="/film/accesso.css?v=35"><script defer src="/film/accesso.js?v=35"></script>'
+head='<link rel="stylesheet" href="/film/accesso.css?v=35"><script defer src="/film/accesso.js?v=37"></script>'
 for p in root.rglob('*.html'):
  s=p.read_text()
  if '</head>' not in s or '</body>' not in s: continue
