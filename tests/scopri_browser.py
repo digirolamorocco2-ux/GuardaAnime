@@ -29,6 +29,14 @@ with sync_playwright() as pw:
   for query in ['Kenshiro','Goku','Ichigo','Gon','yugioh','Naruto','Rufy','Shanks']:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query
+  links=p.locator('#anime a').evaluate_all("aa=>aa.map(a=>[a.hostname,a.pathname,a.rel,a.target])")
+  assert len(links)==20 and len(set(tuple(a) for a in links))==20
+  for domain,path,rel,target in links:
+   assert path.startswith({'www.crunchyroll.com':('/watch/','/it/watch/'),'www.yugioh.com':'/yu-gi-oh/','tv.apple.com':'/it/episode/'}[domain])
+   assert 'noopener' in rel and 'noreferrer' in rel and target=='_blank'
+  for query,hits in [('Naruto ep. 3',1),('Bleach puntata 2',1),('YuGiOh ep4',1),('Hunter ep 3',0),('Gon',1),('ep 4',3)]:
+   p.fill('#search',query)
+   assert p.locator('#anime article:visible').count()==hits,query
   for section in ['calcio','anime','locali','cinema']:
    p.click('#reset')
    p.click('button[data-type='+section+']')
@@ -43,6 +51,10 @@ with sync_playwright() as pw:
   p.select_option('#duration','60')
   assert p.locator('#locali a:visible').count()==1
   p.click('button[data-type=calcio]')
+  assert p.locator('#calcio a:visible').count()==3
+  p.fill('#search','amichevole')
+  assert p.locator('#calcio a:visible').get_attribute('href')=='https://www.inter.it/it/inter-tv/0_udv7vxut'
+  p.fill('#search','Serie A')
   assert p.locator('#calcio a:visible').count()==2
   p.goto('https://test.invalid/local-video/spring.html')
   assert 'Digirolamo Rocco' in p.inner_text('.drCredit') and not errors,errors

@@ -267,3 +267,7 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 ## RC36 · 13 dicembre
 - [x] Mostrare la fase di errore del catalogo, evitare trasferimenti ripetuti in caso di errore di preparazione e separare l’avvertenza 13+ dal genere.
 - [ ] Controllare dal vivo quale fase impedisce l’accesso all’indice completo.
+
+## RC36.1 · Scopri
+- [x] Collegamenti a singoli episodi, ricerca per numero e distinzione fra amichevole e campionato. Nessun nuovo video locale senza autorizzazione.
+- [ ] Verificare la traccia audio di Inter – Monaco sulla registrazione integrale, distinta dalla differita TV.
