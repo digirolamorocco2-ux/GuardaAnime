@@ -9,9 +9,11 @@ with sync_playwright() as pw:
   p=b.new_page(viewport={'width':width,'height':750},is_mobile=width<950,has_touch=width<950)
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
-  p.set_content('<meta name="viewport" content="width=device-width, initial-scale=1"><input id="q"><div id="status">Attendi</div><p id="dbStatus">Selezione della home pronta.</p>')
+  p.set_content('<meta name="viewport" content="width=device-width, initial-scale=1"><main id="ga17home"><div>Catalogo</div></main><section id="drHome"><a class="drTitle" href="/film/">Cinema storico →</a><span>21 corti sul sito</span><div class="drGenres"><a href="/film/?genere=Viaggi#count">Viaggi</a></div></section><input id="q"><div id="status">Attendi</div><p id="dbStatus">Selezione della home pronta.</p>')
   p.add_style_tag(path=root/'film/accesso.css')
   p.add_script_tag(path=root/'film/accesso.js')
+  assert p.locator('#ga17home > .short33 + #drHome').count()==1
+  assert p.locator('#ga17home a[href="/film/"]').count()==1
   assert p.locator('.drSearch:visible').count()==0
   p.evaluate("""()=>{const btn=document.createElement('button');btn.textContent='Riprova catalogo';btn.onclick=()=>btn.textContent='OK';document.querySelector('#status').replaceChildren('Catalogo online non raggiungibile. Indice locale parziale: 75 titoli.',btn)}""")
   assert p.locator('.drSearch:visible').count()==2

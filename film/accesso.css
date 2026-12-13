@@ -31,3 +31,11 @@ a.drSearch:not([hidden]){display:inline-flex;align-items:center;min-height:44px;
 .drCredit{display:block;font:500 13px/1.5 system-ui,sans-serif;letter-spacing:.015em;margin:4px 0 10px;overflow-wrap:anywhere;color:inherit;opacity:.88}
 
 a.drSearch:not([hidden]){box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+
+#ga17home #drHome{max-width:1180px;background:#141e20;border-color:#344348;border-radius:14px;gap:6px 12px}
+#ga17home #drHome .drTitle{font:700 17px/1.3 system-ui,sans-serif;color:#deff67!important;letter-spacing:-.4px;padding-inline:4px}
+#ga17home #drHome span{color:#c6d1cf}
+#ga17home #drHome .drGenres{scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#495759 transparent}
+#ga17home #drHome .drGenres a{scroll-snap-align:start;border-color:#455654;background:#202c2e}
+#ga17home #drHome .drGenres a:is(:hover,:focus-visible){color:#deff67!important;border-color:currentColor}
+@media(max-width:600px){#ga17home #drHome{margin-top:0;padding:4px 10px 8px;gap:0 6px}#ga17home #drHome .drTitle{font-size:16px}#ga17home #drHome span{font-size:12px}#ga17home nav.short33{margin-bottom:6px}}

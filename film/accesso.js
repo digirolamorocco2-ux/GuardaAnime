@@ -124,12 +124,11 @@ const film=document.getElementById('drHome');
 if(film){
  const hero=document.querySelector('.mast18 .spot18');
  const collection=document.getElementById('ga17home');
- if(collection)collection.after(film);
- else if(hero)hero.after(film);
+ if(!collection&&hero)hero.after(film);
  if(collection){
   const shortcuts=document.createElement('nav');shortcuts.className='short33';shortcuts.setAttribute('aria-label','Scopri le raccolte');
-  shortcuts.innerHTML='<a href="/scopri/">Scopri tutto →</a><a href="/scopri/#locali">Video locali</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/scopri/#calcio">Calcio ↗</a><a href="/film/">Cinema storico</a>';
-  collection.prepend(shortcuts)
+  shortcuts.innerHTML='<a href="/scopri/">Scopri tutto →</a><a href="/scopri/#locali">Video locali</a><a href="/scopri/#anime">Anime su altri servizi ↗</a><a href="/scopri/#calcio">Calcio ↗</a>';
+  collection.prepend(shortcuts,film)
  }
  const show=()=>{film.hidden=!['/','/index.html','/cinema','/cinema/'].includes(location.pathname)};
  show();window.addEventListener('popstate',show);document.addEventListener('click',()=>setTimeout(show,50))

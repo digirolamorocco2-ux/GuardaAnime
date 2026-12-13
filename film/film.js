@@ -169,6 +169,10 @@ function render(){
  visible=[];
  const list=films.slice();
  if(order==='recenti')list.reverse();else if(order!=='default')list.sort((a,b)=>order==='title'?a.title.localeCompare(b.title,'it'):a[order]-b[order]);
+ if(order==='default'){
+  const rank=f=>local.has(f)?0:eligible(f)?1:2;
+  list.sort((a,b)=>rank(a)-rank(b))
+ }
  list.forEach((f,i)=>{
   if(availableOnly&&!local.has(f))return;
   if(genre!=='Tutti'&&genre!==f.genre)return;

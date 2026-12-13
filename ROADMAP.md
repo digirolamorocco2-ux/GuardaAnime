@@ -306,3 +306,7 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Riprovare i trasferimenti non riusciti con connessioni separate e meno richieste simultanee. Scartare le copie con impronta diversa anche dopo un tentativo fallito.
 - [x] Verificare in produzione la sala con due connessioni temporanee e una reazione, senza pubblicare inviti. Verificare la copia pubblicata di La barca esce dal porto.
 - [ ] Controllare il conteggio dopo ogni distribuzione. L’indisponibilità di una fonte non autorizza sostituzioni.
+
+### RC40.2 · Cinema storico in home
+- [x] Integrare i sette generi sotto le scorciatoie della home, evitare il doppio collegamento al cinema e mantenere Spring in copertina.
+- [x] Dare precedenza ai film locali nell’ordine In evidenza, senza cambiare gli ordinamenti scelti dall’utente.
