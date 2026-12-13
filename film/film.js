@@ -109,7 +109,7 @@ input.onchange=async()=>{
   if(id!==generation)return;
   records=JSON.parse(new TextDecoder().decode(raw)).filter(d=>films.some(f=>f.sha256===d.sha));
   for(const f of films.filter(x=>x.revision&&eligible(x)&&!records.some(r=>r.sha===x.sha))){
-   const body=['GuardaAnime   /   Film dal vero','Scheda dei diritti • 12 dicembre 2026','',f.title+' ('+f.year+')',f.author+' • Film muto','','Pubblico dominio indicato da Wikimedia Commons. Sintesi delle fonti pubbliche, senza garanzia per ogni territorio.','','File di origine',f.file,commons+'/w/index.php?oldid='+f.revision,'Versione • '+f.stamp,'Dimensione • '+f.bytes+' byte',f.video,'SHA-256',f.sha256].join('\n');
+   const body=['GuardaAnime   /   Film dal vero','Scheda dei diritti • '+(f.reviewDate||'12 dicembre 2026'),'',f.title+' ('+f.year+')',f.author+' • Film muto','','Pubblico dominio indicato da Wikimedia Commons. Sintesi delle fonti pubbliche, senza garanzia per ogni territorio.','','File di origine',f.file,commons+'/w/index.php?oldid='+f.revision,'Versione • '+f.stamp,'Dimensione • '+f.bytes+' byte',f.video,'SHA-256',f.sha256].join('\n');
    records.push({sha:f.sha256,title:f.title,body})
   }
   pdfKey=key;until=Date.now()+600000;
@@ -159,7 +159,7 @@ function cleanup(){
 }
 const duration=f=>Math.floor(f.sec/60)+':'+String(f.sec%60).padStart(2,'0');
 function render(){
- const q=norm(by('query').value.trim()),grid=by('grid');grid.replaceChildren();
+ const words=norm(by('query').value).split(/[^\p{L}\p{N}]+/u).filter(Boolean),grid=by('grid');grid.replaceChildren();
  for(const b of by('genres').children)b.setAttribute('aria-pressed',String(b.textContent===genre));
  by('ready').setAttribute('aria-pressed',String(availableOnly));
  visible=[];
@@ -167,7 +167,9 @@ function render(){
  if(order==='recenti')list.reverse();else if(order!=='default')list.sort((a,b)=>order==='title'?a.title.localeCompare(b.title,'it'):a[order]-b[order]);
  list.forEach((f,i)=>{
   if(availableOnly&&!local.has(f))return;
-  if((genre!=='Tutti'&&genre!==f.genre)||!norm([f.title,f.author,f.year,f.genre,f.file].join(' ')).includes(q))return;
+  if(genre!=='Tutti'&&genre!==f.genre)return;
+  const fields=norm([f.title,f.author,f.year,f.genre,f.file,f.desc].join(' '));
+  if(!words.every(word=>fields.includes(word)))return;
   const b=document.createElement('button');b.className=local.has(f)?'card local':'card';
   b.innerHTML='<span class="art"><span></span><i></i></span><strong></strong><span class="credit"></span>';
   b.style.setProperty('--tone',['#b05335','#217379','#86603d','#833663','#577343','#424b99'][i%6]);

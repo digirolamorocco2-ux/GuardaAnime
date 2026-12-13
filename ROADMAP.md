@@ -287,3 +287,9 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Confermare in produzione la rimozione della barra, la selezione del capitolo e i risultati per singolo episodio. Riscontrata sovrapposizione fra CC e comandi in pausa a 0:30 e 3:50.
 - [x] Spostare le descrizioni nella parte alta del quadro. Test WebVTT in Chromium locale sulle quattro larghezze.
 - [ ] Per Assiettes tournantes cercare una fonte muta documentata. La versione VP8/Vorbis resta esclusa.
+
+## RC39 · Cineteca e classici
+- [x] Aggiungere I fabbri di Louis Lumière con copia muta controllata, crediti, impronta, sei descrizioni, quiz e suggerimenti per mestiere.
+- [x] Separare i classici giapponesi in Scopri mantenendoli tra i video locali. Collocare il cinema storico prima degli episodi esterni.
+- [x] Ricerca per parole in qualsiasi ordine nella cineteca e descrizioni sopra i comandi nativi. Collaudo dei filtri e della riproduzione in Chromium con larghezze da 320 a 1366 px.
+- [ ] Verificare sul telefono fisico la leggibilità dei testi e la trasmissione alla TV. Mantenere sospeso il titolo in verifica.

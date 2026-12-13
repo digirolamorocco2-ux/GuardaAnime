@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 
 # Match the exact reviewed copy and source name. Unlisted titles stay on hold.
 APPROVED = {
+    "ecd6640d57a18eac09661b9156e29a0522cbcced8e663855e4329820b09c4e5d": "Les Forgerons- Film 1895.webm",
     "553fcff70a9a10632e5dbd5d3ed26b2647f8b2530b354646b7fe2db91409bb31": "La Sortie de l'Usine Lumière à Lyon (le Premier Film) (1895).webm",
     "75a840c8bd20d4e996bd8b28ffb46a98e77e1e0b17a646a425076ea28ea6263b": "Caravane de chameaux - Film 1897.webm",
     "f2d5ad813816cfb3a3ecf78d9473aaeda6bcc3bbadef0f4a6e66d276fac7bf51": "Déchargement d’un navire - Film 1896.webm",

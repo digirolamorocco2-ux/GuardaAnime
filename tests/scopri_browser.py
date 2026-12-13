@@ -25,7 +25,17 @@ with sync_playwright() as pw:
   p.wait_for_selector('#cinema a')
   assert p.locator('#cinema a').count()==1
   p.click('#reset')
-  assert p.locator('#locali a').count()==21
+  assert p.locator('#locali a').count()==19
+  assert p.locator('#classici a').count()==2
+  assert p.locator('#locali strong').all_text_contents()[:3]==['Spring','Wing It!','Caminandes · Llamigos']
+  assert p.locator('#shelves section').evaluate_all("aa=>aa.map(a=>a.id)")==['locali','classici','cinema','anime','calcio']
+  p.click('button[data-type=locali]')
+  p.select_option('#genre','Classico giapponese')
+  p.reload()
+  assert p.locator('#classici a:visible').count()==2 and p.locator('#locali a:visible').count()==0
+  p.select_option('#duration','300')
+  assert p.locator('#classici strong:visible').all_text_contents()==['Namakura Gatana']
+  p.click('#reset')
   for query in ['Kenshiro','Goku','Ichigo','Gon','yugioh','Naruto','Rufy','Shanks']:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query

@@ -22,7 +22,7 @@
 <script>
 const local=[
 ['spring','Spring','Fantasy · CC scene in italiano','7:44'],['wing-it','Wing It!','Commedia spaziale','3:58'],['caminandes-3','Caminandes · Llamigos','Commedia','2:30'],['pepper-carrot-6','Pepper & Carrot · La gara di pozioni','Fumetto animato · Sub ITA','7:35','/cinema18/pepper.webp'],
-['dweebs','The Daily Dweebs','Commedia','1:00'],['coffee-run','Coffee Run','Animazione','3:05'],['glass-half','Glass Half','Commedia','3:13'],['caminandes-1','Caminandes · Llama Drama','Commedia','1:30'],['caminandes-2','Caminandes · Gran Dillama','Commedia','2:26'],['singularity','Singularity','Spazio','6:31'],['hero','HERO','Animazione 2D','3:57'],['morevna-3','Morevna · Episodio 3','Anime indipendente · EN','10:18','/cinema18/scene519.webp'],['namakura-gatana','Namakura Gatana','Classico giapponese · 1917','4:19'],['kobutori-jiisan','Kobu-tori Jiisan','Classico giapponese · 1929','10:25'],['dream','Elephants Dream','Surreale · EN','10:54'],['bunny','Big Buck Bunny','Commedia','9:56'],['tears','Tears of Steel','Fantascienza','12:14'],['charge','Charge','Fantascienza','4:23'],['sintel','Sintel','Fantasy · EN','14:48'],['sprite-fright','Sprite Fright','Horror · EN','10:30'],['cosmos','Cosmos Laundromat','Animazione · 13+ · Temi sensibili','']
+['dweebs','The Daily Dweebs','Commedia','1:00'],['coffee-run','Coffee Run','Animazione','3:05'],['glass-half','Glass Half','Commedia','3:13'],['caminandes-1','Caminandes · Llama Drama','Commedia','1:30'],['caminandes-2','Caminandes · Gran Dillama','Commedia','2:26'],['singularity','Singularity','Spazio','6:31'],['hero','HERO','Animazione 2D','3:57'],['morevna-3','Morevna · Episodio 3','Anime indipendente · EN','10:18','/cinema18/scene519.webp'],['namakura-gatana','Namakura Gatana','Classico giapponese · 1917','4:19'],['kobutori-jiisan','Kobu-tori Jiisan','Classico giapponese · 1929','10:25'],['dream','Elephants Dream','Surreale · EN','10:54'],['bunny','Big Buck Bunny','Commedia','9:56'],['tears','Tears of Steel','Fantascienza','12:14'],['charge','Charge','Fantascienza','4:23'],['sintel','Sintel','Fantasy · EN','14:48'],['sprite-fright','Sprite Fright','Horror · EN','10:30'],['cosmos','Cosmos Laundromat','Animazione · 13+ · Temi sensibili','12:11']
 ];
 const cr='https://www.crunchyroll.com/';
 const series=[
@@ -46,7 +46,8 @@ function tile(grid,title,desc,time,src,url){const a=el('a'),box=el('div','','pos
  if(time){const [m,sec]=time.split(':');a.dataset.seconds=sec===undefined?parseInt(m):Number(m)*60+Number(sec)}
 }
 const locals=shelf('locali','Da vedere qui','Video locali · Player GuardaAnime');
-for(const [slug,title,genre,time,cover] of local)tile(locals,title,genre,time,cover||'/local-video/'+slug+(['namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2'].includes(slug)?'.jpg':'.webp'),'/local-video/'+(slug==='morevna-3'?'index':slug)+'.html');
+const classics=shelf('classici','Classici giapponesi','Video locali · Cinema muto con guide di scena in sei lingue');
+for(const [slug,title,genre,time,cover] of local)tile(genre.startsWith('Classico giapponese')?classics:locals,title,genre,time,cover||'/local-video/'+slug+(['namakura-gatana','kobutori-jiisan','caminandes-1','caminandes-2'].includes(slug)?'.jpg':'.webp'),'/local-video/'+(slug==='morevna-3'?'index':slug)+'.html');
 const anime=shelf('anime','Episodi ufficiali',series.reduce((n,row)=>n+row.length-2,0)+' episodi su servizi esterni. I link aprono la scheda o il player del fornitore. Disponibilità, lingua, età e abbonamento dipendono dal Paese e dal fornitore. Alcune serie contengono violenza.');
 for(const [name,alias,...links] of series){let card=el('article','','external');card.dataset.alias=alias;card.append(el('small',links.length+' EPISODI · ESTERNI'),el('h3',name));for(const [label,url] of links){let a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.title=new URL(url).hostname;if(a.title.endsWith('crunchyroll.com')&&!label.includes('Crunchyroll'))a.textContent=label+' · Crunchyroll ↗';if(a.title.endsWith('yugioh.com'))a.textContent=label+' · Yu-Gi-Oh! ↗';a.setAttribute('aria-label',name+' · '+a.textContent+' (nuova scheda)');card.append(a)}anime.append(card)}
 const calcio=shelf('calcio','Partite integrali','Solo visione su Inter.it · Nessuna copia su GuardaAnime. Può servire un account o Inter TV Plus.');
@@ -67,14 +68,15 @@ function refine(){
  id('refine').hidden=!group;
  genre.length=1;
  if(!group)return;
- const genres=new Set([...group.querySelectorAll('a[data-genre]')].map(a=>a.dataset.genre));
+ const options=mode==='locali'?'#locali a[data-genre],#classici a[data-genre]':'#cinema a[data-genre]';
+ const genres=new Set([...document.querySelectorAll(options)].map(a=>a.dataset.genre));
  for(const name of [...genres].sort((a,b)=>a.localeCompare(b,'it')))genre.add(new Option(name,name))
 }
 function match(item,q,terms){
  if(!q)return true;
  const label=item.querySelector('h3,strong').textContent+' '+(item.dataset.alias||'');
  const full=label+' '+[...item.children].filter(c=>!c.hidden&&!(c.tagName==='SMALL'&&item.closest('#anime'))).map(c=>c.textContent).join(' ');
- if(q.length<=3&&item.dataset.alias)return label.split(/\s+/).some(t=>norm(t).startsWith(q));
+ if(q.length<=3&&item.matches('article')&&item.dataset.alias)return label.split(/\s+/).some(t=>norm(t).startsWith(q));
  const corpus=norm(full);
  return corpus.includes(q)||terms.every(t=>corpus.includes(t))
 }
@@ -96,7 +98,7 @@ function filter(){
     available=shown>0;
     item.querySelector('small').textContent=shown===1?'1 EPISODIO · ESTERNO':shown+' EPISODI · ESTERNI';
    }
-   item.hidden=!available||!(mode==='tutto'||section.id===mode)||
+   item.hidden=!available||!(mode==='tutto'||section.id===mode||(mode==='locali'&&section.id==='classici'))||
     !!(genre.value&&item.dataset.genre!==genre.value)||
     !!(duration.value&&!(Number(item.dataset.seconds)<=Number(duration.value)))||!match(item,q,terms);
    if(!item.hidden)count++
@@ -138,7 +140,11 @@ restore();
 fetch('/film/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  if(!Array.isArray(data))throw Error();
  const grid=shelf('cinema','Cinema storico','Cortometraggi muti · Player GuardaAnime');
- for(const f of data.slice().reverse())if(f.reviewed&&f.local)tile(grid,f.title,f.year+' · '+f.genre+' · '+f.author,f.sec+' s',f.poster,'/film/?titolo='+encodeURIComponent(f.title)+'#count');
+ id('anime').before(grid.parentElement);
+ for(const f of data.slice().reverse())if(f.reviewed&&f.local){
+  tile(grid,f.title,f.year+' · '+f.genre+' · '+f.author,f.sec+' s',f.poster,'/film/?titolo='+encodeURIComponent(f.title)+'#count');
+  grid.lastElementChild.dataset.alias=[f.file,f.desc].filter(Boolean).join(' ')
+ }
  loading=false;restore()
 }).catch(()=>{loading=false;failed=true;filter()})
 </script></body></html>

@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const themes={
+ 'ecd6640d':'lavoro mestieri mestiere ferro artigianato officina forgia vapore incudine fabbro storia',
  "553fcff7":"lione francia lavoro storia citta fabbrica cinema",
  "75a840c8":"viaggio viaggiare animali strada cammelli avventura",
  "f2d5ad81":"lavoro viaggio spagna porto mare barcellona",
@@ -23,6 +24,7 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ 'ecd6640d':['Che cosa si alza dalla tinozza?', 'Vapore', 'Scintille', 'Polvere'],
  "553fcff7":["Da dove escono le persone?", "Dalle officine", "Da una scuola", "Dal teatro"],
  "75a840c8":["Come avanzano gli animali?", "In fila", "In cerchio", "A coppie su una pista"],
  "f2d5ad81":["Dove si svolge la scena?", "Al porto", "In una stazione", "In un cortile"],
