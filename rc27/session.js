@@ -108,13 +108,15 @@ function cleanCode(code){return code.replace(/[\s-]/g,'').toLowerCase()}
 async function check(id,pin,recovering=false){
  const r=rules(id);
  if(!r&&!recovering)return;
+ if(typeof pin!=='string'||pin.length>128)throw Error('Credenziale non valida.');
  if(r?.damaged)throw Error('Protezione illeggibile. Puoi ripristinare una copia cifrata in un altro profilo.');
  if(recovering&&!canRecover(id))throw Error('Nessun codice attivo per questo profilo.');
  const source=recovering?r.recovery:r,key=timerKey+id;
  ensureWait(data(db,key,{n:0,until:0}));
  const d=await digest(recovering?'recovery:'+cleanCode(pin):pin,source.salt);
  if(rules(id)?.version!==r.version||!exists(id))throw stale();
- const fresh=data(db,key,{n:0,until:0});
+ const stored=data(db,key,{n:0,until:0});
+ const fresh={n:Number.isInteger(stored.n)&&stored.n>=0?Math.min(10,stored.n):0,until:Number.isFinite(stored.until)?stored.until:0};
  ensureWait(fresh);
  if(d!==source.digest){
   const n=Math.min(10,fresh.n+1),wait=n>=5?Math.min(300,15*2**(n-5)):0;
@@ -193,7 +195,7 @@ async function restoreProfile(name,values,pin,open){
 }
 function create(name,values={},record=null){
  name=name.trim().slice(0,60);
- if(closing||(!startedLocked&&!valid()))throw stale();
+ if(closing||startedLocked||!valid())throw stale();
  if(!name||!available)throw Error('Inserisci un nome per il profilo.');
  const list=profiles();
  if(list.length>=6)throw Error('Hai raggiunto il limite di sei profili locali.');
