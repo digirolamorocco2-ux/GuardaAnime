@@ -153,7 +153,7 @@ watch.write_text(watch.read_text().replace('OFFICIAL28',json.dumps(rows28,ensure
 for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
  text=path.read_text()
  for name in ('session.js','interface.js','profile.css'):
-  text=text.replace('/spazio27/'+name+'?v=272','/spazio27/'+name+'?v=4606')
+  text=text.replace('/spazio27/'+name+'?v=272','/spazio27/'+name+'?v=4608')
  for name in ('navigation.js','profile.js','site.js','watch.css','watch.js'):
   text=re.sub(re.escape(name)+r'\?v=\d+',name+('?v=285' if name in ('watch.js','navigation.js') else '?v=284'),text)
  path.write_text(text)
