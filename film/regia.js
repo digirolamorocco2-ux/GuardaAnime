@@ -27,7 +27,8 @@ pip.onclick=async()=>{try{if(document.pictureInPictureElement===v)await document
 v.addEventListener('enterpictureinpicture',()=>pip.textContent='Rientra');
 v.addEventListener('leavepictureinpicture',()=>pip.textContent='Finestra');
 full.hidden=!v.requestFullscreen&&!v.webkitEnterFullscreen;
-full.onclick=async()=>{try{if(v.requestFullscreen)await v.requestFullscreen();else v.webkitEnterFullscreen()}catch{show('Usa il pulsante schermo intero del video.')}};
+full.onclick=async()=>{try{if(document.fullscreenElement===v)await document.exitFullscreen();else if(v.requestFullscreen)await v.requestFullscreen();else v.webkitEnterFullscreen()}catch{show('Usa il pulsante schermo intero del video.')}};
+document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement===v?'Esci da schermo intero':'Schermo intero'});
 cast.onclick=async()=>{
  if(!v.currentSrc.startsWith(location.origin+'/film/')){show('Trasmissione disponibile per le copie sul sito.');return}
  try{
@@ -57,13 +58,14 @@ v.addEventListener('loadedmetadata',()=>{
   const title=by('name').textContent,description=by('desc').textContent;
   // Keep the text above native controls when paused.
   const describe=(start,end,text)=>{
+   if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||typeof text!=='string')return;
    const cue=new VTTCue(start,end,text);
    cue.snapToLines=false;cue.line=14;
    sub.addCue(cue)
   };
   describe(0,3.8,title+' · Film muto');
   if(v.drScenes){for(const [start,end,text] of v.drScenes)describe(start,end,text)}else describe(4,Math.min(14,v.duration),description);
-  captions()
+  by('drCC').hidden=false;captions()
  }catch{by('drCC').hidden=true}
 });
 panel.addEventListener('keydown',e=>{
