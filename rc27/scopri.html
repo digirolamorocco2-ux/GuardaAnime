@@ -72,7 +72,7 @@ nav button:hover,#reset:hover{border-color:#dfff72}
 <body><header><a href="/"><b>Guarda<span>Anime</span></b></a><a href="/anime">Catalogo anime</a><a href="/local-video/episodi.html">Episodi</a><label><input id="tones" type="checkbox" style="width:auto;min-height:auto;flex:none"> Suoni interfaccia</label></header>
 <main><div class="intro"><h1>Scopri</h1>
 <div class="row" role="search"><input type="search" id="search" maxlength="100" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere" autocomplete="off"><button id="reset">Azzera</button></div></div>
-<nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="openfilms">Film esterni ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button><output id="count" aria-live="polite" aria-atomic="true"></output></nav>
+<nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="seriesopen">Serie indipendenti</button><button data-type="openfilms">Film esterni ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button><output id="count" aria-live="polite" aria-atomic="true"></output></nav>
 <p id="scope"><span id="onSite"></span><span id="offSite"></span><span>Indice parziale</span></p>
 <div id="refine" hidden>
 <select id="service" aria-label="Servizio ufficiale" hidden><option value="">Tutti i servizi</option><option>Crunchyroll</option><option>Apple TV</option><option>Yu-Gi-Oh!</option></select>
@@ -181,11 +181,14 @@ openCard.append(rights);openFilms.append(openCard);
 for(const [title,desc,url] of [['Sintel','2010 · Fantasy · Blender Foundation','https://studio.blender.org/projects/sintel/'],['Sprite Fright','2021 · Horror comico · CC BY 1.0','https://studio.blender.org/projects/sprite-fright/pages/about/']]){
  const card=el('article','','external');card.dataset.alias='animazione blender '+desc;card.append(el('h3',title),el('p',desc));const link=el('a','Apri il progetto ufficiale ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);openFilms.append(card);
 }
+const pepperShelf=shelf('seriesopen','Serie indipendenti','Episodi su fonti ufficiali; numerazione originale, stagione non dichiarata.');
+const pepper=el('article','','external');pepper.dataset.alias='pepper carrot morevna david revoy';pepper.append(el('h3','Pepper & Carrot'));
 for(const [number,title,license] of [[3,'The Secret Ingredients','CC BY-SA annunciata; versione da confermare'],[4,'Stroke of Genius','Licenza specifica da confermare'],[5,'Special Holiday Episode','CC BY-SA 4.0']]){
- const card=el('article','','external');card.dataset.alias='pepper carrot episodio '+number+' morevna david revoy';
- card.append(el('h3','Pepper & Carrot · Episodio '+number),el('p',title+' · Morevna Project · '+license));
- const link=el('a','Pagina ufficiale episodio ↗');link.href='https://morevnaproject.org/pepper-and-carrot/episode-'+number+'/';link.target='_blank';link.rel='noopener noreferrer';card.append(link);openFilms.append(card);
+ const card=el('div');card.dataset.alias='pepper carrot episodio '+number+' morevna david revoy';
+ card.append(el('strong','Episodio '+number),el('p',title+' · Morevna Project · '+license));
+ const link=el('a','Pagina ufficiale episodio ↗');link.href='https://morevnaproject.org/pepper-and-carrot/episode-'+number+'/';link.target='_blank';link.rel='noopener noreferrer';card.append(link);pepper.append(card);
 }
+pepperShelf.append(pepper);
 const calcio=shelf('calcio','Partite integrali','Solo visione su Inter.it · Nessuna copia su GuardaAnime. Può servire un account o Inter TV Plus.');
 for(const [match,date,note,path,label,competition='Serie A'] of [
  ['Inter – Milan','5 febbraio 2023','Telecronaca di Roberto Scarpini. Nella pagina del derby scegli il match integrale.','notizie/video-derby-inter-milan-2023','Apri il derby'],
@@ -246,7 +249,7 @@ function match(item,q,terms,link){
  return corpus.includes(q)||terms.every(t=>corpus.includes(t))
 }
 function filter(){
- let localCount=0,episodes=0,games=0,externalFilms=0;
+ let localCount=0,episodes=0,games=0,externalFilms=0,openEpisodes=0;
  const phrase=search.value.normalize('NFKC').replace(/\b(?:s0*1\s*e|0*1x|e)0*(\d+)\b/gi,'episodio $1').replace(/\b(?:ep(?:isodio)?|puntata)\.?\s*0*(\d+)\b/gi,'episodio $1');
  const episode=phrase.match(/\bepisodio (\d+)\b/i)?.[1];
  const q=norm(phrase),terms=phrase.split(/\s+/).map(norm).filter(Boolean);
@@ -280,26 +283,31 @@ function filter(){
     available=shown>0;
     item.querySelector('small').textContent=shown===1?'1 EPISODIO · ESTERNO':shown+' EPISODI · ESTERNI';
    }
+   if(section.id==='seriesopen'){
+    for(const entry of item.querySelectorAll('div[data-alias]'))entry.hidden=!terms.every(t=>norm(entry.textContent+' '+entry.dataset.alias).includes(t));
+    available=!!item.querySelector('div[data-alias]:not([hidden])');
+   }
    item.hidden=!available||!(mode==='tutto'||section.id===mode||(mode==='locali'&&section.id==='classici'))||
     !!(genre.value&&item.dataset.genre!==genre.value)||
     !!(duration.value&&!(Number(item.dataset.seconds)<=Number(duration.value)))||
-    (guideOn()&&item.dataset.it!=='1')||(section.id!=='anime'&&!match(item,q,terms));
+    (guideOn()&&item.dataset.it!=='1')||(section.id!=='anime'&&section.id!=='seriesopen'&&!match(item,q,terms));
    if(!item.hidden){
     count++;
     if(section.id==='anime')episodes+=Number(item.dataset.shown);
     else if(section.id==='calcio')games++;
     else if(section.id==='openfilms')externalFilms++;
+    else if(section.id==='seriesopen')openEpisodes+=item.querySelectorAll('div[data-alias]:not([hidden])').length;
     else localCount++;
    }
   }
   section.hidden=count===0
  }
- const n=localCount+episodes+games+externalFilms;
+ const n=localCount+episodes+games+externalFilms+openEpisodes;
  id('count').textContent=n+(n===1?' risultato':' risultati');
- id('onSite').hidden=mode==='anime'||mode==='calcio'||mode==='openfilms';
+ id('onSite').hidden=mode==='anime'||mode==='calcio'||mode==='openfilms'||mode==='seriesopen';
  id('offSite').hidden=mode==='locali'||mode==='cinema';
  id('onSite').textContent=localCount+' sul sito';
- id('offSite').textContent='Esterni ↗ '+[(mode==='tutto'||mode==='anime')&&episodes+(episodes===1?' episodio':' episodi'),(mode==='tutto'||mode==='calcio')&&games+(games===1?' partita':' partite'),(mode==='tutto'||mode==='openfilms')&&externalFilms+(externalFilms===1?' scheda film':' schede film')].filter(Boolean).join(' · ');
+ id('offSite').textContent='Esterni ↗ '+[(mode==='tutto'||mode==='anime')&&episodes+(episodes===1?' episodio':' episodi'),(mode==='tutto'||mode==='calcio')&&games+(games===1?' partita':' partite'),(mode==='tutto'||mode==='openfilms')&&externalFilms+(externalFilms===1?' scheda film':' schede film') ,(mode==='tutto'||mode==='seriesopen')&&openEpisodes+' episodi indipendenti'].filter(Boolean).join(' · ');
  id('notice').hidden=!showCinema||(!failed&&!loading);
  id('retry').hidden=!(showCinema&&failed);
  id('notice').textContent=failed?'Cinema storico non disponibile. Puoi riprovare senza perdere la ricerca.':'Caricamento del cinema storico…';
