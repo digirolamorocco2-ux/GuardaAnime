@@ -72,7 +72,7 @@ nav button:hover,#reset:hover{border-color:#dfff72}
 <body><header><a href="/"><b>Guarda<span>Anime</span></b></a><a href="/anime">Catalogo anime</a><a href="/local-video/episodi.html">Episodi</a><label><input id="tones" type="checkbox" style="width:auto;min-height:auto;flex:none"> Suoni interfaccia</label></header>
 <main><div class="intro"><h1>Scopri</h1>
 <div class="row" role="search"><input type="search" id="search" maxlength="100" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere" autocomplete="off"><button id="reset">Azzera</button></div></div>
-<nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button><output id="count" aria-live="polite" aria-atomic="true"></output></nav>
+<nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="openfilms">Film esterni ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button><output id="count" aria-live="polite" aria-atomic="true"></output></nav>
 <p id="scope"><span id="onSite"></span><span id="offSite"></span><span>Indice parziale</span></p>
 <div id="refine" hidden>
 <select id="service" aria-label="Servizio ufficiale" hidden><option value="">Tutti i servizi</option><option>Crunchyroll</option><option>Apple TV</option><option>Yu-Gi-Oh!</option></select>
@@ -164,6 +164,20 @@ for(const [name,alias,...links] of series){
  }
  anime.append(card)
 }
+const openFilms=shelf('openfilms','Film completi · fonti ufficiali','Visione esterna sul canale del produttore. Nessuna copia locale.');
+const openCard=el('article','','external');
+openCard.dataset.alias='animazione commedia blender creative commons';
+openCard.dataset.genre='Commedia';
+openCard.dataset.seconds='596';
+openCard.append(el('h3','Big Buck Bunny'),el('p','2008 · Blender Foundation · CC BY 3.0'));
+const fullFilm=el('a','Guarda il film completo ↗');
+fullFilm.href='https://www.youtube.com/watch?v=YE7VzlLtp-4';
+fullFilm.target='_blank';fullFilm.rel='noopener noreferrer';
+openCard.append(fullFilm);
+const rights=el('a','Licenza e attribuzione ↗');
+rights.href='https://peach.blender.org/about/';
+rights.target='_blank';rights.rel='noopener noreferrer';
+openCard.append(rights);openFilms.append(openCard);
 const calcio=shelf('calcio','Partite integrali','Solo visione su Inter.it · Nessuna copia su GuardaAnime. Può servire un account o Inter TV Plus.');
 for(const [match,date,note,path,label,competition='Serie A'] of [
  ['Inter – Milan','5 febbraio 2023','Telecronaca di Roberto Scarpini. Nella pagina del derby scegli il match integrale.','notizie/video-derby-inter-milan-2023','Apri il derby'],
@@ -224,7 +238,7 @@ function match(item,q,terms,link){
  return corpus.includes(q)||terms.every(t=>corpus.includes(t))
 }
 function filter(){
- let localCount=0,episodes=0,games=0;
+ let localCount=0,episodes=0,games=0,externalFilms=0;
  const phrase=search.value.normalize('NFKC').replace(/\b(?:s0*1\s*e|0*1x|e)0*(\d+)\b/gi,'episodio $1').replace(/\b(?:ep(?:isodio)?|puntata)\.?\s*0*(\d+)\b/gi,'episodio $1');
  const episode=phrase.match(/\bepisodio (\d+)\b/i)?.[1];
  const q=norm(phrase),terms=phrase.split(/\s+/).map(norm).filter(Boolean);
@@ -266,17 +280,18 @@ function filter(){
     count++;
     if(section.id==='anime')episodes+=Number(item.dataset.shown);
     else if(section.id==='calcio')games++;
+    else if(section.id==='openfilms')externalFilms++;
     else localCount++;
    }
   }
   section.hidden=count===0
  }
- const n=localCount+episodes+games;
+ const n=localCount+episodes+games+externalFilms;
  id('count').textContent=n+(n===1?' risultato':' risultati');
- id('onSite').hidden=mode==='anime'||mode==='calcio';
+ id('onSite').hidden=mode==='anime'||mode==='calcio'||mode==='openfilms';
  id('offSite').hidden=mode==='locali'||mode==='cinema';
  id('onSite').textContent=localCount+' sul sito';
- id('offSite').textContent='Esterni ↗ '+[mode!=='calcio'&&episodes+(episodes===1?' episodio':' episodi'),mode!=='anime'&&games+(games===1?' partita':' partite')].filter(Boolean).join(' · ');
+ id('offSite').textContent='Esterni ↗ '+[mode!=='calcio'&&episodes+(episodes===1?' episodio':' episodi'),mode!=='anime'&&games+(games===1?' partita':' partite'),externalFilms&&externalFilms+' film'].filter(Boolean).join(' · ');
  id('notice').hidden=!showCinema||(!failed&&!loading);
  id('retry').hidden=!(showCinema&&failed);
  id('notice').textContent=failed?'Cinema storico non disponibile. Puoi riprovare senza perdere la ricerca.':'Caricamento del cinema storico…';
