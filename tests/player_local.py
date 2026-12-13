@@ -34,7 +34,7 @@ with wave.open(audio,'wb') as sound:
 def serve(route):
     path=route.request.url.split('test.invalid')[-1]
     if path=='/spring.html':route.fulfill(body=html,content_type='text/html; charset=utf-8')
-    elif path=='/spring-it.vtt':route.fulfill(path=root/'rc21/tracks/spring-it.vtt',content_type='text/vtt')
+    elif path=='/spring-it.vtt?v=381':route.fulfill(path=root/'rc21/tracks/spring-it.vtt',content_type='text/vtt')
     elif path=='/sample.wav':route.fulfill(body=audio.getvalue(),content_type='audio/wav')
     else:route.fulfill(body='',content_type='text/css')
 
@@ -63,6 +63,8 @@ with sync_playwright() as pw:
         p.add_script_tag(path=root/'rc21/cinema21.js')
         p.add_script_tag(path=root/'rc27/video.js')
         p.wait_for_function("document.querySelector('video').textTracks[0].cues?.length===15")
+        assert p.evaluate('''() => Array.from(document.querySelector('video').textTracks[0].cues)
+            .every(c => c.line===14 && !c.snapToLines && c.endTime>c.startTime)''')
         assert p.locator('video[controls]').count()==1
         assert p.locator('.timeTrack27,.seek19:visible,input[type=range]:visible').count()==0
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w

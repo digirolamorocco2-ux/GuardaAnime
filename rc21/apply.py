@@ -29,7 +29,7 @@ for f in sorted({root/'index.html',*root.glob('*/index.html'),*local.glob('*.htm
   meta={'og:title':film['title']+' · GuardaAnime','og:type':'video.other','og:url':canonical+('' if f.stem=='index' else f.stem),'og:description':film.get('story') or film['info'],'og:image':canonical+film['poster']}
   s=s.replace('</head>','<meta name="twitter:card" content="summary_large_image">'+''.join(f'<meta property="{k}" content="{html.escape(v)}">' for k,v in meta.items())+'</head>')
   if slug=='spring':
-   s=s.replace('</video>','<track kind="captions" label="Italiano · Scene" srclang="it" src="./spring-it.vtt"></video>')
+   s=s.replace('</video>','<track kind="captions" label="Italiano · Scene" srclang="it" src="./spring-it.vtt?v=381"></video>')
   if slug in ('namakura-gatana','kobutori-jiisan') or slug.startswith('caminandes-'):
    tracks=''.join(f'<track kind="subtitles" label="{label}" srclang="{code}" src="./{slug}-{code}.vtt">' for code,label in [('it','Italiano'),('en','English'),('es','Español'),('fr','Français'),('de','Deutsch'),('pt','Português')])
    s=s.replace('</video>',tracks+'</video>')

@@ -282,3 +282,8 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Accompagnare Spring con una guida visiva italiana facoltativa, 15 descrizioni e sei capitoli. Verificare caricamento WebVTT e dimensione del testo in Chromium.
 - [x] Filtrare i singoli link per numero, anche con zero iniziale. Ampliare a 23 gli episodi esterni e rendere esplicito il limite di sola visione su Inter.it.
 - [ ] Provare Cast con ricevitore e telefono fisici, sia con sorgente diretta sia dopo un salto. Verificare la resa delle descrizioni sulla TV.
+
+## RC38.1 · Leggibilità in pausa
+- [x] Confermare in produzione la rimozione della barra, la selezione del capitolo e i risultati per singolo episodio. Riscontrata sovrapposizione fra CC e comandi in pausa a 0:30 e 3:50.
+- [x] Spostare le descrizioni nella parte alta del quadro. Test WebVTT in Chromium locale sulle quattro larghezze.
+- [ ] Per Assiettes tournantes cercare una fonte muta documentata. La versione VP8/Vorbis resta esclusa.
