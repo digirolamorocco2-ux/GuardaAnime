@@ -278,8 +278,8 @@ addEventListener('pageshow',e=>{
 addEventListener('pagehide',()=>{if(original||active!==main)document.documentElement.classList.add('leaving27')});
 addEventListener('pageshow',()=>{if(valid())document.documentElement.classList.remove('leaving27')});
 document.addEventListener('visibilitychange',monitor);
-if(original&&!startedLocked)setInterval(()=>{
- if(!document.hidden&&[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))touch();
+if(!startedLocked)setInterval(()=>{
+ if(original&&!document.hidden&&[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))touch();
  monitor()
 },5000);
 window.session27=Object.freeze({
