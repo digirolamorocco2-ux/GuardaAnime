@@ -16,7 +16,23 @@ try{
  db().getItem('ga.profile')
 }catch{available=false}
 const prefix=id=>id===main?'':root+'p.'+id+'.';
-const rules=id=>id===guest?null:data(db,access+id);
+// A damaged lock record is not an unprotected profile.
+const damaged=Object.freeze({damaged:true});
+function rules(id){
+ if(id===guest||!available)return null;
+ try{
+  const raw=db().getItem(access+id);
+  if(raw===null)return null;
+  const r=JSON.parse(raw);
+  if(!r||!/^([a-f0-9]{32})$/.test(r.version)||!/^[a-f0-9]{32}$/.test(r.salt)||
+     !/^[a-f0-9]{64}$/.test(r.digest)||![5,15,30,60].includes(r.minutes))return damaged;
+  return r
+ }catch{return damaged}
+}
+const canRecover=id=>{
+ const r=rules(id)?.recovery;
+ return !!r&&/^[a-f0-9]{32}$/.test(r.salt)&&/^[a-f0-9]{64}$/.test(r.digest)
+};
 const label=id=>{
  if(id===guest)return 'Ospite';
  const n=data(db,prefix(id)+'ga.profile')?.name;
@@ -26,6 +42,7 @@ const lease=root+'open',timerKey=root+'hold.';
 const locked=id=>{
  const r=rules(id);
  if(!r)return false;
+ if(r.damaged)return true;
  const a=data(tab,lease);
  return !a||a.id!==id||r.version!==a.version||!(a.at<=Date.now()+5000&&a.at>Date.now()-r.minutes*60000)
 };
@@ -84,33 +101,97 @@ async function digest(secret,salt){
  const key=await material(secret);
  return hex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:600000,hash:'SHA-256'},key,256)))
 }
-async function check(id,pin){
- const r=rules(id);if(!r)return;
- const key=timerKey+id,h=data(db,key,{n:0,until:0});
- if(h.until>Date.now())throw Error('Attendi '+Math.ceil((h.until-Date.now())/1000)+' s prima di riprovare.');
- const d=await digest(pin,r.salt);
- if(rules(id)?.version!==r.version)throw Error('Protezione cambiata. Riapri la pagina.');
- if(d!==r.digest){
-  const fresh=data(db,key,{n:0,until:0});
+function ensureWait(h){
+ if(h.until>Date.now())throw Error('Attendi '+Math.ceil((h.until-Date.now())/1000)+' s prima di riprovare.')
+}
+function cleanCode(code){return code.replace(/[\s-]/g,'').toLowerCase()}
+async function check(id,pin,recovering=false){
+ const r=rules(id);
+ if(!r&&!recovering)return;
+ if(r?.damaged)throw Error('Protezione illeggibile. Puoi ripristinare una copia cifrata in un altro profilo.');
+ if(recovering&&!canRecover(id))throw Error('Nessun codice attivo per questo profilo.');
+ const source=recovering?r.recovery:r,key=timerKey+id;
+ ensureWait(data(db,key,{n:0,until:0}));
+ const d=await digest(recovering?'recovery:'+cleanCode(pin):pin,source.salt);
+ if(rules(id)?.version!==r.version||!exists(id))throw stale();
+ const fresh=data(db,key,{n:0,until:0});
+ ensureWait(fresh);
+ if(d!==source.digest){
   const n=Math.min(10,fresh.n+1),wait=n>=5?Math.min(300,15*2**(n-5)):0;
   db().setItem(key,JSON.stringify({n,until:Date.now()+1000*wait}));
-  throw Error(wait?'Troppi tentativi. Riprova tra '+wait+' s.':'PIN errato. Riprova.')
+  if(wait)throw Error('Troppi tentativi. Riprova tra '+wait+' s.');
+  throw Error(recovering?'Codice non valido per questo profilo.':'PIN errato. Riprova.')
  }
  db().removeItem(key)
+}
+function validatePin(pin){
+ if(!/^[0-9]{6,12}$/.test(pin)||/^(\d)\1+$/.test(pin)||'01234567890123456789'.includes(pin)||'98765432109876543210'.includes(pin))throw Error('Scegli da 6 a 12 cifre, evitando sequenze e ripetizioni.')
+}
+async function pinRecord(pin,minutes){
+ validatePin(pin);
+ const salt=hex(random(16)),hash=await digest(pin,salt);
+ return {version:hex(random(16)),salt,digest:hash,minutes:[5,15,30,60].includes(minutes)?minutes:15}
 }
 async function configure(previous,pin,minutes){
  if(!valid()||active===guest||!available)throw Error('Apri un profilo locale.');
  await check(active,previous);
- if(pin){
-  if(!/^[0-9]{6,12}$/.test(pin)||/^(\d)\1+$/.test(pin)||'01234567890123456789'.includes(pin)||'98765432109876543210'.includes(pin))throw Error('Scegli da 6 a 12 cifre, evitando sequenze e ripetizioni.');
-  const salt=hex(random(16)),hash=await digest(pin,salt);
-  if(!valid())throw Error('Riapri il profilo e riprova.');
-  const version=hex(random(16));
-  db().setItem(access+active,JSON.stringify({version,salt,digest:hash,minutes:[5,15,30,60].includes(minutes)?minutes:15}));
- }else if(valid())db().removeItem(access+active);else throw Error('Riapri il profilo.');
+ const record=pin?await pinRecord(pin,minutes):null;
+ if(!valid())throw stale();
+ if(record)db().setItem(access+active,JSON.stringify(record));
+ else db().removeItem(access+active);
  select(active,true)
 }
-function create(name,values={}){
+function guardRecovery(){
+ if(!valid()||active===guest||!original)throw stale()
+}
+function rotateRecovery(recovery){
+ guardRecovery();
+ const record={...rules(active),version:hex(random(16))};
+ if(recovery)record.recovery=recovery;
+ else delete record.recovery;
+ db().setItem(access+active,JSON.stringify(record));
+ select(active,true)
+}
+async function prepareRecovery(pin,open){
+ guardRecovery();
+ await check(active,pin);
+ guardRecovery();
+ if(!open())throw stale();
+ const code=hex(random(16)),salt=hex(random(16));
+ const hash=await digest('recovery:'+code,salt);
+ guardRecovery();
+ if(!open())throw stale();
+ const expires=Date.now()+300000;
+ return {code:code.toUpperCase().match(/.{4}/g).join('-'),confirm(last){
+  if(!open()||Date.now()>expires)throw Error('Tempo scaduto. Genera un altro codice.');
+  if(cleanCode(last)!==code.slice(-4))throw Error('Controlla gli ultimi quattro caratteri.');
+  rotateRecovery({salt,digest:hash})
+ }}
+}
+async function revokeRecovery(pin,open){
+ guardRecovery();
+ await check(active,pin);
+ if(!open())throw stale();
+ rotateRecovery(null)
+}
+async function resetPin(id,code,pin,open){
+ if(closing||!available||!idOk(id)||!exists(id)||!canRecover(id))throw stale();
+ validatePin(pin);
+ const prior=rules(id);
+ await check(id,code,true);
+ const next=await pinRecord(pin,prior.minutes);
+ if(closing||!open()||!exists(id)||rules(id)?.version!==prior.version)throw stale();
+ // One replacement consumes the recovery record and revokes existing sessions.
+ db().setItem(access+id,JSON.stringify(next));
+ if(id===active)tab().removeItem(lease)
+}
+async function restoreProfile(name,values,pin,open){
+ if(!valid()||!open())throw stale();
+ const record=pin?await pinRecord(pin,15):null;
+ if(!valid()||!open())throw stale();
+ create(name,values,record)
+}
+function create(name,values={},record=null){
  name=name.trim().slice(0,60);
  if(closing||(!startedLocked&&!valid()))throw stale();
  if(!name||!available)throw Error('Inserisci un nome per il profilo.');
@@ -122,8 +203,10 @@ function create(name,values={}){
   for(const [k,v] of Object.entries(values))db().setItem(base+k,v);
   const old=data(db,base+'ga.profile');
   db().setItem(base+'ga.profile',JSON.stringify({name,lang:old?.lang==='en'?'en':'it'}));
+  if(record)db().setItem(access+id,JSON.stringify(record));
   db().setItem(slot+id,JSON.stringify({at:Date.now()}))
  }catch{
+  db().removeItem(access+id);
   for(const k of Object.keys(db()))if(k.startsWith(base))db().removeItem(k);
   throw Error('Spazio insufficiente per il nuovo profilo.')
  }
@@ -206,6 +289,7 @@ window.session27=Object.freeze({
   if(closing||version!==rules(id)?.version)throw stale();
   select(id,true,id!==active)
  },
+ canRecover,prepareRecovery,revokeRecovery,resetPin,restoreProfile,
  lock,configure,create,removeProfile,protected:id=>!!rules(id),minutes:()=>rules(active)?.minutes||15,
  clearSearch:()=>{window.gaTemp27.removeItem('ga.queries20');window.gaTemp27.removeItem('ga.back19')},
  resetGuest:()=>{if(active===guest){clearGuest();leave();location.reload()}}

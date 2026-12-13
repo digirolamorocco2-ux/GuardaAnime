@@ -247,3 +247,17 @@ html body .hidden281 summary{cursor:pointer;line-height:1.6;padding:11px 0;color
 .notice281:empty{display:none}
 .notice281{grid-column:1/-1;color:#92e7d4;font-weight:700}
 @media(max-width:440px){html body .recent19 .row281 strong{font-size:14px}html body .recent19 .row281 small{font-size:12px}}
+
+html body .recovery41{padding:16px;margin:18px 0;background:#101718;border:1px solid #82ead338;border-radius:16px;min-width:0}
+html body .recovery41 h3{margin:0 0 6px;font-size:19px;color:#f5f8ee;line-height:1.25}
+html body .recovery41 strong{font-size:14px;color:#95efda}
+html body .recovery41 .b27{white-space:normal;max-width:100%}
+html body .box27 .recoveryCode41{display:block;background:#0c1415;color:#e3fc87;font:700 18px/1.7 monospace;letter-spacing:1px;line-break:strict;overflow-wrap:anywhere;user-select:all;border:1px solid #8eaa65;border-radius:12px;padding:12px;text-align:center}
+html body .gate27 .box27{min-width:0}
+html body .box27 a.b27{box-sizing:border-box}
+html body .box27 .input27 button{flex:none;white-space:nowrap}
+html body .box27 .input27 input{flex:1 1 0;width:0}
+html body .box27 .input27 input:only-child{width:100%}
+html body .box27 .error27:not(:empty){padding:10px 12px;border:1px solid #fe918d52;border-radius:12px;background:#3a2326}
+@media(max-width:760px){html body:has(.profile19:not([hidden])) .b27.lock27{display:none}}
+@media(min-width:761px){html body .b27.introLock41{display:none}}

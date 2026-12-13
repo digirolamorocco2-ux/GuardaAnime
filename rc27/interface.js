@@ -31,7 +31,7 @@ function pane(title,gate=false){
    e.preventDefault();if(send.disabled)return;
    send.disabled=true;error.textContent='';
    try{await action(f)}catch(err){error.textContent=err instanceof DOMException?'Operazione non riuscita. Controlla lo spazio disponibile e i permessi del browser.':err.message}
-   finally{send.disabled=false}
+   finally{send.disabled=false;if(error.textContent)error.scrollIntoView({block:'nearest'})}
   };
   return (...nodes)=>send.before(...nodes)
  }
@@ -53,6 +53,60 @@ function newProfile(){
  d.add(desc('Lista, progressi e preferenze separati su questo browser. Puoi attivare il PIN dal nuovo profilo.'));
  d.form('Crea e apri',()=>S.create(i.value))(l);i.focus()
 }
+function recoveryPane(title){
+ const d=pane(title),wrap=d.wrap;
+ const open=()=>wrap.open&&wrap.isConnected;
+ const close=()=>{if(open())wrap.close()};
+ const timer=setTimeout(close,300000);
+ const hide=()=>{if(document.hidden)close()};
+ addEventListener('pagehide',close);
+ document.addEventListener('visibilitychange',hide);
+ wrap.addEventListener('close',()=>{
+  clearTimeout(timer);
+  removeEventListener('pagehide',close);
+  document.removeEventListener('visibilitychange',hide);
+  wrap.replaceChildren()
+ },{once:true});
+ return {...d,open}
+}
+function manageCode(revoke=false){
+ const active=S.canRecover(me);
+ const d=recoveryPane(revoke?'Disattiva il codice':active?'Sostituisci il codice':'Codice di recupero');
+ const [l,pin]=field('PIN attuale','password',true);
+ d.add(desc(revoke?'Dopo la conferma il codice non funzionerà più. Il PIN resterà attivo.':
+  'Il codice ti permetterà di scegliere un nuovo PIN in questo browser. Chi lo possiede può accedere al profilo. Tienilo al sicuro, separato dal dispositivo.'));
+ d.form(revoke?'Conferma disattivazione':'Genera codice',async f=>{
+  const value=pin.value;pin.value='';
+  if(revoke)return S.revokeRecovery(value,d.open);
+  const draft=await S.prepareRecovery(value,d.open);
+  if(!d.open())return;
+  f.remove();
+  const code=el('code',draft.code,'recoveryCode41');
+  code.setAttribute('translate','no');
+  const [lastL,last]=field('Ultimi 4 caratteri del codice');
+  last.maxLength=4;last.minLength=4;last.autocapitalize='characters';last.spellcheck=false;
+  d.add(code,desc('Annotalo ora. Questa finestra si chiude dopo 5 minuti o se cambi scheda. '+(active?'Il vecchio codice resta valido fino alla conferma.':'Conferma per attivarlo.')));
+  d.form('Ho salvato il codice · Attiva',()=>draft.confirm(last.value))(lastL);
+  d.wrap.scrollTop=0
+ })(l);pin.focus()
+}
+function forgot(id,done){
+ const d=recoveryPane('PIN dimenticato?');
+ d.add(desc('Profilo · '+S.label(id)));
+ if(S.canRecover(id)){
+  const [cl,code]=field('Codice di recupero','password');
+  code.maxLength=64;code.spellcheck=false;code.autocapitalize='off';
+  const [nl,next]=field('Nuovo PIN · da 6 a 12 cifre','password',true),[rl,repeat]=field('Ripeti il nuovo PIN','password',true);
+  d.add(desc('Puoi inserire il codice con o senza trattini. Il cambio del PIN consuma il codice e blocca le altre schede del profilo.'));
+  d.form('Reimposta PIN',async()=>{
+   if(next.value!==repeat.value)throw Error('I PIN non coincidono.');
+   await S.resetPin(id,code.value,next.value,d.open);
+   d.wrap.close();done()
+  })(cl,nl,rl);
+ }else d.add(desc('Per questo profilo non è stato attivato un codice. Il profilo è locale e non ha un indirizzo email associato.'));
+ d.add(desc('Hai una copia .ga27 e la sua frase segreta? In modalità Ospite apri Backup e ripristino per creare un profilo separato. Senza codice o copia non è possibile recuperare i dati da qui.'));
+ if(!guest)d.add(button('Vai a Ospite',S.selectGuest,'alt27'))
+}
 function choose(gate=false){
  const d=pane(gate?'Profilo bloccato':'Chi guarda?',gate);
  d.add(desc('I nomi dei profili sono visibili su questo browser. Il PIN si applica al singolo profilo.'));
@@ -64,11 +118,18 @@ function choose(gate=false){
  });
  send(l);
  const f=l.closest('form');f.hidden=!gate;i.autofocus=gate;
+ const note=desc('');note.setAttribute('role','status');
+ const help=/^\/profilo\/?$/.test(location.pathname)?button('PIN dimenticato?',()=>forgot(target,()=>{
+  i.value='';d.error.textContent='';
+  note.textContent='PIN aggiornato. Inseriscilo per accedere, poi attiva un nuovo codice in Accesso e privacy.';
+  i.focus()
+ })):link('PIN dimenticato?','/profilo/#recupero');
+ help.hidden=!gate;d.add(help,note);
  for(const id of S.profiles()){
   const b=button('',async()=>{
    if(id===me&&!gate){d.wrap.close();return}
    if(!S.protected(id)){try{await S.switch(id)}catch(e){d.error.textContent=e.message}return}
-   target=id;f.hidden=false;i.value='';d.error.textContent='';
+   target=id;f.hidden=help.hidden=false;note.textContent='';i.value='';d.error.textContent='';
    for(const node of list.children)node.setAttribute('aria-pressed',String(node===b));i.focus()
   });
   b.append(el('strong',S.label(id)),el('small',id===me&&!gate?'Attivo':S.protected(id)?'PIN':'Apri'));
@@ -77,7 +138,7 @@ function choose(gate=false){
  if(!guest)d.add(button('Entra come ospite',S.selectGuest,'alt27'));
  if(guest)d.add(desc('Passando a un altro profilo elimini i dati di questa sessione ospite.'));
  if(S.profiles().length<6)d.add(button('＋ Crea profilo',newProfile));
- if(gate)d.add(desc('Hai dimenticato il PIN? Puoi usare un altro profilo e ripristinare una copia cifrata. Non è previsto il recupero via email.'))
+ if(gate&&location.hash==='#recupero'&&help.tagName==='BUTTON')help.click()
 }
 if(S.startedLocked){
  document.title='GuardaAnime · Profilo bloccato';
@@ -96,7 +157,7 @@ function security(remove=false){
   await S.configure(old.value,remove?'':next.value,Number(select.value))
  });
  if(pinOn)insert(oldL);
- if(!remove)insert(newL,againL,time,desc('Conserva il PIN. Non è possibile recuperarlo per email. Il timer resta in pausa mentre guardi un video in primo piano.'));
+ if(!remove)insert(newL,againL,time,desc('Dopo il salvataggio attiva un codice di recupero. Cambiare o rimuovere il PIN annulla il codice precedente.'));
  if(pinOn&&!remove)d.add(button('Rimuovi PIN',()=>{d.wrap.close();security(true)},'danger27'));
  (pinOn?old:next).focus()
 }
@@ -128,6 +189,7 @@ const caption=intro.querySelector('span');
 caption.textContent=guest?'SESSIONE OSPITE':pinOn?'PROFILO LOCALE  ·  PIN ATTIVO':'PROFILO LOCALE';
 if(guest)intro.querySelector('h1').textContent='Ospite';
 const tools=row(button(guest?'Esci da Ospite':'Cambia profilo',()=>choose(),'primary27'));
+if(pinOn)tools.append(button('Blocca profilo',S.lock,'introLock41'));
 if(guest)tools.append(button('Azzera sessione',S.resetGuest));
 else {
  if(S.profiles().length<6)tools.append(button('＋ Crea profilo',newProfile));
@@ -153,6 +215,14 @@ const spoiler=el('label',null,'check27'),hide=el('input');hide.type='checkbox';h
 hide.onchange=()=>{try{gaStore27.setItem('ga.hideTitles20',JSON.stringify(hide.checked))}catch{hide.checked=!hide.checked;clear.textContent='Spazio insufficiente'}};
 spoiler.append(hide,'Nascondi i titoli degli episodi nelle guide');
 privatePanel.append(spoiler,clear,desc('Rimuove le ricerche recenti di questa scheda. La cronologia del browser resta invariata.'));
+if(pinOn){
+ const active=S.canRecover(me);
+ const block=el('section',null,'recovery41');
+ block.append(el('h3','Recupero del profilo'),el('strong',active?'Codice monouso attivo':'Codice non attivato'),
+  desc('Serve per cambiare un PIN dimenticato sullo stesso browser. Se cancelli i dati del sito o cambi dispositivo, serve un backup cifrato.'),
+  row(button(active?'Sostituisci codice':'Crea codice di recupero',()=>manageCode(),'alt27'),...(active?[button('Disattiva codice',()=>manageCode(true),'danger27')]:[])));
+ privatePanel.append(block)
+}
 if(pinOn)privatePanel.append(desc('“Blocca” protegge questo profilo in tutte le schede aperte del browser. Il timer automatico vale per la singola scheda.'));
 if(me!=='main'&&!guest){
  const manage=el('details',null,'manage27');
@@ -184,8 +254,9 @@ if(guest){
 const backups=el('section',null,'backup27');
 backups.append(el('div','TRASFERISCI I TUOI DATI','cap27'),el('h2','Backup e ripristino'));
 if(!guest){
- backups.append(desc('Proteggi lista, preferenze e progressi con una frase segreta. Per ripristinarli verrà creato un profilo separato. PIN, ricerche e cataloghi importati sono esclusi.'),row(button('Backup cifrato',()=>backup(false),'primary27'),button('Ripristina copia',()=>backup(true))));
+ backups.append(desc('Proteggi lista, preferenze e progressi con una frase segreta. Per ripristinarli verrà creato un profilo separato. PIN, codice di recupero, ricerche e cataloghi importati sono esclusi.'),row(button('Backup cifrato',()=>backup(false),'primary27'),button('Ripristina copia',()=>backup(true))));
 }
+if(guest)backups.append(desc('Ripristina una copia .ga27 in un nuovo profilo. I profili esistenti restano invariati. Passando al nuovo profilo perderai i dati temporanei di Ospite.'),button('Ripristina copia',()=>backup(true),'alt27'));
 backups.append(desc('Formato JSON in chiaro · Chi ha il file può leggerlo. L’importazione unisce soltanto i progressi mancanti.'));
 while(form.nextElementSibling)backups.append(form.nextElementSibling);
 profile.append(backups);
@@ -225,7 +296,7 @@ async function crypt(secret,salt,iv,bytes,mode){
  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,[mode]);
  return new Uint8Array(await crypto.subtle[mode]({name:'AES-GCM',iv,additionalData:enc.encode(format)},aes,bytes))
 }
-async function recover(file,secret){
+async function recover(file,secret,open){
  if(!file||file.size>8388608)throw Error('Seleziona un backup .ga27 fino a 8 MB.');
  let data;
  try{
@@ -236,6 +307,7 @@ async function recover(file,secret){
   data=JSON.parse(new TextDecoder().decode(await crypt(secret,salt,iv,decode(a.content),'decrypt')));
   if(!Array.isArray(data.favorites)||!data.values||typeof data.values!=='object')throw Error()
  }catch{throw Error('Frase errata oppure copia danneggiata. Nessun dato modificato.')}
+ if(!open()||!S.valid())throw Error('Ripristino annullato.');
  const values=portable(k=>{try{return JSON.parse(data.values[k])}catch{return null}});
  const ids=new Set(data.favorites.filter(x=>typeof x==='string'));
  // Small restores use the same local catalog shards as the individual anime pages.
@@ -256,8 +328,9 @@ async function recover(file,secret){
     if(row)rows.push(row)
    }catch{}
   }
-  if(rows.length&&S.valid())importDatabase({data:rows})
+  if(rows.length&&open()&&S.valid())importDatabase({data:rows})
  }
+ if(!open()||!S.valid())throw Error('Ripristino annullato.');
  if(needed.length&&needed.some(id=>!localCatalog.some(a=>String(a.mal_id)===id)))await window.catalog27?.();
  const favorites=Object.fromEntries(localCatalog.filter(a=>ids.has(String(a.mal_id))).map(a=>[a.mal_id,a]));
  values['ga-favorites']=JSON.stringify(favorites);
@@ -265,6 +338,10 @@ async function recover(file,secret){
 }
 function backup(restore){
  const d=pane(restore?'Ripristina una copia':'Backup cifrato');
+ const open=()=>d.wrap.open&&d.wrap.isConnected;
+ const close=()=>{if(open())d.wrap.close()};
+ addEventListener('pagehide',close);
+ d.wrap.addEventListener('close',()=>{removeEventListener('pagehide',close);d.wrap.replaceChildren()},{once:true});
  const [fileL,file]=field('Copia cifrata','file');file.accept='.ga27';
  const [secretL,secret]=field('Frase segreta','password'),[confirmL,confirm]=field('Ripeti la frase','password');
  secret.maxLength=confirm.maxLength=256;
@@ -272,11 +349,17 @@ function backup(restore){
  const insert=d.form(restore?'Verifica copia':'Scarica copia',async f=>{
   if(!crypto.subtle)throw Error('La cifratura richiede una connessione HTTPS.');
   if(restore){
-   const {values,missing}=await recover(file.files[0],secret.value);
+   const {values,missing}=await recover(file.files[0],secret.value,open);
    if(!S.valid()||!d.wrap.open)return;
    f.remove();const [l,i]=field('Nome del nuovo profilo');i.value=((JSON.parse(values['ga.profile']).name||'Profilo').slice(0,50)+' · copia');
-   d.add(desc('Copia verificata. Il profilo attuale resterà intatto. Il nuovo profilo sarà senza PIN.'),desc(Object.keys(JSON.parse(values['ga-favorites'])).length+' preferiti disponibili'+(missing?' · '+missing+' assenti dal catalogo caricato. Puoi riprovare al termine del caricamento.':'')));
-   d.form('Crea dal backup',()=>S.create(i.value,values))(l);i.focus();return
+   d.add(desc('Copia verificata. I profili esistenti restano separati. Puoi proteggere la copia con un nuovo PIN prima di aprirla.'),desc(Object.keys(JSON.parse(values['ga-favorites'])).length+' preferiti disponibili'+(missing?' · '+missing+' assenti dal catalogo caricato. Puoi riprovare al termine del caricamento.':'')));
+   const [nl,next]=field('Nuovo PIN facoltativo · da 6 a 12 cifre','password',true);
+   const [rl,repeat]=field('Ripeti il nuovo PIN','password',true);
+   next.required=repeat.required=false;
+   d.form('Crea dal backup',async()=>{
+    if(next.value!==repeat.value)throw Error('I PIN non coincidono.');
+    await S.restoreProfile(i.value,values,next.value,open)
+   })(l,nl,rl,desc('Lasciando vuoti i due campi il nuovo profilo sarà senza blocco.'));i.focus();return
   }
   if(secret.value.trim().length<12)throw Error('Scegli una frase di almeno 12 caratteri.');
   if(secret.value!==confirm.value)throw Error('Le frasi non coincidono.');

@@ -46,6 +46,7 @@ for path in root.rglob('*.html'):
  if path.parent.name=='profilo':
   s=s.replace('id="cover18" src=', 'id="cover18" loading="lazy" src=').replace('fetchpriority="high"', 'fetchpriority="low"')
   s=re.sub('<script async src="https://www.gstatic.com/[^"]+"></script>','',s)
+  s=s.replace('name="referrer" content="strict-origin-when-cross-origin"','name="referrer" content="no-referrer"')
   hashes=['\'sha256-'+base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()+"'" for attr,code in re.findall(r'<script([^>]*)>(.*?)</script>',s,re.S) if 'src=' not in attr and 'application/json' not in attr]
   csp="script-src 'self' "+' '.join(hashes)+";object-src 'none';base-uri 'none'"
   s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'">')
@@ -151,6 +152,8 @@ watch.write_text(watch.read_text().replace('OFFICIAL28',json.dumps(rows28,ensure
 
 for path in [*root.rglob('*.html'),root.parent/'anime-pages.mjs']:
  text=path.read_text()
- for name in ('navigation.js','profile.js','site.js','profile.css','interface.js','watch.css','watch.js'):
+ for name in ('session.js','interface.js','profile.css'):
+  text=text.replace('/spazio27/'+name+'?v=272','/spazio27/'+name+'?v=410')
+ for name in ('navigation.js','profile.js','site.js','watch.css','watch.js'):
   text=re.sub(re.escape(name)+r'\?v=\d+',name+('?v=285' if name in ('watch.js','navigation.js') else '?v=284'),text)
  path.write_text(text)

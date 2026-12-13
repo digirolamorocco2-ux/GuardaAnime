@@ -314,3 +314,10 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 ### RC40.3 · Conservazione delle copie verificate
 - [x] Cercare la stessa copia nella distribuzione pubblica precedente, con nome derivato dall’impronta ammessa e confronto dell’intero SHA-256 prima dell’uso. Se manca o non corrisponde, richiedere la fonte originale autorizzata.
 - [x] Collaudare tutti i 21 file ammessi nella build di prova e controllare che il titolo sospeso non abbia un URL di riproduzione.
+
+## RC41 · 13 dicembre 2026 · Recupero dei profili locali
+- [x] Consentire di preparare, sostituire e disattivare un codice di recupero monouso con conferma del PIN attuale.
+- [x] Reimpostare il PIN dal blocco senza perdere i progressi. Revocare il codice e le sessioni precedenti del profilo.
+- [x] Consentire il ripristino di un backup cifrato da Ospite in un nuovo profilo con PIN facoltativo e senza sovrascrivere quello esistente.
+- [x] Tenere chiusa la schermata se i dati della protezione risultano corrotti e chiarire i limiti del salvataggio locale.
+- [ ] Verificare su Android fisico la tastiera, il blocco in background e il ripristino da un altro dispositivo tramite file .ga27.
