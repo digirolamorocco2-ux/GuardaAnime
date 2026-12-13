@@ -261,3 +261,10 @@ html body .box27 .input27 input:only-child{width:100%}
 html body .box27 .error27:not(:empty){padding:10px 12px;border:1px solid #fe918d52;border-radius:12px;background:#3a2326}
 @media(max-width:760px){html body:has(.profile19:not([hidden])) .b27.lock27{display:none}}
 @media(min-width:761px){html body .b27.introLock41{display:none}}
+
+/* UX cycle 05 */
+html body :is(.profile19,.gate27,.box27) :is(button,a.b27,input,select):focus-visible{outline:2px solid #e1ff61;outline-offset:3px}
+html body :is(.profile19,.gate27,.box27) :is(button.b27,a.b27){min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+html body .box27{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:500px){html body .profile19 .row27{flex-wrap:wrap}html body .profile19 .row27>.b27{flex:1 1 140px;min-width:0}html body .box27 input{font-size:16px;min-width:0}html body .backup27{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html body :is(.profile19,.gate27,.box27) *{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
