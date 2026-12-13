@@ -111,14 +111,14 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
  function read(){resume=null;if(!window.session27?.valid()||!window.drFilmChoices?.read())return;try{const data=JSON.parse(window.gaStore27.getItem(slot));const film=films.find(f=>f.sha256===data?.sha);
  if(film&&Number.isFinite(data.time)&&data.time>=0&&data.time<film.sec)resume={film,time:data.time}}catch{}}
  function remember(film,time){
-  resume=film&&window.session27?.valid()&&window.drFilmChoices?.read()?{film,time}:null;
+  resume=film&&Number.isFinite(time)&&time>=0&&time<film.sec&&window.session27?.valid()&&window.drFilmChoices?.read()?{film,time}:null;
   try{if(window.session27?.valid()){if(resume)window.gaStore27.setItem(slot,JSON.stringify({sha:film.sha256,time}));else window.gaStore27.removeItem(slot)}}catch{}
   progress.hidden=!resume;
   if(resume)continuation.textContent='Continua · '+film.title+' · '+format({sec:Math.floor(time)})
  }
  read();remember(resume?.film,resume?.time);
  window.addEventListener('ga-film-choice',()=>remember(resume?.film,resume?.time));
- continuation.onclick=()=>{if(resume&&window.session27?.valid()&&window.drFilmChoices?.read())launch(resume.film,resume.time)};
+ continuation.onclick=()=>{read();if(resume)launch(resume.film,resume.time);else progress.hidden=true};
  forget.onclick=()=>remember(null);
  const field=document.getElementById('askGuide'),results=document.getElementById('guideResults'),hint=document.getElementById('guideHint');
  const chips=document.getElementById('ideas');
