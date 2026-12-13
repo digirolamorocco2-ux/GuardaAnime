@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const themes={
+ '0853e64f':'famiglia casa bambini pranzo mangiare tavola giardino lione francia relax tranquillo',
  '08daedee':'mare barca ciotat vento onde viaggio viaggiare remi porto francia natura mare aperto',
  'ecd6640d':'lavoro mestieri mestiere ferro artigianato officina forgia vapore incudine fabbro storia',
  "553fcff7":"lione francia lavoro storia citta fabbrica cinema",
@@ -25,6 +26,7 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ '0853e64f':['Che cosa copre il tavolo?', 'Una tovaglia chiara', 'Un tappeto scuro', 'Dei giornali'],
  '08daedee':['Da dove si osserva la partenza?', 'Dal molo', 'Da un treno', 'Da un faro'],
  'ecd6640d':['Che cosa si alza dalla tinozza?', 'Vapore', 'Scintille', 'Polvere'],
  "553fcff7":["Da dove escono le persone?", "Dalle officine", "Da una scuola", "Dal teatro"],
@@ -132,6 +134,7 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
  }
  document.getElementById('askForm').onsubmit=e=>{e.preventDefault();propose()};
 const places={
+ '0853e64f':['Lione','Europe/Paris','Monplaisir Lyon France','Lione','https://www.visiterlyon.com/'],
  '08daedee':['La Ciotat','Europe/Paris','La Ciotat France','La_Ciotat','https://www.destinationlaciotat.com/'],
  '553fcff7':['Lione','Europe/Paris','Rue du Premier Film Lyon','Lione','https://www.visiterlyon.com/'],
  fda04b7c:['Venezia','Europe/Rome','Canal Grande','Canal_Grande','https://www.veneziaunica.it/'],

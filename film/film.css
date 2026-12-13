@@ -136,3 +136,10 @@ body:has(#detail[open]){overflow:hidden}
 #cin kbd{border:1px solid #797b84;padding:2px 6px;border-radius:4px;color:#fff}
 #cin .feedback button[aria-pressed=true]{color:#1b1411;background:#ffc36a}
 #cin :is(button,summary,a,select,input):focus-visible{outline:3px solid #ffd492;outline-offset:3px}
+
+#cin #sceneIndex{padding:0 12px;margin:12px 0;border-radius:14px;background:#1f2126}
+#cin #sceneIndex summary{cursor:pointer;min-height:44px;line-height:1.4;padding:12px 0;color:#ffdbad;font-weight:600}
+#cin #sceneIndex button{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:start;gap:6px;color:#f4f0e9;background:transparent;font:inherit;font-size:14px;line-height:1.45;text-align:left;width:100%;padding:12px 4px;min-height:44px;border:0;border-top:1px solid #ffffff26;border-radius:0;white-space:normal}
+#cin #sceneIndex button span{font-variant-numeric:tabular-nums;color:#ffce85}
+#cin #sceneIndex button:is([aria-current=true],:hover){background:#443329;box-shadow:inset 3px 0 #ffce85;padding-left:9px}
+@media(max-width:480px){#cin .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#cin .filters :is(button,select){min-height:44px;white-space:normal;font-size:14px;padding:8px 4px}}

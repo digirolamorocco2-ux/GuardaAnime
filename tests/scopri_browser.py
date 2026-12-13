@@ -53,7 +53,7 @@ with sync_playwright() as pw:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query
   links=p.locator('#anime a').evaluate_all("aa=>aa.map(a=>[a.hostname,a.pathname,a.rel,a.target])")
-  assert len(links)==26 and len(set(tuple(a) for a in links))==26
+  assert len(links)==29 and len(set(tuple(a) for a in links))==29
   for domain,path,rel,target in links:
    assert path.startswith({'www.crunchyroll.com':('/watch/','/it/watch/'),'www.yugioh.com':'/yu-gi-oh/','tv.apple.com':'/it/episode/'}[domain])
    assert 'noopener' in rel and 'noreferrer' in rel and target=='_blank'
@@ -65,7 +65,11 @@ with sync_playwright() as pw:
    labels=p.locator('#anime a:visible').all_text_contents()
    assert len(labels)==hits and all(label.startswith('Episodio 5 ') for label in labels),labels
   p.fill('#search','Naruto')
-  assert p.locator('#anime a:visible').count()==6
+  assert p.locator('#anime a:visible').count()==7
+  for q,n in [('Naruto S01E07',1),('One Piece 1x07',1),('遊戯王 Ｅ０７',1),('ep. 07',3),('Naruto S02E07',0)]:
+   p.fill('#search',q)
+   titles=p.locator('#anime a:visible').all_text_contents()
+   assert len(titles)==n and all(t.startswith('Episodio 7 ') for t in titles),q
   p.fill('#search','CC scene')
   assert p.locator('#locali a:visible').first.get_attribute('href')=='/local-video/spring.html'
   for section in ['calcio','anime','locali','cinema']:
@@ -85,9 +89,13 @@ with sync_playwright() as pw:
   p.select_option('#duration','60')
   assert p.locator('#locali a:visible').count()==1
   p.click('button[data-type=calcio]')
-  assert p.locator('#calcio a:visible').count()==3
+  assert p.locator('#calcio a:visible').count()==4
   p.fill('#search','amichevole')
-  assert p.locator('#calcio a:visible').get_attribute('href')=='https://www.inter.it/it/inter-tv/0_udv7vxut'
+  assert p.locator('#calcio a:visible').count()==2
+  p.fill('#search','Lugano 2022')
+  assert p.locator('#calcio a:visible').get_attribute('href')=='https://www.inter.it/it/inter-tv/0_9m87zjby'
+  assert p.locator('#calcio a:visible').get_attribute('target')=='_blank'
+  assert p.locator('#calcio video').count()==0
   p.fill('#search','Serie A')
   assert p.locator('#calcio a:visible').count()==2
   p.goto('https://test.invalid/local-video/spring.html')

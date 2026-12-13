@@ -124,18 +124,19 @@ input.onchange=async()=>{
 const held='a0996a8f446013c7965319d16e3389a4e28a1453d43593a0e11b9710ca109e9c';
 const eligible=f=>f.sha256!==held && f.reviewed!==false;
 const allowed=films.filter(eligible);
-let availableOnly=false,order=new URLSearchParams(location.search).get('ordine')==='recenti'?'recenti':'default',visible=[],activeURL,session=0,cancel;
+let availableOnly=false,withScenes=false,order=new URLSearchParams(location.search).get('ordine')==='recenti'?'recenti':'default',visible=[],activeURL,session=0,cancel;
 const bar=document.createElement('section');
 bar.className='filters';
-bar.innerHTML='<button id="ready" aria-pressed="false">Sul sito</button><select id="sort" aria-label="Ordina i film"><option value="default">In evidenza</option><option value="recenti">Ultimi aggiunti</option><option value="year">Dal più antico</option><option value="sec">Dal più breve</option><option value="title">Titolo A–Z</option></select><button id="reset">Azzera filtri</button>';
+bar.innerHTML='<button id="ready" aria-pressed="false">Sul sito</button><button id="sceneFilter" aria-pressed="false">Scene descritte</button><select id="sort" aria-label="Ordina i film"><option value="default">In evidenza</option><option value="recenti">Ultimi aggiunti</option><option value="year">Dal più antico</option><option value="sec">Dal più breve</option><option value="title">Titolo A–Z</option></select><button id="reset">Azzera filtri</button>';
 by('grid').before(bar);by('sort').value=order;
 by('ready').onclick=()=>{availableOnly=!availableOnly;render()};
+by('sceneFilter').onclick=()=>{withScenes=!withScenes;render()};
 by('sort').onchange=e=>{order=e.target.value;render()};
 by('reset').onclick=()=>{
  const url=new URL(location.href);
  for(const key of ['genere','titolo','ordine'])url.searchParams.delete(key);
  if(url.href!==location.href)history.replaceState(history.state,'',url);
- by('query').value='';availableOnly=false;genre='Tutti';by('sort').value=order='default';render();by('query').focus()};
+ by('query').value='';availableOnly=withScenes=false;genre='Tutti';by('sort').value=order='default';render();by('query').focus()};
 by('count').setAttribute('aria-live','polite');
 const again=document.createElement('button'),nextFilm=document.createElement('button');
 again.id='again';again.hidden=true;by('status').after(again);
@@ -166,6 +167,7 @@ function render(){
  const words=norm(by('query').value).split(/[^\p{L}\p{N}]+/u).filter(Boolean),grid=by('grid');grid.replaceChildren();
  for(const b of by('genres').children)b.setAttribute('aria-pressed',String(b.textContent===genre));
  by('ready').setAttribute('aria-pressed',String(availableOnly));
+ by('sceneFilter').setAttribute('aria-pressed',String(withScenes));
  visible=[];
  const list=films.slice();
  if(order==='recenti')list.reverse();else if(order!=='default')list.sort((a,b)=>order==='title'?a.title.localeCompare(b.title,'it'):a[order]-b[order]);
@@ -175,8 +177,9 @@ function render(){
  }
  list.forEach((f,i)=>{
   if(availableOnly&&!local.has(f))return;
+  if(withScenes&&(!local.has(f)||!f.scenes?.length))return;
   if(genre!=='Tutti'&&genre!==f.genre)return;
-  const fields=norm([f.title,f.author,f.year,f.genre,f.file,f.desc].join(' '));
+  const fields=norm([f.title,f.author,f.year,f.genre,f.file,f.desc,...(f.scenes||[]).map(x=>x[2])].join(' '));
   if(!words.every(word=>fields.includes(word)))return;
   const b=document.createElement('button');b.className=local.has(f)?'card local':'card';
   b.innerHTML='<span class="art"><span></span><i></i></span><strong></strong><span class="credit"></span>';
@@ -340,6 +343,37 @@ async function play(f,jump=null){
  if(jump?.paused){video.load();return}
  video.play().catch(()=>{if(id===session&&!video.error)by('status').textContent='Premi ▶︎ per avviare il film muto.'})
 }
+const sceneIndex=by('sceneIndex');
+function markScenes(){
+ if(sceneIndex.hidden)return;
+ const t=video.currentTime;
+ for(const b of sceneIndex.querySelectorAll('button')){
+  b.disabled=!video.readyState||!!video.error||!!video.drLoading;
+  if(t>=Number(b.dataset.at)&&t<Number(b.dataset.end))b.setAttribute('aria-current','true');
+  else b.removeAttribute('aria-current')
+ }
+}
+function listScenes(f){
+ sceneIndex.open=false;
+ const list=sceneIndex.querySelector('div');
+ list.replaceChildren();
+ sceneIndex.hidden=!local.has(f)||!f.scenes?.length;
+ if(sceneIndex.hidden)return;
+ sceneIndex.querySelector('summary').textContent='Scene descritte · '+f.scenes.length;
+ for(const [at,end,text] of f.scenes){
+  const b=document.createElement('button'),stamp=document.createElement('span');
+  b.type='button';b.disabled=true;b.dataset.at=at;b.dataset.end=end;
+  stamp.textContent=duration({sec:Math.floor(at)});
+  b.append(stamp,document.createTextNode(text));
+  b.onclick=()=>{
+   if(selected!==f||!modal.open||!video.readyState||video.drLoading)return;
+   video.drSeek?.(at);
+   video.scrollIntoView({block:'nearest'})
+  };
+  list.append(b)
+ }
+}
+for(const event of ['loadedmetadata','error','emptied','seeked','timeupdate'])video.addEventListener(event,markScenes);
 function openFilm(f,from=0,route=false){
  cleanup();guide?.enter(f,from,route);room?.set(f);modal.scrollTop=0;
  const after=following(f);
@@ -347,7 +381,7 @@ function openFilm(f,from=0,route=false){
  nextFilm.textContent=after?'Prossimo corto → '+after.title:'Prossimo corto →';
  selected=f;one.hidden=!record();by('name').textContent=f.title;by('meta').textContent=f.year+' · '+f.genre+' · '+duration(f);
  by('drAuthor').textContent='Regia · '+f.author;
- by('desc').textContent=f.desc;
+ by('desc').textContent=f.desc;listScenes(f);
  by('drSide').scrollTop=0;
  by('source').href=commons+'/wiki/File:'+encodeURIComponent(f.file.replaceAll(' ','_'));
  ext.hidden=video.hidden=true;ext.removeAttribute('href');by('verify').hidden=false;

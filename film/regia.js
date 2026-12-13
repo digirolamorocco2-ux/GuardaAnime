@@ -62,16 +62,7 @@ v.addEventListener('loadedmetadata',()=>{
    sub.addCue(cue)
   };
   describe(0,3.8,title+' · Film muto');
-  if(v.drScenes){for(const [start,end,text] of v.drScenes)describe(start,end,text)}else if(title==='Una partita a carte'){
-   const scenes=[
-    [4,10,'Due uomini giocano a carte in giardino.'],
-    [11,16,'Alle loro spalle, un uomo in grembiule osserva la partita.'],
-    [16.9,22,'Le carte si alzano davanti ai volti dei giocatori.'],
-    [29,34,'L’uomo al centro riempie i bicchieri.'],
-    [35,41,'I tre uomini seduti bevono insieme.']
-   ];
-   for(const [start,end,text] of scenes)describe(start,end,text)
-  }else describe(4,Math.min(14,v.duration),description);
+  if(v.drScenes){for(const [start,end,text] of v.drScenes)describe(start,end,text)}else describe(4,Math.min(14,v.duration),description);
   captions()
  }catch{by('drCC').hidden=true}
 });

@@ -321,3 +321,10 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Consentire il ripristino di un backup cifrato da Ospite in un nuovo profilo con PIN facoltativo e senza sovrascrivere quello esistente.
 - [x] Tenere chiusa la schermata se i dati della protezione risultano corrotti e chiarire i limiti del salvataggio locale.
 - [ ] Verificare su Android fisico la tastiera, il blocco in background e il ripristino da un altro dispositivo tramite file .ga27.
+
+## RC42 · 13 dicembre 2026 · Cercare una scena
+- [x] Aggiungere ai classici del genere Famiglia il corto muto Pranzo in famiglia con fonte, impronta verificata, sei descrizioni, quiz e guida a Lione. Lasciare in testa la selezione dei video locali.
+- [x] Indicizzare il testo delle scene in Film e Scopri. Offrire un filtro e un elenco con orari selezionabili in 11 schede. Conservare la pausa e la sola barra nativa.
+- [x] Riconoscere S01E07, E07 e 1x07 nella selezione parziale di Scopri. Aggiungere tre episodi ufficiali e Lugano–Inter tra i collegamenti esterni.
+- [x] Provare in Chromium il passaggio da una ricerca alla scena su quattro dimensioni di schermo, la ripresa e la verifica di integrità.
+- [ ] Verificare su telefono e ricevitore fisici i comandi nativi e la trasmissione. Per il calcio resta necessaria una licenza esplicita per immagini e audio prima di qualsiasi copia.
