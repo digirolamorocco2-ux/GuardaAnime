@@ -334,3 +334,9 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Distinguere i conteggi sul sito e fuori, chiarire la copertura parziale, filtrare per testi italiani, scene e servizio. Contare i singoli episodi e scartare duplicati e percorsi storici incoerenti.
 - [x] Controllare le schede locali, le tracce italiane e le destinazioni ufficiali. Provare filtri combinati, ricaricamento e riproduzione a quattro larghezze. Verificare su Profilo, Film e Scopri la CSP pubblicata da 7d8cff1 prima dell’aggiornamento.
 - [ ] Prossimo punto del catalogo — verificare le singole disponibilità regionali che il fornitore lascia indeterminate e proseguire la selezione di opere con provenienza e riuso dimostrabili. Nessuna copia di partite senza autorizzazione su video e telecronaca.
+
+## RC44 · 13 dicembre 2026 · Catalogo e fonti italiane in Scopri
+- [x] Aggiungere Il varo di una nave (1896) a Vita quotidiana. Verificare fonte, integrità, scene, quiz, ripresa e luogo.
+- [x] Indicizzare quattro nuovi episodi esterni. Offrire due fonti ufficiali per Dragon Ball 2 e contare l’episodio una sola volta. Chiarire quali informazioni sulle lingue derivano dalle schede italiane dei servizi.
+- [x] Provare ricerca per numero di episodio, volume dei corti Caminandes, servizio e combinazioni di filtri. Confermare i controlli CSP su Profilo, Film e Scopri.
+- [ ] Prossimo riscontro entro le 09 del 13 dicembre — solo riepilogo. Tenere separati i dati sul catalogo, sui collegamenti e sulla disponibilità regionale effettiva. Restano aperti la verifica su dispositivi fisici e il riuso delle partite con audio autorizzato.

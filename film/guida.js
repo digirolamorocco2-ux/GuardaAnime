@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const themes={
+ 'bbaa55c5':'vita quotidiana varo nave scafo cantiere mare porto folla francia la seyne sur mer breve',
  '47596849':'viaggi città acqua barca ponte reno colonia germania köln rhine girel panorama tranquillo',
  '0853e64f':'famiglia casa bambini pranzo mangiare tavola giardino lione francia relax tranquillo',
  '08daedee':'mare barca ciotat vento onde viaggio viaggiare remi porto francia natura mare aperto',
@@ -27,6 +28,7 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ 'bbaa55c5':['Che cosa torna visibile quando passa la nave?', 'Le impalcature del cantiere', 'Un faro', 'Un treno'],
  '47596849':['Che cosa appare verso la fine del panorama?', 'Un lungo ponte', 'Un mulino', 'Una cascata'],
  '0853e64f':['Che cosa copre il tavolo?', 'Una tovaglia chiara', 'Un tappeto scuro', 'Dei giornali'],
  '08daedee':['Da dove si osserva la partenza?', 'Dal molo', 'Da un treno', 'Da un faro'],
@@ -136,6 +138,7 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
  }
  document.getElementById('askForm').onsubmit=e=>{e.preventDefault();propose()};
 const places={
+ 'bbaa55c5':['La Seyne-sur-Mer','Europe/Paris','Parc de la Navale La Seyne-sur-Mer','La_Seyne-sur-Mer','https://www.la-seyne.fr/decouvrir-la-ville/littoral/ports/port-plaisance-la-seyne-sur-mer/'],
  '47596849':['Colonia','Europe/Berlin','Rhein Köln Deutschland','Colonia_(Germania)','https://www.cologne-tourism.com/'],
  '0853e64f':['Lione','Europe/Paris','Monplaisir Lyon France','Lione','https://www.visiterlyon.com/'],
  '08daedee':['La Ciotat','Europe/Paris','La Ciotat France','La_Ciotat','https://www.destinationlaciotat.com/'],

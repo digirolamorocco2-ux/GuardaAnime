@@ -54,7 +54,7 @@ with sync_playwright() as pw:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query
   links=p.locator('#anime a').evaluate_all("aa=>aa.map(a=>[a.hostname,a.pathname,a.rel,a.target])")
-  assert len(links)==30 and len(set(tuple(a) for a in links))==30
+  assert len(links)==35 and len(set(tuple(a) for a in links))==35
   for domain,path,rel,target in links:
    assert path.startswith({'www.crunchyroll.com':('/watch/','/it/watch/'),'www.yugioh.com':'/yu-gi-oh/','tv.apple.com':'/it/episode/'}[domain])
    assert 'noopener' in rel and 'noreferrer' in rel and target=='_blank'
@@ -66,17 +66,17 @@ with sync_playwright() as pw:
    labels=p.locator('#anime a:visible').all_text_contents()
    assert len(labels)==hits and all(label.startswith('Episodio 5 ') for label in labels),labels
   p.fill('#search','Naruto')
-  assert p.locator('#anime a:visible').count()==7
+  assert p.locator('#anime a:visible').count()==8
   for q,n in [('Naruto S01E07',1),('One Piece 1x07',1),('遊戯王 Ｅ０７',1),('ep. 07',3),('Naruto S02E07',0)]:
    p.fill('#search',q)
    titles=p.locator('#anime a:visible').all_text_contents()
    assert len(titles)==n and all(t.startswith('Episodio 7 ') for t in titles),q
   p.click('#reset')
-  assert p.inner_text('#onSite')=='22 sul sito' and '30 episodi' in p.inner_text('#offSite')
-  assert p.inner_text('#count')=='56 risultati'
+  assert p.inner_text('#onSite')=='22 sul sito' and '34 episodi' in p.inner_text('#offSite')
+  assert p.inner_text('#count')=='60 risultati'
   assert 'Indice parziale' in p.inner_text('#scope')
   p.click('button[data-type=anime]')
-  for service,n in [('Crunchyroll',18),('Apple TV',4),('Yu-Gi-Oh!',8)]:
+  for service,n in [('Crunchyroll',20),('Apple TV',7),('Yu-Gi-Oh!',8)]:
    p.select_option('#service',service)
    assert p.locator('#anime a:visible').count()==n
    assert not p.is_visible('#onSite') and not p.is_visible('#duration')
@@ -86,10 +86,23 @@ with sync_playwright() as pw:
   assert p.locator('#anime a:visible').count()==1
   assert p.locator('#anime a:visible').get_attribute('href').endswith('/everythings-relative/206')
   p.select_option('#service','Apple TV')
+  assert 'sottotitoli in italiano' in p.inner_text('#sourceNote')
   p.fill('#search','Dragon Ball ep 2')
-  assert p.is_visible('#empty')
-  p.fill('#search','Dragon Ball')
-  assert p.locator('#anime a:visible').count()==1 and 'Episodio 1' in p.inner_text('#anime a:visible')
+  assert 'Comincia il viaggio' in p.inner_text('#anime a:visible')
+  p.select_option('#service','')
+  assert p.locator('#anime a:visible').count()==2
+  assert p.inner_text('#count')=='1 risultato'
+  assert p.locator('#anime .alternate:visible').count()==1
+  p.select_option('#service','Crunchyroll')
+  assert 'Inglese' in p.inner_text('#anime a:visible')
+  assert not p.locator('#anime .alternate:visible').count()
+  p.click('#reset')
+  for query,word in [('Bleach 3','Orihime'),('Dragon Ball S01E03','tartaruga'),('One Piece 8','vincitore'),('Naruto ep8','giuramento')]:
+   p.fill('#search',query)
+   assert p.locator('#anime a:visible').count()==1 and word in p.inner_text('#anime a:visible'),query
+  for query,slug in [('Caminandes 2','caminandes-2'),('Caminandes 03','caminandes-3'),('pilota navetta','wing-it'),('pastora cane','spring')]:
+   p.fill('#search',query)
+   assert p.locator('#locali a:visible').get_attribute('href')=='/local-video/'+slug+'.html',query
   p.click('#reset')
   p.fill('#search','Naruto Sakura Kakashi')
   assert p.is_visible('#empty')

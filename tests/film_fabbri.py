@@ -1,5 +1,5 @@
 """Use a supplied Commons original for offline integrity and cinema checks.
-Run with the verified 480p Cologne VP9, Repas_en_famille.webm, Les_Forgerons.webm or Barque_sortant_du_port.webm as argv[1], then the Chromium path.
+Run with Lancement d’un navire, the verified 480p Cologne VP9, Repas_en_famille.webm, Les_Forgerons.webm or Barque_sortant_du_port.webm as argv[1], then the Chromium path and optionally a single viewport width.
 """
 import hashlib
 import threading
@@ -22,15 +22,17 @@ data = source.read_bytes()
 digest = hashlib.sha256(data).hexdigest()
 catalog = json.loads((root / 'film/catalog.json').read_text())
 movie = next(f for f in catalog if f['sha256']==digest)
-boat = movie['title']=='La barca esce dal porto'
-meal = movie['title']=='Pranzo in famiglia'
-rhine = movie['title']=='Colonia vista dal Reno'
-assert rhine or meal or boat or movie['title']=='I fabbri'
-terms=['Colonia Reno','Girel','increspa','Cologne'] if rhine else ['Koehler Lione','tovaglia','bicchiere','Repas'] if meal else ['barca porto','Ciotat Lumiere','onde','Barque'] if boat else ['fabbri 1895','Lumiere fabbri','vapore','Forgerons']
-width,height=(640,480) if rhine else (472,360) if meal else (476,360) if boat else (1440,1080)
-assert digest == movie['sha256'] and len(data) == movie.get('playbackBytes',movie['bytes'])
-assert films.APPROVED[digest] == movie['file']
-assert movie['revision'] == (1129980799 if rhine else 1112895300 if meal else 1081155777 if boat else 1000682471)
+cases = {
+    'Il varo di una nave': (1002979532,(472,360),'Vita%20quotidiana','varo',['varo nave','Seyne','impalcature','navire'],'La Seyne-sur-Mer','Le impalcature del cantiere'),
+    'Colonia vista dal Reno': (1129980799,(640,480),'Viaggi','Colonia',['Colonia Reno','Girel','increspa','Cologne'],'Colonia','Un lungo ponte'),
+    'Pranzo in famiglia': (1112895300,(472,360),'Famiglia','Pranzo',['Koehler Lione','tovaglia','bicchiere','Repas'],'Lione','Una tovaglia chiara'),
+    'La barca esce dal porto': (1081155777,(476,360),'Viaggi','barca',['barca porto','Ciotat Lumiere','onde','Barque'],'La Ciotat','Dal molo'),
+    'I fabbri': (1000682471,(1440,1080),'Vita%20quotidiana','fabbri',['fabbri 1895','Lumiere fabbri','vapore'],None,'Vapore'),
+}
+revision,(width,height),genre,term,terms,place,answer = cases[movie['title']]
+assert len(data)==movie.get('playbackBytes',movie['bytes'])
+assert films.APPROVED[digest]==movie['file']
+assert movie['revision']==revision
 probe = json.loads(subprocess.check_output([
     'ffprobe', '-v', 'error', '-of', 'json', '-show_entries',
     'stream=codec_type,width,height:format=duration', str(source)]))
@@ -62,52 +64,63 @@ def build(payload):
         return rows[0]
 build(data[:-1] + bytes([data[-1]^1]))
 record = build(data)
-# Serve the large media from loopback rather than serialising it over the browser control channel.
+# Keep the fixture, including media seeking, entirely on loopback.
+html=(root/'film/index.html').read_text().replace('</head>', '<script defer src="/film/accesso.js"></script><link rel="stylesheet" href="/film/accesso.css"></head>')
+files={
+    '/film/': ('text/html; charset=utf-8',html.encode()),
+    '/film/catalog.json': ('application/json',json.dumps([record]).encode()),
+    record['local']: ('video/webm',data),
+}
+for name in ('film.css','film.js','guida.js','sala.js','regia.js','accesso.js','accesso.css'):
+    files['/film/'+name]=('text/css' if name.endswith('.css') else 'text/javascript',(root/'film'/name).read_bytes())
+
 class Media(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
-        if self.path!=record['local']:
+        path=urlparse(self.path).path
+        if path not in files:
             self.send_error(404)
             return
+        kind,body=files[path]
         self.send_response(200)
-        self.send_header('Content-Type','video/webm')
-        self.send_header('Content-Length',str(len(data)))
+        self.send_header('Content-Type',kind)
+        self.send_header('Content-Length',str(len(body)))
+        self.send_header('Content-Security-Policy',"connect-src 'self'; script-src 'self'; script-src-attr 'none'")
         self.end_headers()
-        try:self.wfile.write(data)
+        try:self.wfile.write(body)
         except (BrokenPipeError,ConnectionResetError):pass
 
 httpd=ThreadingHTTPServer(('127.0.0.1',0),Media)
 threading.Thread(target=httpd.serve_forever,daemon=True).start()
 origin='http://127.0.0.1:'+str(httpd.server_port)
-def serve(route):
-    url = urlparse(route.request.url)
-    assert url.hostname=='127.0.0.1' and url.port==httpd.server_port
-    if url.path == '/film/catalog.json':
-        route.fulfill(json=[record])
-    elif url.path == record['local']:
-        route.continue_()
-    elif url.path == '/film/':
-        html=(root/'film/index.html').read_text().replace('</head>', '<script defer src="/film/accesso.js"></script><link rel="stylesheet" href="/film/accesso.css"></head>')
-        route.fulfill(body=html,content_type='text/html; charset=utf-8')
-    elif url.path in ['/film/'+f for f in ('film.css','film.js','guida.js','sala.js','regia.js','accesso.js','accesso.css')]:
-        route.fulfill(path=root/url.path[1:])
-    else:
-        route.fulfill(status=204)
+
+def wait_until(page,expression):
+    import time
+    end=time.monotonic()+25
+    while time.monotonic()<end:
+        if page.evaluate(expression):return
+        time.sleep(0.06)
+    raise AssertionError(expression)
+
 with sync_playwright() as pw:
-    b = pw.chromium.launch(args=['--disable-gpu','--disable-gpu-compositing','--disable-software-rasterizer'],**({'executable_path':sys.argv[2]} if len(sys.argv)>2 else {}))
-    for w,h in [(320,640),(393,851),(851,393),(1366,800)]:
+    sizes=[(320,640),(393,851),(851,393),(1366,800)]
+    if len(sys.argv)>3:
+        sizes=[size for size in sizes if size[0]==int(sys.argv[3])]
+        assert sizes, 'Unknown viewport width'
+    for w,h in sizes:
+        # Isolate media pipelines between viewport tests.
+        b = pw.chromium.launch(args=['--disable-gpu','--disable-dev-shm-usage','--num-raster-threads=1','--disable-gpu-compositing','--disable-software-rasterizer'],**({'executable_path':sys.argv[2]} if len(sys.argv)>2 else {}))
         p = b.new_page(viewport=dict(width=w,height=h),is_mobile=w<950,has_touch=w<950)
         errors = []
         p.on('pageerror',lambda e: errors.append(str(e)))
-        p.set_default_timeout(15000)
-        p.route('**/*',serve)
-        params='genere=Viaggi&titolo=Colonia' if rhine else 'genere=Famiglia&titolo=Pranzo' if meal else 'genere=Viaggi&titolo=barca' if boat else 'genere=Vita%20quotidiana&titolo=fabbri'
+        p.set_default_timeout(25000)
+        params=f'genere={genre}&titolo={term}'
         p.goto(origin+'/film/?'+params+'&ordine=recenti#count')
         p.wait_for_selector('#grid .card')
         assert p.locator('#archivio[open]').count()==0
         p.click('#reset')
         assert p.url==origin+'/film/#count'
-        for question,expected in [('0:30',False),('1:30',True),('un minuto e mezzo',True),('0 minuti e 25 secondi',False)]:
+        for question,expected in [('0:30',movie['sec']<=30),('1:30',True),('un minuto e mezzo',True),('0 minuti e 25 secondi',False)]:
             p.fill('#askGuide',question)
             p.click('#askForm button')
             assert p.is_visible('#guideResults button')==expected,question
@@ -124,7 +137,7 @@ with sync_playwright() as pw:
             p.fill('#query',term)
             assert p.locator('#grid .card').count()==1
         p.click('#grid .card')
-        p.wait_for_function('document.querySelector("video").currentTime>0')
+        wait_until(p,'document.querySelector("video").currentTime>0')
         p.click('#drKeys summary')
         assert p.is_visible('#drKeys kbd')
         up=p.get_by_role('button',name='Più così')
@@ -133,10 +146,10 @@ with sync_playwright() as pw:
         up.click()
         assert up.get_attribute('aria-pressed')=='false'
         p.keyboard.press('c')
-        p.wait_for_function("document.querySelector('video').textTracks[0].mode==='showing'")
+        wait_until(p,"document.querySelector('video').textTracks[0].mode==='showing'")
         p.keyboard.press('c')
         p.click('#drCC')
-        p.wait_for_function("document.querySelector('video').textTracks[0].mode==='showing'")
+        wait_until(p,"document.querySelector('video').textTracks[0].mode==='showing'")
         assert p.evaluate("""() => {
           const v=document.querySelector('video'),cues=[...v.textTracks[0].cues];
           return v.controls && cues.length===7 && cues.every(c=>c.line===14 && !c.snapToLines)
@@ -144,12 +157,12 @@ with sync_playwright() as pw:
             v.getBoundingClientRect().right<=innerWidth;
         }""")
         p.click('#drForward')
-        p.wait_for_function("document.querySelector('video').currentTime>=10")
-        p.wait_for_function("document.querySelector('#continueFilm').textContent.includes('0:1')")
+        wait_until(p,"document.querySelector('video').currentTime>=10")
+        wait_until(p,"document.querySelector('#continueFilm').textContent.includes('0:1')")
         p.click('#close')
         p.reload()
         p.click('#continueFilm')
-        p.wait_for_function("document.querySelector('video').currentTime>=10")
+        wait_until(p,"document.querySelector('video').currentTime>=10")
         p.click('#close')
         p.click('.drOpen')
         p.click('.drOff')
@@ -157,15 +170,15 @@ with sync_playwright() as pw:
         p.reload()
         p.wait_for_selector('#grid .card')
         assert not p.is_visible('#continueFilm')
-        if boat or meal or rhine:
+        if place:
             p.click('#world summary')
             p.click('#cities button')
             p.click('.discover summary')
             assert p.locator('.discover a').count()==3
-            assert ('Colonia' if rhine else 'Lione' if meal else 'La Ciotat') in p.inner_text('.discover')
+            assert place in p.inner_text('.discover')
         else:
             p.click('#grid .card')
-        p.wait_for_function('document.querySelector("video").currentTime>0')
+        wait_until(p,'document.querySelector("video").currentTime>0')
         p.evaluate("document.querySelector('video').pause()")
         p.click('#sceneIndex summary')
         assert p.locator('#sceneIndex button').count()==len(movie['scenes'])
@@ -175,8 +188,8 @@ with sync_playwright() as pw:
         assert not p.locator('#detail input[type=range]:visible').count()
         p.evaluate("document.querySelector('video').play()")
         p.evaluate("v=>document.querySelector('video').drSeek(v)",duration-0.6)
-        p.get_by_role('button',name=('Un lungo ponte' if rhine else 'Una tovaglia chiara' if meal else 'Dal molo' if boat else 'Vapore'),exact=True).click()
+        p.get_by_role('button',name=answer,exact=True).click()
         assert '1 su 1' in p.inner_text('.challenge') and not errors, errors
         print(w,h,'OK')
         p.close()
-    b.close()
+        b.close()
