@@ -310,3 +310,7 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 ### RC40.2 · Cinema storico in home
 - [x] Integrare i sette generi sotto le scorciatoie della home, evitare il doppio collegamento al cinema e mantenere Spring in copertina.
 - [x] Dare precedenza ai film locali nell’ordine In evidenza, senza cambiare gli ordinamenti scelti dall’utente.
+
+### RC40.3 · Conservazione delle copie verificate
+- [x] Cercare la stessa copia nella distribuzione pubblica precedente, con nome derivato dall’impronta ammessa e confronto dell’intero SHA-256 prima dell’uso. Se manca o non corrisponde, richiedere la fonte originale autorizzata.
+- [x] Collaudare tutti i 21 file ammessi nella build di prova e controllare che il titolo sospeso non abbia un URL di riproduzione.

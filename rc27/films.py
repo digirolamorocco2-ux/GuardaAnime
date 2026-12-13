@@ -28,7 +28,7 @@ APPROVED = {
     "c9e4e171f159b48733fac8a3c0d53fbc434f65b4c725f633a8a19d0f765052d5": "Place des Cordeliers (1895).webm"
 }
 
-def install(source,root):
+def install(source,root,*,reuse=False):
     dest=root/'film'
     shutil.copytree(source,dest,dirs_exist_ok=True)
     records=json.loads((dest/'catalog.json').read_text())
@@ -43,23 +43,36 @@ def install(source,root):
             return
         assert urlparse(f['video']).hostname=='upload.wikimedia.org' and f['video'].startswith('https://')
         name=f['sha256'][:20]+'.webm'
-        # A fresh process for every attempt keeps partial responses out of the next download.
-        try:
-            result=subprocess.run(['curl','-fsS','--connect-timeout','10','--max-time','35',
-                                   '--max-filesize','24000000',f['video']],
-                                  stdout=subprocess.PIPE,timeout=40,check=True)
-        except subprocess.CalledProcessError as error:
-            print('Download non riuscito',name,'curl',error.returncode)
-            return f if error.returncode in (5,6,7,16,18,22,28,35,52,55,56,92) else None
-        except subprocess.TimeoutExpired:
-            print('Tempo scaduto',name)
-            return f
-        # 'bytes' describes the source original, even for smaller Commons transcodes.
         original='/transcoded/' not in urlparse(f['video']).path
-        if (original and len(result.stdout)!=f['bytes']) or hashlib.sha256(result.stdout).hexdigest()!=f['sha256']:
-            print('Copia esclusa per integrità',name)
-            return
-        (dest/name).write_bytes(result.stdout)
+        def verified(data):
+            # Source bytes describe the original, not smaller Commons transcodes.
+            return (not original or len(data)==f['bytes']) and hashlib.sha256(data).hexdigest()==f['sha256']
+        def fetch(url):
+            return subprocess.run(['curl','-fsS','--connect-timeout','10','--max-time','35',
+                                   '--max-filesize','24000000',url],
+                                  stdout=subprocess.PIPE,timeout=40,check=True).stdout
+        data=None
+        if reuse and attempt==0:
+            # Only the public, fixed-origin URL derived from the approved digest.
+            try:
+                cached=fetch('https://guardaanime.digirolamorocco.workers.dev/film/'+name)
+                if verified(cached):
+                    data=cached
+            except subprocess.SubprocessError:
+                pass
+        if data is None:
+            try:
+                data=fetch(f['video'])
+            except subprocess.CalledProcessError as error:
+                print('Download non riuscito',name,'curl',error.returncode)
+                return f if error.returncode in (5,6,7,16,18,22,28,35,52,55,56,92) else None
+            except subprocess.TimeoutExpired:
+                print('Tempo scaduto',name)
+                return f
+            if not verified(data):
+                print('Copia esclusa per integrità',name)
+                return
+        (dest/name).write_bytes(data)
         f['local']='/film/'+name
     pending=records
     for attempt,workers in enumerate((4,2,2)):

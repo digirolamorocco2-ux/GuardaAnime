@@ -7,7 +7,7 @@ target.mkdir(exist_ok=True)
 from chapters import append
 chapters=append(root)
 from films import install
-install(src.parent/"film",root)
+install(src.parent/"film",root,reuse=True)
 import official
 import lean
 indexes=lean.generate(root)

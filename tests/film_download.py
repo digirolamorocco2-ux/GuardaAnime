@@ -20,7 +20,7 @@ timeout=subprocess.TimeoutExpired(['curl'],35)
 success=subprocess.CompletedProcess(['curl'],0,stdout=payload)
 changed=subprocess.CompletedProcess(['curl'],0,stdout=payload[:-1]+b'!')
 
-def check(replies,installed):
+def check(replies,installed,reuse=False):
     with tempfile.TemporaryDirectory() as work:
         source=Path(work)/'source'
         source.mkdir()
@@ -28,9 +28,12 @@ def check(replies,installed):
         target=Path(work)/'result'
         with patch.dict(films.APPROVED,{digest:row['file']}), patch.object(films.time,'sleep'), \
              patch.object(films.subprocess,'run',side_effect=replies) as run:
-            films.install(source,target)
+            films.install(source,target,reuse=reuse)
             assert run.call_count==len(replies)
-            assert all(call.args[0][-1]==url for call in run.call_args_list)
+            urls=[call.args[0][-1] for call in run.call_args_list]
+            if reuse:
+                assert urls.pop(0)=='https://guardaanime.digirolamorocco.workers.dev/film/'+digest[:20]+'.webm'
+            assert urls==[url]*len(urls)
         actual,excluded=json.loads((target/'film/catalog.json').read_text())
         assert 'video' not in excluded and 'local' not in excluded and not excluded['reviewed']
         if installed:
@@ -39,6 +42,10 @@ def check(replies,installed):
             assert 'local' not in actual and not list(target.rglob('*.webm'))
 
 check([success],True)
+check([success],True,reuse=True)
+check([changed,success],True,reuse=True)
+check([failure,timeout,success],True,reuse=True)
+check([changed,changed],False,reuse=True)
 check([failure,timeout,success],True)
 check([timeout,timeout,timeout],False)
 check([changed],False)
