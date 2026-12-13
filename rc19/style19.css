@@ -385,3 +385,11 @@ body.local18 .queue19 button:hover{border-color:#b993ff}
  #ga17home .line .tools select{max-width:100%;padding-inline:7px}
  #ga17home .line .tools output{grid-column:1/-1}
 }
+
+/* RC46 episode and local video polish */
+#episodes19 .view19,#episodes19 aside{border-color:#68547f;background:linear-gradient(145deg,#241c34,#14121e)}
+#episodes19 #featured19:not(:empty){border:1px solid #81669c;background:linear-gradient(125deg,#38274f,#21192f)}
+#episodes19 #list19 button{min-height:56px;border-radius:12px}#episodes19 #list19 button small:last-child{max-width:110px;text-align:right;white-space:normal}
+#episodes19 iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:12px}
+.film17 img,.rail19 img{border-radius:12px} .rc15-episodes article{border-color:#78638e;background:#78638e15}
+@media(max-width:420px){#episodes19 #list19 button{grid-template-columns:30px minmax(0,1fr)}#episodes19 #list19 button small:last-child{grid-column:2;text-align:left;max-width:none}}
