@@ -112,7 +112,7 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
  if(film&&Number.isFinite(data.time)&&data.time>=0&&data.time<film.sec)resume={film,time:data.time}}catch{}}
  function remember(film,time){
   resume=film&&Number.isFinite(time)&&time>=0&&time<film.sec&&window.session27?.valid()&&window.drFilmChoices?.read()?{film,time}:null;
-  try{if(window.session27?.valid()){if(resume)window.gaStore27.setItem(slot,JSON.stringify({sha:film.sha256,time}));else window.gaStore27.removeItem(slot)}}catch{}
+  try{if(window.session27?.valid()){if(resume)window.gaStore27.setItem(slot,JSON.stringify({sha:film.sha256,time}));else window.gaStore27.removeItem(slot)}}catch{resume=null}
   progress.hidden=!resume;
   if(resume)continuation.textContent='Continua · '+film.title+' · '+format({sec:Math.floor(time)})
  }
