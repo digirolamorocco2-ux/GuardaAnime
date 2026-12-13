@@ -1,5 +1,5 @@
 """Use a supplied Commons original for offline integrity and cinema checks.
-Run with Repas_en_famille.webm, Les_Forgerons.webm or Barque_sortant_du_port.webm as argv[1], then the Chromium path.
+Run with the verified 480p Cologne VP9, Repas_en_famille.webm, Les_Forgerons.webm or Barque_sortant_du_port.webm as argv[1], then the Chromium path.
 """
 import hashlib
 import threading
@@ -24,12 +24,13 @@ catalog = json.loads((root / 'film/catalog.json').read_text())
 movie = next(f for f in catalog if f['sha256']==digest)
 boat = movie['title']=='La barca esce dal porto'
 meal = movie['title']=='Pranzo in famiglia'
-assert meal or boat or movie['title']=='I fabbri'
-terms=['Koehler Lione','tovaglia','bicchiere','Repas'] if meal else ['barca porto','Ciotat Lumiere','onde','Barque'] if boat else ['fabbri 1895','Lumiere fabbri','vapore','Forgerons']
-width,height=(472,360) if meal else (476,360) if boat else (1440,1080)
-assert digest == movie['sha256'] and len(data) == movie['bytes']
+rhine = movie['title']=='Colonia vista dal Reno'
+assert rhine or meal or boat or movie['title']=='I fabbri'
+terms=['Colonia Reno','Girel','increspa','Cologne'] if rhine else ['Koehler Lione','tovaglia','bicchiere','Repas'] if meal else ['barca porto','Ciotat Lumiere','onde','Barque'] if boat else ['fabbri 1895','Lumiere fabbri','vapore','Forgerons']
+width,height=(640,480) if rhine else (472,360) if meal else (476,360) if boat else (1440,1080)
+assert digest == movie['sha256'] and len(data) == movie.get('playbackBytes',movie['bytes'])
 assert films.APPROVED[digest] == movie['file']
-assert movie['revision'] == (1112895300 if meal else 1081155777 if boat else 1000682471)
+assert movie['revision'] == (1129980799 if rhine else 1112895300 if meal else 1081155777 if boat else 1000682471)
 probe = json.loads(subprocess.check_output([
     'ffprobe', '-v', 'error', '-of', 'json', '-show_entries',
     'stream=codec_type,width,height:format=duration', str(source)]))
@@ -100,7 +101,7 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda e: errors.append(str(e)))
         p.set_default_timeout(15000)
         p.route('**/*',serve)
-        params='genere=Famiglia&titolo=Pranzo' if meal else 'genere=Viaggi&titolo=barca' if boat else 'genere=Vita%20quotidiana&titolo=fabbri'
+        params='genere=Viaggi&titolo=Colonia' if rhine else 'genere=Famiglia&titolo=Pranzo' if meal else 'genere=Viaggi&titolo=barca' if boat else 'genere=Vita%20quotidiana&titolo=fabbri'
         p.goto(origin+'/film/?'+params+'&ordine=recenti#count')
         p.wait_for_selector('#grid .card')
         assert p.locator('#archivio[open]').count()==0
@@ -156,12 +157,12 @@ with sync_playwright() as pw:
         p.reload()
         p.wait_for_selector('#grid .card')
         assert not p.is_visible('#continueFilm')
-        if boat or meal:
+        if boat or meal or rhine:
             p.click('#world summary')
             p.click('#cities button')
             p.click('.discover summary')
             assert p.locator('.discover a').count()==3
-            assert ('Lione' if meal else 'La Ciotat') in p.inner_text('.discover')
+            assert ('Colonia' if rhine else 'Lione' if meal else 'La Ciotat') in p.inner_text('.discover')
         else:
             p.click('#grid .card')
         p.wait_for_function('document.querySelector("video").currentTime>0')
@@ -174,7 +175,7 @@ with sync_playwright() as pw:
         assert not p.locator('#detail input[type=range]:visible').count()
         p.evaluate("document.querySelector('video').play()")
         p.evaluate("v=>document.querySelector('video').drSeek(v)",duration-0.6)
-        p.get_by_role('button',name=('Una tovaglia chiara' if meal else 'Dal molo' if boat else 'Vapore'),exact=True).click()
+        p.get_by_role('button',name=('Un lungo ponte' if rhine else 'Una tovaglia chiara' if meal else 'Dal molo' if boat else 'Vapore'),exact=True).click()
         assert '1 su 1' in p.inner_text('.challenge') and not errors, errors
         print(w,h,'OK')
         p.close()

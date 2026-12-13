@@ -4,8 +4,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 html=(root/'rc27/scopri.html').read_text().replace('</head>', '<script defer src="/film/accesso.js"></script><link rel="stylesheet" href="/film/accesso.css"></head>')
-rows=[dict(title='Uscita dalle officine Lumière',year=1895,genre='Città',sec=40,author='Louis Lumière',poster='/test',local=True,reviewed=True),
-      dict(title='Escluso',local=False,reviewed=False)]
+movie=dict(title='Uscita dalle officine Lumière',year=1895,genre='Città',sec=40,author='Louis Lumière',poster='/test',local='/film/'+'a'*20+'.webm',sha256='a'*64,reviewed=True)
+rows=[dict(movie,title='Duplicato'),movie,dict(movie,title='Escluso',reviewed=False),
+      dict(movie,title='Incoerente',local='/film/'+'b'*20+'.webm')]
 def serve(route):
  path=route.request.url.split('test.invalid')[-1]
  if path=='/scopri/':route.fulfill(body=html,content_type='text/html; charset=utf-8')
@@ -53,7 +54,7 @@ with sync_playwright() as pw:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query
   links=p.locator('#anime a').evaluate_all("aa=>aa.map(a=>[a.hostname,a.pathname,a.rel,a.target])")
-  assert len(links)==29 and len(set(tuple(a) for a in links))==29
+  assert len(links)==30 and len(set(tuple(a) for a in links))==30
   for domain,path,rel,target in links:
    assert path.startswith({'www.crunchyroll.com':('/watch/','/it/watch/'),'www.yugioh.com':'/yu-gi-oh/','tv.apple.com':'/it/episode/'}[domain])
    assert 'noopener' in rel and 'noreferrer' in rel and target=='_blank'
@@ -70,6 +71,41 @@ with sync_playwright() as pw:
    p.fill('#search',q)
    titles=p.locator('#anime a:visible').all_text_contents()
    assert len(titles)==n and all(t.startswith('Episodio 7 ') for t in titles),q
+  p.click('#reset')
+  assert p.inner_text('#onSite')=='22 sul sito' and '30 episodi' in p.inner_text('#offSite')
+  assert p.inner_text('#count')=='56 risultati'
+  assert 'Indice parziale' in p.inner_text('#scope')
+  p.click('button[data-type=anime]')
+  for service,n in [('Crunchyroll',18),('Apple TV',4),('Yu-Gi-Oh!',8)]:
+   p.select_option('#service',service)
+   assert p.locator('#anime a:visible').count()==n
+   assert not p.is_visible('#onSite') and not p.is_visible('#duration')
+  p.fill('#search','Mokuba')
+  p.reload()
+  assert p.input_value('#service')=='Yu-Gi-Oh!'
+  assert p.locator('#anime a:visible').count()==1
+  assert p.locator('#anime a:visible').get_attribute('href').endswith('/everythings-relative/206')
+  p.select_option('#service','Apple TV')
+  p.fill('#search','Dragon Ball ep 2')
+  assert p.is_visible('#empty')
+  p.fill('#search','Dragon Ball')
+  assert p.locator('#anime a:visible').count()==1 and 'Episodio 1' in p.inner_text('#anime a:visible')
+  p.click('#reset')
+  p.fill('#search','Naruto Sakura Kakashi')
+  assert p.is_visible('#empty')
+  p.fill('#search','Naruto Sakura')
+  assert p.locator('#anime a:visible').count()==1 and 'Episodio 3' in p.inner_text('#anime a:visible')
+  p.click('#reset')
+  p.click('button[data-type=locali]')
+  p.click('#textGuide')
+  assert p.inner_text('#onSite')=='7 sul sito' and not p.is_visible('#offSite')
+  p.select_option('#duration','180')
+  p.reload()
+  assert p.inner_text('#onSite')=='3 sul sito' and p.get_attribute('#textGuide','aria-pressed')=='true'
+  p.click('button[data-type=cinema]')
+  assert not p.is_visible('#service') and p.input_value('#duration')==''
+  assert p.locator('#cinema a').count()==1 and 'Duplicato' not in p.inner_text('#cinema')
+  p.click('#reset')
   p.fill('#search','CC scene')
   assert p.locator('#locali a:visible').first.get_attribute('href')=='/local-video/spring.html'
   for section in ['calcio','anime','locali','cinema']:

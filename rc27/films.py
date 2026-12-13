@@ -5,6 +5,7 @@ from urllib.parse import urlparse
 
 # Match the exact reviewed copy and source name. Unlisted titles stay on hold.
 APPROVED = {
+    "47596849e3a00ed47043724419c80eb6d935b7ae67b37fd4631e51ca2069e522": "Cologne. Panorama pris d'un bateau (1896, opérateur Constant Girel, Lumière catalogue 227).webm",
     "0853e64fc8324be0539baddc998ae3b7f191478831ecb734ea2e271fdcee7901": "Repas en famille.webm",
     "08daedee04812688335c4c5004878f71283cb10383fbda54a6cf3efde151fc2a": "Barque sortant du port.webm",
     "ecd6640d57a18eac09661b9156e29a0522cbcced8e663855e4329820b09c4e5d": "Les Forgerons- Film 1895.webm",

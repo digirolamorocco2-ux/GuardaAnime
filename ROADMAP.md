@@ -328,3 +328,9 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Riconoscere S01E07, E07 e 1x07 nella selezione parziale di Scopri. Aggiungere tre episodi ufficiali e Lugano–Inter tra i collegamenti esterni.
 - [x] Provare in Chromium il passaggio da una ricerca alla scena su quattro dimensioni di schermo, la ripresa e la verifica di integrità.
 - [ ] Verificare su telefono e ricevitore fisici i comandi nativi e la trasmissione. Per il calcio resta necessaria una licenza esplicita per immagini e audio prima di qualsiasi copia.
+
+## RC43 · 13 dicembre 2026 · Selezioni locali ed esterne in Scopri
+- [x] Aggiungere Colonia vista dal Reno al genere Viaggi, con copia 480p verificata, descrizioni, domanda e luogo. Includere il solo collegamento ufficiale all’episodio 8 di Yu-Gi-Oh!.
+- [x] Distinguere i conteggi sul sito e fuori, chiarire la copertura parziale, filtrare per testi italiani, scene e servizio. Contare i singoli episodi e scartare duplicati e percorsi storici incoerenti.
+- [x] Controllare le schede locali, le tracce italiane e le destinazioni ufficiali. Provare filtri combinati, ricaricamento e riproduzione a quattro larghezze. Verificare su Profilo, Film e Scopri la CSP pubblicata da 7d8cff1 prima dell’aggiornamento.
+- [ ] Prossimo punto del catalogo — verificare le singole disponibilità regionali che il fornitore lascia indeterminate e proseguire la selezione di opere con provenienza e riuso dimostrabili. Nessuna copia di partite senza autorizzazione su video e telecronaca.
