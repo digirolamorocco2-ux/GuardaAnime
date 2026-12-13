@@ -3,6 +3,16 @@ import { onRequestGet as jikan } from './functions/api/jikan/[[path]].js';
 
 export default {
   async fetch(request, env) {
+    const response = await route(request, env);
+    const headers = new Headers(response.headers);
+    headers.set('X-Content-Type-Options', 'nosniff');
+    headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    headers.set('X-Frame-Options', 'SAMEORIGIN');
+    return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+  }
+};
+
+async function route(request, env) {
     const path = new URL(request.url).pathname;
     const page = /^\/anime\/([1-9]\d{0,8}|x[0-9a-f]{8})\/?$/.exec(path);
     if (page) return animePage(request, env.ASSETS, page[1]);
@@ -18,5 +28,4 @@ export default {
       return new Response('Risorsa non disponibile', {status:404});
     }
     return env.ASSETS.fetch(request);
-  }
-};
+}
