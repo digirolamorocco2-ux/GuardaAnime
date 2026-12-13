@@ -67,6 +67,7 @@
   for(let i=0;i<filtered.length;i+=size)$('page19').add(new Option((i+1)+' – '+Math.min(filtered.length,i+size),i/size));
   $('page19').value=page;
   const pos=filtered.findIndex(e=>e.mal_id===selected),item=filtered[pos];
+  if(!item){selected=filtered[0].mal_id;page=0;show();return;}
   node(featured,'small','EPISODIO '+selected+(available(item)?' · LINK UFFICIALE':' · SOLO SCHEDA'));
   node(featured,'h3',epTitle(item));
   featured.classList.toggle('hasYT20',available(item)&&item.url.startsWith('https://www.youtube.com/'));
@@ -117,7 +118,7 @@
   for(const e of filtered.slice(page*size,(page+1)*size)){
    const b=node(list,'button','');b.setAttribute('aria-pressed',String(e.mal_id===selected));
    node(b,'small',String(e.mal_id).padStart(2,'0'));node(b,'span',epTitle(e));
-   node(b,'small',(seen.has(e.mal_id)?'✓ ':'')+(available(e)?'Link ↗':'Scheda'));
+   node(b,'small',(seen.has(e.mal_id)?'✓ Visto · ':'')+(available(e)?'Link ufficiale ↗':'Solo scheda'));
    b.onclick=()=>{selected=e.mal_id;show();if(featured.getBoundingClientRect().top<0)featured.scrollIntoView({block:'start'})};
   }
   save('ga.cursor.'+series.id,selected);sync();
