@@ -276,3 +276,9 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Confermate 41.546 schede indicizzate in produzione attivando la ricerca e ricaricando /anime. Il limite di 75 segnalato nella home riguardava un avviso separato, rimasto obsoleto dopo il caricamento.
 - [x] Collegare l’avviso allo stato effettivo del database e conservare la riprova e i risultati. Test con quattro larghezze e simulazione di errore successivo.
 - [ ] Resta da controllare la disponibilità della fonte online distinta dal catalogo locale.
+
+## RC38 · Player locale e ricerca per episodio
+- [x] Rimuovere la seconda barra individuata su Spring e controllare sia .timeTrack27 sia il cursore aggiuntivo. Provare il selettore TV simulato, la disconnessione e il limite delle copie in memoria.
+- [x] Accompagnare Spring con una guida visiva italiana facoltativa, 15 descrizioni e sei capitoli. Verificare caricamento WebVTT e dimensione del testo in Chromium.
+- [x] Filtrare i singoli link per numero, anche con zero iniziale. Ampliare a 23 gli episodi esterni e rendere esplicito il limite di sola visione su Inter.it.
+- [ ] Provare Cast con ricevitore e telefono fisici, sia con sorgente diretta sia dopo un salto. Verificare la resa delle descrizioni sulla TV.

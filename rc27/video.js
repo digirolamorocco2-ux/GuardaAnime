@@ -3,9 +3,46 @@
  if(!v||!window.session27?.valid())return;
  const find=s=>document.querySelector(s),panel=find('.controlsPlayer19'),warning=find('#player-message');
  const make=(tag,text,cls)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a};
- const row=make('div',null,'playback27'),stamp=make('span'),track=make('div',null,'timeTrack27'),played=make('i'),cached=make('b');
+ const row=make('div',null,'playback27'),stamp=make('span');
  const state=make('span','Pronto','playState27');
- row.append(state,track,stamp);track.append(cached,played);panel.before(row);
+ row.style.justifyContent='space-between';
+ row.append(state,stamp);panel.before(row);
+ // Only ask the browser for a device in response to an explicit click.
+ const remote=v.remote,airplay=typeof v.webkitShowPlaybackTargetPicker==='function';
+ if(!v.disableRemotePlayback&&(typeof remote?.prompt==='function'||airplay)){
+  const cast=make('button','Trasmetti','cast38'),notice=make('output');
+  cast.type='button';
+  cast.style.minWidth='max-content';
+  notice.setAttribute('role','status');
+  panel.append(cast,notice);
+  const connected=()=>remote?.state==='connected'||v.webkitCurrentPlaybackTargetIsWireless;
+  const buffered=()=>[v.src,v.currentSrc].some(url=>url?.startsWith('blob:'));
+  function update(){
+   cast.textContent=connected()?'Gestisci TV':'Trasmetti';
+   notice.textContent=connected()?'Trasmissione attiva.':remote?.state==='connecting'?'Connessione alla TV…':'';
+  }
+  for(const name of ['connecting','connect','disconnect'])remote?.addEventListener(name,update);
+  v.addEventListener('webkitcurrentplaybacktargetiswirelesschanged',update);
+  v.addEventListener('loadstart',update);
+  update();
+  cast.onclick=async()=>{
+   if(!session27.valid()||cast.disabled)return;
+   if(!connected()&&buffered()){
+    notice.textContent='La copia in memoria non è trasmissibile. Riapri il video dall’inizio e scegli Trasmetti prima di saltare.';
+    return;
+   }
+   cast.disabled=true;
+   try{
+    notice.textContent='';
+    if(typeof remote?.prompt==='function')await remote.prompt();
+    else v.webkitShowPlaybackTargetPicker();
+    update();
+   }catch(e){
+    if(e.name==='NotAllowedError'||e.name==='AbortError')update();
+    else notice.textContent='Trasmissione non disponibile. Verifica che la TV sia accesa e sulla stessa rete.';
+   }finally{cast.disabled=false}
+  };
+ }
  const retry=make('button','Riprova','b27 primary27');
  retry.type='button';warning.prepend(retry);
  let stalled,point=0,waiting=false;
@@ -15,10 +52,6 @@
   if(!Number.isFinite(d)||d<=0){stamp.textContent='–:––';return}
   if(!v.error&&t>0&&t<d-2)point=t;
   stamp.textContent=time(t)+' / '+time(d);
-  played.style.width=(100*t/d)+'%';
-  let end=0;
-  for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=t+.25&&v.buffered.end(i)>=t)end=v.buffered.end(i);
-  cached.style.width=Math.min(100,end/d*100)+'%';
   if(!waiting&&!v.error)state.textContent=v.ended?'Terminato':v.paused?t>1?'In pausa':'Pronto':'In visione'
  }
  const stop=()=>{clearTimeout(stalled);waiting=false;paint()};
@@ -43,7 +76,7 @@
   },{once:true});
   v.load();v.play().catch(()=>{if(!v.error)state.textContent='Premi play'})
  };
- for(const name of ['progress','durationchange','timeupdate','seeked','ratechange'])v.addEventListener(name,paint);
+ for(const name of ['durationchange','timeupdate','seeked','ratechange'])v.addEventListener(name,paint);
  for(const name of ['playing','canplay','pause','ended'])v.addEventListener(name,stop);
  for(const name of ['stalled','waiting'])v.addEventListener(name,wait);
  v.addEventListener('error',failed);

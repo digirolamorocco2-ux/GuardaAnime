@@ -54,7 +54,8 @@ def improve(root):
  for file in assets.glob('*.html'):
   html=file.read_text()
   if '<video data-slug=' in html:
+   html=html.replace('cinema21.js?v=27"', 'cinema21.js?v=380"')
    html=html.replace('</head>','<style>.controlsPlayer19 .seek19,.controlsPlayer19 input[type=range][aria-label="Vai al minuto"]{display:none!important}</style></head>')
-   html=html.replace('</body>','<script defer src="/spazio27/video.js?v=272"></script></body>')
+   html=html.replace('</body>','<script defer src="/spazio27/video.js?v=380"></script></body>')
    html=html.replace('id="player-message" role="status" hidden>Impossibile caricare il video.','id="player-message" role="status" hidden>Problemi di riproduzione.')
    file.write_text(html)

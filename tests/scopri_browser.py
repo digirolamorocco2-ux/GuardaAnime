@@ -30,13 +30,21 @@ with sync_playwright() as pw:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query
   links=p.locator('#anime a').evaluate_all("aa=>aa.map(a=>[a.hostname,a.pathname,a.rel,a.target])")
-  assert len(links)==20 and len(set(tuple(a) for a in links))==20
+  assert len(links)==23 and len(set(tuple(a) for a in links))==23
   for domain,path,rel,target in links:
    assert path.startswith({'www.crunchyroll.com':('/watch/','/it/watch/'),'www.yugioh.com':'/yu-gi-oh/','tv.apple.com':'/it/episode/'}[domain])
    assert 'noopener' in rel and 'noreferrer' in rel and target=='_blank'
   for query,hits in [('Naruto ep. 3',1),('Bleach puntata 2',1),('YuGiOh ep4',1),('Hunter ep 3',0),('Gon',1),('ep 4',3)]:
    p.fill('#search',query)
    assert p.locator('#anime article:visible').count()==hits,query
+  for query,hits in [('ep 05',3),('Naruto ep. 5',1),('One Piece puntata 05',1),('Naruto ep 10',0),('Naruto ep 5 Sakura',0)]:
+   p.fill('#search',query)
+   labels=p.locator('#anime a:visible').all_text_contents()
+   assert len(labels)==hits and all(label.startswith('Episodio 5 ') for label in labels),labels
+  p.fill('#search','Naruto')
+  assert p.locator('#anime a:visible').count()==5
+  p.fill('#search','CC scene')
+  assert p.locator('#locali a:visible').first.get_attribute('href')=='/local-video/spring.html'
   for section in ['calcio','anime','locali','cinema']:
    p.click('#reset')
    p.click('button[data-type='+section+']')

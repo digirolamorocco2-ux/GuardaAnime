@@ -29,17 +29,17 @@
    for(const t of tabs)languages.add(new Option(t.label,t.srclang));
    languages.add(new Option('Disattivati','off'));
    for(const [code,label] of [['normal','Normali'],['large','Grandi'],['xl','Molto grandi']])size.add(new Option(label,code));
-   for(const [label,control] of [['Guida alla scena',languages],['Testo',size]]){
+   for(const [label,control] of [[v.dataset.slug==='spring'?'CC · Scene scelte':'Guida alla scena',languages],['Testo',size]]){
     const l=make('label','',label);l.append(control);actions.append(l);
    }
    const stored=read('ga.lang21')||read('ga.profile')?.lang||'it';
-   languages.value=[...languages.options].some(o=>o.value===stored)?stored:'it';
+   languages.value=[...languages.options].some(o=>o.value===stored)?stored:'off';
    size.value=['normal','large','xl'].includes(read('ga.size21'))?read('ga.size21'):'normal';
    function paint(){
     for(const t of tabs)t.track.mode=t.srclang===languages.value?'showing':'disabled';
     v.dataset.text=size.value;size.disabled=languages.value==='off';
    }
-   languages.onchange=()=>{save('ga.lang21',languages.value);paint()};
+   languages.onchange=()=>{save('ga.lang21',languages.value);notice.textContent='';paint()};
    size.onchange=()=>{save('ga.size21',size.value);paint()};
    paint();v.addEventListener('loadedmetadata',paint);
    v.textTracks.addEventListener('change',()=>{
@@ -52,7 +52,7 @@
    for(const t of tabs)t.onerror=()=>{if(languages.value===t.srclang)notice.textContent='Sottotitoli non disponibili. Riprova o scegli un’altra lingua.'};
    for(const t of tabs)t.onload=()=>notice.textContent='';
    box.append(chapters);
-   const times=v.dataset.slug==='namakura-gatana'?[[0,'Inizio'],[48,'La bottega'],[128,'In città'],[208,'Le ombre']]:v.dataset.slug==='kobutori-jiisan'?[[0,'Inizio'],[68,'Il bosco'],[148,'La notte'],[268,'La danza'],[468,'I vicini']]:[[0,'Inizio'],[30,'0:30'],[60,'1:00']];
+   const times=v.dataset.slug==='spring'?[[0,'Inizio'],[30,'In montagna'],[90,'Il nido'],[230,'La luce'],[350,'Il sentiero'],[430,'Titoli']]:v.dataset.slug==='namakura-gatana'?[[0,'Inizio'],[48,'La bottega'],[128,'In città'],[208,'Le ombre']]:v.dataset.slug==='kobutori-jiisan'?[[0,'Inizio'],[68,'Il bosco'],[148,'La notte'],[268,'La danza'],[468,'I vicini']]:[[0,'Inizio'],[30,'0:30'],[60,'1:00']];
    for(const [sec,label] of times){
     const b=make('button','',label);b.dataset.at=sec;
     b.onclick=()=>{v.dispatchEvent(new CustomEvent('ga-seek',{detail:sec}));v.scrollIntoView({block:'nearest'})};chapters.append(b)
