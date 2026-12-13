@@ -363,3 +363,5 @@ RC45.3: validazione posizione prima della scrittura e rilettura archivio profilo
 RC45.3 — 49a26078fe5892bb14632330911924ec7a36e3a4: nasconde Continua in caso di errore scrittura. Node 22: 6/6 prove su funzione estratta con mock (salvataggio, separazione simulata, quota, blocco, consenso, limiti). Chromium tentato due volte senza risultato entro timeout. Non collaudo integrale, nessuna spesa, merge o deploy.
 
 RC45.4: aggiornato cache guida.js a 45.4 per distribuire le correzioni di ripresa. Chromium locale: due tentativi effettivi sul test HTML isolato, timeout 15 e 12 secondi (exit 124), errori D-Bus nel primo log. Nessun risultato browser, nessun collaudo integrato. Nessuna spesa, merge o deploy.
+
+RC45.5 — Chromium 144.0.7559.96 via Playwright: file:// ERR_BLOCKED_BY_ADMINISTRATOR; page.set_content del test ga-resume-test.html riuscito. Viewport 390 e 1280: 6/6 ciascuno, 12/12 esecuzioni (save, mock profile separation, quota error, locked, consent, bounds). Profili simulati, non sito integrale o playback. Nessuna modifica funzionale in questa fase. Nessuna spesa, merge o deploy.
