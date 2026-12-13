@@ -365,3 +365,5 @@ RC45.3 — 49a26078fe5892bb14632330911924ec7a36e3a4: nasconde Continua in caso d
 RC45.4: aggiornato cache guida.js a 45.4 per distribuire le correzioni di ripresa. Chromium locale: due tentativi effettivi sul test HTML isolato, timeout 15 e 12 secondi (exit 124), errori D-Bus nel primo log. Nessun risultato browser, nessun collaudo integrato. Nessuna spesa, merge o deploy.
 
 RC45.5 — Chromium 144.0.7559.96 via Playwright: file:// ERR_BLOCKED_BY_ADMINISTRATOR; page.set_content del test ga-resume-test.html riuscito. Viewport 390 e 1280: 6/6 ciascuno, 12/12 esecuzioni (save, mock profile separation, quota error, locked, consent, bounds). Profili simulati, non sito integrale o playback. Nessuna modifica funzionale in questa fase. Nessuna spesa, merge o deploy.
+
+RC45.6: migliorato placeholder ricerca serie indipendenti e inclusione alias serie madre. Chromium Playwright page.set_content: rieseguito ga-resume-test.html, 6/6 a 390 e 1280 px. Git ls-remote fallisce DNS github.com; sorgenti integrali non trasferiti, test integrato non eseguito. Nessuna spesa, merge o deploy.
