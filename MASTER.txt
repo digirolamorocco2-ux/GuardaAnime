@@ -359,3 +359,5 @@ RC45.1 — regressione individuata: regia.js aveva già fullscreen e sottotitoli
 RC45.2 — 6f8cd79a263d173ea5f02938f035e9114f6231f8: guida.js usa gaStore27 e session27.valid per ripresa, consenso drFilmChoices conservato, Continua protetto. Build rc27/apply.py inserisce session.js. 5470520 aggiorna cache e testo. Nessuna migrazione del vecchio slot non associato al profilo. Test browser e isolamento runtime non eseguiti. Nessuna spesa, merge o deploy.
 
 RC45.3: validazione posizione prima della scrittura e rilettura archivio profilo al clic Continua. Test browser non eseguiti. Nessuna spesa, merge o deploy.
+
+RC45.3 — 49a26078fe5892bb14632330911924ec7a36e3a4: nasconde Continua in caso di errore scrittura. Node 22: 6/6 prove su funzione estratta con mock (salvataggio, separazione simulata, quota, blocco, consenso, limiti). Chromium tentato due volte senza risultato entro timeout. Non collaudo integrale, nessuna spesa, merge o deploy.
