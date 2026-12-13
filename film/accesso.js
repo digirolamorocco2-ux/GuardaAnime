@@ -88,14 +88,17 @@ if(indexStatus&&query){
  bridge.className='drSearch';
  const original=new WeakMap();
  function updateBridge(){
-  const q=query.value.trim().slice(0,100);
+  const q=Array.from(query.value.trim()).slice(0,100).join('');
   bridge.href='/scopri/'+(q?'#cerca='+encodeURIComponent(q):'');
   const line=indexStatus.firstChild;
   const text=line?.nodeType===3?line.data:'';
   const previous=original.get(line);
   const partial=/indice locale parziale|catalogo online non raggiungibile/i.test(text);
   const fallback=partial||!!(previous&&previous.shown===text);
-  bridge.hidden=!fallback;
+  const empty=!!q&&/nessuna scheda trovata|nessun risultato|^0 schede trovate/i.test(text);
+  bridge.hidden=!fallback&&!empty;
+  const label=Array.from(q);
+  bridge.textContent=q?'Cerca «'+label.slice(0,35).join('')+(label.length>35?'…':'')+'» in Scopri →':'Cerca anche in Scopri →';
   all.hidden=!fallback||!db||location.pathname.startsWith('/anime');
   if(!fallback)return;
   const initial=partial?text:previous.initial;

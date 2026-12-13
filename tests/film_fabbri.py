@@ -1,5 +1,5 @@
 """Use a supplied Commons original for offline integrity and cinema checks.
-Run python tests/film_fabbri.py /path/to/Les_Forgerons.webm [/path/to/chromium].
+Run with Les_Forgerons.webm or Barque_sortant_du_port.webm as argv[1], then the Chromium path.
 """
 import hashlib
 import json
@@ -19,14 +19,18 @@ source = Path(sys.argv[1])
 data = source.read_bytes()
 digest = hashlib.sha256(data).hexdigest()
 catalog = json.loads((root / 'film/catalog.json').read_text())
-movie = next(f for f in catalog if f['title'] == 'I fabbri')
+movie = next(f for f in catalog if f['sha256']==digest)
+boat = movie['title']=='La barca esce dal porto'
+assert boat or movie['title']=='I fabbri'
+terms=['barca porto','Ciotat Lumiere','onde','Barque'] if boat else ['fabbri 1895','Lumiere fabbri','vapore','Forgerons']
+width,height=(476,360) if boat else (1440,1080)
 assert digest == movie['sha256'] and len(data) == movie['bytes']
 assert films.APPROVED[digest] == movie['file']
-assert movie['revision'] == 1000682471
+assert movie['revision'] == (1081155777 if boat else 1000682471)
 probe = json.loads(subprocess.check_output([
     'ffprobe', '-v', 'error', '-of', 'json', '-show_entries',
     'stream=codec_type,width,height:format=duration', str(source)]))
-assert probe['streams'] == [dict(codec_type='video', width=1440, height=1080)]
+assert probe['streams'] == [dict(codec_type='video', width=width, height=height)]
 duration = float(probe['format']['duration'])
 assert round(duration) == movie['sec']
 last = 3.8
@@ -62,8 +66,9 @@ def serve(route):
     elif url.path == record['local']:
         route.fulfill(body=data,content_type='video/webm')
     elif url.path == '/film/':
-        route.fulfill(path=root/'film/index.html',content_type='text/html; charset=utf-8')
-    elif url.path in ['/film/'+f for f in ('film.css','film.js','guida.js','sala.js','regia.js')]:
+        html=(root/'film/index.html').read_text().replace('</head>', '<script defer src="/film/accesso.js"></script><link rel="stylesheet" href="/film/accesso.css"></head>')
+        route.fulfill(body=html,content_type='text/html; charset=utf-8')
+    elif url.path in ['/film/'+f for f in ('film.css','film.js','guida.js','sala.js','regia.js','accesso.js','accesso.css')]:
         route.fulfill(path=root/url.path[1:])
     else:
         route.fulfill(status=204)
@@ -73,16 +78,40 @@ with sync_playwright() as pw:
         p = b.new_page(viewport=dict(width=w,height=h),is_mobile=w<950,has_touch=w<950)
         errors = []
         p.on('pageerror',lambda e: errors.append(str(e)))
-        p.set_default_timeout(7000)
+        p.set_default_timeout(15000)
         p.route('**/*',serve)
-        p.goto('https://test.invalid/film/')
+        params='genere=Viaggi&titolo=barca' if boat else 'genere=Vita%20quotidiana&titolo=fabbri'
+        p.goto('https://test.invalid/film/?'+params+'&ordine=recenti#count')
         p.wait_for_selector('#grid .card')
         assert p.locator('#archivio[open]').count()==0
-        for term in ['fabbri 1895','Lumiere fabbri','vapore','Forgerons']:
+        p.click('#reset')
+        assert p.url=='https://test.invalid/film/#count'
+        for question,expected in [('0:30',False),('1:30',True),('un minuto e mezzo',True),('0 minuti e 25 secondi',False)]:
+            p.fill('#askGuide',question)
+            p.click('#askForm button')
+            assert p.is_visible('#guideResults button')==expected,question
+        p.click('.drTerms')
+        assert p.is_visible('#drRights')
+        p.click('.drDismiss')
+        p.click('.drOpen')
+        p.check('#drResume')
+        p.click('.drSave')
+        p.click('.drDismiss')
+        for term in terms:
             p.fill('#query',term)
             assert p.locator('#grid .card').count()==1
         p.click('#grid .card')
         p.wait_for_function('document.querySelector("video").currentTime>0')
+        p.click('#drKeys summary')
+        assert p.is_visible('#drKeys kbd')
+        up=p.get_by_role('button',name='Più così')
+        up.click()
+        assert up.get_attribute('aria-pressed')=='true'
+        up.click()
+        assert up.get_attribute('aria-pressed')=='false'
+        p.keyboard.press('c')
+        p.wait_for_function("document.querySelector('video').textTracks[0].mode==='showing'")
+        p.keyboard.press('c')
         p.click('#drCC')
         p.wait_for_function("document.querySelector('video').textTracks[0].mode==='showing'")
         assert p.evaluate("""() => {
@@ -93,8 +122,29 @@ with sync_playwright() as pw:
         }""")
         p.click('#drForward')
         p.wait_for_function("document.querySelector('video').currentTime>=10")
-        p.evaluate("document.querySelector('video').currentTime=47.5")
-        p.get_by_role('button',name='Vapore',exact=True).click()
+        p.wait_for_function("document.querySelector('#continueFilm').textContent.includes('0:1')")
+        p.click('#close')
+        p.reload()
+        p.click('#continueFilm')
+        p.wait_for_function("document.querySelector('video').currentTime>=10")
+        p.click('#close')
+        p.click('.drOpen')
+        p.click('.drOff')
+        p.click('.drDismiss')
+        p.reload()
+        p.wait_for_selector('#grid .card')
+        assert not p.is_visible('#continueFilm')
+        if boat:
+            p.click('#world summary')
+            p.click('#cities button')
+            p.click('.discover summary')
+            assert p.locator('.discover a').count()==3
+            assert 'La Ciotat' in p.inner_text('.discover')
+        else:
+            p.click('#grid .card')
+        p.wait_for_function('document.querySelector("video").currentTime>0')
+        p.evaluate("v=>document.querySelector('video').drSeek(v)",duration-0.6)
+        p.get_by_role('button',name=('Dal molo' if boat else 'Vapore'),exact=True).click()
         assert '1 su 1' in p.inner_text('.challenge') and not errors, errors
         print(w,h,'OK')
         p.close()

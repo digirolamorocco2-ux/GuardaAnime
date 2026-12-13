@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Film dal vero | GuardaAnime</title><link rel="icon" href="/studio20/sign.svg"><link rel="stylesheet" href="/film/film.css?v=321"><script defer src="/film/guida.js?v=39"></script><script defer src="/film/sala.js?v=33"></script><script defer src="/film/film.js?v=39"></script><script defer src="/film/regia.js?v=39"></script></head>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Film dal vero | GuardaAnime</title><link rel="icon" href="/studio20/sign.svg"><link rel="stylesheet" href="/film/film.css?v=40"><script defer src="/film/guida.js?v=40"></script><script defer src="/film/sala.js?v=33"></script><script defer src="/film/film.js?v=40"></script><script defer src="/film/regia.js?v=40"></script></head>
 <body><main id="cin">
 <header><a href="/">◀　GuardaAnime</a><a href="/scopri/">Anime e video</a><a href="/guarda/">Episodi anime</a></header>
 <section class="hero"><div><small>CINETECA　 /　 1895 – 1900</small><h1>Film dal vero</h1>
@@ -10,14 +10,14 @@
 <div id="progressFilm" hidden><button id="continueFilm">Continua</button><button id="forgetFilm">Dimentica</button><span>Ripresa in questa scheda del browser</span></div>
 <section id="guide" hidden aria-labelledby="guideTitle">
  <div><small>IL TUO PROGRAMMA</small><h2 id="guideTitle">Cosa ti va di vedere?</h2></div>
- <form id="askForm"><input id="askGuide" aria-label="Tema e tempo a disposizione" placeholder="Ho due minuti e voglio viaggiare" maxlength="160" autocomplete="off"><button>Consigliami</button></form>
+ <form id="askForm"><input id="askGuide" aria-label="Tema e tempo a disposizione" placeholder="Viaggi · 1 minuto e 30 secondi" maxlength="160" autocomplete="off"><button>Consigliami</button></form>
  <div id="ideas"></div><p id="guideHint" role="status">La guida impara dai tuoi voti finché resti sulla pagina. Le richieste restano nel browser.</p><div id="guideResults"></div>
  <details id="world"><summary>Giro del mondo · ora locale</summary><p>Scegli una città per vedere il film. Nella scheda trovi mappa e guida di oggi.</p><div id="cities"></div></details>
 </section>
 <details id="room" hidden><summary>Sala con amici · Invita e reagisci</summary>
 <p>Fino a 8 connessioni, per un’ora. Chi possiede il link può entrare. Invia solo a persone di fiducia. Il collegamento parte quando scegli di creare la sala o entrare.</p>
 <p>Gli altri vedono il numero di connessioni e le reazioni. Con «Proponi da qui» condividi film e secondo di partenza. Ogni spettatore sceglie se avviarlo. Nessun nome o testo libero.</p></details>
-<div class="tools"><h2 id="count">Collezione</h2><input id="query" type="search" aria-label="Cerca film" placeholder="Titolo, autore o anno"></div>
+<div class="tools"><h2 id="count" role="status">Collezione</h2><input id="query" type="search" aria-label="Cerca film" placeholder="Titolo, autore o anno"></div>
 <nav id="genres" aria-label="Generi"></nav><div id="grid"></div>
 <footer><a href="/local-video/catalogo.html">Scopri anche i video di animazione</a> · Copie e informazioni da Wikimedia Commons. Consulta la fonte in ogni scheda. I titoli in verifica restano sospesi. <a href="/">Torna alla home</a></footer>
 <dialog id="detail" aria-labelledby="name"><button id="close" aria-label="Chiudi">✕</button><div class="signature"><b>DR</b> Direzione artistica · Digirolamo Rocco</div><small id="meta"></small><h2 id="name"></h2>
@@ -30,6 +30,8 @@
  <span id="drNotice" role="status"></span>
 </div>
 
+<details id="drKeys"><summary>Comandi da tastiera</summary>
+<p><kbd>K</kbd> Riproduci o metti in pausa · <kbd>J</kbd> Indietro di 10 s · <kbd>L</kbd> Avanti di 10 s · <kbd>C</kbd> Descrizioni delle scene · <kbd>F</kbd> Schermo intero se disponibile</p></details>
 <div id="drSocial"></div></div><div id="drSide"><p id="drAuthor"></p><p id="desc"></p><div id="drSequence"></div><p id="status" role="status"></p><button id="verify">Verifica su Wikimedia e avvia</button>
 <div class="drLinks"><a id="outside" hidden target="_blank" rel="noopener noreferrer">Player esterno</a> <a id="commonsPlay" hidden target="_blank" rel="noopener noreferrer">Video su Wikimedia ↗</a>
 <p><a id="source" target="_blank" rel="noopener noreferrer">Fonte e diritti su Wikimedia Commons</a></p></div></div></div></dialog>

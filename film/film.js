@@ -131,7 +131,11 @@ bar.innerHTML='<button id="ready" aria-pressed="false">Sul sito</button><select 
 by('grid').before(bar);by('sort').value=order;
 by('ready').onclick=()=>{availableOnly=!availableOnly;render()};
 by('sort').onchange=e=>{order=e.target.value;render()};
-by('reset').onclick=()=>{by('query').value='';availableOnly=false;genre='Tutti';by('sort').value=order='default';render();by('query').focus()};
+by('reset').onclick=()=>{
+ const url=new URL(location.href);
+ for(const key of ['genere','titolo','ordine'])url.searchParams.delete(key);
+ if(url.href!==location.href)history.replaceState(history.state,'',url);
+ by('query').value='';availableOnly=false;genre='Tutti';by('sort').value=order='default';render();by('query').focus()};
 by('count').setAttribute('aria-live','polite');
 const again=document.createElement('button'),nextFilm=document.createElement('button');
 again.id='again';again.hidden=true;by('status').after(again);
@@ -208,7 +212,7 @@ try{guide=window.cinetecaGuide?.({films:[...local.keys()],open:openFilm,video,mo
 catch{const root=by('guide');if(root)root.hidden=true}
 try{room=window.createFilmRoom?.({films:[...local.keys()],open:openFilm,video,modal})}
 catch{const root=by('room');if(root)root.hidden=true}
-if(location.hash==='#count')requestAnimationFrame(()=>by('count').scrollIntoView());else if(genre!=='Tutti')requestAnimationFrame(()=>by('genres').scrollIntoView({block:'start'}));
+if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&location.hash==='#count')requestAnimationFrame(()=>by('count').scrollIntoView());else if(!location.hash&&genre!=='Tutti')requestAnimationFrame(()=>by('genres').scrollIntoView({block:'start'}));
 if(vault.open)requestAnimationFrame(()=>vault.scrollIntoView());
 async function verify(){
  if(waiting)return waiting;

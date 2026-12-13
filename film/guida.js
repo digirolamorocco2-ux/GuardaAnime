@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const themes={
+ '08daedee':'mare barca ciotat vento onde viaggio viaggiare remi porto francia natura mare aperto',
  'ecd6640d':'lavoro mestieri mestiere ferro artigianato officina forgia vapore incudine fabbro storia',
  "553fcff7":"lione francia lavoro storia citta fabbrica cinema",
  "75a840c8":"viaggio viaggiare animali strada cammelli avventura",
@@ -24,6 +25,7 @@ const themes={
  c9e4e171:'viaggio viaggiare francia citta lione storia strada'
 };
 const questions={
+ '08daedee':['Da dove si osserva la partenza?', 'Dal molo', 'Da un treno', 'Da un faro'],
  'ecd6640d':['Che cosa si alza dalla tinozza?', 'Vapore', 'Scintille', 'Polvere'],
  "553fcff7":["Da dove escono le persone?", "Dalle officine", "Da una scuola", "Dal teatro"],
  "75a840c8":["Come avanzano gli animali?", "In fila", "In cerchio", "A coppie su una pista"],
@@ -56,8 +58,12 @@ function model(films){
  };
  function suggest(q,skip=new Set()){
   const text=norm(q).replace(/\b(un|uno|due|tre|quattro|cinque|dieci) (minut[oi])\b/g,(_,n,u)=>({un:1,uno:1,due:2,tre:3,quattro:4,cinque:5,dieci:10}[n])+' '+u);
-  const match=text.match(/\b(\d{1,3}) *(minuti|minuto|min|m|secondi|sec|s)\b/);
-  const budget=match?Number(match[1])*(match[2].startsWith('m')?60:1):180;
+  const clock=q.match(/\b(\d{1,3}):([0-5]\d)\b/);
+  const minutes=text.match(/\b(\d{1,3}) *(?:minuti|minuto|min|m)\b/);
+  const seconds=text.match(/\b(\d{1,3}) *(?:secondi|secondo|sec|s)\b/);
+  const half=minutes&&/\bminut[oi] e mezzo\b/.test(text);
+  const budget=clock?Number(clock[1])*60+Number(clock[2]):
+   minutes||seconds?Number(minutes?.[1]||0)*60+Number(seconds?.[1]||(half?30:0)):180;
   const seeds=new Set(text.split(' ').filter(x=>x.length>2&&!['vorrei','vedere','qualcosa','voglio','con','del','della','una','per','che','minuti','minuto','secondi','film','corto','corti'].includes(x)));
   if(/breve|veloce|cortissim/.test(text))seeds.add('breve');
   if(/viagg|mondo|girare/.test(text))seeds.add('viaggio');
@@ -114,7 +120,7 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
   let plan=engine.suggest(field.value,different?new Set(queue):new Set());
   if(!plan.result.length&&different)plan=engine.suggest(field.value);
   queue=plan.result;active=false;results.replaceChildren();
-  if(!queue.length){hint.textContent='Nessun corto entra nel tempo indicato. Prova con almeno 40 secondi.';return}
+  if(!queue.length){hint.textContent='Nessun corto entra nel tempo indicato. Prova con almeno '+Math.min(...films.map(f=>f.sec))+' secondi.';return}
   const msg=plan.matched?'La tua selezione':field.value.trim()?'Ti propongo questi corti':'Un percorso a sorpresa';
   hint.textContent=msg+' · '+format({sec:plan.total})+' in totale';
   queue.forEach((f,i)=>results.append(btn((i+1)+' · '+f.title+'　'+format(f),()=>launch(f))));
@@ -126,6 +132,7 @@ window.cinetecaGuide=({films,open,video,modal,format,nextButton})=>{
  }
  document.getElementById('askForm').onsubmit=e=>{e.preventDefault();propose()};
 const places={
+ '08daedee':['La Ciotat','Europe/Paris','La Ciotat France','La_Ciotat','https://www.destinationlaciotat.com/'],
  '553fcff7':['Lione','Europe/Paris','Rue du Premier Film Lyon','Lione','https://www.visiterlyon.com/'],
  fda04b7c:['Venezia','Europe/Rome','Canal Grande','Canal_Grande','https://www.veneziaunica.it/'],
  a09a51ec:['Giza','Africa/Cairo','Necropoli di Giza','Necropoli_di_Giza','https://egymonuments.gov.eg/'],
@@ -162,8 +169,19 @@ function connect(f){
  const feedback=el('div');feedback.className='feedback';nextButton.before(feedback);
  const msg=el('span');msg.setAttribute('role','status');
  const votes=new Map();
- const vote=n=>{if(!current)return;const old=votes.get(current)||0;engine.update(current,n-old);votes.set(current,n);msg.textContent='Preferenza applicata alle prossime proposte.'};
- feedback.append(btn('Più così',()=>vote(1)),btn('Meno così',()=>vote(-1)),msg);
+ function syncVotes(){
+  more.setAttribute('aria-pressed',String(votes.get(current)===1));
+  less.setAttribute('aria-pressed',String(votes.get(current)===-1))
+ }
+ function vote(n){
+  if(!current)return;
+  const old=votes.get(current)||0;
+  if(n===old)n=0;
+  engine.update(current,n-old);votes.set(current,n);syncVotes();
+  msg.textContent=n?'Preferenza applicata alle prossime proposte.':'Preferenza rimossa.'
+ }
+ const more=btn('Più così',()=>vote(1)),less=btn('Meno così',()=>vote(-1));
+ feedback.append(more,less,msg);
  function ask(f){
   const q=questions[id(f)];if(!q)return;
   quiz.hidden=false;quiz.replaceChildren();
@@ -201,7 +219,7 @@ function connect(f){
  window.addEventListener('pagehide',capture);
  return {
   beforeClose(){capture();current=null;quiz.hidden=true;feedback.hidden=true;position=0;last=-1},
-  enter(f,t,route){current=films.includes(f)?f:null;connect(current);active=Boolean(route&&queue.includes(f));position=t;msg.textContent='';feedback.hidden=!current},
+  enter(f,t,route){current=films.includes(f)?f:null;connect(current);syncVotes();active=Boolean(route&&queue.includes(f));position=t;msg.textContent='';feedback.hidden=!current},
   next,
   inRoute:()=>active
  }

@@ -7,17 +7,77 @@
 .pill{display:inline-flex;align-items:center;max-width:100%}
 .grid a,.external{overflow-wrap:anywhere}
 @media(max-width:570px){#refine select{flex:1 1 125px;padding:8px}.grid .external{padding:16px}}
+@font-face{font-family:DM;src:url(/spazio27/dmsans.woff);font-display:swap}
+body{font-family:DM,system-ui,sans-serif;background:#0d1417}
+header{border-bottom:1px solid #ffffff1f;padding:10px 0;gap:18px}
+header a:first-child{margin-right:auto;letter-spacing:-.7px}
+header a{display:flex;align-items:center;min-height:44px;font-weight:600}
+main{padding-top:22px}
+.intro{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.intro h1{font-size:clamp(34px,4vw,48px);letter-spacing:-.035em;margin:0 auto 0 0}
+.row{flex:1 1 400px;max-width:670px;gap:7px}
+.row input{background:#152126;border-color:#435259;min-height:48px}
+.row input::placeholder{color:#b4c1c5}
+#reset{background:transparent;border-color:transparent;color:#d9e7e7;font-size:15px;padding-inline:8px}
+nav button{border-radius:24px;padding:9px 16px}
+#count{font-size:14px;color:#c5d0d1;margin-left:auto}
+#spot{position:relative;isolation:isolate;border-radius:22px;overflow:hidden;background:#19262b;margin:18px 0 30px;padding:clamp(20px,3.8vw,52px);display:flex;align-items:end;justify-content:space-between;gap:8px;min-height:295px}
+#spot img,#spot:before{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+#spot img{left:auto;width:76%;object-fit:cover;object-position:50% 37%;z-index:-2}
+#spot:before{content:"";background:linear-gradient(90deg,#101d24 24%,#101d24cb 38%,#101d2420 66%),linear-gradient(0deg,#060d1575,transparent 58%)}
+#spot h2{font:normal clamp(38px,5.6vw,76px)/1 Georgia,serif;letter-spacing:-.04em;margin:15px 0 10px}
+#spot p{color:#edf4f6;margin:0 0 19px;font-size:16px}
+#spot .tag{font-weight:bold;font-size:12px}
+#watch{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 22px;border-radius:26px;background:#dfff72;color:#142118;font-weight:bold}
+#watch:before{content:"";border-left:11px solid;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.arrows{display:flex;gap:8px;align-items:center}
+.arrows button{border-radius:50%;width:46px;height:46px;padding:0 0 3px;font:30px/1 Georgia;background:#091517cf;border-color:#ffffff8a}
+.arrows button:hover,#watch:hover{background:#fff;color:#132125}
+#shelves h2{letter-spacing:-.02em;font-size:26px}
+.grid>a{border-radius:15px}
+.grid>a:focus-visible{outline-offset:4px}
+.poster{border:1px solid #ffffff15}
+.grid small{line-height:1.4;display:block}
+nav button:hover,#reset:hover{border-color:#dfff72}
+#empty a{display:inline-block;text-decoration:underline;color:#dfff72;padding:12px 0}
+#retry{margin-bottom:20px}
+@media(max-width:720px){
+ header{gap:12px;font-size:14px}header b{font-size:20px}
+ .intro{gap:12px}.row{flex-basis:100%}.row input{flex:1 1 0}
+ nav{gap:6px;margin:12px 0}nav button{flex:auto;font-size:14px;padding:8px 11px}
+ #count{flex-basis:100%;margin:4px 0}
+ #spot{margin:8px 0 20px;min-height:255px;padding:18px;border-radius:16px}
+ #spot img{width:100%;object-position:center 25%}
+ #spot:before{background:linear-gradient(0deg,#09151bf5 4%,#09151ba1 46%,#09151b05 86%)}
+ #spot .tag{font-size:10px;letter-spacing:.11em}
+ #spot h2{font-size:36px;margin:6px 0;line-height:1.05}
+ #spot p{font-size:14px;margin-bottom:12px}
+ #spot>div:first-of-type{width:100%}
+ #watch{padding:10px 16px;font-size:15px}
+ .arrows{position:absolute;bottom:18px;right:16px;gap:6px}
+ .arrows button{width:44px;height:44px}
+ #shelves h2{font-size:23px;margin-top:18px}
+ #shelves section>p{font-size:14px;margin-bottom:12px}
+}
+@media(max-width:365px){header{font-size:13px;gap:8px}header b{font-size:17px}#spot{padding-inline:12px}.arrows{right:12px}#watch{padding-inline:12px}.row input{padding-inline:10px}}
 </style></head>
 <body><header><a href="/"><b>Guarda<span>Anime</span></b></a><a href="/anime">Catalogo anime</a><a href="/local-video/episodi.html">Episodi</a></header>
-<main><div class="tag">GUARDAANIME　/　SELEZIONE</div><h1>Cosa guardiamo?</h1>
-<div class="row"><input type="search" id="search" maxlength="100" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere"><button id="reset">Azzera</button><output id="count"></output></div>
-<nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button></nav>
+<main><div class="intro"><h1>Scopri</h1>
+<div class="row" role="search"><input type="search" id="search" maxlength="100" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere" autocomplete="off"><button id="reset">Azzera</button></div></div>
+<nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button><output id="count" aria-live="polite" aria-atomic="true"></output></nav>
 <div id="refine" hidden>
 <select id="genre" aria-label="Genere"><option value="">Tutti i generi</option></select>
 <select id="duration" aria-label="Durata massima"><option value="">Ogni durata</option><option value="60">Entro 1 min</option><option value="180">Entro 3 min</option><option value="300">Entro 5 min</option><option value="600">Entro 10 min</option></select>
 </div>
-<p id="notice" role="status" hidden></p>
-<div id="shelves"></div><p id="empty" hidden>Nessuna corrispondenza. Prova con un altro titolo o azzera i filtri.</p>
+<section id="spot" aria-label="In primo piano" hidden>
+<img id="cover" alt="" fetchpriority="high" width="960" height="402">
+<div><span class="tag">IN PRIMO PIANO　/　SUL SITO</span>
+<div aria-live="polite" aria-atomic="true"><h2 id="pick"></h2><p id="details"></p></div>
+<a id="watch">Guarda ora</a></div>
+<div class="arrows"><button id="previous" aria-label="Titolo precedente">‹</button><button id="following" aria-label="Titolo successivo">›</button></div>
+</section>
+<p id="notice" role="status" hidden></p><button id="retry" hidden>Riprova il cinema storico</button>
+<div id="shelves"></div><p id="empty" hidden>Nessuna corrispondenza. Prova un altro titolo o azzera i filtri.<br><a href="/anime">Sfoglia tutto il catalogo anime →</a></p>
 <a class="pill" href="/local-video/catalogo.html">Apri i video con la tua lista →</a></main>
 <script>
 const local=[
@@ -26,16 +86,16 @@ const local=[
 ];
 const cr='https://www.crunchyroll.com/';
 const series=[
-['One Piece','Rufy Luffy Zoro pirati',['Episodio 1 · Rufy',cr+'it/watch/GR3VWXP96/im-luffy-the-man-whos-gonna-be-king-of-the-pirates'],['Episodio 2 · Zoro',cr+'it/watch/G8WUNXV2Z/enter-the-great-swordsman-pirate-hunter-roronoa-zoro'],['Episodio 3 · Morgan',cr+'it/watch/GYZX4ZW86/morgan-versus-luffy-whos-the-mysterious-pretty-girl'],['Episodio 4 · Shanks',cr+'it/watch/GRQ49Z2GY/luffys-past-enter-red-haired-shanks'],['Episodio 5 · Buggy',cr+'watch/G6WEM8QE6/a-terrifying-mysterious-power-captain-buggy-the-clown-pirate']],
-['Naruto','Uzumaki ninja Konohamaru',['Episodio 1 · Naruto',cr+'it/watch/GYK5PJV7R/enter-naruto-uzumaki'],['Episodio 2 · Konohamaru',cr+'it/watch/GYP8130KY/my-name-is-konohamaru'],['Episodio 3 · Sasuke e Sakura',cr+'watch/GQJUMZNJ8/sasuke-and-sakura-friends-or-foes'],['Episodio 4 · La prova',cr+'it/watch/G6DQ4M3KR/pass-or-fail-survival-test'],['Episodio 5 · Kakashi',cr+'it/watch/GRGGPKWPR/you-failed-kakashis-final-decision']],
-['Hunter × Hunter','hunter hunter hunter x hunter hxh Gon Killua',['Episodio 1 · Partenza',cr+'watch/G62P49XM6/departure-x-and-x-friends'],['Episodio 2 · Il test',cr+'watch/G6ZXJZ7KR/test-x-of-x-tests']],
-['Yu-Gi-Oh!','yugioh yugi carte kaiba',['Episodio 1 · Il cuore delle carte','https://www.yugioh.com/yu-gi-oh/the-heart-of-the-cards/210'],['Episodio 2 · La sfida','https://www.yugioh.com/yu-gi-oh/the-gauntlet-is-thrown/208'],['Episodio 3 · Il viaggio','https://www.yugioh.com/yu-gi-oh/journey-to-the-duelist-kingdom/207'],['Episodio 4 · Nel nido','https://www.yugioh.com/yu-gi-oh/into-the-hornets-nest/209'],['Episodio 5 · La grande falena','https://www.yugioh.com/yu-gi-oh/the-ultimate-great-moth/204']],
-['Dragon Ball','Goku Bulma sfere dragonball',['Episodio 1 · Scheda Apple TV','https://tv.apple.com/it/episode/goku-conosce-bulma/umc.cmc.ddugpl6irj2f69q4oal7io2w?showId=umc.cmc.2n8vdryxicd7gybol7qeb7og9'],['Episodio 2 · Inglese',cr+'it/watch/G4VUQXV94/the-emperors-quest']],
-['Bleach','Ichigo Rukia',['Episodio 1 · Scheda Apple TV','https://tv.apple.com/it/episode/il-giorno-in-cui-sono-diventato-uno-shinigami/umc.cmc.1g1t11co134sde3mehlumwjbb?showId=umc.cmc.4r3on444y1qa08tr1wo38xekh'],['Episodio 2 · Scheda Apple TV','https://tv.apple.com/it/episode/il-lavoro-dello-shinigami/umc.cmc.4c1d7v54o6by8mt3xvem0ehgq?showId=umc.cmc.4r3on444y1qa08tr1wo38xekh']],
-['Ken il Guerriero','Kenshiro Hokuto no Ken Fist of the North Star',['Episodio 1 · Serie classica',cr+'watch/G7PU345N5/god-or-devil-the-mightiest-man-appears-in-hell'],['Episodio 2 · Edizione 2026 · Apple TV','https://tv.apple.com/it/episode/ce-ancora-domani/umc.cmc.2cq1m62cq83gyakq02a7psqko?showId=umc.cmc.74zed733z95o0o8fj4iaynyvl']]
+['One Piece','ワンピース Rufy Luffy Zoro pirati',['Episodio 1 · Rufy',cr+'it/watch/GR3VWXP96/im-luffy-the-man-whos-gonna-be-king-of-the-pirates'],['Episodio 2 · Zoro',cr+'it/watch/G8WUNXV2Z/enter-the-great-swordsman-pirate-hunter-roronoa-zoro'],['Episodio 3 · Morgan',cr+'it/watch/GYZX4ZW86/morgan-versus-luffy-whos-the-mysterious-pretty-girl'],['Episodio 4 · Shanks',cr+'it/watch/GRQ49Z2GY/luffys-past-enter-red-haired-shanks'],['Episodio 5 · Buggy',cr+'watch/G6WEM8QE6/a-terrifying-mysterious-power-captain-buggy-the-clown-pirate'],['Episodio 6 · Moji',cr+'it/watch/G0DUNPW0W/desperate-situation-beast-tamer-mohji-vs-luffy']],
+['Naruto','ナルト Uzumaki ninja Konohamaru',['Episodio 1 · Naruto',cr+'it/watch/GYK5PJV7R/enter-naruto-uzumaki'],['Episodio 2 · Konohamaru',cr+'it/watch/GYP8130KY/my-name-is-konohamaru'],['Episodio 3 · Sasuke e Sakura',cr+'watch/GQJUMZNJ8/sasuke-and-sakura-friends-or-foes'],['Episodio 4 · La prova',cr+'it/watch/G6DQ4M3KR/pass-or-fail-survival-test'],['Episodio 5 · Kakashi',cr+'it/watch/GRGGPKWPR/you-failed-kakashis-final-decision'],['Episodio 6 · Il Paese delle Onde',cr+'it/watch/GRE5PJQ96/a-dangerous-mission-journey-to-the-land-of-waves']],
+['Hunter × Hunter','ハンターハンター hunter hunter hunter x hunter hxh Gon Killua',['Episodio 1 · Partenza',cr+'watch/G62P49XM6/departure-x-and-x-friends'],['Episodio 2 · Il test',cr+'watch/G6ZXJZ7KR/test-x-of-x-tests']],
+['Yu-Gi-Oh!','遊戯王 yugioh yugi carte kaiba',['Episodio 1 · Il cuore delle carte','https://www.yugioh.com/yu-gi-oh/the-heart-of-the-cards/210'],['Episodio 2 · La sfida','https://www.yugioh.com/yu-gi-oh/the-gauntlet-is-thrown/208'],['Episodio 3 · Il viaggio','https://www.yugioh.com/yu-gi-oh/journey-to-the-duelist-kingdom/207'],['Episodio 4 · Nel nido','https://www.yugioh.com/yu-gi-oh/into-the-hornets-nest/209'],['Episodio 5 · La grande falena','https://www.yugioh.com/yu-gi-oh/the-ultimate-great-moth/204'],['Episodio 6 · Primo duello','https://www.yugioh.com/yu-gi-oh/first-duel/203']],
+['Dragon Ball','ドラゴンボール Goku Bulma sfere dragonball',['Episodio 1 · Scheda Apple TV','https://tv.apple.com/it/episode/goku-conosce-bulma/umc.cmc.ddugpl6irj2f69q4oal7io2w?showId=umc.cmc.2n8vdryxicd7gybol7qeb7og9'],['Episodio 2 · Inglese',cr+'it/watch/G4VUQXV94/the-emperors-quest']],
+['Bleach','ブリーチ Ichigo Rukia',['Episodio 1 · Scheda Apple TV','https://tv.apple.com/it/episode/il-giorno-in-cui-sono-diventato-uno-shinigami/umc.cmc.1g1t11co134sde3mehlumwjbb?showId=umc.cmc.4r3on444y1qa08tr1wo38xekh'],['Episodio 2 · Scheda Apple TV','https://tv.apple.com/it/episode/il-lavoro-dello-shinigami/umc.cmc.4c1d7v54o6by8mt3xvem0ehgq?showId=umc.cmc.4r3on444y1qa08tr1wo38xekh']],
+['Ken il Guerriero','北斗の拳 Kenshiro Hokuto no Ken Fist of the North Star',['Episodio 1 · Serie classica',cr+'watch/G7PU345N5/god-or-devil-the-mightiest-man-appears-in-hell'],['Episodio 2 · Edizione 2026 · Apple TV','https://tv.apple.com/it/episode/ce-ancora-domani/umc.cmc.2cq1m62cq83gyakq02a7psqko?showId=umc.cmc.74zed733z95o0o8fj4iaynyvl']]
 ];
 const id=x=>document.getElementById(x),el=(tag,value,cls)=>{let n=document.createElement(tag);n.textContent=value||'';if(cls)n.className=cls;return n};
-const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');
+const norm=x=>x.toLowerCase().normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'');
 if(location.hash)scrollTo(0,0);
 const controls=[...document.querySelectorAll('button[data-type]')];
 let mode=controls.some(b=>b.dataset.type===location.hash.slice(1))?location.hash.slice(1):'tutto';
@@ -61,6 +121,20 @@ for(const [match,date,note,path,label,competition='Serie A'] of [
  card.append(el('small',competition.toUpperCase()+' · '+date),el('h3',match),el('p',note),link);calcio.append(card)
 }
 
+// The feature is manual. Only load the image for the selected local film.
+const picks=local.slice(0,3);
+let pickIndex=0;
+function feature(step=0){
+ pickIndex=(pickIndex+step+picks.length)%picks.length;
+ const [slug,title,kind,time]=picks[pickIndex];
+ id('pick').textContent=title;
+ id('details').textContent=kind+' · '+time;
+ id('cover').src='/local-video/'+slug+'.webp';
+ id('watch').href='/local-video/'+slug+'.html';
+ id('watch').setAttribute('aria-label','Guarda ora '+title)
+}
+id('previous').onclick=()=>feature(-1);
+id('following').onclick=()=>feature(1);
 const genre=id('genre'),duration=id('duration'),search=id('search');
 let loading=true,failed=false;
 function refine(){
@@ -85,6 +159,8 @@ function filter(){
  const phrase=search.value.replace(/\b(?:ep(?:isodio)?|puntata)\.?\s*0*(\d+)\b/gi,'episodio $1');
  const episode=phrase.match(/\bepisodio (\d+)\b/i)?.[1];
  const q=norm(phrase),terms=phrase.split(/\s+/).map(norm).filter(Boolean);
+ id('spot').hidden=mode!=='tutto'||!!phrase.trim();
+ if(!id('spot').hidden&&!id('cover').hasAttribute('src'))feature();
  const showCinema=mode==='cinema'||mode==='tutto';
  for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.type===mode));
  for(const section of id('shelves').children){
@@ -107,15 +183,17 @@ function filter(){
  }
  id('count').textContent=n+(n===1?' risultato':' risultati');
  id('notice').hidden=!showCinema||(!failed&&!loading);
- id('notice').textContent=failed?'Cinema storico non disponibile. Ricarica la pagina per riprovare.':'Caricamento del cinema storico…';
+ id('retry').hidden=!(showCinema&&failed);
+ id('notice').textContent=failed?'Cinema storico non disponibile. Puoi riprovare senza perdere la ricerca.':'Caricamento del cinema storico…';
  id('empty').hidden=!!n||!id('notice').hidden
 }
-function sync(){
+function sync(push=false){
  const params=new URLSearchParams();
  if(search.value)params.set('cerca',search.value);
  if(genre.value)params.set('genere',genre.value);
  if(duration.value)params.set('durata',duration.value);
- history.replaceState(null,'','#'+mode+(params.size?'&'+params:''));
+ const hash='#'+mode+(params.size?'&'+params:'');
+ if(hash!==location.hash)history[push===true?'pushState':'replaceState'](null,'',hash);
  filter()
 }
 function restore(){
@@ -132,13 +210,15 @@ function restore(){
 }
 window.addEventListener('hashchange',restore);
 window.addEventListener('load',()=>{if(location.hash)scrollTo(0,0)},{once:true});
-function choose(next){if(mode!==next||next==='tutto'){mode=next;refine();duration.value=''}sync()}
+function choose(next){if(mode!==next||next==='tutto'){mode=next;refine();duration.value=''}sync(true)}
 for(const b of controls)b.onclick=()=>choose(b.dataset.type);
 id('reset').onclick=()=>{search.value='';choose('tutto');search.focus()};
 search.oninput=genre.onchange=duration.onchange=sync;
 restore();
-fetch('/film/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
- if(!Array.isArray(data))throw Error();
+function loadFilms(){
+ loading=true;failed=false;filter();
+ fetch('/film/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ if(!Array.isArray(data)||data.some(f=>!f||typeof f.title!=='string'))throw Error();
  const grid=shelf('cinema','Cinema storico','Cortometraggi muti · Player GuardaAnime');
  id('anime').before(grid.parentElement);
  for(const f of data.slice().reverse())if(f.reviewed&&f.local){
@@ -147,4 +227,7 @@ fetch('/film/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).th
  }
  loading=false;restore()
 }).catch(()=>{loading=false;failed=true;filter()})
+}
+id('retry').onclick=()=>{if(!loading&&failed)loadFilms()};
+loadFilms();
 </script></body></html>

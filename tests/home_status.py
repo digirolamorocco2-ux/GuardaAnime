@@ -27,6 +27,13 @@ with sync_playwright() as pw:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   p.evaluate("document.querySelector('#status').textContent='15 schede trovate'")
   assert p.locator('.drSearch:visible').count()==0 and not errors,errors
+  p.evaluate("document.querySelector('#status').textContent='Nessuna scheda trovata.'")
+  assert p.locator('.drSearch:visible').count()==1
+  assert 'Ken il Guerriero' in p.inner_text('.drSearch:visible')
+  p.fill('#q','A'*100)
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  p.fill('#q','')
+  assert p.locator('.drSearch:visible').count()==0
   print(width,'OK')
   p.close()
  b.close()

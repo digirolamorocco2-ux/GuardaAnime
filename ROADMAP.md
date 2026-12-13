@@ -293,3 +293,11 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Separare i classici giapponesi in Scopri mantenendoli tra i video locali. Collocare il cinema storico prima degli episodi esterni.
 - [x] Ricerca per parole in qualsiasi ordine nella cineteca e descrizioni sopra i comandi nativi. Collaudo dei filtri e della riproduzione in Chromium con larghezze da 320 a 1366 px.
 - [ ] Verificare sul telefono fisico la leggibilità dei testi e la trasmissione alla TV. Mantenere sospeso il titolo in verifica.
+
+## RC40 · 13 dicembre 2026 · Dal catalogo al player
+- [x] Mettere in evidenza tre animazioni locali in Scopri con cambio manuale, separare i classici e mantenere il ritorno alle raccolte con il tasto Indietro.
+- [x] Riconoscere i titoli giapponesi delle sette serie, aggiungere tre collegamenti ufficiali agli episodi 6 e riprovare il caricamento della cineteca senza perdere i filtri.
+- [x] Collegare i generi della home al conteggio dei film e offrire la ricerca in Scopri quando l’indice è parziale o senza risultati.
+- [x] Aggiungere La barca esce dal porto con copia muta verificata, descrizioni, quiz e La Ciotat. Verificare Continua dopo la ricarica e la rimozione della preferenza.
+- [x] Riconoscere tempi composti nella guida, rendere reversibili i voti, mostrare le scorciatoie da tastiera nel player.
+- [ ] TV fisica, telefono reale e sala con utenti remoti restano prove separate. Conservare il blocco del titolo sospeso. Per il calcio serve un’autorizzazione di riuso che includa la telecronaca.

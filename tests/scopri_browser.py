@@ -25,6 +25,19 @@ with sync_playwright() as pw:
   p.wait_for_selector('#cinema a')
   assert p.locator('#cinema a').count()==1
   p.click('#reset')
+  assert p.get_attribute('#watch','href')=='/local-video/spring.html'
+  p.click('#following')
+  assert p.get_attribute('#watch','href')=='/local-video/wing-it.html'
+  p.click('#previous')
+  p.click('button[data-type=anime]')
+  assert not p.is_visible('#spot')
+  p.go_back()
+  p.wait_for_selector('#spot')
+  p.fill('#search','存在しない作品')
+  assert p.is_visible('#empty') and p.inner_text('#count')=='0 risultati'
+  p.fill('#search','ep 6')
+  assert p.locator('#anime a:visible').count()==3
+  p.click('#reset')
   assert p.locator('#locali a').count()==19
   assert p.locator('#classici a').count()==2
   assert p.locator('#locali strong').all_text_contents()[:3]==['Spring','Wing It!','Caminandes · Llamigos']
@@ -36,11 +49,11 @@ with sync_playwright() as pw:
   p.select_option('#duration','300')
   assert p.locator('#classici strong:visible').all_text_contents()==['Namakura Gatana']
   p.click('#reset')
-  for query in ['Kenshiro','Goku','Ichigo','Gon','yugioh','Naruto','Rufy','Shanks']:
+  for query in ['Kenshiro','Goku','Ichigo','Gon','yugioh','Naruto','Rufy','Shanks','ナルト ep 6','ワンピース ep. 06','遊戯王 ep6','北斗の拳','ブリーチ','ドラゴンボール','ハンターハンター']:
    p.fill('#search',query)
    assert p.locator('.external:visible').count()==1,query
   links=p.locator('#anime a').evaluate_all("aa=>aa.map(a=>[a.hostname,a.pathname,a.rel,a.target])")
-  assert len(links)==23 and len(set(tuple(a) for a in links))==23
+  assert len(links)==26 and len(set(tuple(a) for a in links))==26
   for domain,path,rel,target in links:
    assert path.startswith({'www.crunchyroll.com':('/watch/','/it/watch/'),'www.yugioh.com':'/yu-gi-oh/','tv.apple.com':'/it/episode/'}[domain])
    assert 'noopener' in rel and 'noreferrer' in rel and target=='_blank'
@@ -52,7 +65,7 @@ with sync_playwright() as pw:
    labels=p.locator('#anime a:visible').all_text_contents()
    assert len(labels)==hits and all(label.startswith('Episodio 5 ') for label in labels),labels
   p.fill('#search','Naruto')
-  assert p.locator('#anime a:visible').count()==5
+  assert p.locator('#anime a:visible').count()==6
   p.fill('#search','CC scene')
   assert p.locator('#locali a:visible').first.get_attribute('href')=='/local-video/spring.html'
   for section in ['calcio','anime','locali','cinema']:
@@ -61,8 +74,11 @@ with sync_playwright() as pw:
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,section)
   p.select_option('#genre','Città')
   p.select_option('#duration','60')
+  p.route('**/film/catalog.json',lambda route:route.fulfill(status=503),times=1)
   p.reload()
+  p.click('#retry')
   p.wait_for_selector('#cinema a')
+  assert p.locator('#cinema').count()==1
   assert p.input_value('#genre')=='Città' and p.input_value('#duration')=='60'
   p.click('button[data-type=locali]')
   p.select_option('#genre','Commedia')

@@ -76,9 +76,9 @@ v.addEventListener('loadedmetadata',()=>{
  }catch{by('drCC').hidden=true}
 });
 panel.addEventListener('keydown',e=>{
- if(tools.hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
+ if(e.defaultPrevented||tools.hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
  const fn={j:()=>seek(-10),l:()=>seek(10),k:togglePlay,f:()=>full.click(),c:toggle}[e.key.toLowerCase()];
- if(fn){e.preventDefault();fn()}
+ if(fn){e.preventDefault();if(!e.repeat||/^[jl]$/i.test(e.key))fn()}
 });
 refresh()
 })();

@@ -29,3 +29,5 @@ a.drSearch:not([hidden]){display:inline-flex;align-items:center;min-height:44px;
 @media(max-width:600px){nav.short33 a:last-child:nth-child(odd){grid-column:1/-1}}
 
 .drCredit{display:block;font:500 13px/1.5 system-ui,sans-serif;letter-spacing:.015em;margin:4px 0 10px;overflow-wrap:anywhere;color:inherit;opacity:.88}
+
+a.drSearch:not([hidden]){box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;white-space:normal}
