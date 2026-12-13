@@ -364,3 +364,5 @@ RC46 validazione — recuperato allegato Gmail RC42, estratti 21 file con SHA256
 UX Profile & Security ciclo 04 — commit 0888e1a0246b6f53d9dceebb708b5d312ea0b76b: rc27/session.js impedisce creazione profili da sessione bloccata, limita credenziali a stringhe di massimo 128 caratteri e normalizza contatore tentativi. Profili locali, non autenticazione server. Build integrale e test browser/D1 non verificati. Nessuna spesa, merge o deploy.
 
 UX Profile & Security ciclo 06 — 7a34fd692e07385af90185bd5eb83cca2f3de490: aggiornato cache bust a 4606 per session.js, interface.js e profile.css nella pipeline. Test integrati non eseguiti. Nessuna spesa, merge o deploy.
+
+UX Profile & Security ciclo 07 — 38b030319c3dba169481045d0d6cd20df7a37ee8: monitoraggio periodico anche per profili senza PIN. Test integrati non eseguiti. Nessuna spesa, merge o deploy.
