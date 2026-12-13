@@ -366,3 +366,5 @@ UX Profile & Security ciclo 04 — commit 0888e1a0246b6f53d9dceebb708b5d312ea0b7
 UX Profile & Security ciclo 06 — 7a34fd692e07385af90185bd5eb83cca2f3de490: aggiornato cache bust a 4606 per session.js, interface.js e profile.css nella pipeline. Test integrati non eseguiti. Nessuna spesa, merge o deploy.
 
 UX Profile & Security ciclo 07 — 38b030319c3dba169481045d0d6cd20df7a37ee8: monitoraggio periodico anche per profili senza PIN. Test integrati non eseguiti. Nessuna spesa, merge o deploy.
+
+UX Profile & Security ciclo 08 — 4115c55a4806abe4d773b73532e77c0e22e928ff privacy e gate; 5a4316c3dee483e4a3b2e157e9a30315d3f1b1ab cache 4608. Test integrati non eseguiti. Nessuna spesa, merge o deploy.
