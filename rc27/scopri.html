@@ -69,7 +69,7 @@ nav button:hover,#reset:hover{border-color:#dfff72}
 #anime .external a[hidden]{display:none}
 #anime .external a.alternate{border-top:none;padding-top:0;font-size:14px;color:#c5d0d1}
 </style></head>
-<body><header><a href="/"><b>Guarda<span>Anime</span></b></a><a href="/anime">Catalogo anime</a><a href="/local-video/episodi.html">Episodi</a></header>
+<body><header><a href="/"><b>Guarda<span>Anime</span></b></a><a href="/anime">Catalogo anime</a><a href="/local-video/episodi.html">Episodi</a><label><input id="tones" type="checkbox" style="width:auto;min-height:auto;flex:none"> Suoni interfaccia</label></header>
 <main><div class="intro"><h1>Scopri</h1>
 <div class="row" role="search"><input type="search" id="search" maxlength="100" aria-label="Cerca per titolo, personaggio o genere" placeholder="Titolo, personaggio o genere" autocomplete="off"><button id="reset">Azzera</button></div></div>
 <nav aria-label="Raccolte"><button data-type="tutto">Tutto</button><button data-type="locali">Video locali</button><button data-type="anime">Anime su altri servizi ↗</button><button data-type="calcio">Calcio ↗</button><button data-type="cinema">Cinema storico</button><output id="count" aria-live="polite" aria-atomic="true"></output></nav>
@@ -338,4 +338,39 @@ function loadFilms(){
 }
 id('retry').onclick=()=>{if(!loading&&failed)loadFilms()};
 loadFilms();
+
+(()=>{
+ const toggle=document.querySelector('#tones');
+ const Engine=window.AudioContext||window.webkitAudioContext;
+ if(!Engine){toggle.hidden=true;return}
+ let ctx,on=false,last=-500,bus;
+ const players=()=>[...document.querySelectorAll('audio,video')];
+ function hush(){
+   if(bus){bus.gain.setTargetAtTime(0,ctx.currentTime,.008);const old=bus;bus=null;setTimeout(()=>old.disconnect(),350)}
+ }
+ function play(hz){
+   if(!on||ctx?.state!=='running'||document.hidden||players().some(p=>!p.paused)||performance.now()-last<140)return;
+   last=performance.now();hush();
+   bus=ctx.createGain();bus.connect(ctx.destination);
+   for(const [ratio,amp,delay] of [[1,.04,0],[1.5,.015,.045]]){
+     const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;
+     o.frequency.value=hz*ratio;
+     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.009);g.gain.exponentialRampToValueAtTime(.00001,t+.24);
+     o.connect(g).connect(bus);o.start(t);o.stop(t+.25);
+   }
+ }
+ toggle.onclick=()=>{
+   on=!on;toggle.checked=on;
+   if(!on){hush();return}
+   try{ctx??=new Engine();ctx.resume().then(()=>play(392)).catch(fail)}catch{fail()}
+ };
+ function fail(){hush();on=false;toggle.checked=false;toggle.disabled=true}
+ document.addEventListener('play',e=>{
+   hush();
+   if(e.target.matches('audio,video')&&!e.target.paused)players().forEach(p=>{if(p!==e.target&&!p.paused)p.pause()});
+ },true);
+ document.addEventListener('visibilitychange',hush);
+ document.addEventListener('click',e=>{const b=e.target.closest('button[data-type],#sold,#all,#reset,#textGuide');if(b)play(b.matches('#all,#reset')?294:440)});
+ document.addEventListener('change',e=>{if(e.target.matches('select'))play(330)});
+})();
 </script></body></html>
