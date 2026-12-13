@@ -347,3 +347,5 @@ RC45 Pepper & Carrot — commit 083e4d8a9dddb2b7e490e880c254b07d1e2bcb83. Aggiun
 RC45 serie indipendenti — fe11744 raggruppamento Pepper & Carrot; 3674b01090a62b39708da8ca9ea0aafbd7744b77 filtro numerico esatto e singolare. Sei prove JavaScript isolate della condizione di visibilità, con oggetti simulati: 6/6. Non test DOM/browser o player. Nessuna spesa, merge o deploy.
 
 RC45 Player — commit f36e0f4e9b03b4e5c036bdc9bc406dcf083c59af. Buffering, stalled, canplay, playsInline, guardia sessione errori e pulizia handler. Catalogo invariato. Test browser non eseguiti; fullscreen, sottotitoli e ripresa persistente non modificati. Nessuna spesa, merge o deploy.
+
+RC45 fullscreen — commit d9dfc616070485e0d0295a4d07ceaa97ed2e3062. Pulsante nativo accessibile, fallback WebKit, messaggi di errore, aggiornamento etichetta fullscreenchange, visibilità dopo metadata e pulizia al cambio film. Sottotitoli e ripresa persistente invariati. Nessun test browser o playback eseguito. Nessuna spesa, merge o deploy.
