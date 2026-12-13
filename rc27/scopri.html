@@ -132,7 +132,7 @@ for(const [slug,title,genre,time,cover] of local){
  const grid=genre.startsWith('Classico giapponese')?classics:locals;
  const guide=guides.has(slug);
  const poster=cover||'/local-video/'+slug+(guide&&slug!=='caminandes-3'?'.jpg':'.webp');
- const label=guide?genre+' · Guida di scena in italiano':slug==='pepper-carrot-6'?'Fumetto animato · Sottotitoli italiani':genre;
+ const label=guide?genre+' · Guida di scena in italiano':slug==='pepper-carrot-6'?'Fumetto animato · Sottotitoli italiani · CC BY-SA 4.0':genre;
  tile(grid,title,label,time,poster,'/local-video/'+(slug==='morevna-3'?'index':slug)+'.html');
  const card=grid.lastElementChild;
  if(slug.startsWith('caminandes-'))card.dataset.volume=slug.split('-')[1];
@@ -180,6 +180,11 @@ rights.target='_blank';rights.rel='noopener noreferrer';
 openCard.append(rights);openFilms.append(openCard);
 for(const [title,desc,url] of [['Sintel','2010 · Fantasy · Blender Foundation','https://studio.blender.org/projects/sintel/'],['Sprite Fright','2021 · Horror comico · CC BY 1.0','https://studio.blender.org/projects/sprite-fright/pages/about/']]){
  const card=el('article','','external');card.dataset.alias='animazione blender '+desc;card.append(el('h3',title),el('p',desc));const link=el('a','Apri il progetto ufficiale ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);openFilms.append(card);
+}
+for(const [number,title,license] of [[3,'The Secret Ingredients','CC BY-SA annunciata; versione da confermare'],[4,'Stroke of Genius','Licenza specifica da confermare'],[5,'Special Holiday Episode','CC BY-SA 4.0']]){
+ const card=el('article','','external');card.dataset.alias='pepper carrot episodio '+number+' morevna david revoy';
+ card.append(el('h3','Pepper & Carrot · Episodio '+number),el('p',title+' · Morevna Project · '+license));
+ const link=el('a','Pagina ufficiale episodio ↗');link.href='https://morevnaproject.org/pepper-and-carrot/episode-'+number+'/';link.target='_blank';link.rel='noopener noreferrer';card.append(link);openFilms.append(card);
 }
 const calcio=shelf('calcio','Partite integrali','Solo visione su Inter.it · Nessuna copia su GuardaAnime. Può servire un account o Inter TV Plus.');
 for(const [match,date,note,path,label,competition='Serie A'] of [
