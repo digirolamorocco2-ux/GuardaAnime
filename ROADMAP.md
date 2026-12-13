@@ -263,3 +263,7 @@ Durante il collaudo di Partenza in carrozza il browser ha esposto un intervallo 
 - [x] Firma del player locale e schede Calcio leggibili su schermi stretti.
 - [x] Verifica delle singole parti dell’indice, recupero selettivo e prove locali con dati sintetici.
 - [ ] Confermare caricamento delle 41.546 schede in produzione, anche dopo ricarica. Continuare la ricerca di diritti espliciti per riprese e telecronaca.
+
+## RC36 · 13 dicembre
+- [x] Mostrare la fase di errore del catalogo, evitare trasferimenti ripetuti in caso di errore di preparazione e separare l’avvertenza 13+ dal genere.
+- [ ] Controllare dal vivo quale fase impedisce l’accesso all’indice completo.

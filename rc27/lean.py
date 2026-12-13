@@ -8,7 +8,7 @@ def generate(root):
  assert len(rows)==41546
  def encode(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
  # Valid JSON, one batch per line. All original metadata, credits and records preserved.
- head=encode(original)[:-1]+',"data":['
+ head=encode(original)[:-1]+(',' if original else '')+'"data":['
  blocks=[encode(rows[i:i+200])[1:-1] for i in range(0,len(rows),200)]
  payload=gzip.compress((head+'\n'+',\n'.join(blocks)+'\n]}').encode(),compresslevel=6,mtime=0)
  after=hashlib.sha256(payload).hexdigest()
@@ -29,7 +29,8 @@ def patch(text,pair):
  # Only decode the generated, checksummed bundle in batches. Manual imports use the original validator.
  old="const raw=await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).json();"
  assert old in text
- text=text.replace(old,r"""const plain=stream.pipeThrough(new DecompressionStream('gzip'));
+ text=text.replace(old,r"""step36="lettura delle schede";
+  const plain=stream.pipeThrough(new DecompressionStream('gzip'));
   const raw={data:[]};
   if(typeof TextDecoderStream==='undefined')Object.assign(raw,await new Response(plain).json());
   else {
@@ -53,12 +54,36 @@ def patch(text,pair):
  text=text.replace('doc.words.has(term)',"term.length>1&&[doc.titleText,...doc.aliasesText].some(t=>t.split(' ').includes(term))")
  text=text.replace('function importDatabase(raw){','function importDatabase(raw){const tags28=new Map();function genre28(name){if(!tags28.has(name))tags28.set(name,{name});return tags28.get(name)}')
  text=text.replace("r.tags.filter(x=>typeof x==='string'):[]).map(name=>({name}))","r.tags.filter(x=>typeof x==='string'):[]).map(genre28)")
+ text=text.replace("if(!valid20(raw)||raw.data.length!==41546)", """step36='verifica delle schede';
+  if(!valid20(raw)||raw.data.length!==41546)""")
+ text=text.replace("  apply(raw);\n  if(packed26", "  step36='preparazione dei titoli';apply(raw);step36='salvataggio';\n  if(packed26")
  # Rebuild the same gzip file in small transfers, keeping the original integrity check.
  hook='async function bundled(cached26) {'
- fallback="""async function bundled(cached26){
+ fallback="""let step36='';
+ async function bundled(cached26){
+  const area=document.getElementById('status');
+  const hint=document.getElementById('indexHint36');
+  if(hint?.remove)hint.remove();
+  step36=cached26?'lettura locale':'download';
+  try{return await load36(cached26)}
+  catch(e){
+   if(!cached26&&area&&area.after&&document.createElement){
+    const reason=document.createElement('small');
+    reason.id='indexHint36';
+    reason.style.cssText='display:block;margin:6px 0;line-height:1.55';
+    const kind=e.name==='TimeoutError'?'tempo scaduto':e.name==='SyntaxError'?'formato inatteso':e.name==='RangeError'?'limite del browser':e.name==='ReferenceError'?'riferimento mancante':e.name==='TypeError'?'dati o connessione':'controllo non riuscito';
+    reason.textContent='Fase interrotta · '+step36+' ('+kind+').';
+    area.after(reason)
+   }
+   throw e
+  }
+ }
+ async function load36(cached26){
   if(cached26)return unpack33(cached26);
   try{return await unpack33()}
   catch(first){
+   if(step36==='preparazione dei titoli'||step36==='verifica delle schede')throw first;
+   step36='recupero';
    const files=PARTS33;
    let cursor=0,stopped=false,finished=0;
    const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -80,7 +105,7 @@ def patch(text,pair):
      catch{
       if(stopped)return;
       try{chunks[n]=await piece(files[n],true)}
-      catch(err){stopped=true;throw err}
+      catch(err){if(!stopped)step36='recupero della parte '+(n+1)+' di '+files.length;stopped=true;throw err}
      }
      if(stopped)return;
      const progress=document.getElementById('status');
@@ -89,6 +114,7 @@ def patch(text,pair):
    }
    await Promise.all([loadPart(),loadPart(),loadPart()]);
    const bytes=await new Blob(chunks).arrayBuffer();
+   step36="controllo dell’archivio";
    const digest=await hash(bytes);
    if(digest!=='DIGEST33')throw first;
    return unpack33(bytes,true)
