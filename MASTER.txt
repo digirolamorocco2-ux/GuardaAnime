@@ -362,3 +362,5 @@ RC46 fase 3 — d26f672b3be1f2b1765cb8c91cf89292e53cb905: controllo token prima 
 RC46 validazione — recuperato allegato Gmail RC42, estratti 21 file con SHA256 21/21 corretti. Due MASTER Drive non contengono ZIP GuardaAnime. Download RC12 fallito DNS github.com. Chromium avviato con Playwright sul backup RC42, viewport 390 e 1280 configurati; navigazione iniziale bloccata ERR_BLOCKED_BY_ADMINISTRATOR sia test.invalid sia loopback. Nessun test funzionale superato, nessuna build GA_STAGE. Nessuna modifica applicativa, spesa, merge o deploy. Riprendere da b46556c per codice RC46.
 
 UX Profile & Security ciclo 04 — commit 0888e1a0246b6f53d9dceebb708b5d312ea0b76b: rc27/session.js impedisce creazione profili da sessione bloccata, limita credenziali a stringhe di massimo 128 caratteri e normalizza contatore tentativi. Profili locali, non autenticazione server. Build integrale e test browser/D1 non verificati. Nessuna spesa, merge o deploy.
+
+UX Profile & Security ciclo 06 — 7a34fd692e07385af90185bd5eb83cca2f3de490: aggiornato cache bust a 4606 per session.js, interface.js e profile.css nella pipeline. Test integrati non eseguiti. Nessuna spesa, merge o deploy.
