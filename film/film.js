@@ -158,7 +158,7 @@ function cleanup(){
  guide?.beforeClose();room?.set(null);
  session++;cancel?.abort();cancel=null;
  video.drSeek=video.onloadedmetadata=null;video.drLoading=false;
- video.onerror=video.onplaying=video.onended=video.onwaiting=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
+ video.onerror=video.onplaying=video.onended=video.onwaiting=video.onstalled=video.oncanplay=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
  ext.hidden=true;ext.removeAttribute('href');by('commonsPlay').hidden=true;by('commonsPlay').removeAttribute('href');
  if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
 }
@@ -322,7 +322,10 @@ async function play(f,jump=null){
   if(!current())return;
   again.hidden=true;by('status').textContent='Film muto · Wikimedia Commons'
  };
- video.onwaiting=()=>{if(current()&&!video.paused)by('status').textContent='Caricamento del film muto…'};
+ video.onwaiting=()=>{if(current()&&!video.paused)by('status').textContent='Buffering… Attendi la ripresa del film.'};
+ video.onstalled=()=>{if(current()&&!video.paused)by('status').textContent='Connessione lenta. Attendi o riprova.'};
+ video.oncanplay=()=>{if(current()&&video.paused&&!video.ended)by('status').textContent='Film pronto · Premi ▶︎ per continuare.'};
+ video.playsInline=true;
  video.onended=()=>{
   if(!current())return;
   again.textContent='Rivedi';again.hidden=false;
@@ -335,7 +338,7 @@ async function play(f,jump=null){
   by('status').textContent='Fine del corto. '+(following(f)?'A seguire, '+following(f).title+'.':'Hai raggiunto la fine della selezione.')
  };
  video.onerror=()=>{
-  if(!modal.open||selected!==f||!video.hasAttribute('src'))return;
+  if(!current()||!video.hasAttribute('src'))return;
   by('status').textContent='Il browser non riesce a caricare il film.';
   if(local.has(f)){again.textContent='Riprova';again.hidden=false}
   else by('verify').hidden=false
