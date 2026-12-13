@@ -164,7 +164,7 @@ for(const [name,alias,...links] of series){
  }
  anime.append(card)
 }
-const openFilms=shelf('openfilms','Film completi · fonti ufficiali','Visione esterna sul canale del produttore. Nessuna copia locale.');
+const openFilms=shelf('openfilms','Film e progetti · fonti ufficiali','Film completo o pagina ufficiale del progetto, come indicato. Nessuna copia locale.');
 const openCard=el('article','','external');
 openCard.dataset.alias='animazione commedia blender creative commons';
 openCard.dataset.genre='Commedia';
@@ -294,7 +294,7 @@ function filter(){
  id('onSite').hidden=mode==='anime'||mode==='calcio'||mode==='openfilms';
  id('offSite').hidden=mode==='locali'||mode==='cinema';
  id('onSite').textContent=localCount+' sul sito';
- id('offSite').textContent='Esterni ↗ '+[(mode==='tutto'||mode==='anime')&&episodes+(episodes===1?' episodio':' episodi'),(mode==='tutto'||mode==='calcio')&&games+(games===1?' partita':' partite'),externalFilms&&externalFilms+' film'].filter(Boolean).join(' · ');
+ id('offSite').textContent='Esterni ↗ '+[(mode==='tutto'||mode==='anime')&&episodes+(episodes===1?' episodio':' episodi'),(mode==='tutto'||mode==='calcio')&&games+(games===1?' partita':' partite'),(mode==='tutto'||mode==='openfilms')&&externalFilms+(externalFilms===1?' scheda film':' schede film')].filter(Boolean).join(' · ');
  id('notice').hidden=!showCinema||(!failed&&!loading);
  id('retry').hidden=!(showCinema&&failed);
  id('notice').textContent=failed?'Cinema storico non disponibile. Puoi riprovare senza perdere la ricerca.':'Caricamento del cinema storico…';
