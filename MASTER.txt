@@ -357,3 +357,5 @@ RC45 cache player — e78505a0139648a6631f9d35c9264beb0a71fd05. Aggiornato rifer
 RC45.1 — regressione individuata: regia.js aveva già fullscreen e sottotitoli nativi. Rimossi duplicati in film.js (600c0b9), migliorato toggle fullscreen e validazione cue in regia.js (8c657c3), aggiornate cache (19ae7b4). Ripresa per profilo non modificata; nessun nuovo test browser o playback. Nessuna spesa, merge o deploy.
 
 RC45.2 — 6f8cd79a263d173ea5f02938f035e9114f6231f8: guida.js usa gaStore27 e session27.valid per ripresa, consenso drFilmChoices conservato, Continua protetto. Build rc27/apply.py inserisce session.js. 5470520 aggiorna cache e testo. Nessuna migrazione del vecchio slot non associato al profilo. Test browser e isolamento runtime non eseguiti. Nessuna spesa, merge o deploy.
+
+RC45.3: validazione posizione prima della scrittura e rilettura archivio profilo al clic Continua. Test browser non eseguiti. Nessuna spesa, merge o deploy.
