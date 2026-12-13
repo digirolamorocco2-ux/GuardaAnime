@@ -351,3 +351,5 @@ RC45 Player — commit f36e0f4e9b03b4e5c036bdc9bc406dcf083c59af. Buffering, stal
 RC45 fullscreen — commit d9dfc616070485e0d0295a4d07ceaa97ed2e3062. Pulsante nativo accessibile, fallback WebKit, messaggi di errore, aggiornamento etichetta fullscreenchange, visibilità dopo metadata e pulizia al cambio film. Sottotitoli e ripresa persistente invariati. Nessun test browser o playback eseguito. Nessuna spesa, merge o deploy.
 
 RC45 tracce descrittive — commit 3f0b6847211cca1719a0143699ce755a9cdc01f2. Scene italiane esistenti convertite in cue native VTTCue, opzionali e disattivate inizialmente; validazione tempi, rimozione cue precedenti. Nessun nuovo sottotitolo esterno o file VTT. Ripresa per profilo invariata. Test browser non eseguiti. Nessuna spesa, merge o deploy.
+
+RC45 cache player — e78505a0139648a6631f9d35c9264beb0a71fd05. Aggiornato riferimento film.js?v=45 in film/index.html. Ripresa per profilo non modificata; test browser non eseguiti; RC45 non certificata finale. Nessuna spesa, merge o deploy.
