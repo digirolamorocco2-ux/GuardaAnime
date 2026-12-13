@@ -260,7 +260,7 @@ function filter(){
  note.textContent=service.value==='Apple TV'?'Le schede italiane selezionate indicano sottotitoli in italiano. Verifica la visione sul servizio.':
   service.value==='Crunchyroll'?'La disponibilità in Italia va verificata per ogni episodio su Crunchyroll.':'Il sito ufficiale propone le schede in inglese.';
  const showCinema=mode==='cinema'||mode==='tutto';
- search.placeholder=mode==='anime'?'Es. Naruto S01E07':mode==='calcio'?'Squadra, anno o competizione':'Titolo, personaggio o genere';
+ search.placeholder=mode==='anime'?'Es. Naruto S01E07':mode==='seriesopen'?'Es. Pepper & Carrot episodio 3':mode==='calcio'?'Squadra, anno o competizione':'Titolo, personaggio o genere';
  for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.type===mode));
  for(const section of id('shelves').children){
   let count=0;
@@ -284,7 +284,7 @@ function filter(){
     item.querySelector('small').textContent=shown===1?'1 EPISODIO · ESTERNO':shown+' EPISODI · ESTERNI';
    }
    if(section.id==='seriesopen'){
-    for(const entry of item.querySelectorAll('div[data-alias]'))entry.hidden=(!!episode&&entry.dataset.episode!==String(Number(episode)))||!terms.filter(t=>!episode||t!==norm(episode)&&t!=='episodio').every(t=>norm(entry.textContent+' '+entry.dataset.alias).includes(t));
+    for(const entry of item.querySelectorAll('div[data-alias]'))entry.hidden=(!!episode&&entry.dataset.episode!==String(Number(episode)))||!terms.filter(t=>!episode||t!==norm(episode)&&t!=='episodio').every(t=>norm(entry.textContent+' '+entry.dataset.alias+' '+item.dataset.alias).includes(t));
     available=!!item.querySelector('div[data-alias]:not([hidden])');
    }
    item.hidden=!available||!(mode==='tutto'||section.id===mode||(mode==='locali'&&section.id==='classici'))||
