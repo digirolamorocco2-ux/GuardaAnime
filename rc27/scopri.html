@@ -150,8 +150,10 @@ for(const [name,alias,...links] of series){
  card.dataset.alias=alias;
  card.append(el('small'),el('h3',name));
  for(const [label,url] of links){
-  const u=new URL(url),serviceName=providers.get(u.hostname);
-  if(u.protocol!=='https:'||!serviceName||episodeURLs.has(u.href))continue;
+  let u;
+  try{u=new URL(url)}catch{continue}
+  const serviceName=providers.get(u.hostname);
+  if(u.protocol!=='https:'||u.username||u.password||u.port||!serviceName||episodeURLs.has(u.href))continue;
   episodeURLs.add(u.href);
   const a=el('a',label+' · '+(serviceName==='Apple TV'?'Scheda Apple TV':serviceName)+' ↗');
   a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.title=u.hostname;
