@@ -143,3 +143,18 @@ body:has(#detail[open]){overflow:hidden}
 #cin #sceneIndex button span{font-variant-numeric:tabular-nums;color:#ffce85}
 #cin #sceneIndex button:is([aria-current=true],:hover){background:#443329;box-shadow:inset 3px 0 #ffce85;padding-left:9px}
 @media(max-width:480px){#cin .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#cin .filters :is(button,select){min-height:44px;white-space:normal;font-size:14px;padding:8px 4px}}
+
+/* RC46 premium cinema: scoped, non-destructive */
+#cin #grid{gap:20px;align-items:stretch}
+#cin #grid .card{height:100%;padding:10px;background:#1c1926;border:1px solid #41374f;border-radius:18px;transition:transform .18s ease,border-color .18s ease}
+#cin #grid .card:hover{border-color:#e4bd83;transform:translateY(-3px)}
+#cin #grid .art{border-radius:11px}
+#cin #grid .credit{line-height:1.45}
+#cin #detail{width:min(94vw,1100px);border-color:#77638c;background:linear-gradient(145deg,#241c34,#13121b 70%)}
+#cin #detail #name{overflow-wrap:anywhere;font-size:clamp(24px,4vw,42px)}
+#cin #detail #desc{line-height:1.65;overflow-wrap:anywhere}
+#cin #drControls{gap:6px;justify-content:center}
+#cin #detail #close{background:#30243f;min-width:44px}
+#cin .tools{padding:14px;border:1px solid #41374f;border-radius:16px;background:#1c1926}
+@media(max-width:480px){#cin #grid{gap:10px}#cin #grid .card{padding:7px;border-radius:12px}#cin #detail{width:96vw;padding:12px}#cin #drControls :is(button,select){min-height:44px}}
+@media(prefers-reduced-motion:reduce){#cin #grid .card{transition:none;transform:none}}
