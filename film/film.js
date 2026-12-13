@@ -140,6 +140,11 @@ by('reset').onclick=()=>{
 by('count').setAttribute('aria-live','polite');
 const again=document.createElement('button'),nextFilm=document.createElement('button');
 again.id='again';again.hidden=true;by('status').after(again);
+const full=document.createElement('button');full.type='button';full.textContent='Schermo intero';full.hidden=true;again.after(full);
+full.onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(video.requestFullscreen){await video.requestFullscreen()}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}else{by('status').textContent='Schermo intero non disponibile su questo dispositivo.'}}catch{by('status').textContent='Impossibile attivare lo schermo intero.'}};
+video.addEventListener('loadedmetadata',()=>{full.hidden=!(video.requestFullscreen||video.webkitEnterFullscreen)});
+document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Esci da schermo intero':'Schermo intero'});
+
 again.onclick=()=>{
  if(!selected||(!local.has(selected)&&video.error))return;
  if(video.error||video.getAttribute&&!video.getAttribute('src')){openFilm(selected);return}
@@ -158,7 +163,7 @@ function cleanup(){
  guide?.beforeClose();room?.set(null);
  session++;cancel?.abort();cancel=null;
  video.drSeek=video.onloadedmetadata=null;video.drLoading=false;
- video.onerror=video.onplaying=video.onended=video.onwaiting=video.onstalled=video.oncanplay=null;again.hidden=true;video.pause();video.removeAttribute('src');video.load();
+ video.onerror=video.onplaying=video.onended=video.onwaiting=video.onstalled=video.oncanplay=null;again.hidden=true;full.hidden=true;video.pause();video.removeAttribute('src');video.load();
  ext.hidden=true;ext.removeAttribute('href');by('commonsPlay').hidden=true;by('commonsPlay').removeAttribute('href');
  if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}
 }
