@@ -353,3 +353,5 @@ RC45 fullscreen — commit d9dfc616070485e0d0295a4d07ceaa97ed2e3062. Pulsante na
 RC45 tracce descrittive — commit 3f0b6847211cca1719a0143699ce755a9cdc01f2. Scene italiane esistenti convertite in cue native VTTCue, opzionali e disattivate inizialmente; validazione tempi, rimozione cue precedenti. Nessun nuovo sottotitolo esterno o file VTT. Ripresa per profilo invariata. Test browser non eseguiti. Nessuna spesa, merge o deploy.
 
 RC45 cache player — e78505a0139648a6631f9d35c9264beb0a71fd05. Aggiornato riferimento film.js?v=45 in film/index.html. Ripresa per profilo non modificata; test browser non eseguiti; RC45 non certificata finale. Nessuna spesa, merge o deploy.
+
+RC45.1 — regressione individuata: regia.js aveva già fullscreen e sottotitoli nativi. Rimossi duplicati in film.js (600c0b9), migliorato toggle fullscreen e validazione cue in regia.js (8c657c3), aggiornate cache (19ae7b4). Ripresa per profilo non modificata; nessun nuovo test browser o playback. Nessuna spesa, merge o deploy.
