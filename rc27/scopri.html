@@ -184,7 +184,7 @@ for(const [title,desc,url] of [['Sintel','2010 · Fantasy · Blender Foundation'
 const pepperShelf=shelf('seriesopen','Serie indipendenti','Episodi su fonti ufficiali; numerazione originale, stagione non dichiarata.');
 const pepper=el('article','','external');pepper.dataset.alias='pepper carrot morevna david revoy';pepper.append(el('h3','Pepper & Carrot'));
 for(const [number,title,license] of [[3,'The Secret Ingredients','CC BY-SA annunciata; versione da confermare'],[4,'Stroke of Genius','Licenza specifica da confermare'],[5,'Special Holiday Episode','CC BY-SA 4.0']]){
- const card=el('div');card.dataset.alias='pepper carrot episodio '+number+' morevna david revoy';
+ const card=el('div');card.dataset.alias='pepper carrot episodio '+number+' morevna david revoy';card.dataset.episode=String(number);
  card.append(el('strong','Episodio '+number),el('p',title+' · Morevna Project · '+license));
  const link=el('a','Pagina ufficiale episodio ↗');link.href='https://morevnaproject.org/pepper-and-carrot/episode-'+number+'/';link.target='_blank';link.rel='noopener noreferrer';card.append(link);pepper.append(card);
 }
@@ -284,7 +284,7 @@ function filter(){
     item.querySelector('small').textContent=shown===1?'1 EPISODIO · ESTERNO':shown+' EPISODI · ESTERNI';
    }
    if(section.id==='seriesopen'){
-    for(const entry of item.querySelectorAll('div[data-alias]'))entry.hidden=!terms.every(t=>norm(entry.textContent+' '+entry.dataset.alias).includes(t));
+    for(const entry of item.querySelectorAll('div[data-alias]'))entry.hidden=(!!episode&&entry.dataset.episode!==String(Number(episode)))||!terms.filter(t=>!episode||t!==norm(episode)&&t!=='episodio').every(t=>norm(entry.textContent+' '+entry.dataset.alias).includes(t));
     available=!!item.querySelector('div[data-alias]:not([hidden])');
    }
    item.hidden=!available||!(mode==='tutto'||section.id===mode||(mode==='locali'&&section.id==='classici'))||
@@ -307,7 +307,7 @@ function filter(){
  id('onSite').hidden=mode==='anime'||mode==='calcio'||mode==='openfilms'||mode==='seriesopen';
  id('offSite').hidden=mode==='locali'||mode==='cinema';
  id('onSite').textContent=localCount+' sul sito';
- id('offSite').textContent='Esterni ↗ '+[(mode==='tutto'||mode==='anime')&&episodes+(episodes===1?' episodio':' episodi'),(mode==='tutto'||mode==='calcio')&&games+(games===1?' partita':' partite'),(mode==='tutto'||mode==='openfilms')&&externalFilms+(externalFilms===1?' scheda film':' schede film') ,(mode==='tutto'||mode==='seriesopen')&&openEpisodes+' episodi indipendenti'].filter(Boolean).join(' · ');
+ id('offSite').textContent='Esterni ↗ '+[(mode==='tutto'||mode==='anime')&&episodes+(episodes===1?' episodio':' episodi'),(mode==='tutto'||mode==='calcio')&&games+(games===1?' partita':' partite'),(mode==='tutto'||mode==='openfilms')&&externalFilms+(externalFilms===1?' scheda film':' schede film') ,(mode==='tutto'||mode==='seriesopen')&&openEpisodes+(openEpisodes===1?' episodio indipendente':' episodi indipendenti')].filter(Boolean).join(' · ');
  id('notice').hidden=!showCinema||(!failed&&!loading);
  id('retry').hidden=!(showCinema&&failed);
  id('notice').textContent=failed?'Cinema storico non disponibile. Puoi riprovare senza perdere la ricerca.':'Caricamento del cinema storico…';
