@@ -7,12 +7,12 @@ openDetail=async function(item,...args){
  const token=++seq,id=Number(item?.mal_id);
  const result=await original.call(this,item,...args);
  const host=document.querySelector('#detailPage');
- host?.querySelector('.rc15-episodes')?.remove();
  if(!host||token!==seq||!Number.isSafeInteger(id)||id<1)return result;
+ host.querySelector('.rc15-episodes')?.remove();
  function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
  const panel=add(host,'section','');panel.className='rc15-episodes';
  add(panel,'h2','Episodi');
- const status=add(panel,'p','Caricamento…');
+ const status=add(panel,'p','Caricamento…');status.setAttribute('role','status');
  try{
   let data=cache.get(id);
   if(!data){const res=await fetch('/episode-catalog/'+id+'.json',{signal});if(!res.ok)throw Error();data=await res.json();if(!Array.isArray(data.episodes)||data.anime_id!==id)throw Error();if(cache.size>=30)cache.delete(cache.keys().next().value);cache.set(id,data);}
