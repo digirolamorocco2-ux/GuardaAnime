@@ -137,7 +137,7 @@ function choose(gate=false){
  }
  if(!guest)d.add(button('Entra come ospite',S.selectGuest,'alt27'));
  if(guest)d.add(desc('Passando a un altro profilo elimini i dati di questa sessione ospite.'));
- if(S.profiles().length<6)d.add(button('＋ Crea profilo',newProfile));
+ if(!gate&&S.profiles().length<6)d.add(button('＋ Crea profilo',newProfile));
  if(gate&&location.hash==='#recupero'&&help.tagName==='BUTTON')help.click()
 }
 if(S.startedLocked){
@@ -200,7 +200,7 @@ const shortcuts=el('nav',null,'quick27');
 shortcuts.setAttribute('aria-label','Sezioni del profilo');
 for(const [title,selector] of [['Privacy','.private27'],['Aspetto','.settings19'],['Backup','.backup27']]){
  const a=el('a',title);a.href='#'+selector.slice(1);
- a.onclick=e=>{e.preventDefault();const node=profile.querySelector(selector);node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'start'})};
+ a.onclick=e=>{e.preventDefault();const node=profile.querySelector(selector);if(!node)return;node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:'start'})};
  shortcuts.append(a)
 }
 intro.after(shortcuts);
@@ -214,7 +214,7 @@ const clear=button('Cancella ricerche',()=>{S.clearSearch();clear.textContent='R
 const spoiler=el('label',null,'check27'),hide=el('input');hide.type='checkbox';hide.checked=!!read('ga.hideTitles20');
 hide.onchange=()=>{try{gaStore27.setItem('ga.hideTitles20',JSON.stringify(hide.checked))}catch{hide.checked=!hide.checked;clear.textContent='Spazio insufficiente'}};
 spoiler.append(hide,'Nascondi i titoli degli episodi nelle guide');
-privatePanel.append(spoiler,clear,desc('Rimuove le ricerche recenti di questa scheda. La cronologia del browser resta invariata.'));
+privatePanel.append(desc('I profili sono locali: il PIN non cifra i dati del browser. Usa il backup cifrato per trasferire i tuoi dati.'),spoiler,clear,desc('Rimuove le ricerche recenti di questa scheda. La cronologia del browser resta invariata.'));
 if(pinOn){
  const active=S.canRecover(me);
  const block=el('section',null,'recovery41');
