@@ -1,0 +1,19 @@
+name: Manual validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source
+        run: |
+          node --check worker.mjs
+          node --check anime-pages.mjs
+          node --input-type=module -e "import {sitemap} from './anime-pages.mjs'; import assert from 'node:assert/strict'; const r=await sitemap(new Request('https://example.test/sitemap-1.xml'),{fetch:async()=>Response.json([21,21,'bad'])},1); assert.equal(r.status,200); assert.equal((await r.text()).match(/<loc>/g).length,1);"
