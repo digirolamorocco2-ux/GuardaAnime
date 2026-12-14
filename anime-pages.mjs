@@ -79,9 +79,10 @@ async function episodeGuide(request, assets) {
     (rows.length?'':'<p>Nessun episodio trovato. <a href="/anime/21#episodi">Azzera filtri</a></p>')+'<ul class="episode-grid">'+rows.map(episode=>{
       const verified=official.get(episode.number);
       const metadata=https(episode.source);
+      const watchUrl=https(verified?.[2]);
       return '<li><p class="episode-number">Episodio '+episode.number+(typeof episode.date==='string'&&episode.date?' · <time datetime="'+escape(episode.date)+'">'+escape(episode.date.split('-').reverse().join('/'))+'</time>':'')+'</p>'+
         '<h3>'+escape(verified?.[1]||episode.title)+'</h3>'+
-        (verified?'<a href="'+escape(verified[2])+'" target="_blank" rel="noopener noreferrer">Apri su Crunchyroll</a>'
+        (watchUrl?'<a href="'+escape(watchUrl)+'" target="_blank" rel="noopener noreferrer">Apri su Crunchyroll</a>'
           :metadata?'<a href="'+escape(metadata)+'" target="_blank" rel="noopener noreferrer">Scheda episodio su TVmaze</a>':'')+'</li>';
     }).join('')+'</ul>'+
     (maxPage>1?'<nav class="episode-pages" aria-label="Pagine degli episodi">'+
