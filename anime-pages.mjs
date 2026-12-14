@@ -134,5 +134,8 @@ export async function sitemap(request, assets, index) {
   if(!index)return xml('sitemapindex',Array.from({length:9},(_,i)=>'<sitemap><loc>'+escape(origin+'/sitemap-'+(i+1)+'.xml')+'</loc></sitemap>').join(''));
   const asset=await assets.fetch(new Request(new URL('/data/sitemap-'+index+'.json',request.url)));
   if(!asset.ok)return new Response(null,{status:404});
-  return xml('urlset',(await asset.json()).map(id=>'<url><loc>'+escape(origin+'/anime/'+id)+'</loc></url>').join(''));
+  let ids;
+  try { ids=await asset.json(); } catch { return new Response(null,{status:503}); }
+  if(!Array.isArray(ids))return new Response(null,{status:503});
+  return xml('urlset',[...new Set(ids.map(String).filter(id=>/^(?:[1-9]\d{0,8}|x[0-9a-f]{8})$/.test(id)))].map(id=>'<url><loc>'+escape(origin+'/anime/'+id)+'</loc></url>').join(''));
 }
