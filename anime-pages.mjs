@@ -41,7 +41,7 @@ async function episodeGuide(request, assets) {
   }
   if(!Array.isArray(snapshot?.episodes))return backup;
   const episodes = snapshot.episodes.filter(e=>e&&Number.isSafeInteger(e.number)&&e.number>0&&Number.isSafeInteger(e.season));
-  const years = [...new Set(episodes.map(episode=>episode.season))];
+  const years = [...new Set(episodes.map(episode=>episode.season))].sort((a,b)=>a-b);
   const query = (requestUrl.searchParams.get('episodio')||'').trim().slice(0,100);
   const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('it');
   const terms = normalize(query).split(/\s+/).filter(Boolean);
@@ -95,7 +95,8 @@ async function episodeGuide(request, assets) {
 export async function animePage(request, assets, key) {
   const number=key.startsWith('x')?parseInt(key.slice(1),16):Number(key);
   const url = new URL('/data/anime-'+(number%128)+'.json',request.url);
-  const file=await assets.fetch(new Request(url));
+  let file;
+  try { file=await assets.fetch(new Request(url)); } catch { return new Response('Catalogo temporaneamente indisponibile',{status:503}); }
   if(!file.ok)return new Response('Catalogo temporaneamente indisponibile',{status:503});
   let anime;
   try { anime=(await file.json())?.[key]; } catch { return new Response('Catalogo temporaneamente indisponibile',{status:503}); }
