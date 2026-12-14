@@ -132,7 +132,8 @@ const xml = (name, body) => new Response('<?xml version="1.0" encoding="UTF-8"?>
 export async function sitemap(request, assets, index) {
   const origin=new URL(request.url).origin;
   if(!index)return xml('sitemapindex',Array.from({length:9},(_,i)=>'<sitemap><loc>'+escape(origin+'/sitemap-'+(i+1)+'.xml')+'</loc></sitemap>').join(''));
-  const asset=await assets.fetch(new Request(new URL('/data/sitemap-'+index+'.json',request.url)));
+  let asset;
+  try { asset=await assets.fetch(new Request(new URL('/data/sitemap-'+index+'.json',request.url))); } catch { return new Response(null,{status:503}); }
   if(!asset.ok)return new Response(null,{status:404});
   let ids;
   try { ids=await asset.json(); } catch { return new Response(null,{status:503}); }
