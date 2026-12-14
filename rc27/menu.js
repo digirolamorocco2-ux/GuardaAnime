@@ -1,9 +1,12 @@
- const nav=document.querySelector('.bar18 nav'),toggle=document.createElement('button');
+;(function(){
+ const nav=document.querySelector('.bar18 nav'),mast=document.querySelector('.mast18');
+ if(!nav||!mast||document.getElementById('nav19'))return;
+ const toggle=document.createElement('button');toggle.type='button';
  toggle.className='all19';toggle.textContent='Menu';toggle.setAttribute('aria-expanded','false');
  toggle.setAttribute('aria-controls','nav19');nav.append(toggle);
  const panel=document.createElement('nav');panel.id='nav19';panel.hidden=true;
  panel.setAttribute('aria-label','Tutte le sezioni');
- document.querySelector('.mast18').after(panel);
+ mast.after(panel);
  for(const [label,links] of [
   ['Guarda',[['Film dal vero','/film/'],['Video locali','/local-video/catalogo.html'],['Episodi ufficiali','/guarda/'],['Guida episodi','/local-video/episodi.html'],['Link ai distributori','/local-video/episodi.html?tipo=link']]],
   ['Leggi',[['Fumetti','/serie-locali/#leggi'],['Serie locali','/serie-locali/']]],
@@ -23,7 +26,7 @@
  toggle.onclick=()=>{
   if(!panel.hidden)return closeMenu(true);
   for(const a of panel.querySelectorAll('a')){
-   if(a.pathname===location.pathname&&a.search===location.search)a.setAttribute('aria-current','page');
+   if(a.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')&&a.search===location.search)a.setAttribute('aria-current','page');
    else a.removeAttribute('aria-current')
   }
   panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.textContent='Chiudi';
@@ -38,3 +41,5 @@
  });
  window.addEventListener('pageshow',e=>{if(e.persisted&&!panel.hidden)closeMenu(true)});
  addEventListener('popstate',()=>closeMenu(false));
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+})();
