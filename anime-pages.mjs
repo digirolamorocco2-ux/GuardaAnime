@@ -79,7 +79,7 @@ async function episodeGuide(request, assets) {
     (rows.length?'':'<p>Nessun episodio trovato. <a href="/anime/21#episodi">Azzera filtri</a></p>')+'<ul class="episode-grid">'+rows.map(episode=>{
       const verified=official.get(episode.number);
       const metadata=https(episode.source);
-      return '<li><p class="episode-number">Episodio '+episode.number+(episode.date?' · <time datetime="'+escape(episode.date)+'">'+escape(episode.date.split('-').reverse().join('/'))+'</time>':'')+'</p>'+
+      return '<li><p class="episode-number">Episodio '+episode.number+(typeof episode.date==='string'&&episode.date?' · <time datetime="'+escape(episode.date)+'">'+escape(episode.date.split('-').reverse().join('/'))+'</time>':'')+'</p>'+
         '<h3>'+escape(verified?.[1]||episode.title)+'</h3>'+
         (verified?'<a href="'+escape(verified[2])+'" target="_blank" rel="noopener noreferrer">Apri su Crunchyroll</a>'
           :metadata?'<a href="'+escape(metadata)+'" target="_blank" rel="noopener noreferrer">Scheda episodio su TVmaze</a>':'')+'</li>';
@@ -89,7 +89,7 @@ async function episodeGuide(request, assets) {
       '<span>Pagina '+page+' / '+maxPage+'</span>'+
       (page<maxPage?'<a rel="next" href="'+escape(nav(page+1))+'">Successiva</a>':'')+'</nav>':'')+
     '<p>I collegamenti di visione si aprono sul servizio ufficiale. Disponibilità e lingua possono variare.</p>'+
-    external+'<p>Guida episodi: <a href="'+escape(snapshot.source)+'">TVmaze</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Numeri ordinati per anno e per progressione nella fonte. Titoli della guida prevalentemente in inglese.</p></section>';
+    external+'<p>Guida episodi: <a href="'+escape(https(snapshot.source)||'https://www.tvmaze.com/')+'">TVmaze</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Numeri ordinati per anno e per progressione nella fonte. Titoli della guida prevalentemente in inglese.</p></section>';
 }
 
 export async function animePage(request, assets, key) {
