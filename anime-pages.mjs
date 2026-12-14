@@ -23,7 +23,7 @@ function officialLinks(entries) {
 function documentPage(name, body, canonical = '') {
   return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+
     escape(name)+' · GuardaAnime</title>'+(canonical?'<link rel="canonical" href="'+escape(canonical)+'">':'')+
-    '<link rel="stylesheet" href="/anime-page.css"></head><body><header><nav><a href="/">GuardaAnime</a><a href="/?catalogo=1">Catalogo</a><a href="/anime/21">One Piece</a></nav></header><main>'+body+
+    '<link rel="stylesheet" href="/anime-page.css"></head><body><a class="skip-link" href="#main-content">Vai al contenuto</a><header><nav aria-label="Navigazione principale"><a href="/">GuardaAnime</a><a href="/?catalogo=1">Catalogo</a><a href="/anime/21">One Piece</a></nav></header><main id="main-content" tabindex="-1">'+body+
     '</main><footer><a href="https://github.com/manami-project/anime-offline-database/blob/master/LICENSE">Metadati manami-project · ODbL / DbCL</a></footer></body></html>';
 }
 
@@ -76,7 +76,7 @@ async function episodeGuide(request, assets) {
     years.map(year=>'<option value="'+year+'"'+(year===seasonFilter?' selected':'')+'>'+year+'</option>').join('')+
     '</select></label><label class="episode-checkbox"><input type="checkbox" name="fonti" value="1"'+(watchOnly?' checked':'')+'> Con link di visione</label><button class="action">Filtra episodi</button></form>'+
     '<p role="status">'+matches.length.toLocaleString('it-IT')+' risultati</p>'+
-    '<ul class="episode-grid">'+rows.map(episode=>{
+    (rows.length?'':'<p>Nessun episodio trovato. <a href="/anime/21#episodi">Azzera filtri</a></p>')+'<ul class="episode-grid">'+rows.map(episode=>{
       const verified=official.get(episode.number);
       const metadata=https(episode.source);
       return '<li><p class="episode-number">Episodio '+episode.number+(episode.date?' · <time datetime="'+escape(episode.date)+'">'+escape(episode.date.split('-').reverse().join('/'))+'</time>':'')+'</p>'+
@@ -97,7 +97,8 @@ export async function animePage(request, assets, key) {
   const url = new URL('/data/anime-'+(number%128)+'.json',request.url);
   const file=await assets.fetch(new Request(url));
   if(!file.ok)return new Response('Catalogo temporaneamente indisponibile',{status:503});
-  const anime=(await file.json())[key];
+  let anime;
+  try { anime=(await file.json())?.[key]; } catch { return new Response('Catalogo temporaneamente indisponibile',{status:503}); }
   if(!anime)return new Response(documentPage('Scheda assente','<h1>Scheda assente</h1><a href="/?catalogo=1">Torna al catalogo</a>'),{
     status:404,headers:{'Content-Type':'text/html; charset=utf-8'}
   });
@@ -107,7 +108,7 @@ export async function animePage(request, assets, key) {
   const status={FINISHED:'Concluso',ONGOING:'In corso',UPCOMING:'In arrivo'}[anime.status];
   const facts=[format,anime.animeSeason?.year,status].filter(Boolean).map(escape).join(' · ');
   const picture=https(anime.picture);
-  const alternativeTitles=[...new Set(anime.synonyms||[])].filter(title=>title!==name);
+  const alternativeTitles=[...new Set(Array.isArray(anime.synonyms)?anime.synonyms.filter(x=>typeof x==='string'):[])].filter(title=>title!==name);
   const sources=officialLinks((Array.isArray(anime.sources)?anime.sources:[]).map(https).filter(Boolean).map(url=>[new URL(url).hostname,url]));
   const editorial=key==='21'?await episodeGuide(request,assets):'';
   return new Response(documentPage(name,
