@@ -39,7 +39,8 @@ async function episodeGuide(request, assets) {
   } catch {
     return backup;
   }
-  const episodes = snapshot.episodes;
+  if(!Array.isArray(snapshot?.episodes))return backup;
+  const episodes = snapshot.episodes.filter(e=>e&&Number.isSafeInteger(e.number)&&e.number>0&&Number.isSafeInteger(e.season));
   const years = [...new Set(episodes.map(episode=>episode.season))];
   const query = (requestUrl.searchParams.get('episodio')||'').trim().slice(0,100);
   const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('it');
@@ -74,7 +75,7 @@ async function episodeGuide(request, assets) {
     '<label>Anno di trasmissione<select name="stagione"><option value="">Tutti gli anni</option>'+
     years.map(year=>'<option value="'+year+'"'+(year===seasonFilter?' selected':'')+'>'+year+'</option>').join('')+
     '</select></label><label class="episode-checkbox"><input type="checkbox" name="fonti" value="1"'+(watchOnly?' checked':'')+'> Con link di visione</label><button class="action">Filtra episodi</button></form>'+
-    '<p>'+matches.length.toLocaleString('it-IT')+' risultati</p>'+
+    '<p role="status">'+matches.length.toLocaleString('it-IT')+' risultati</p>'+
     '<ul class="episode-grid">'+rows.map(episode=>{
       const verified=official.get(episode.number);
       const metadata=https(episode.source);
@@ -107,7 +108,7 @@ export async function animePage(request, assets, key) {
   const facts=[format,anime.animeSeason?.year,status].filter(Boolean).map(escape).join(' · ');
   const picture=https(anime.picture);
   const alternativeTitles=[...new Set(anime.synonyms||[])].filter(title=>title!==name);
-  const sources=officialLinks((anime.sources||[]).map(url=>[new URL(url).hostname,url]));
+  const sources=officialLinks((Array.isArray(anime.sources)?anime.sources:[]).map(https).filter(Boolean).map(url=>[new URL(url).hostname,url]));
   const editorial=key==='21'?await episodeGuide(request,assets):'';
   return new Response(documentPage(name,
     '<article class="overview">'+(picture?'<img class="poster" src="'+escape(picture)+'" alt="">':'')+
