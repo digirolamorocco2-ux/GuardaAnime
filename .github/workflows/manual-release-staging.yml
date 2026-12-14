@@ -1,0 +1,31 @@
+name: Manual release staging
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruct verified archive without deployment
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ga-stage"
+          GA_STAGE="$RUNNER_TEMP/ga-stage" bash scripts/deploy-release.sh
+          test -s "$RUNNER_TEMP/ga-stage/public/index.html"
+          test -s "$RUNNER_TEMP/ga-stage/public/catalog-2026-27.json.gz"
+          node --check "$RUNNER_TEMP/ga-stage/worker.mjs"
+          node --check "$RUNNER_TEMP/ga-stage/rooms.mjs"
+          node --check anime-pages.mjs
+      - name: Verify configured Cloudflare token without deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -e '.success == true and .result.status == "active"' >/dev/null
