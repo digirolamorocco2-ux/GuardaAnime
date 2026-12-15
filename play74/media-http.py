@@ -4,9 +4,11 @@ import argparse, concurrent.futures, pathlib, re, sys, time, urllib.error, urlli
 parser=argparse.ArgumentParser()
 parser.add_argument("origin")
 parser.add_argument("--public", type=pathlib.Path, help="Compare returned bytes against the exact local public tree")
+parser.add_argument("--files",nargs="+",help="Optional bounded WebM routes (defaults to previous regression set)")
 parser.add_argument("--diagnostic", action="store_true", help="Report a previous LIVE baseline without gating the new candidate")
 args=parser.parse_args()
-files=("spring.webm","caminandes-1.webm","namakura-gatana.webm")
+files=tuple(args.files or ("spring.webm","caminandes-1.webm","namakura-gatana.webm"))
+assert all(re.fullmatch(r"[a-z0-9-]+\.webm",f) for f in files)
 
 def request(path, method="GET", range_=None, limit=0):
     headers={"Accept-Encoding":"identity","User-Agent":"Play-Media-Check/74"}
@@ -59,4 +61,4 @@ if failed:
     if args.diagnostic:
         print("Previous LIVE media baseline has unverified/failed cases; candidate tests remain mandatory",flush=True)
     else:sys.exit(1)
-else: print("PASS all 3 authorized WebM routes (bounded HTTP range checks)",flush=True)
+else: print(f"PASS all {len(files)} authorized WebM routes (bounded HTTP range checks)",flush=True)

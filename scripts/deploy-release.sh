@@ -66,6 +66,10 @@ python3 "$repo/play77/static-test.py" public
 node --check public/play77/player.js
 node --check public/local-video/controls.js
 node --check public/spazio27/video.js
+# Preserve all previous static assertions before expanding the local catalogue.
+python3 "$repo/play79/install.py" public
+node --check public/play79/refine.js
+python3 "$repo/play79/static-test.py" public
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
   exit 0
@@ -123,7 +127,21 @@ for attempt in 1 2 3 4 5; do
     curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play78/refine.css -o "$tmp/live-refine.css"
     cmp "$tmp/live-refine.css" public/play78/refine.css
     grep -q 'id="official78"' "$tmp/live-catalogue.html"
-    echo "PASS production exact refined navigation, player and official titles"; exit 0
+    echo "PASS production exact refined navigation, player and official titles"
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play79/refine.js -o "$tmp/live-79.js"
+    cmp "$tmp/live-79.js" public/play79/refine.js
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play79/refine.css -o "$tmp/live-79.css"
+    cmp "$tmp/live-79.css" public/play79/refine.css
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/local-video/manifest.json -o "$tmp/live-79-manifest.json"
+    cmp "$tmp/live-79-manifest.json" public/local-video/manifest.json
+    grep -q 'id="official79"' "$tmp/live-catalogue.html"
+    for title in monkaa planet-earth; do
+      curl --fail --silent --show-error --max-time 20 "https://play.digirolamorocco.com/local-video/$title.html" -o "$tmp/live-79-$title.html"
+      grep -q "/play79/refine.js" "$tmp/live-79-$title.html"
+      grep -q 'id="crediti-play"' "$tmp/live-79-$title.html"
+    done
+    python3 "$repo/play74/media-http.py" https://play.digirolamorocco.com --public public --files monkaa.webm planet-earth.webm
+    echo "PASS production exact M79 assets, manifest and new local media ranges"; exit 0
   fi
   sleep 5
 done

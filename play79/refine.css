@@ -1,0 +1,13 @@
+html[data-dr-play=true] body #play79Restart{min-height:44px}
+html[data-dr-play=true] body #play79Restart:disabled{opacity:.55;cursor:not-allowed}
+html[data-dr-play=true] body #play79RestartStatus:empty{display:none}
+html[data-dr-play=true] body #play79RestartStatus{flex:1 0 100%;font-size:.875rem}
+html[data-dr-play=true] body video[data-slug="planet-earth"]{aspect-ratio:4/3;object-fit:contain}
+html[data-dr-play=true] body #official79{margin:28px 0;padding:clamp(16px,3vw,24px);border:1px solid var(--pe-line);border-radius:10px;background:var(--pe-panel);color:var(--pe-ink)}
+#official79 h2{margin-top:0;font:400 clamp(24px,3vw,34px)/1.15 var(--pe-serif,Georgia,serif)}
+#official79 .official78Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+#official79 article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border:1px solid var(--pe-line);padding:14px;border-radius:8px;overflow-wrap:anywhere}
+#official79 h3{margin:5px 0;font:500 1.16rem/1.3 var(--pe-serif,Georgia,serif)}
+#official79 article p{line-height:1.55;margin:6px 0 12px}
+#official79 article small{color:var(--pe-muted);line-height:1.35}
+#official79 a.official78Action{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border-radius:6px;background:var(--pe-action);color:var(--pe-on)!important;text-decoration:none}

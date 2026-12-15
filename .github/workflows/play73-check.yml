@@ -1,7 +1,7 @@
-name: Play editorial navigation, player and media verification
+name: Play local films, accessible player and media verification
 on:
   push:
-    branches: [play-roadmap-77, play-roadmap-78]
+    branches: [play-roadmap-77, play-roadmap-78, play-roadmap-79]
   workflow_dispatch:
 permissions:
   contents: read
@@ -74,4 +74,6 @@ jobs:
           python3 "$GITHUB_WORKSPACE/play76/browser-carousel.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play77/browser-player.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play78/browser-refine.py" http://127.0.0.1:8789
+          python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public" --files monkaa.webm planet-earth.webm
+          python3 "$GITHUB_WORKSPACE/play79/browser-refine.py" http://127.0.0.1:8789
           rc=0
