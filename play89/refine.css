@@ -1,0 +1,9 @@
+/* A compact native, keyboard-accessible favourites shortcut and graceful media errors. */
+.play89-favourites{display:inline-flex!important;align-items:center;min-height:44px;white-space:nowrap;flex-shrink:0;font-weight:650;color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.play89-favourites:focus-visible,#play89-fantasmagorie-description summary:focus-visible,.play89-retry:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.play89-description{margin:8px 0;padding:8px 12px;border:1px solid var(--pe-line,#8885);border-radius:6px;max-width:100%;overflow-wrap:anywhere}
+.play89-description summary{min-height:44px;display:list-item;cursor:pointer;padding:9px 0;font-weight:650}
+.play89-description p{margin:8px 0}
+.play89-error{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border:1px solid currentColor;border-radius:6px;margin-block:8px}
+.play89-error[hidden]{display:none!important}
+.play89-retry{min-height:44px;max-width:100%;font:inherit;white-space:normal;overflow-wrap:anywhere;text-align:start}

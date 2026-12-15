@@ -1,7 +1,7 @@
 name: Play local films, accessible player and media verification
 on:
   push:
-    branches: [play-roadmap-77, play-roadmap-78, play-roadmap-79, play-roadmap-80, play-roadmap-81, play-roadmap-82, play-roadmap-83, play-roadmap-86, play-roadmap-87, play-roadmap-88]
+    branches: [play-roadmap-77, play-roadmap-78, play-roadmap-79, play-roadmap-80, play-roadmap-81, play-roadmap-82, play-roadmap-83, play-roadmap-86, play-roadmap-87, play-roadmap-88, play-roadmap-89]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,11 @@ jobs:
       - name: Install Chromium
         run: |
           python3 -m pip install playwright
-          python3 -m playwright install --with-deps chromium
+          python3 -m playwright install chromium
+          if ! python3 -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()'; then
+            python3 -m playwright install-deps chromium
+            python3 -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()'
+          fi
       - name: Check shared preferences and new editorial interface
         run: |
           python3 preferences58/browser_test.py "$RUNNER_TEMP/ga-stage/public"
@@ -85,7 +89,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/play86/browser-test.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public" --files football-87.webm gameplay-87.webm
           python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public" --files animation-88.webm gameplay-88.webm
-          python3 "$GITHUB_WORKSPACE/play88/browser-test.py" http://127.0.0.1:8789
+          python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public" --files fantasmagorie-89.webm
+          python3 "$GITHUB_WORKSPACE/play89/browser-test.py" http://127.0.0.1:8789
           bash "$GITHUB_WORKSPACE/play83/postcheck-test.sh" "$GITHUB_WORKSPACE/scripts/fetch-live83.sh"
           rc=0
 
