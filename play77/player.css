@@ -1,0 +1,23 @@
+/* Companion controls use the existing editorial theme. Native video controls stay intact. */
+html[data-dr-play=true] body #play77Controls {
+ display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+ box-sizing:border-box;max-width:100%;margin:12px 0 8px;padding:12px;
+ border:1px solid var(--pe-line,#849291);border-radius:8px;
+ background:var(--pe-panel,#f5f0e5);color:var(--pe-ink,#172e32);
+ font:500 .9rem/1.35 system-ui,sans-serif;
+}
+html[data-dr-play=true] body #play77Controls button,html[data-dr-play=true] body #play77Controls select {
+ min-height:44px;max-width:100%;min-width:0;padding:8px 12px;
+ box-sizing:border-box;border-radius:6px;white-space:normal;
+}
+html[data-dr-play=true] body #play77Toggle {
+ background:var(--pe-action,#143d40)!important;color:var(--pe-on,#fffdf5)!important;
+}
+#play77Controls .play77Tracks{flex:0 1 auto;min-width:0}
+#play77Controls #play77Track{flex:1 1 11rem;min-width:0}
+#play77Controls .play77NoTrack,#play77Controls .play77Status{color:inherit;overflow-wrap:anywhere}
+#play77Controls .play77Status{flex:1 0 100%;font-size:.875rem}
+#play77Controls .play77Status:empty{display:none}
+html[data-dr-play=true] body :is(#play77Controls button,#play77Controls select,video[data-play77-player]):focus-visible {
+ outline:3px solid var(--pe-focus,#095e5e)!important;outline-offset:3px!important;
+}
