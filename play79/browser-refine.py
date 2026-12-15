@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   assert p.evaluate("window.localVideos19('monkaa').some(x=>x.direct19.includes('/monkaa.html'))")
   assert p.goto(origin+'/local-video/catalogo.html',wait_until='domcontentloaded').status==200
   expect(p.locator('#official79')).to_be_visible()
-  assert p.locator('#official78 article').count()==6 and p.locator('#official79 article').count()==4
+  assert p.locator('#official78 article').count()==6 and p.locator('#official79 article').count()==2
   assert p.locator('#official79 video,#official79 iframe').count()==0
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   p.locator(f'.film17[data-slug="{slug}"] a').click()

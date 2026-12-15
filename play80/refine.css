@@ -1,0 +1,11 @@
+html[data-dr-play=true] #animation80{margin:28px 0;padding:clamp(16px,3vw,24px);background:var(--pe-panel);color:var(--pe-ink);border:1px solid var(--pe-line);border-radius:10px;scroll-margin-top:96px}
+#animation80 h2{margin-top:0;font:400 clamp(24px,3vw,34px)/1.15 var(--pe-serif,Georgia,serif)}
+#animation80 h3{margin:6px 0 10px;font:500 1.2rem/1.3 var(--pe-serif,Georgia,serif)}
+#animation80 .shorts80{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:26px}
+#animation80 .shorts80 a{display:flex;flex-direction:column;gap:8px;min-height:44px;border:1px solid var(--pe-line);padding:8px;border-radius:8px;text-decoration:none;color:var(--pe-ink);overflow-wrap:anywhere}
+#animation80 .shorts80 img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+#animation80 .official78Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+#animation80 article{border:1px solid var(--pe-line);border-radius:8px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+#animation80 article p{margin:0 0 12px;line-height:1.55}
+#animation80 .official78Action{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:var(--pe-on)!important;background:var(--pe-action);border-radius:6px;text-decoration:none}
+#animation80 a:focus-visible,.animation80Link:focus-visible{outline:2px solid var(--pe-action);outline-offset:3px}
