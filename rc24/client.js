@@ -93,9 +93,9 @@
   })
  };
  const input=$('#q'),provider=$('#provider24'),length=$('#length24');
- const prompt24=()=>input.placeholder=innerWidth<600&&document.activeElement!==input?'Cerca anime':'Titolo, studio o personaggio';
+ const prompt24=()=>input.placeholder=innerWidth<600&&document.activeElement!==input?(window.playSearch75?.t('search')||'Cerca anime'):(window.playSearch75?.t('prompt')||'Titolo, studio o personaggio');
  input.addEventListener('focus',prompt24);input.addEventListener('blur',prompt24);prompt24();
- input.setAttribute('aria-label','Cerca un anime per titolo, studio, genere o personaggio');
+ input.setAttribute('aria-label',window.playSearch75?.t('input')||'Cerca un anime per titolo, studio, genere o personaggio');
  const source=$('#searchSource');
  function sync(){
   const online=source.value!=='local';

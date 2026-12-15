@@ -1,0 +1,14 @@
+/* Search identity labels follow the existing editorial theme and user accent. */
+html[data-dr-play=true] #grid .source75 {
+ display:block;color:var(--pe-muted)!important;font-size:.73rem;line-height:1.35;
+ margin:.18rem 0 .28rem;overflow-wrap:anywhere;white-space:normal;
+}
+html[data-dr-play=true] #suggest [role=option] {
+ min-height:48px;scroll-margin-block:6px;align-items:center;
+}
+html[data-dr-play=true] #suggest [role=option] small {
+ color:var(--pe-muted)!important;white-space:normal;line-height:1.35;overflow-wrap:anywhere;
+}
+html[data-dr-play=true] #suggest [aria-selected=true] {
+ outline:2px solid var(--pe-focus)!important;outline-offset:-2px;
+}

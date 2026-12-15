@@ -15,9 +15,12 @@ p=root/'play55.js'
 data=p.read_text()
 old="if(!['it','en','es'].includes(lang))lang='it';"
 assert old in data
-data=data.replace(old, """const shared=document.cookie.split(';').map(s=>s.trim()).find(s=>s.startsWith('dr_language_v1='))?.slice(15);
-if(shared==='auto')lang=(navigator.language||'en').slice(0,2).toLowerCase();
-else if(['it','en','es'].includes(shared))lang=shared;
+data=data.replace(old, """const allowed=['auto','it','en','es'];
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const primary=document.cookie.split(';').map(s=>s.trim()).find(s=>s.startsWith('dr_language_v1='))?.slice(15)||get('dr_language_v1');
+const legacy=get('dr-language-mode')||get('play.language.v1');
+const mode=allowed.includes(primary)?primary:allowed.includes(legacy)?legacy:'auto';
+lang=mode==='auto'?(navigator.language||'en').slice(0,2).toLowerCase():mode;
 if(!['it','en','es'].includes(lang))lang='en';""")
 # Route the former language-only menu to the single shared dialog without breaking the legacy DOM.
 data=data.replace("trigger.onclick=()=>modal.showModal();","trigger.onclick=()=>{const shared=document.querySelector('#drPrefs58Open');if(shared)shared.click();else modal.showModal();};")

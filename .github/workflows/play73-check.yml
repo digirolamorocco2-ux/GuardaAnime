@@ -1,7 +1,7 @@
-name: Play editorial and media verification
+name: Play search, editorial and media verification
 on:
   push:
-    branches: [play-roadmap-74]
+    branches: [play-roadmap-75]
   workflow_dispatch:
 permissions:
   contents: read
@@ -70,4 +70,5 @@ jobs:
           test "$alive" = 1
           python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public"
           python3 "$GITHUB_WORKSPACE/play74/browser-media.py" http://127.0.0.1:8789
+          python3 "$GITHUB_WORKSPACE/play75/browser-search.py" http://127.0.0.1:8789
           rc=0
