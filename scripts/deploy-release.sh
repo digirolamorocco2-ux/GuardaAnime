@@ -75,6 +75,8 @@ node --check public/play79/refine.js
 python3 "$repo/play79/static-test.py" public
 python3 "$repo/play80/install.py" public
 python3 "$repo/play80/static-test.py" public
+python3 "$repo/play81/install.py" public
+python3 "$repo/play81/static-test.py" public
 node --check worker.mjs
 node --check public/spazio27/evening.js
 python3 "$repo/play73/check-config.py" .
@@ -154,7 +156,11 @@ for attempt in 1 2 3 4 5; do
     cmp "$tmp/live-80.css" public/play80/refine.css
     grep -q 'id="animation80"' "$tmp/live-catalogue.html"
     if grep -Eq 'sprite-fright\.html|cosmos\.html|neighbours_voisins|the-cat-came-back' "$tmp/live-catalogue.html"; then exit 1; fi
-    echo "PASS production M80 animation selection and withdrawn catalogue links"; exit 0
+    echo "PASS production M80 animation selection and withdrawn catalogue links"
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play81/refine.css -o "$tmp/live-81.css"
+    cmp "$tmp/live-81.css" public/play81/refine.css
+    grep -q 'id="animation81"' "$tmp/live-catalogue.html"
+    echo "PASS production M81 six additional official animation links"; exit 0
   fi
   sleep 5
 done
