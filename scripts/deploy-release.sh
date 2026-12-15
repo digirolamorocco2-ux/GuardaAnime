@@ -52,6 +52,8 @@ node --check play73-entry.mjs
 node --check public/play73/editorial.js
 python3 "$repo/play73/check-config.py" .
 python3 "$repo/play73/test_install.py" .
+node --test "$repo/play74/media-range.test.mjs"
+node --check public/spazio27/video.js
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
   exit 0
@@ -81,7 +83,9 @@ for attempt in 1 2 3 4 5; do
     grep -q '/play73/editorial.css' "$tmp/live.html" &&
     curl --fail --silent --show-error --max-time 20 "https://play.digirolamorocco.com/play73/editorial.css?release=$WORKERS_CI_COMMIT_SHA" -o "$tmp/live.css" &&
     cmp "$tmp/live.css" public/play73/editorial.css; then
-    echo "PASS production HTML and exact editorial CSS"; exit 0
+    echo "PASS production HTML and exact editorial CSS"
+    python3 "$repo/play74/media-http.py" https://play.digirolamorocco.com
+    echo "PASS production public media range checks"; exit 0
   fi
   sleep 5
 done

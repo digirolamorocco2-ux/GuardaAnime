@@ -32,7 +32,13 @@ assert len(files)==21
 conf=root.parent/'wrangler.toml'
 conf.write_text(conf.read_text().replace('run_worker_first = [','run_worker_first = ['+json.dumps(files)[1:-1]+', '))
 w=root.parent/'worker.mjs'
-w.write_text(w.read_text().replace('    const page =',f"    if ({json.dumps(files)}.includes(path))return serveVideo(request,env);\n    const page =")+'\n'+(src/'range.js').read_text())
+sizes={path:(root/path.lstrip('/')).stat().st_size for path in files}
+assert all(0<size<=25000000 for size in sizes.values()), sizes
+worker=w.read_text()
+assert worker.count('    const page =')==1
+worker=worker.replace('    const page =','    if (Object.hasOwn(mediaSizes74,path))return serveVideo(request,env,mediaSizes74[path]);\n    const page =')
+worker='const mediaSizes74=Object.freeze('+json.dumps(sizes,separators=(',',':'))+');\n'+worker
+w.write_text(worker+'\n'+(src/'range.js').read_text())
 for f in [root/'index.html',*root.glob('*/index.html'),root/'local-video/catalogo.html']:
  s=f.read_text()
  if 'id="data19"' not in s:continue

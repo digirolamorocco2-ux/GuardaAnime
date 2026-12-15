@@ -1,14 +1,14 @@
-name: Play 73 editorial verification
+name: Play editorial and media verification
 on:
   push:
-    branches: [play-editorial-73]
+    branches: [play-roadmap-74]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,3 +48,26 @@ jobs:
           cd "$RUNNER_TEMP/ga-stage"
           "$RUNNER_TEMP/play-cli/node_modules/.bin/wrangler" deploy --dry-run --outdir "$RUNNER_TEMP/play-bundle" --name guardaanime --keep-vars
           echo "PASS offline bundle; native Cloudflare deploy still requires read-only existing Worker access"
+      - name: Live previous version bounded media baseline (diagnostic only)
+        run: python3 play74/media-http.py https://play.digirolamorocco.com --diagnostic
+      - name: Local Workerd byte ranges, actual Chromium decoding and recovery
+        run: |
+          set -euo pipefail
+          node --test play74/media-range.test.mjs
+          MF_ENTRY="$RUNNER_TEMP/play-cli/node_modules/miniflare/dist/src/index.js" node play74/workerd-range.test.mjs
+          stage="$RUNNER_TEMP/ga-stage"
+          cd "$stage"
+          "$RUNNER_TEMP/play-cli/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8789 --config "$stage/wrangler.toml" > "$RUNNER_TEMP/play-worker.log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true; if [ "${rc:-0}" != 0 ]; then tail -80 "$RUNNER_TEMP/play-worker.log"; fi' EXIT
+          rc=1
+          alive=0
+          for i in $(seq 1 50); do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:8789/ -o /dev/null; then alive=1; break; fi
+            kill -0 "$worker_pid" || break
+            sleep 2
+          done
+          test "$alive" = 1
+          python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public"
+          python3 "$GITHUB_WORKSPACE/play74/browser-media.py" http://127.0.0.1:8789
+          rc=0
