@@ -18,7 +18,7 @@ const source=readFileSync(new URL('../rc19/range.js',import.meta.url),'utf8')+
   }};
   return serveVideo(request,{ASSETS},64)
 }};`;
-const opts={modules:[{type:'ESModule',path:'media-test.mjs',contents:source}],compatibilityDate:'2026-12-01'};
+const opts={modules:[{type:'ESModule',path:'media-test.mjs',contents:source}],compatibilityDate:'2026-06-24'};
 const mf=new Miniflare(typeof mod.convertV4MiniflareOptions==='function'?mod.convertV4MiniflareOptions(opts):opts);
 try{
  const r=await mf.dispatchFetch('http://localhost/test.webm',{headers:{Range:'bytes=5-19'}});

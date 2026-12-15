@@ -57,7 +57,7 @@ jobs:
           MF_ENTRY="$RUNNER_TEMP/play-cli/node_modules/miniflare/dist/src/index.js" node play74/workerd-range.test.mjs
           stage="$RUNNER_TEMP/ga-stage"
           cd "$stage"
-          "$RUNNER_TEMP/play-cli/node_modules/.bin/wrangler" dev --local --ip 127.0.0.1 --port 8789 --config "$stage/wrangler.toml" > "$RUNNER_TEMP/play-worker.log" 2>&1 &
+          "$RUNNER_TEMP/play-cli/node_modules/.bin/wrangler" dev --local --compatibility-date 2026-06-24 --ip 127.0.0.1 --port 8789 --config "$stage/wrangler.toml" > "$RUNNER_TEMP/play-worker.log" 2>&1 &
           worker_pid=$!
           trap 'kill "$worker_pid" 2>/dev/null || true; if [ "${rc:-0}" != 0 ]; then tail -80 "$RUNNER_TEMP/play-worker.log"; fi' EXIT
           rc=1
