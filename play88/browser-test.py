@@ -76,9 +76,10 @@ with sync_playwright() as pw:
   c.close()
  if not snapshot:
   c=b.new_context();p=c.new_page();assert p.goto(origin+'/local-video/catalogo',wait_until='domcontentloaded').status==200
+  # The hash-pinned gameplay transcode is 854x480, SAR 853:854; Chromium may expose natural display size 854x481 or 853x480.
   for slug,w,h in [('football-87',1920,1080),('gameplay-87',1920,1080),('gameplay-88',854,480),('animation-88',1620,1080)]:
    v=p.locator('#'+slug+' video');v.evaluate('v=>{v.muted=true;v.play()}')
-   p.wait_for_function("args=>{const v=document.querySelector('#'+args[0]+' video');return v.currentTime>0.4&&v.videoWidth===args[1]&&v.videoHeight===args[2]&&!v.error}",arg=[slug,w,h],timeout=30000)
+   p.wait_for_function("args=>{const v=document.querySelector('#'+args[0]+' video');const exact=v.videoWidth===args[1]&&v.videoHeight===args[2];const anamorphic=args[0]==='gameplay-88'&&((v.videoWidth===854&&v.videoHeight===481)||(v.videoWidth===853&&v.videoHeight===480));return v.currentTime>0.4&&(exact||anamorphic)&&!v.error}",arg=[slug,w,h],timeout=30000)
    v.evaluate('v=>v.pause()')
   v=p.locator('#animation-88 video');v.evaluate("v=>{v.currentTime=12;v.play()}")
   p.wait_for_function("document.querySelector('#animation-88 video').currentTime>12.2")
