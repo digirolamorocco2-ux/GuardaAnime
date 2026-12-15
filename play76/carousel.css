@@ -1,0 +1,17 @@
+/* The existing editorial palette and typography remain authoritative. */
+[data-play76-featured] .slides18[hidden],
+[data-play76-featured] .arrows18[hidden],
+[data-play76-featured] .arrival27[hidden] {display:none!important}
+[data-play76-featured] .coverFallback76 {display:none}
+[data-play76-featured][data-cover-error="true"] #cover18 {visibility:hidden}
+[data-play76-featured][data-cover-error="true"] .arrival27,
+[data-play76-featured][data-cover-error="true"] .flash27 {display:none!important}
+[data-play76-featured][data-cover-error="true"] .coverFallback76 {display:block;position:absolute;top:1rem;right:1rem;z-index:2;padding:.4rem .7rem;border-radius:.3rem;background:#202020;color:#fff;font-size:.75rem}
+.credits76Jump {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;font-size:.85rem;color:inherit}
+.copy18 .credits76Jump {color:inherit}
+.credits76Jump:focus-visible, .external76 a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#crediti-play {scroll-margin-top:5rem}
+.external76 {margin:2rem auto;padding:clamp(1rem,3vw,2rem);border:1px solid var(--pe-line,#d4d4d4);border-radius:.7rem;max-width:100%;overflow-wrap:anywhere}
+.external76 h2 {margin-top:0}
+.external76 a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.2em;color:inherit;margin-inline-end:1rem}
+@media (prefers-reduced-motion:reduce) {[data-play76-featured] .arrival27,[data-play76-featured] .flash27 {display:none!important;animation:none!important}}

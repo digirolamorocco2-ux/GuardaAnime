@@ -44,6 +44,7 @@ python3 "$repo/rc26/performance.py" public
 python3 "$repo/rc27/apply.py" public
 python3 "$repo/rc27/cineteca.py" public
 python3 "$repo/play75/install.py" public
+python3 "$repo/play76/install.py" public
 python3 "$repo/rc30/install.py" .
 python3 "$repo/play55/install.py" .
 python3 "$repo/preferences58/install.py" .
@@ -55,6 +56,8 @@ python3 "$repo/play73/check-config.py" .
 python3 "$repo/play73/test_install.py" .
 node --test "$repo/play74/media-range.test.mjs" "$repo/play75/search.test.cjs"
 node --check public/play75/search.js
+node --check public/play76/carousel.js
+python3 "$repo/play76/static-test.py" public
 node --check public/spazio27/video.js
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
@@ -92,7 +95,16 @@ for attempt in 1 2 3 4 5; do
     cmp "$tmp/live-search.js" public/play75/search.js
     curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/anime/ -o "$tmp/live-search.html"
     grep -q "/play75/search.js" "$tmp/live-search.html"
-    echo "PASS production exact search JS and catalogue HTML"; exit 0
+    echo "PASS production exact search JS and catalogue HTML"
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play76/carousel.js -o "$tmp/live-carousel.js"
+    cmp "$tmp/live-carousel.js" public/play76/carousel.js
+    grep -q 'data-play76-featured="true"' "$tmp/live.html"
+    grep -q 'id="featured76Data"' "$tmp/live-search.html"
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/local-video/spring.html -o "$tmp/live-credits.html"
+    grep -q 'id="crediti-play"' "$tmp/live-credits.html"
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/local-video/catalogo.html -o "$tmp/live-catalogue.html"
+    grep -q 'https://studio.blender.org/projects/agent-327/' "$tmp/live-catalogue.html"
+    echo "PASS production exact carousel JS, synchronized heroes and credit anchors"; exit 0
   fi
   sleep 5
 done
