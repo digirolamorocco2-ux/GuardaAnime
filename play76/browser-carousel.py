@@ -1,5 +1,6 @@
 """Actual Chromium on the reconstructed Worker, including a failed cover request."""
 import json,sys
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
 origin=sys.argv[1].rstrip('/')
 with sync_playwright() as pw:
@@ -33,7 +34,10 @@ with sync_playwright() as pw:
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
   spot.locator('#credits76').click()
   expect(p.locator('#crediti-play')).to_be_visible()
-  assert p.url.endswith(data[2]['creditHref']),p.url
+  actual=urlsplit(p.url);expected=urlsplit(data[2]['creditHref'])
+  # Cloudflare Assets redirects .html to the canonical extensionless path.
+  assert actual.path.removesuffix('.html')==expected.path.removesuffix('.html') and actual.fragment==expected.fragment,p.url
+  expect(p.locator('h1.local-title')).to_have_text(data[2]['title'])
   expect(p.locator('#crediti-play a[href*="creativecommons.org"]')).to_be_visible()
   assert p.goto(origin+'/anime/',wait_until='domcontentloaded').status==200
   selected(0)
