@@ -1,7 +1,7 @@
 /* Editorial wordmark: typography, colour tokens, no inherited legacy emblem. */
 html[data-dr-play=true] body header nav :is(.brand18,.brand24,.logo28,.drPlayWordmark),html[data-dr-play=true] body .mast18 nav>:first-child{display:inline-flex!important;align-items:center!important;padding-inline:8px 13px!important;font:500 clamp(26px,3vw,34px)/1 var(--pe-serif,Georgia,serif)!important;letter-spacing:-.055em!important;flex-shrink:0;white-space:nowrap;position:relative}
 html[data-dr-play=true] body header nav :is(.brand18,.brand24,.logo28,.drPlayWordmark)::after,html[data-dr-play=true] body .mast18 nav>:first-child::after{content:"";position:absolute;inset:auto 12px 3px 8px;height:2px;background:var(--pe-action,currentColor);border-radius:1px;opacity:.65}
-body header nav .play87-discover{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:650;text-decoration:underline;text-underline-offset:.2em;color:inherit;flex-shrink:0}
+body header nav .play87-discover,.play87-extra-nav .play87-discover{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:650;text-decoration:underline;text-underline-offset:.2em;color:inherit;flex-shrink:0}
 body header nav .play87-discover:focus-visible,#play87-search :is(a,button,input,select):focus-visible,#family87 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #play87-search,#family87,#sport87{width:min(94%,1180px);box-sizing:border-box;margin:clamp(16px,3vw,30px) auto;padding:clamp(14px,2.4vw,25px);border:1px solid var(--pe-line,#8885);border-radius:8px;overflow-wrap:anywhere;scroll-margin-top:80px}
 #play87-search [hidden]{display:none!important}
@@ -22,3 +22,5 @@ html[data-dr-play=true] body :is(#play77Controls,.controlsPlayer19) :is(button,s
 #sport87 .play87-embed{min-height:44px;font:inherit;width:100%}#sport87 .play87-embed-slot:empty{display:none}#sport87 iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:180px;border:0;border-radius:4px}#sport87 .play87-embed[hidden]{display:none!important}
 
 #play87-results .play87-save{width:auto;justify-self:start;min-height:44px;font-size:.88rem}#play87-results .play87-save[aria-pressed=true]{border:2px solid var(--pe-action,currentColor)!important}#game87{width:min(94%,1180px);box-sizing:border-box;margin:24px auto;padding:16px;border:1px solid var(--pe-line,#8885);border-radius:8px}#game87 h2,#game87 h3{margin:0 0 8px} .play87-local-card video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#111;border-radius:4px} .play87-credit{font-size:.85rem;line-height:1.55;overflow-wrap:anywhere} #sport87 .play87-local-card{grid-column:1/-1;max-width:760px} #game87 .play87-local-card{max-width:760px} .play87-credit a{display:inline!important;min-height:0!important}
+
+.play87-extra-nav{display:flex;align-items:center;margin-bottom:12px;gap:8px}

@@ -34,7 +34,7 @@ with sync_playwright() as pw:
   f.select_option('local');expect(results).to_have_count(24)
   # Favourite sync for existing video and legal external catalogue source.
   q.fill('Spring');expect(results).to_have_count(1);results.first.locator('button').click();expect(results.first.locator('button')).to_have_attribute('aria-pressed','true')
-  assert p.evaluate("localStorage.getItem('ga.watch.spring')")=='1'
+  assert p.evaluate("window.gaStore27.getItem('ga.watch.spring')")=='1'
   p.locator('#play87-clear').click();q.fill('Bluey');expect(results).to_have_count(1);results.first.locator('button').click()
   p.locator('#play87-clear').click();f.select_option('saved');expect(results).to_have_count(2)
   results.filter(has_text='Bluey').locator('button').click();expect(results).to_have_count(1)

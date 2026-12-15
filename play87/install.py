@@ -76,18 +76,23 @@ js='<script defer src="/play87/refine.js"></script>'
 count=0
 for p in root.rglob('*.html'):
  s=p.read_text()
- if 'data-dr-play="true"' not in s or '<nav' not in s:continue
+ if 'data-dr-play="true"' not in s or '<main' not in s:continue
  if 'play87-discover' in s:continue
- # Only primary nav, after the logo; player controls and content links are untouched.
+ # Attach to the primary navigation if available; otherwise preserve the page's
+ # existing header and place a compact real link immediately inside main.
  s,n=re.subn(r'(<header\b[^>]*>\s*<nav\b[^>]*>.*?</(?:a|button)>)',lambda m:m[1]+nav,s,count=1,flags=re.S)
- if not n:continue
+ if not n:
+  s,n=re.subn(r'(<main\b[^>]*>)',lambda m:m[1]+'<nav class="play87-extra-nav" aria-label="Video">'+nav+'</nav>',s,count=1)
+ assert n==1,p
  s=s.replace('</head>',css+js+'</head>',1);p.write_text(s);count+=1
-# Server-generated anime detail pages: reliable static navigation and label.
+# RC24 replaces the original brand with a classed anchor containing an image.
+# Recognize the actual server template, not one exact legacy wordmark.
 p=Path(sys.argv[2]) if len(sys.argv)>2 else root.parent/'anime-pages.mjs'
-s=p.read_text();old='<a href="/">GuardaAnime</a>';assert s.count(old)==1
-# Dynamic string is quoted with apostrophes, keep additions free of single quotes.
-s=s.replace(old,'<a href="/" class="brand18">Play</a>'+nav,1)
-s=s.replace('<link rel="stylesheet" href="/anime-page.css">','<link rel="stylesheet" href="/anime-page.css">'+css+js,1)
+s=p.read_text()
+s,n=re.subn(r'(<header\b[^>]*>\s*<nav\b[^>]*>)<a\b(?=[^>]*\bhref="/")[^>]*>.*?</a>',lambda m:m[1]+'<a href="/" class="brand24">Play</a>'+nav,s,count=1,flags=re.S)
+assert n==1,'generated primary header missing'
+assert s.count('</head>')==1
+s=s.replace('</head>',css+js+'</head>',1)
 p.write_text(s)
 for file in ('refine.css','refine.js'):shutil.copy2(src/file,out/file)
 assert count>=26, count
