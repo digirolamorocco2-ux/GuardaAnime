@@ -1,5 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# No deployment from a local shell, a preview, or an unverified checkout.
+# GA_STAGE reconstructs the exact tree and exits before any API operation.
+if [[ -z "${GA_STAGE:-}" ]]; then
+  [[ "${WORKERS_CI:-}" == 1 && "${WORKERS_CI_BRANCH:-}" == main ]] || {
+    echo "Production deployment is restricted to the existing Cloudflare main build."; exit 1;
+  }
+  [[ "${WORKERS_CI_COMMIT_SHA:-}" =~ ^[0-9a-f]{40}$ ]] &&
+    [[ "$(git rev-parse HEAD)" == "$WORKERS_CI_COMMIT_SHA" ]] || {
+      echo "Cloudflare checkout SHA mismatch; aborting."; exit 1;
+    }
+  [[ -z "${GA_BASE:-}" ]] || { echo "Production must use the verified RC12 release."; exit 1; }
+  echo "PASS exact Cloudflare production checkout $WORKERS_CI_COMMIT_SHA"
+fi
 tmp="$(mktemp -d)"
 repo="$(pwd)"
 trap 'rm -rf "$tmp"' EXIT
@@ -35,9 +48,43 @@ python3 "$repo/play55/install.py" .
 python3 "$repo/preferences58/install.py" .
 python3 "$repo/play73/install.py" .
 grep -q 'ga17home' public/index.html
+node --check play73-entry.mjs
+node --check public/play73/editorial.js
+python3 "$repo/play73/check-config.py" .
+python3 "$repo/play73/test_install.py" .
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
   exit 0
 fi
-npx wrangler deploy
+# Native Workers Builds already supplies the configured authentication.
+# Do not read, print, copy or rotate its credential. Read-only access is a gate.
+export WRANGLER_SEND_METRICS=false
+npm install --prefix "$tmp/play-cli" --no-audit --no-fund --save-exact wrangler@4.102.0
+wrangler="$tmp/play-cli/node_modules/.bin/wrangler"
+"$wrangler" deploy --dry-run --outdir "$tmp/play-bundle" --name guardaanime --keep-vars
+echo "PASS bundle dry-run; no upload"
+"$wrangler" deployments list --name guardaanime --json > "$tmp/play-deployments.json"
+python3 - "$tmp/play-deployments.json" <<'PYJSON'
+import json, sys
+data = json.load(open(sys.argv[1]))
+if isinstance(data, dict):
+    data = data.get("deployments", data.get("result", []))
+assert isinstance(data, list) and data, "No existing deployment history; refuse to publish"
+print("PASS native credential authorized to read existing guardaanime deployments")
+PYJSON
+# GitHub has already checked browser regressions on this exact release; repeat
+# the static/config and dry-run gates above on the native build before upload.
+"$wrangler" deploy --name guardaanime --keep-vars
+for attempt in 1 2 3 4 5; do
+  if curl --fail --silent --show-error --max-time 20 -H 'Cache-Control: no-cache' "https://play.digirolamorocco.com/?release=$WORKERS_CI_COMMIT_SHA" -o "$tmp/live.html" &&
+    grep -q 'data-dr-play="true"' "$tmp/live.html" &&
+    grep -q '/play73/editorial.css' "$tmp/live.html" &&
+    curl --fail --silent --show-error --max-time 20 "https://play.digirolamorocco.com/play73/editorial.css?release=$WORKERS_CI_COMMIT_SHA" -o "$tmp/live.css" &&
+    cmp "$tmp/live.css" public/play73/editorial.css; then
+    echo "PASS production HTML and exact editorial CSS"; exit 0
+  fi
+  sleep 5
+done
+echo "Production post-check failed; inspect deployment and previous version before any retry."
+exit 1
 
