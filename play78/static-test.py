@@ -32,4 +32,6 @@ assert len(links)==6 and [a['href'] for a in links]==[d['url'] for d in data]
 assert all(a['target']=='_blank' and a['rel']=='noopener noreferrer' for a in links)
 for p in (root/'index.html',root/'anime/index.html',local/'catalogo.html'):
  s=p.read_text();assert s.count('/play78/refine.js')==1 and s.count('/play78/refine.css')==1,p
+for f in (root/'spazio27/front-4925fe19d308d1.js',root/'local-video/profile.js',root/'local-video/cinema21.js'):
+ s=f.read_text();assert "toUpperCase()||'GA'" not in s and "toUpperCase()||'P'" in s,f
 print(f'PASS M78 static: {count} local players, {tracks} original tracks, six distinct external rights-holder links, no external embed')

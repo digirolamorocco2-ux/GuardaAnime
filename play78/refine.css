@@ -54,8 +54,10 @@ html[data-dr-play=true] body #official78{margin:28px 0;padding:clamp(16px,3vw,24
 #official78 a.official78Action{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border-radius:6px;background:var(--pe-action);color:var(--pe-on)!important;text-decoration:none}
 #official78 .official78Notice{line-height:1.5;margin:0 0 18px}
 /* Editorial surface colours must also reach the persistent phone navigation. */
-html[data-dr-play=true] body main:has(video[data-play77-player])>p{color:var(--pe-muted)!important}
+html[data-dr-play=true] body main:has(video[data-play77-player]) :is(.about20>p,main>p){color:var(--pe-muted)!important}
 html[data-dr-play=true] body nav.dock22.show22{background:var(--pe-panel)!important;border-color:var(--pe-line)!important;box-shadow:none!important}
 html[data-dr-play=true] body nav.dock22.show22 a{color:var(--pe-muted)!important;min-height:44px}
 html[data-dr-play=true] body nav.dock22.show22 a:is(.active,.active22,[aria-current="page"]){color:var(--pe-ink)!important;background:var(--pe-control)!important}
 html[data-dr-play=true] body nav.dock22.show22 a:is(.active,.active22,[aria-current="page"]) :is(svg,span){color:inherit!important}
+
+html[data-dr-play=true] body .mast18 .bar18 .brand18 strong{text-decoration:none!important}

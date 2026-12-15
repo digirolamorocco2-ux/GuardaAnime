@@ -24,6 +24,7 @@ with sync_playwright() as pw:
    assert r['#search']['width']>=width-30 and r['#search']['top']>=r['.all19']['bottom']
   else:
    assert abs(r['#search']['y']-r['#theme']['y'])<3 and abs(r['#search']['y']-r['.bar18 .brand18']['y'])<6
+   expect(p.locator('.avatar19')).to_have_text('P')
   p.locator('.all19').click();expect(p.locator('#nav19')).to_be_visible()
   link=p.locator('#nav19 [data-play78-official]');expect(link).to_be_visible();link.click()
   expect(p.locator('#official78')).to_be_visible()

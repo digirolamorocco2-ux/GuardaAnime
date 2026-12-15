@@ -5,6 +5,13 @@ import json,re,html,sys,shutil
 root=Path(sys.argv[1]);src=Path(__file__).parent
 dest=root/'play78';dest.mkdir(exist_ok=True)
 for f in ('refine.css','refine.js'):shutil.copy2(src/f,dest/f)
+# Change only the literal fallback of initials; a real profile named G. A. retains GA.
+for f in (root/'spazio27/front-4925fe19d308d1.js',root/'local-video/profile.js',root/'local-video/cinema21.js'):
+ s=f.read_text()
+ old="toUpperCase()||'GA'"
+ new="toUpperCase()||'P'"
+ assert old in s or new in s,f
+ f.write_text(s.replace(old,new))
 data=json.loads((src/'official.json').read_text());assert len(data)==6
 assert len(set(d['url'] for d in data))==6
 def tr(it,en,es,tag='span'):
