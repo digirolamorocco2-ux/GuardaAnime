@@ -1,0 +1,39 @@
+name: Play 73 editorial verification
+on:
+  push:
+    branches: [play-editorial-73]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruct the verified release (no deployment)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ga-stage"
+          GA_STAGE="$RUNNER_TEMP/ga-stage" bash scripts/deploy-release.sh
+          node --check "$RUNNER_TEMP/ga-stage/play73-entry.mjs"
+          node --check "$RUNNER_TEMP/ga-stage/public/play73/editorial.js"
+          python3 play73/test_install.py "$RUNNER_TEMP/ga-stage"
+      - name: Install Chromium
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Check shared preferences and new editorial interface
+        run: |
+          python3 preferences58/browser_test.py "$RUNNER_TEMP/ga-stage/public"
+          python3 play73/browser_test.py "$RUNNER_TEMP/ga-stage/public"
+      - name: Check Cloudflare deployment readiness without publishing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Cloudflare repository secret missing"; exit 1; }
+          curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -e '.success == true and .result.status == "active"' >/dev/null
