@@ -32,9 +32,11 @@ python3 "$repo/rc27/apply.py" public
 python3 "$repo/rc27/cineteca.py" public
 python3 "$repo/rc30/install.py" .
 python3 "$repo/play55/install.py" .
+python3 "$repo/preferences58/install.py" .
 grep -q 'ga17home' public/index.html
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
   exit 0
 fi
 npx wrangler deploy
+

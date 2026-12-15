@@ -1,0 +1,38 @@
+/* Accessible paired accents. Preserve original art, typography and media controls. */
+:root{--dr58-bg:#fffdf9;--dr58-ink:#172e32;--dr58-panel:#f5f0e5;--dr58-line:#758583;--dr58-accent:#254e50;--dr58-on:#fff}
+:root[data-dr-theme=paper]{--dr58-bg:#fff8e9;--dr58-ink:#362b21;--dr58-panel:#eee4d3;--dr58-line:#96846e}
+:root:is([data-dr-theme=dark],[data-dr-theme=gold],[data-dr-theme=blue],[data-dr-theme=green]){--dr58-bg:#1b2225;--dr58-ink:#f7f5eb;--dr58-panel:#273336;--dr58-line:#8d9d9f;--dr58-accent:#d5eee4;--dr58-on:#172e32}
+:root[data-dr-theme=gold]{--dr58-bg:#142330;--dr58-panel:#263745}
+:root[data-dr-theme=blue]{--dr58-bg:#172b44;--dr58-panel:#203853}
+:root[data-dr-theme=green]{--dr58-bg:#1b332a;--dr58-panel:#244537}
+:root[data-dr-accent=teal]{--dr58-accent:#17616a;--dr58-on:#fff}
+:root[data-dr-accent=blue]{--dr58-accent:#2459a6;--dr58-on:#fff}
+:root[data-dr-accent=green]{--dr58-accent:#236344;--dr58-on:#fff}
+:root[data-dr-accent=violet]{--dr58-accent:#7442a3;--dr58-on:#fff}
+:root[data-dr-accent=red]{--dr58-accent:#a32e3b;--dr58-on:#fff}
+:root[data-dr-accent=amber]{--dr58-accent:#89520d;--dr58-on:#fff}
+:root[data-dr-accent]:not([data-dr-accent=default]) body.dr-home-contrast42{--hc-action:var(--dr58-accent);--hc-on:var(--dr58-on);--hc-action-hover:var(--dr58-accent)}
+.drPrefs58Slot{box-sizing:border-box;display:flex;justify-content:flex-end;max-width:1180px;width:100%;margin:0 auto;padding:4px clamp(8px,3vw,24px)}
+html body #drPrefs58Open,html body #drPrefs58 button,html body #drPrefs58 select{box-sizing:border-box;min-height:44px;font:600 14px/1.35 system-ui,sans-serif;border:1px solid var(--dr58-line)!important;border-radius:6px;padding:8px 12px;color:var(--dr58-ink)!important;background:var(--dr58-bg)!important;cursor:pointer}
+html body #drPrefs58Open,html body #drPrefs58 button[value=close]{background:var(--dr58-accent)!important;color:var(--dr58-on)!important}
+html body #drPrefs58{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:85dvh;overflow:auto;inset:0;margin:auto;padding:20px;border:1px solid var(--dr58-line);border-radius:12px;background:var(--dr58-panel)!important;color:var(--dr58-ink)!important;font:16px/1.5 system-ui,sans-serif;text-align:left}
+#drPrefs58::backdrop{background:#0009}
+html body #drPrefs58 h2{color:inherit!important;font:600 1.65rem/1.25 Georgia,serif;margin:0 0 16px}
+#drPrefs58 label{display:grid;grid-template-columns:1fr minmax(0,1.1fr);align-items:center;gap:12px;margin:12px 0}
+#drPrefs58 select{width:100%;max-width:100%}
+#drPrefs58 p{font-size:14px;color:inherit!important}
+#drPrefs58 .dr58Actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+html body :is(#drPrefs58Open,#drPrefs58 button,#drPrefs58 select):focus-visible{outline:3px solid var(--dr58-ink)!important;outline-offset:3px!important}
+@media(max-width:360px){#drPrefs58 label{grid-template-columns:1fr;gap:4px}}
+/* Library shelves have a deliberately restrained editorial surface. */
+html:has(link[href*="shelf55.css"])[data-dr-theme] body{background:var(--dr58-bg);color:var(--dr58-ink)}
+html:has(link[href*="shelf55.css"])[data-dr-theme] :is(header,article){border-color:var(--dr58-line)}
+html:has(link[href*="shelf55.css"])[data-dr-theme] article{background:var(--dr58-panel);color:var(--dr58-ink)}
+html:has(link[href*="shelf55.css"])[data-dr-theme] :is(header>a,a,small,output){color:var(--dr58-ink)}
+html:has(link[href*="shelf55.css"])[data-dr-theme] :is(input,select,button){background:var(--dr58-bg);color:var(--dr58-ink);border-color:var(--dr58-line)}
+html:has(link[href*="shelf55.css"])[data-dr-theme] .buy{background:var(--dr58-accent);color:var(--dr58-on)}
+/* Play's shell only — do not recolour film imagery or playback overlays. */
+html[data-dr-play=true][data-dr-theme] body{background:var(--dr58-bg)!important;color:var(--dr58-ink)}
+html[data-dr-play=true][data-dr-theme] .mast18{background:var(--dr58-panel)!important;color:var(--dr58-ink)!important}
+html[data-dr-play=true][data-dr-theme] .mast18 :is(a,button){color:var(--dr58-ink)}
+html[data-dr-play=true][data-dr-theme] .mast18 input{background:var(--dr58-bg);color:var(--dr58-ink);border-color:var(--dr58-line)}
