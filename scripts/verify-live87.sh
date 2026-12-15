@@ -120,3 +120,7 @@ grep -q 'data-video-id="k6NFICckV3g"' "$tmp/live-catalogue.html"
 grep -q 'data-video-id="8UThxV3IHh4"' "$tmp/live-catalogue.html"
 grep -q 'https://www.inter.it/it/inter-24-7' "$tmp/live-catalogue.html"
 echo "PASS official football links and user-activated embedded player configuration"
+grep -q 'id="football-87"' "$tmp/live-catalogue.html"
+grep -q 'id="gameplay-87"' "$tmp/live-catalogue.html"
+python3 "$repo/play74/media-http.py" https://play.digirolamorocco.com --public public --files football-87.webm gameplay-87.webm
+echo "PASS new local CC clip byte ranges, including exact first/suffix bytes"

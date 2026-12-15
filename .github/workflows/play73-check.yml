@@ -83,6 +83,7 @@ jobs:
           bash "$GITHUB_WORKSPACE/play82/retry-test.sh" "$GITHUB_WORKSPACE/scripts/retry-postcheck82.sh"
           python3 "$GITHUB_WORKSPACE/play83/browser-test.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play86/browser-test.py" http://127.0.0.1:8789
+          python3 "$GITHUB_WORKSPACE/play74/media-http.py" http://127.0.0.1:8789 --public "$stage/public" --files football-87.webm gameplay-87.webm
           python3 "$GITHUB_WORKSPACE/play87/browser-test.py" http://127.0.0.1:8789
           bash "$GITHUB_WORKSPACE/play83/postcheck-test.sh" "$GITHUB_WORKSPACE/scripts/fetch-live83.sh"
           rc=0
