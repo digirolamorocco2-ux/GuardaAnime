@@ -79,6 +79,10 @@ python3 "$repo/play81/install.py" public
 python3 "$repo/play81/static-test.py" public
 python3 "$repo/play82/install.py" public
 python3 "$repo/play82/static-test.py" public
+python3 "$repo/play83/install.py" public
+python3 "$repo/play83/static-test.py" public
+node --check public/play83/refine.js
+bash "$repo/play83/postcheck-test.sh" "$repo/scripts/fetch-live83.sh"
 node --check worker.mjs
 python3 "$repo/play73/check-config.py" .
 node --check worker.mjs
@@ -108,4 +112,4 @@ PYJSON
 # the static/config and dry-run gates above on the native build before upload.
 "$wrangler" deploy --name guardaanime --keep-vars
 # Retrying only the entire read-only verification, never the upload.
-bash "$repo/scripts/retry-postcheck82.sh" 5 8 bash "$repo/scripts/verify-live82.sh" "$repo" "$tmp/live-check" "$WORKERS_CI_COMMIT_SHA"
+bash "$repo/scripts/retry-postcheck82.sh" 5 8 bash "$repo/scripts/verify-live83.sh" "$repo" "$tmp/live-check" "$WORKERS_CI_COMMIT_SHA"
