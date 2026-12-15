@@ -33,7 +33,14 @@ jobs:
       - name: Check Cloudflare deployment readiness without publishing
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Cloudflare repository secret missing"; exit 1; }
-          curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -e '.success == true and .result.status == "active"' >/dev/null
+          api="https://api.cloudflare.com/client/v4"
+          cf_get() { curl --fail --silent --show-error --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/$1"; }
+          if ! cf_get "user/tokens/verify" | jq -e '.success==true and .result.status=="active"' >/dev/null; then
+            [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]] || { echo "::error::For an account-owned token set CLOUDFLARE_ACCOUNT_ID in repository secrets."; exit 1; }
+            cf_get "accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" | jq -e '.success==true and .result.status=="active"' >/dev/null
+          fi
+          echo "PASS active token (no production deployment)"
