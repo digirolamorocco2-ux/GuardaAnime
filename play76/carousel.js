@@ -37,14 +37,20 @@
       copy.animate?.([{opacity: .65},{opacity: 1}], {duration: 220});
     }
   };
-  dots.forEach((b,i) => {b.setAttribute('aria-label','Mostra '+items[i].title); b.addEventListener('click', () => select(i));});
+  dots.forEach((b,i) => {
+    b.setAttribute('aria-label','Mostra '+items[i].title);
+    b.style.backgroundImage = 'url("' + items[i].poster + '")';
+    b.addEventListener('click', () => select(i));
+  });
   arrows.forEach((b,i) => b.addEventListener('click', () => select(active + (i ? 1 : -1))));
   spot.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     if (!e.target.closest('.slides18,.arrows18')) return;
     e.preventDefault();
+    // The legacy global spatial-navigation listener must not steal carousel focus.
+    e.stopPropagation();
     select(e.key === 'Home' ? 0 : e.key === 'End' ? items.length-1 : active + (e.key === 'ArrowRight' ? 1 : -1));
-    if (e.target.closest('.slides18')) dots[active].focus();
+    if (e.target.closest('.slides18')) dots[active].focus({preventScroll:true});
   });
   spot.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
   spot.addEventListener('touchcancel', () => {start = null;}, {passive:true});
