@@ -1,7 +1,7 @@
 name: Play local films, accessible player and media verification
 on:
   push:
-    branches: [play-roadmap-77, play-roadmap-78, play-roadmap-79, play-roadmap-80, play-roadmap-81, play-roadmap-82, play-roadmap-83, play-roadmap-86]
+    branches: [play-roadmap-77, play-roadmap-78, play-roadmap-79, play-roadmap-80, play-roadmap-81, play-roadmap-82, play-roadmap-83, play-roadmap-86, play-roadmap-87]
   workflow_dispatch:
 permissions:
   contents: read
@@ -83,5 +83,7 @@ jobs:
           bash "$GITHUB_WORKSPACE/play82/retry-test.sh" "$GITHUB_WORKSPACE/scripts/retry-postcheck82.sh"
           python3 "$GITHUB_WORKSPACE/play83/browser-test.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play86/browser-test.py" http://127.0.0.1:8789
+          python3 "$GITHUB_WORKSPACE/play87/browser-test.py" http://127.0.0.1:8789
           bash "$GITHUB_WORKSPACE/play83/postcheck-test.sh" "$GITHUB_WORKSPACE/scripts/fetch-live83.sh"
           rc=0
+
