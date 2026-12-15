@@ -31,8 +31,26 @@ with sync_playwright() as pw:
   q.fill('pokemon');expect(results).to_have_count(2);assert any('Pokémon' in a.inner_text() for a in results.all())
   q.fill('nonexistent 789234');expect(results).to_have_count(0);assert p.locator('#play87-status').inner_text()
   p.locator('#play87-clear').click();expect(q).to_have_value('');expect(f).to_have_value('all')
-  f.select_option('local');expect(results).to_have_count(22)
+  f.select_option('local');expect(results).to_have_count(24)
+  # Favourite sync for existing video and legal external catalogue source.
+  q.fill('Spring');expect(results).to_have_count(1);results.first.locator('button').click();expect(results.first.locator('button')).to_have_attribute('aria-pressed','true')
+  assert p.evaluate("localStorage.getItem('ga.watch.spring')")=='1'
+  p.locator('#play87-clear').click();q.fill('Bluey');expect(results).to_have_count(1);results.first.locator('button').click()
+  p.locator('#play87-clear').click();f.select_option('saved');expect(results).to_have_count(2)
+  results.filter(has_text='Bluey').locator('button').click();expect(results).to_have_count(1)
+  p.locator('#play87-clear').click()
   f.select_option('archive');expect(results).to_have_count(6)
+  f.select_option('sport');expect(results).to_have_count(8)
+  q.fill('inter como');expect(results).to_have_count(1)
+  p.locator('#play87-clear').click();expect(p.locator('#sport87 article')).to_have_count(8)
+  f.select_option('gameplay');expect(results).to_have_count(1)
+  assert results.first.locator('a').get_attribute('href').endswith('#gameplay-87')
+  for slug in ('football-87','gameplay-87'):
+   clip=p.locator('#'+slug+' video');assert clip.evaluate('v=>v.controls&&v.playsInline')
+   assert p.locator('#'+slug+' .play87-credit a').count()==2
+  assert p.locator('#sport87 iframe').count()==0
+  p.locator('#sport87 .play87-embed').first.click();expect(p.locator('#sport87 iframe')).to_have_count(1)
+  assert p.locator('#sport87 iframe').get_attribute('src')=='https://www.youtube-nocookie.com/embed/k6NFICckV3g'
   f.select_option('cartoon');q.fill('Tears of Steel');expect(results).to_have_count(0)
   p.locator('#play87-clear').click();expect(p.locator('#family87 article')).to_have_count(4)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),'catalog overflow'
@@ -46,7 +64,10 @@ with sync_playwright() as pw:
   print(f'PASS M87 Chromium {width} {lang}: search, filters, rights links, navigation, native player speed synchronization, touch-size controls',flush=True)
   c.close()
  if not snapshot:
-  c=b.new_context();p=c.new_page();assert p.goto(origin+'/anime/21',wait_until='domcontentloaded').status==200
+  c=b.new_context();p=c.new_page();assert p.goto(origin+'/local-video/catalogo',wait_until='domcontentloaded').status==200
+  for slug in ('football-87','gameplay-87'):
+   v=p.locator('#'+slug+' video');v.evaluate('v=>{v.muted=true;v.play()}');p.wait_for_function("id=>{const v=document.querySelector('#'+id+' video');return v.currentTime>0.4&&v.videoWidth===1920&&v.videoHeight===1080&&!v.error}",arg=slug,timeout=30000);v.evaluate('v=>v.pause()')
+  c.close();c=b.new_context();p=c.new_page();assert p.goto(origin+'/anime/21',wait_until='domcontentloaded').status==200
   expect(p.locator('header nav .play87-discover')).to_be_visible()
   assert p.locator('header nav a').first.inner_text().strip()=='Play'
   c.close()

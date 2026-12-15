@@ -86,6 +86,7 @@ python3 "$repo/play86/install.py" public
 python3 "$repo/play86/static-test.py" public
 node --check anime-pages.mjs
 python3 "$repo/play87/install.py" public
+python3 "$repo/play87/media-install.py" .
 python3 "$repo/play87/static-test.py" public
 node --check anime-pages.mjs
 node --check public/play87/refine.js

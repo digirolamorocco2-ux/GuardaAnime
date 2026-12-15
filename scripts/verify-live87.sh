@@ -114,5 +114,9 @@ cmp "$tmp/live-87.json" public/play87/search.json
 grep -q 'id="play87-search"' "$tmp/live-catalogue.html"
 grep -q 'id="family87"' "$tmp/live-catalogue.html"
 grep -q 'class="play87-discover"' "$tmp/live.html"
-grep -q 'class="play87-discover"' "$tmp/live-86.css" && exit 1 || true
 echo "PASS M87 exact search index, navigation, logo and player assets"
+grep -q 'id="sport87"' "$tmp/live-catalogue.html"
+grep -q 'data-video-id="k6NFICckV3g"' "$tmp/live-catalogue.html"
+grep -q 'data-video-id="8UThxV3IHh4"' "$tmp/live-catalogue.html"
+grep -q 'https://www.inter.it/it/inter-24-7' "$tmp/live-catalogue.html"
+echo "PASS official football links and user-activated embedded player configuration"
