@@ -54,6 +54,11 @@ patch("q.addEventListener('input',show);filter.addEventListener('change',show);"
   filter.addEventListener('change',()=>{syncURL();show()});''')
 patch("q.value='';filter.value='all';show();q.focus()", "q.value='';filter.value='all';syncURL();show();q.focus()")
 patch("filter.value=a.dataset.play88Kind;q.value='';show();filter.focus()", "filter.value=a.dataset.play88Kind;q.value='';syncURL();show();filter.focus()")
+patch("  const collectionLinks=[...document.querySelectorAll('[data-play88-kind]')];", "  const collectionLinks=[...document.querySelectorAll('[data-play88-kind]')];const shortcut=document.querySelector('.play89-favourites');")
+patch("   syncCards();", "   syncCards();if(shortcut){if(filter.value==='saved')shortcut.setAttribute('aria-current','true');else shortcut.removeAttribute('aria-current');}")
+patch("  const auth=new MutationObserver(show);", '''  if(shortcut)shortcut.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();filter.value='saved';q.value='';syncURL();show();filter.focus();});
+  const auth=new MutationObserver(show);''')
+
 patch(" }).catch(()=>{});"," }).catch(()=>{const msg={it:'Ricerca non disponibile. Esplora le raccolte qui sotto.',en:'Search unavailable. Browse the collections below.',es:'Búsqueda no disponible. Explora las colecciones a continuación.'};const fallback=document.querySelector('#play87-fallback');if(fallback){fallback.hidden=false;fallback.textContent=msg[language()]||msg.it}});")
 p.write_text(js)
 p=root/'play88/player.js';js=p.read_text()
