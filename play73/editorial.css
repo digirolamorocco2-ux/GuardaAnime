@@ -131,3 +131,22 @@ html[data-dr-play=true] body .spot18 .arrows18 button{background:var(--pe-contro
 html[data-dr-play=true] body .mast18 input::placeholder{color:var(--pe-muted)!important;opacity:1}
 html[data-dr-play=true] body #drPrefs58 select{background:var(--pe-control)!important;color:var(--pe-ink)!important;border-color:var(--pe-line)!important}
 @media(max-width:760px){html[data-dr-play=true] body .spot18 .copy18{margin-top:0;padding-top:15px}html[data-dr-play=true] body #cover18{border-bottom:1px solid var(--pe-line)!important}}
+/* Legacy high-specificity film and consent components use the same paired colors. */
+html[data-dr-play=true] body #cin{color:var(--pe-ink)!important;font-family:var(--pe-sans)!important}
+html[data-dr-play=true] body #cin :is(details,#guide,#room,#detail,.challenge,.feedback,.drColumns,.drStage){background:var(--pe-panel)!important;color:var(--pe-ink)!important;border-color:var(--pe-line)!important;box-shadow:none!important;border-radius:8px!important}
+html[data-dr-play=true] body #cin :is(input,textarea)::placeholder{color:var(--pe-muted)!important;opacity:1}
+html[data-dr-play=true] body #cin :is(#verify,#again,button[aria-pressed=true]){background:var(--pe-action)!important;color:var(--pe-on)!important;border-color:var(--pe-action)!important;border-radius:6px!important}
+html[data-dr-play=true] body #cin :is(#info,#status,#guideHint,.signature,.availability,.credit){color:var(--pe-muted)!important}
+html[data-dr-play=true] body #cin #detail :is(#outside,.drLinks a){display:inline-flex;align-items:center;background:var(--pe-control)!important;color:var(--pe-ink)!important;border:1px solid var(--pe-line)!important;border-radius:6px!important;min-height:44px}
+html[data-dr-play=true] body #cin .art{background:linear-gradient(125deg,#203b3d,#172e32)!important;color:#fffdf9!important;border-radius:6px!important}
+html[data-dr-play=true] body :is(#drHome,#ga17home #drHome){background:var(--pe-panel)!important;color:var(--pe-ink)!important;border:1px solid var(--pe-line)!important;border-radius:8px!important}
+html[data-dr-play=true] body :is(#drHome,#ga17home #drHome) a{background:var(--pe-control)!important;color:var(--pe-ink)!important;border:1px solid var(--pe-line)!important;border-radius:6px!important}
+html[data-dr-play=true] body :is(#drHome,#ga17home #drHome) .drTitle{font:400 1.25rem/1.2 var(--pe-serif)!important;background:transparent!important;border-color:transparent!important;color:var(--pe-ink)!important}
+html[data-dr-play=true] body :is(#drHome,#ga17home #drHome) a:hover{background:var(--pe-panel)!important;outline-color:var(--pe-focus)!important}
+html[data-dr-play=true] body #drChoices :is(dialog,.drDismiss){background:var(--pe-panel)!important;color:var(--pe-ink)!important;border-color:var(--pe-line)!important;border-radius:8px!important}
+html[data-dr-play=true] body #drChoices :is(h2,h3,a,label,p){color:var(--pe-ink)!important}
+html[data-dr-play=true] body #drChoices .drRow button{background:var(--pe-action)!important;color:var(--pe-on)!important;border-radius:6px!important}
+html[data-dr-play=true] body nav.short33 a{background:var(--pe-control)!important;color:var(--pe-ink)!important;border-color:var(--pe-line)!important;border-radius:6px!important}
+html[data-dr-play=true] body nav.short33 a:first-child{background:var(--pe-action)!important;color:var(--pe-on)!important;border-color:var(--pe-action)!important}
+html[data-dr-play=true] body #ga17home #home-collections .collection-title h2{color:var(--pe-ink)!important;font:400 clamp(23px,2.55vw,37px)/1.18 var(--pe-serif)!important;text-transform:none!important}
+html[data-dr-play=true] body #ga17home #home-collections .collection-title .collection-action{background:var(--pe-action)!important;color:var(--pe-on)!important;border-radius:6px!important}
