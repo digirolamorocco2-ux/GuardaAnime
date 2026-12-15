@@ -31,6 +31,7 @@ python3 "$repo/rc26/performance.py" public
 python3 "$repo/rc27/apply.py" public
 python3 "$repo/rc27/cineteca.py" public
 python3 "$repo/rc30/install.py" .
+python3 "$repo/play55/install.py" .
 grep -q 'ga17home' public/index.html
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
