@@ -43,9 +43,24 @@ for file,path,title,desc in pages:
    destination='/' if anime else '/anime/'
    first=tr('span','Home' if anime else 'Catalogo anime','Home' if anime else 'Anime catalogue','Inicio' if anime else 'Catálogo de anime')
    second=tr('span','Film e cortometraggi','Films and shorts','Películas y cortos')
-   intro=f'<div class="play86Intro">{title_text}{description}<div class="play86Links"><a href="{destination}">{first}</a><a href="/local-video/catalogo">{second}</a></div></div>'
+   third=tr('span','Titoli celebri e archivi','Familiar titles and archives','Títulos conocidos y archivos')
+   intro=f'<div class="play86Intro">{title_text}{description}<div class="play86Links"><a href="{destination}">{first}</a><a href="/local-video/catalogo">{second}</a><a href="/local-video/catalogo#official86">{third}</a></div></div>'
    assert s.count('<div id="browseView">')==1;s=s.replace('<div id="browseView">','<div id="browseView">'+intro,1)
   s=s.replace('Apri il catalogo dei 21 video locali','Apri il catalogo dei 22 video locali').replace('21 local videos','22 local videos').replace('21 vídeos locales','22 vídeos locales')
+ if file=='local-video/catalogo.html' and 'id="official86"' not in s:
+  cards=[];items=json.loads((src/'official.json').read_text());assert len(items)==7
+  for d in items:
+   assert d['url'] not in s and d['url'].startswith('https://')
+   if d['type']=='official':
+    assert re.fullmatch(r'https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}',d['url'])
+    action=tr('span','Guarda sul canale ufficiale','Watch on official channel','Ver en el canal oficial');label=''
+   else:
+    assert d['type']=='archive' and urlsplit(d['url']).netloc in ('orange.blender.org','commons.wikimedia.org')
+    action=tr('span','Archivio e download','Archive and download','Archivo y descarga')
+    label='<p class="play86Rights">'+E(d['license'])+' · <a href="'+E(d['evidence'])+'" target="_blank" rel="noopener noreferrer">'+tr('span','Diritti','Rights','Derechos')+'</a></p>'
+   cards.append('<article><small>'+E(d['provider'])+'</small><h3>'+E(d['title'])+'</h3>'+tr('p',d['it'],d['en'],d['es'])+label+'<a class="play86OfficialAction" href="'+E(d['url'])+'" target="_blank" rel="noopener noreferrer">'+action+'</a></article>')
+  block='<section id="official86" aria-labelledby="official86-title"><h2 id="official86-title">'+tr('span','Titoli celebri e archivi','Familiar titles and archives','Títulos conocidos y archivos')+'</h2>'+tr('p','Cinque opere sui canali dei titolari e due archivi con indicazioni sui diritti. Play non ospita questi file: disponibilità, lingua e condizioni dipendono dalla fonte.','Five works on rights holders’ channels and two archives with rights information. Play does not host these files: availability, language and terms depend on the source.','Cinco obras en canales oficiales y dos archivos con información de derechos. Play no aloja estos archivos: disponibilidad, idioma y condiciones dependen de la fuente.')+'<div class="official78Grid">'+''.join(cards)+'</div></section>'
+  assert s.count('<section class="external76"')==1;s=s.replace('<section class="external76"',block+'<section class="external76"',1)
  p.write_text(s)
 rows=[]
 for d in manifest:

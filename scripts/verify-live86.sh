@@ -100,3 +100,8 @@ grep -q 'class="play86Intro"' "$tmp/live.html"
 grep -q '<meta property="og:type" content="website">' "$tmp/live.html"
 grep -q '<link rel="canonical" href="https://play.digirolamorocco.com/local-video/humorous-phases">' "$tmp/live-82-film.html"
 echo "PASS M86 exact public SEO assets, indexed video sitemap, canonical film, homepage metadata"
+
+grep -q 'id="official86"' "$tmp/live-catalogue.html"
+grep -q 'https://www.youtube.com/watch?v=LYvO8eaWJNc' "$tmp/live-catalogue.html"
+grep -q 'https://orange.blender.org/download/' "$tmp/live-catalogue.html"
+echo "PASS M86 official licensed external sources and archives"

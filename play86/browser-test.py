@@ -21,9 +21,9 @@ with sync_playwright() as pw:
    return r.continue_()
   c.route('**/*',route);p=c.new_page();p.set_default_timeout(25000);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   assert p.goto(origin+'/',wait_until='domcontentloaded').status==200
-  expect(p.locator('.play86Intro h1')).to_have_text(title);expect(p.locator('.play86Intro a')).to_have_count(2)
+  expect(p.locator('.play86Intro h1')).to_have_text(title);expect(p.locator('.play86Intro a')).to_have_count(3)
   assert p.locator('.play86Intro a').first.get_attribute('href')=='/anime/'
-  assert p.locator('.play86Intro a').last.get_attribute('href')=='/local-video/catalogo'
+  assert p.locator('.play86Intro a').nth(1).get_attribute('href')=='/local-video/catalogo' and p.locator('.play86Intro a').last.get_attribute('href')=='/local-video/catalogo#official86'
   for a in p.locator('.play86Intro a').all():assert a.bounding_box()['height']>=44
   assert p.locator('meta[property="og:url"]').get_attribute('content')=='https://play.digirolamorocco.com/'
   assert p.locator('meta[property="og:type"]').get_attribute('content')=='website'
@@ -33,9 +33,12 @@ with sync_playwright() as pw:
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   if snapshot:p.screenshot(path=f'/tmp/play86-{width}.png',animations='disabled')
   # Crawlable link is an actual navigation, not a JS-only filter.
-  p.locator('.play86Intro a').last.click();expect(p.locator('h1')).to_be_visible()
+  p.locator('.play86Intro a').nth(1).click();expect(p.locator('h1')).to_be_visible()
   assert p.url.endswith('/local-video/catalogo'),p.url
   assert p.locator('link[rel=canonical]').get_attribute('href')=='https://play.digirolamorocco.com/local-video/catalogo'
+  section=p.locator('#official86');expect(section.locator('article')).to_have_count(7)
+  assert section.locator('video,iframe,audio').count()==0
+  for a in section.locator('.play86OfficialAction').all():assert a.bounding_box()['height']>=44
   for uri,slug in [('/local-video/','morevna-3'),('/local-video/humorous-phases','humorous-phases')]:
    assert p.goto(origin+uri,wait_until='domcontentloaded').status==200
    v=p.locator('video[data-slug]');expect(v).to_have_attribute('data-slug',slug);assert v.evaluate('v=>v.controls&&v.playsInline')

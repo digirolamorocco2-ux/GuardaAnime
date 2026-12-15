@@ -35,3 +35,13 @@ for d,e in zip(m,entries):
  assert v.findtext('v:description',namespaces=n)==dict(p.meta)['description'] and 'crediti-play' in s
  assert v.find('v:publication_date',n) is None
 print('PASS Play86 static: 26 pages, 22 exact watch/media/poster URLs and real durations, credits and native controls preserved')
+
+# All seven links are distinct, external and not embedded; no unlicensed local files.
+import re
+cat=(r/'local-video/catalogo.html').read_text();part=cat.split('<section id="official86"',1)[1].split('</section>',1)[0]
+items=json.loads((Path(__file__).parent/'official.json').read_text());assert len(items)==7 and part.count('<article>')==7 and not re.search(r'<(?:iframe|video|audio|script)\b',part)
+for d in items:
+ assert cat.count(d['url'])==1 and d['url'] in part
+ if d['type']=='archive':assert d['license'] in part and d['evidence'] in part
+assert sum(d['type']=='official' for d in items)==5 and sum(d['type']=='archive' for d in items)==2
+print('PASS seven official/archive links, no external embed or local media change')
