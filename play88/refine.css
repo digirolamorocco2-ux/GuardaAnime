@@ -1,0 +1,12 @@
+/* Add compact, legible controls without replacing native video UI. */
+.play88-collections{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+#play87-search .play88-collections a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--pe-line,#8887);border-radius:6px;color:inherit;font-weight:650;text-decoration:none}
+#play87-search .play88-collections a[aria-current=true]{border:2px solid var(--pe-action,currentColor);text-decoration:underline;text-underline-offset:.2em}
+.play88-grid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+#game87 .play88-grid article{border:1px solid var(--pe-line,#8885);border-radius:6px;min-width:0;padding:12px;display:grid;gap:6px}
+#family87 .play87-local-card,#game87 .play87-local-card{margin-top:16px;max-width:760px}
+.play88-card-save,.play88-resume button,.play88-close{min-height:44px;font:inherit;max-width:100%;margin-block:4px;padding:8px 12px;white-space:normal;overflow-wrap:anywhere;justify-self:start}
+.play88-card-save[aria-pressed=true]{border:2px solid var(--pe-action,currentColor)!important}
+.play88-resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.play88-resume[hidden]{display:none!important}
+:where(.play88-collections a,.play88-card-save,.play88-resume button,.play88-close):focus-visible{outline:2px solid currentColor;outline-offset:3px}
