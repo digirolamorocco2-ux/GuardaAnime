@@ -50,6 +50,9 @@ python3 "$repo/rc30/install.py" .
 python3 "$repo/play55/install.py" .
 python3 "$repo/preferences58/install.py" .
 python3 "$repo/play73/install.py" .
+python3 "$repo/play78/install.py" public
+node --check public/play78/refine.js
+python3 "$repo/play78/static-test.py" public
 grep -q 'ga17home' public/index.html
 node --check play73-entry.mjs
 node --check public/play73/editorial.js
@@ -114,7 +117,13 @@ for attempt in 1 2 3 4 5; do
     curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play77/player.css -o "$tmp/live-player.css"
     cmp "$tmp/live-player.css" public/play77/player.css
     grep -q 'data-play77-player="true"' "$tmp/live-credits.html"
-    echo "PASS production exact accessible player"; exit 0
+    echo "PASS production exact accessible player"
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play78/refine.js -o "$tmp/live-refine.js"
+    cmp "$tmp/live-refine.js" public/play78/refine.js
+    curl --fail --silent --show-error --max-time 20 https://play.digirolamorocco.com/play78/refine.css -o "$tmp/live-refine.css"
+    cmp "$tmp/live-refine.css" public/play78/refine.css
+    grep -q 'id="official78"' "$tmp/live-catalogue.html"
+    echo "PASS production exact refined navigation, player and official titles"; exit 0
   fi
   sleep 5
 done

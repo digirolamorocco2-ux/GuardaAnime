@@ -1,7 +1,7 @@
-name: Play player, carousel, search and media verification
+name: Play editorial navigation, player and media verification
 on:
   push:
-    branches: [play-roadmap-77]
+    branches: [play-roadmap-77, play-roadmap-78]
   workflow_dispatch:
 permissions:
   contents: read
@@ -73,4 +73,5 @@ jobs:
           python3 "$GITHUB_WORKSPACE/play75/browser-search.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play76/browser-carousel.py" http://127.0.0.1:8789
           python3 "$GITHUB_WORKSPACE/play77/browser-player.py" http://127.0.0.1:8789
+          python3 "$GITHUB_WORKSPACE/play78/browser-refine.py" http://127.0.0.1:8789
           rc=0
