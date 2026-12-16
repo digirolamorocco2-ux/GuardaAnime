@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Castle House · Rights Desk</title>
+<meta name="claude:search" content="Strumento di revisione dei diritti per un catalogo di film, serie e anime: coda di opere con stato, verifica automatica di pubblico dominio in Italia, licenze e link ufficiali, approvazione con nome e storico. Si importano metadati da JSON, CSV o URL di Wikimedia Commons e si esporta il catalogo approvato. Rights desk, gestione diritti, catalogo legale.">
+<style>
+:root{color-scheme:light;--page:#f7f3ea;--panel:#efe7d7;--ctl:#fffcf6;--ink:#13232e;--muted:#4d5a63;--line:#8b8272;--act:#a8432a;--on:#fffaf2;--focus:#1c5f87;
+ --ok:#1f6b3a;--warn:#8a5a00;--bad:#9b2634;--r:8px;--rl:12px;--sh:0 0 2px rgb(0 0 0/.1),0 2px 6px rgb(0 0 0/.1);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#16202a;--panel:#1e2a35;--ctl:#25323e;--ink:#eef2f4;--muted:#b9c4cb;--line:#7d8a94;--act:#e0714f;--on:#1a0f0a;--focus:#8cc8f0;--ok:#7fd19a;--warn:#f2c66b;--bad:#ff9aa5}}
+:root[data-theme=dark]{color-scheme:dark;--page:#16202a;--panel:#1e2a35;--ctl:#25323e;--ink:#eef2f4;--muted:#b9c4cb;--line:#7d8a94;--act:#e0714f;--on:#1a0f0a;--focus:#8cc8f0;--ok:#7fd19a;--warn:#f2c66b;--bad:#ff9aa5}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-size:15px;line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent);position:sticky;top:0;background:var(--page);z-index:5;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+header h1 svg{width:24px;height:24px;color:var(--act)}
+header .sp{flex:1}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--ctl);font-weight:600;cursor:pointer;transition:box-shadow .167s,transform .083s}
+button:hover{box-shadow:inset 0 0 0 99px rgb(19 35 46/.06),var(--sh)}button:active{transform:scale(.98)}
+button.pri{background:var(--act);color:var(--on);border-color:var(--act)}
+button.danger{color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+input,select,textarea{min-height:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--ctl);padding:8px 10px;width:100%}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.wrap{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;padding:16px 20px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--panel);border-radius:var(--rl);padding:14px;box-shadow:var(--sh)}
+.queue{position:sticky;top:76px}
+@media(max-width:860px){.queue{position:static}}
+.queue .filters{display:flex;gap:8px;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto}
+.item{all:unset;display:grid;grid-template-columns:1fr auto;gap:4px;padding:10px 12px;border-radius:var(--r);background:var(--ctl);cursor:pointer;border:1px solid transparent}
+.item[aria-current=true]{border-color:var(--act);box-shadow:var(--sh)}
+.item small{color:var(--muted);grid-column:1/-1}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.s-proposta{color:var(--muted)}.s-in_verifica{color:var(--warn)}.s-approvato{color:var(--ok)}.s-pubblicato{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.s-respinto{color:var(--bad)}
+.m-player_interno{color:var(--ok)}.m-link_ufficiale{color:var(--focus)}.m-bloccato{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+@media(max-width:620px){.grid2,.grid3{grid-template-columns:1fr}}
+fieldset{border:1px solid color-mix(in srgb,var(--line) 50%,transparent);border-radius:var(--rl);margin:12px 0;padding:6px 12px 12px}
+legend{font-weight:700;padding:0 6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.checks label{display:flex;gap:6px;align-items:center;font-weight:500;margin:0}
+.checks input{width:auto;min-height:auto}
+.verdict{border-radius:var(--rl);padding:12px 14px;background:var(--ctl);border-left:5px solid currentColor}
+.verdict ul{margin:6px 0 0;padding-left:18px}.verdict li{color:var(--ink)}
+table{width:100%;border-collapse:collapse}td,th{padding:4px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hist{font-size:13px;color:var(--muted);max-height:140px;overflow:auto}
+.note{font-size:13px;color:var(--muted)}
+dialog{border:0;border-radius:var(--rl);box-shadow:0 8px 32px rgb(0 0 0/.25);max-width:760px;width:calc(100% - 32px);background:var(--page);color:var(--ink)}
+.season{background:var(--ctl);border-radius:var(--r);padding:8px 10px;margin:8px 0}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 44V12h5v4h4v-4h3l6-7 6 7h3v4h4v-4h5v32zM20.5 22.5v12.5l10.5-6.25z"/></svg>Rights Desk</h1>
+ <span class="note">Castle House · Play96 · scoperta legale</span><span class="sp"></span>
+ <button id="bNew" class="pri">Nuova opera</button><button id="bImport">Importa</button><button id="bExport">Esporta catalogo</button>
+</header>
+<div class="wrap">
+ <section class="card queue" aria-label="Coda di revisione">
+  <div class="filters"><select id="fStatus" aria-label="Filtra per stato"><option value="">Tutti gli stati</option></select><input id="fText" type="search" placeholder="Cerca titolo o fornitore" aria-label="Cerca nella coda"></div>
+  <div id="counts" class="note" aria-live="polite"></div>
+  <div id="list" class="list" role="list"></div>
+ </section>
+ <main id="editor" class="card" aria-live="polite"><div class="empty">Seleziona un'opera dalla coda o crea una nuova opera.</div></main>
+</div>
+<dialog id="dImport" aria-labelledby="dImportT"><form method="dialog" style="padding:16px">
+ <h2 id="dImportT" style="margin-top:0">Importa metadati</h2>
+ <p class="note">Incolla JSON (export del Rights Desk o formati Play: link ufficiali, media locali) oppure CSV con intestazione (title,type,provider,official_url,license,source_url,credit,year,territories). In alternativa un URL di Wikimedia Commons (pagina File:). Tutto entra come <b>proposta</b>: niente viene approvato in automatico.</p>
+ <textarea id="tImport" style="min-height:180px" aria-label="Dati da importare"></textarea>
+ <div class="row" style="margin-top:10px"><button value="cancel">Annulla</button><span class="sp" style="flex:1"></span><button id="bDoImport" value="ok" class="pri">Importa</button></div>
+ <p id="importMsg" class="note" role="status"></p>
+</form></dialog>
+<dialog id="dExport" aria-labelledby="dExportT"><form method="dialog" style="padding:16px">
+ <h2 id="dExportT" style="margin-top:0">Esporta catalogo</h2>
+ <p class="note">Copia questo JSON (catalog96.json) per il build: <b>install.py</b> pubblichera solo le opere approvate, dopo averle ricontrollate.</p>
+ <textarea id="tExport" style="min-height:220px" readonly aria-label="JSON del catalogo"></textarea>
+ <div class="row" style="margin-top:10px"><button value="cancel">Chiudi</button><span style="flex:1"></span><button type="button" id="bCopy" class="pri">Copia</button></div>
+ <p id="exportMsg" class="note" role="status"></p></form></dialog>
+<script>/*__RULES__*/</script>
+<script>
+'use strict';
+const KEY='play96.desk.v1',R=window.Rights96,YEAR=new Date().getFullYear(),OPTS={year:YEAR,commercialSite:true};
+const SEED=/*__SEED__*/[];
+const LABEL={proposta:'Proposta',in_verifica:'In verifica',approvato:'Approvato',pubblicato:'Pubblicato',respinto:'Respinto'};
+const MODE={player_interno:'Player interno',link_ufficiale:'Solo link ufficiale',bloccato:'Bloccato'};
+const BASIS={'':'— scegli —',pubblico_dominio_it:'Pubblico dominio in Italia (art. 25/32 LdA)',licenza_aperta:'Licenza aperta (Creative Commons)',autorizzazione_scritta:'Autorizzazione scritta del titolare',distributore_ufficiale:'Distributore o canale ufficiale (solo link)'};
+const LIC=['','CC0','CC BY','CC BY-SA','CC BY-ND','CC BY-NC','CC BY-NC-SA','CC BY-NC-ND','Altro'];
+const ROLES={regia:'Regia',sceneggiatura:'Sceneggiatura',dialoghi:'Dialoghi',musica_originale:'Musica originale',autore:'Autore (altre opere)'};
+let db=load(),sel=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.works))return d}catch{}return {version:1,works:SEED.map(w=>({...w}))}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}render()}
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function blank(type){return {id:uid(),type:type||'film',title:'',year:null,provider:'',it:'',en:'',es:'',keywords:'',status:'proposta',
+ rights_basis:'',license:'',license_url:'',credit:'',source_url:'',official_url:'',official_is_rightsholder_channel:false,territories:['IT'],
+ license_verified_at_source:false,copy_is_free:false,file_unmodified:false,permission_ref:'',permission_scope:[],work_kind:'cinematografica',
+ authors:[],roles_absent:[],evidence_urls:[],commercial_terms:'',notes:'',media_sha256:'',seasons:[],history:[{at:new Date().toISOString(),who:'',what:'creata'}]}}
+function statusOpts(){const s=$('#fStatus');for(const k of R.STATUSES)s.insertAdjacentHTML('beforeend',`<option value="${k}">${LABEL[k]}</option>`)}
+function render(){
+ const fs=$('#fStatus').value,ft=$('#fText').value.trim().toLowerCase();
+ const items=db.works.filter(w=>(!fs||w.status===fs)&&(!ft||(w.title+' '+w.provider).toLowerCase().includes(ft)));
+ const c={};for(const w of db.works)c[w.status]=(c[w.status]||0)+1;
+ $('#counts').textContent=R.STATUSES.map(k=>`${LABEL[k]}: ${c[k]||0}`).join(' · ');
+ $('#list').innerHTML=items.map(w=>{const ev=R.evaluate(w,OPTS);return `<button class="item" role="listitem" data-id="${w.id}" aria-current="${w.id===sel}">
+  <b>${esc(w.title||'(senza titolo)')}</b><span class="badge s-${w.status}">${LABEL[w.status]}</span>
+  <small>${w.type==='serie'?'Serie':'Film'}${w.year?' · '+w.year:''}${w.provider?' · '+esc(w.provider):''} · <span class="m-${ev.mode}">${MODE[ev.mode]}</span></small></button>`}).join('')||'<p class="empty">Nessuna opera con questi filtri.</p>';
+ if(sel)edit(sel,true);
+}
+function field(w,k,label,type='text',extra=''){return `<div><label for="f_${k}">${label}</label><input id="f_${k}" data-k="${k}" type="${type}" value="${esc(w[k]??'')}" ${extra}></div>`}
+function edit(id,keepFocus){
+ sel=id;const w=db.works.find(x=>x.id===id);if(!w){$('#editor').innerHTML='<div class="empty">Opera non trovata.</div>';return}
+ const focused=keepFocus&&document.activeElement&&document.activeElement.id;
+ const ev=R.evaluate(w,OPTS);
+ const auth=(w.authors||[]).map((a,i)=>`<tr><td><input aria-label="Nome autore ${i+1}" data-a="${i}" data-ak="name" value="${esc(a.name)}"></td>
+  <td><select aria-label="Ruolo autore ${i+1}" data-a="${i}" data-ak="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${a.role===k?'selected':''}>${v}</option>`).join('')}</select></td>
+  <td><input aria-label="Anno di morte autore ${i+1}" data-a="${i}" data-ak="death_year" type="number" min="1800" max="${YEAR}" value="${a.death_year??''}"></td>
+  <td><label style="margin:0;display:flex;gap:4px;align-items:center"><input type="checkbox" style="width:auto;min-height:auto" data-a="${i}" data-ak="alive" ${a.alive?'checked':''}>in vita</label></td>
+  <td><button type="button" data-delauthor="${i}" aria-label="Rimuovi autore ${i+1}">Rimuovi</button></td></tr>`).join('');
+ const seasons=w.type!=='serie'?'':`<fieldset><legend>Stagioni ed episodi</legend><p class="note">Gli episodi ereditano i diritti dell'opera. Per ogni episodio indica il link ufficiale; il player interno vale solo se l'opera lo consente e il file e gia presente e verificato.</p>
+  ${(w.seasons||[]).map((s,si)=>`<div class="season"><div class="row"><b>Stagione</b><input style="width:90px" aria-label="Numero stagione" data-s="${si}" data-sk="number" type="number" min="0" value="${s.number??''}"><input style="flex:1" aria-label="Titolo stagione" data-s="${si}" data-sk="title" value="${esc(s.title)}" placeholder="Titolo stagione (facoltativo)"><button type="button" data-delseason="${si}">Rimuovi stagione</button></div>
+   <table><thead><tr><th>N.</th><th>Titolo episodio</th><th>Link ufficiale (HTTPS)</th><th></th></tr></thead><tbody>
+   ${(s.episodes||[]).map((e,ei)=>`<tr><td style="width:80px"><input aria-label="Numero episodio" type="number" min="0" data-s="${si}" data-e="${ei}" data-ek="number" value="${e.number??''}"></td><td><input aria-label="Titolo episodio" data-s="${si}" data-e="${ei}" data-ek="title" value="${esc(e.title)}"></td><td><input aria-label="Link ufficiale episodio" type="url" data-s="${si}" data-e="${ei}" data-ek="official_url" value="${esc(e.official_url)}"></td><td><button type="button" data-delep="${si}:${ei}" aria-label="Rimuovi episodio">Rimuovi</button></td></tr>`).join('')}
+   </tbody></table><button type="button" data-addep="${si}">Aggiungi episodio</button></div>`).join('')}
+  <button type="button" id="bAddSeason">Aggiungi stagione</button></fieldset>`;
+ const next=R.NEXT[w.status]||[];
+ $('#editor').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:22px">${esc(w.title||'Nuova opera')}</h2><span class="badge s-${w.status}">${LABEL[w.status]}</span></div>
+ <div class="verdict m-${ev.mode}" style="margin-top:12px" role="status"><b>Verifica automatica: ${MODE[ev.mode]}</b><ul>${ev.why.map(x=>`<li>${esc(x)}</li>`).join('')}${ev.warn.map(x=>`<li>Attenzione: ${esc(x)}</li>`).join('')}${!ev.why.length&&!ev.warn.length?'<li>Nessun blocco rilevato. Serve comunque l\'approvazione di una persona.</li>':''}</ul></div>
+ <fieldset><legend>Opera</legend><div class="grid3">
+  <div><label for="f_type">Tipo</label><select id="f_type" data-k="type"><option value="film" ${w.type==='film'?'selected':''}>Film / corto</option><option value="serie" ${w.type==='serie'?'selected':''}>Serie TV / anime</option></select></div>
+  ${field(w,'title','Titolo')}${field(w,'year','Anno','number','min="1880" max="'+(YEAR+1)+'"')}</div>
+  <div class="grid2">${field(w,'provider','Fornitore o fonte (es. RaiPlay, Wikimedia Commons)')}${field(w,'keywords','Parole chiave')}</div>
+  <div class="grid3"><div><label for="f_it">Descrizione IT</label><textarea id="f_it" data-k="it">${esc(w.it)}</textarea></div><div><label for="f_en">Descrizione EN</label><textarea id="f_en" data-k="en">${esc(w.en)}</textarea></div><div><label for="f_es">Descrizione ES</label><textarea id="f_es" data-k="es">${esc(w.es)}</textarea></div></div></fieldset>
+ <fieldset><legend>Diritti</legend><div class="grid2">
+  <div><label for="f_rights_basis">Base giuridica</label><select id="f_rights_basis" data-k="rights_basis">${Object.entries(BASIS).map(([k,v])=>`<option value="${k}" ${w.rights_basis===k?'selected':''}>${v}</option>`).join('')}</select></div>
+  <div><label for="f_territories">Territori (codici separati da virgola: IT, WORLD…)</label><input id="f_territories" data-k="territories" value="${esc((w.territories||[]).join(', '))}"></div>
+  <div><label for="f_license">Licenza</label><select id="f_license" data-k="license">${LIC.map(l=>`<option ${w.license===l?'selected':''}>${l}</option>`).join('')}</select></div>
+  ${field(w,'license_url','URL del testo della licenza','url')}${field(w,'credit','Credito / attribuzione')}${field(w,'source_url','Pagina della fonte del file','url')}
+  ${field(w,'official_url','Link ufficiale (HTTPS)','url')}${field(w,'permission_ref','Riferimento autorizzazione scritta')}
+  ${field(w,'media_sha256','SHA-256 del file gia presente (solo player interno)')}<div><label for="f_commercial_terms">Condizioni commerciali</label><input id="f_commercial_terms" data-k="commercial_terms" value="${esc(w.commercial_terms)}" placeholder="gratuito con pubblicita, abbonamento, noleggio…"></div></div>
+  <div class="checks">
+   <label><input type="checkbox" data-k="license_verified_at_source" ${w.license_verified_at_source?'checked':''}>Licenza verificata sulla pagina della fonte</label>
+   <label><input type="checkbox" data-k="official_is_rightsholder_channel" ${w.official_is_rightsholder_channel?'checked':''}>Il link e del titolare o di un distributore autorizzato</label>
+   <label><input type="checkbox" data-k="copy_is_free" ${w.copy_is_free?'checked':''}>La copia usata non ha diritti propri (restauro, musica, sottotitoli)</label>
+   <label><input type="checkbox" data-k="file_unmodified" ${w.file_unmodified?'checked':''}>File originale non modificato</label>
+   <label><input type="checkbox" data-scope="streaming_interno" ${(w.permission_scope||[]).includes('streaming_interno')?'checked':''}>L'autorizzazione copre lo streaming interno</label>
+  </div></fieldset>
+ <fieldset><legend>Autori rilevanti (art. 32 LdA per i film)</legend>
+  <table><thead><tr><th>Nome</th><th>Ruolo</th><th>Anno di morte</th><th></th><th></th></tr></thead><tbody>${auth}</tbody></table>
+  <div class="row" style="margin-top:6px"><button type="button" id="bAddAuthor">Aggiungi autore</button><span class="note">Ruoli assenti nell'opera:</span>
+   ${['dialoghi','musica_originale','sceneggiatura'].map(r=>`<label style="margin:0;display:flex;gap:4px;align-items:center;font-weight:500"><input type="checkbox" style="width:auto;min-height:auto" data-absent="${r}" ${(w.roles_absent||[]).includes(r)?'checked':''}>${ROLES[r]}</label>`).join('')}</div></fieldset>
+ <fieldset><legend>Prove dei diritti</legend><label for="f_evidence">URL HTTPS delle prove (uno per riga): pagina della licenza, contratto, pagina ufficiale…</label><textarea id="f_evidence" data-k="evidence_urls">${esc((w.evidence_urls||[]).join('\n'))}</textarea>
+  <label for="f_notes">Note di revisione</label><textarea id="f_notes" data-k="notes">${esc(w.notes)}</textarea></fieldset>
+ ${seasons}
+ <fieldset><legend>Decisione</legend><div class="row"><div style="flex:1;min-width:200px"><label for="who">Chi decide</label><input id="who" value="${esc(localStorage.getItem('play96.desk.reviewer')||'')}" autocomplete="name"></div></div>
+  <div class="row" style="margin-top:10px">${next.filter(s=>s!=='pubblicato').map(s=>`<button type="button" data-to="${s}" class="${s==='approvato'?'pri':s==='respinto'?'danger':''}">${s==='in_verifica'?'Avvia verifica':s==='approvato'?'Approva':s==='respinto'?'Respingi':s==='proposta'?'Riporta a proposta':LABEL[s]}</button>`).join('')}
+  <span class="sp" style="flex:1"></span><button type="button" id="bDelete" class="danger">Elimina dalla coda</button></div>
+  <p id="decMsg" class="note" role="alert"></p>
+  <div class="hist"><b>Storico</b>${(w.history||[]).slice().reverse().map(h=>`<div>${esc(h.at.slice(0,16).replace('T',' '))} · ${esc(h.who||'—')} · ${esc(h.what)}</div>`).join('')}</div></fieldset>`;
+ if(focused){const f=document.getElementById(focused);if(f)f.focus()}
+}
+function current(){return db.works.find(x=>x.id===sel)}
+$('#editor').addEventListener('change',e=>{
+ const w=current();if(!w)return;const t=e.target;
+ if(t.dataset.k){const k=t.dataset.k;
+  if(t.type==='checkbox')w[k]=t.checked;
+  else if(k==='territories')w[k]=t.value.split(/[ ,;]+/).map(s=>s.trim().toUpperCase()).filter(Boolean);
+  else if(k==='evidence_urls')w[k]=t.value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  else if(k==='year')w[k]=t.value?parseInt(t.value,10):null;
+  else w[k]=t.value;
+  if(w.status==='approvato'&&!['notes'].includes(k)){w.status='in_verifica';w.history.push({at:new Date().toISOString(),who:'',what:'modificata dopo approvazione: torna in verifica'})}
+ }
+ if(t.dataset.scope){const s=new Set(w.permission_scope||[]);t.checked?s.add(t.dataset.scope):s.delete(t.dataset.scope);w.permission_scope=[...s]}
+ if(t.dataset.absent){const s=new Set(w.roles_absent||[]);t.checked?s.add(t.dataset.absent):s.delete(t.dataset.absent);w.roles_absent=[...s]}
+ if(t.dataset.a!==undefined){const a=w.authors[+t.dataset.a];const k=t.dataset.ak;a[k]=t.type==='checkbox'?t.checked:k==='death_year'?(t.value?parseInt(t.value,10):null):t.value}
+ if(t.dataset.s!==undefined){const s=w.seasons[+t.dataset.s];if(t.dataset.e!==undefined){const ep=s.episodes[+t.dataset.e];ep[t.dataset.ek]=t.dataset.ek==='number'?(t.value?parseInt(t.value,10):null):t.value}else s[t.dataset.sk]=t.dataset.sk==='number'?(t.value?parseInt(t.value,10):null):t.value}
+ if(t.id==='who')try{localStorage.setItem('play96.desk.reviewer',t.value)}catch{}
+ save();
+});
+$('#editor').addEventListener('click',e=>{
+ const w=current();if(!w)return;const t=e.target.closest('button');if(!t)return;
+ if(t.id==='bAddAuthor'){w.authors.push({name:'',role:'regia',death_year:null});save()}
+ else if(t.dataset.delauthor){w.authors.splice(+t.dataset.delauthor,1);save()}
+ else if(t.id==='bAddSeason'){w.seasons.push({id:uid(),number:(w.seasons.length+1),title:'',episodes:[]});save()}
+ else if(t.dataset.delseason){if(t.dataset.armed){w.seasons.splice(+t.dataset.delseason,1);save()}else{t.dataset.armed='1';t.textContent='Conferma: rimuovi stagione ed episodi'}}
+ else if(t.dataset.addep){const s=w.seasons[+t.dataset.addep];s.episodes.push({id:uid(),number:s.episodes.length+1,title:'',official_url:''});save()}
+ else if(t.dataset.delep){const [si,ei]=t.dataset.delep.split(':').map(Number);w.seasons[si].episodes.splice(ei,1);save()}
+ else if(t.dataset.to){const who=$('#who').value.trim();const res=R.canTransition(w,t.dataset.to,who,OPTS);
+  if(!res.ok){$('#decMsg').textContent=res.errors.join(' ');return}
+  w.status=t.dataset.to;w.reviewer=who;w.reviewed_at=new Date().toISOString();w.history.push({at:w.reviewed_at,who,what:'stato: '+LABEL[w.status]});save()}
+ else if(t.id==='bDelete'){if(t.dataset.armed){db.works=db.works.filter(x=>x.id!==w.id);sel=null;$('#editor').innerHTML='<div class="empty">Opera eliminata.</div>';save()}else{t.dataset.armed='1';t.textContent='Conferma eliminazione (non annullabile)'}}
+});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b){edit(b.dataset.id);render()}});
+$('#fStatus').addEventListener('change',render);$('#fText').addEventListener('input',render);
+$('#bNew').onclick=()=>{const w=blank('film');db.works.unshift(w);sel=w.id;save();document.getElementById('f_title')?.focus()};
+// ---- Importazione: JSON (desk/Play), CSV, URL Commons. Tutto entra come proposta.
+function fromPlay(r){const w=blank(r.type==='serie'?'serie':'film');
+ Object.assign(w,{title:r.title||'',provider:r.provider||'',it:r.it||r.desc||'',en:r.en||'',es:r.es||'',keywords:r.keywords||'',year:r.year||null});
+ if(r.href||r.url){w.official_url=r.href||r.url;w.rights_basis='distributore_ufficiale'}
+ if(r.license||r.license_label){w.rights_basis='licenza_aperta';const l=(r.license_label||r.license||'').toUpperCase().replace(/^SA-?/,'CC BY-SA ').trim();
+  w.license=LIC.find(x=>x&&l.startsWith(x.toUpperCase().replace(/ /g,' ')))||'Altro';w.license_url=/^https?:/.test(r.license||'')?r.license:'';w.credit=r.credit||'';w.source_url=r.source||'';w.media_sha256=r.sha256||''}
+ if(r.territories)w.territories=String(r.territories).split(/[ ,;]+/).filter(Boolean);
+ w.history=[{at:new Date().toISOString(),who:'',what:'importata come proposta'}];return w}
+function parseCSV(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){cur+='"';i++}else if(c==='"')q=false;else cur+=c}else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}
+ const h=rows.shift().map(s=>s.trim());return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
+async function fromCommons(url){const m=/(File:[^?#]+)/.exec(decodeURIComponent(url));if(!m)throw new Error('URL Commons non riconosciuto');
+ const w=blank('film');w.source_url='https://commons.wikimedia.org/wiki/'+encodeURIComponent(m[1].replace(/ /g,'_'));w.provider='Wikimedia Commons';w.title=m[1].replace(/^File:/,'').replace(/\.[a-z0-9]+$/i,'').replace(/_/g,' ');w.rights_basis='licenza_aperta';
+ try{const api='https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&format=json&origin=*&titles='+encodeURIComponent(m[1]);
+  const j=await (await fetch(api)).json();const p=Object.values(j.query.pages)[0];const x=(p.imageinfo&&p.imageinfo[0].extmetadata)||{};
+  const ls=(x.LicenseShortName&&x.LicenseShortName.value)||'';w.license=LIC.find(l=>l&&ls.toUpperCase().startsWith(l.toUpperCase()))||(/public domain|pd/i.test(ls)?'':'Altro');
+  if(/public domain|^pd/i.test(ls)){w.rights_basis='pubblico_dominio_it';w.notes='Commons indica "'+ls+'": verificare la durata in Italia (art. 32 LdA).'}
+  w.license_url=(x.LicenseUrl&&x.LicenseUrl.value)||'';w.credit=((x.Artist&&x.Artist.value)||'').replace(/<[^>]+>/g,'').trim();
+  w.history=[{at:new Date().toISOString(),who:'',what:'importata da Commons (licenza letta: '+(ls||'n/d')+'), da verificare'}]}
+ catch{w.history=[{at:new Date().toISOString(),who:'',what:'importata da URL Commons senza metadati (rete non disponibile): compilare a mano'}]}
+ w.license_verified_at_source=false;return w}
+$('#bImport').onclick=()=>{$('#importMsg').textContent='';$('#dImport').showModal()};
+$('#bDoImport').onclick=async e=>{e.preventDefault();const t=$('#tImport').value.trim();let added=[];
+ try{if(/commons\.wikimedia\.org/.test(t)&&!/^[\[{]/.test(t)){for(const line of t.split(/\s+/).filter(Boolean))added.push(await fromCommons(line))}
+  else if(/^[\[{]/.test(t)){const j=JSON.parse(t);const arr=Array.isArray(j)?j:Array.isArray(j.works)?j.works:[j];added=arr.map(r=>r.id&&r.status&&r.history?{...blank(r.type),...r,id:uid(),status:'proposta',history:[...(r.history||[]),{at:new Date().toISOString(),who:'',what:'reimportata come proposta'}]}:fromPlay(r))}
+  else added=parseCSV(t).map(fromPlay);
+  const known=new Set(db.works.map(w=>(w.title+'|'+(w.official_url||w.source_url)).toLowerCase()));
+  const fresh=added.filter(w=>!known.has((w.title+'|'+(w.official_url||w.source_url)).toLowerCase()));
+  db.works.unshift(...fresh);save();$('#importMsg').textContent=`Importate ${fresh.length} opere come proposta (${added.length-fresh.length} duplicati ignorati).`}
+ catch(err){$('#importMsg').textContent='Importazione non riuscita: '+err.message}};
+$('#bExport').onclick=()=>{const out={format:'castle-house-play96',version:1,exported_at:new Date().toISOString(),year_rules:YEAR,works:db.works};const txt=JSON.stringify(out,null,1);
+ $('#tExport').value=txt;$('#exportMsg').textContent='';$('#dExport').showModal();
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='catalog96.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch{}};
+$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#tExport').value);$('#exportMsg').textContent='Copiato.'}catch{$('#tExport').select();$('#exportMsg').textContent='Copia non consentita qui: il testo e selezionato, usa Ctrl+C / Cmd+C.'}};
+statusOpts();render();
+</script>
+</body>
+</html>

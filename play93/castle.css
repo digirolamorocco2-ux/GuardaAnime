@@ -1,0 +1,59 @@
+/* Play93 - Castle House design layer. Last in the single refine bundle; no extra request.
+   Default theme gets the Castle House palette; every theme keeps its own colours and
+   receives the shared typography, shape, focus and brand mark. No layout-dependent JS. */
+/* DM Sans variabile (peso 100-1000), gia scaricato dal sito: nessun file nuovo */
+@font-face{font-family:CastleSans;src:url(/spazio27/dmsans.woff) format("woff");font-weight:100 1000;font-display:optional}
+
+/* Palette Castle House (solo tema predefinito: nessun data-dr-theme o "classic") */
+:root[data-dr-play=true]:not([data-dr-theme]),:root[data-dr-play=true][data-dr-theme=classic]{
+ --pe-page:#f7f3ea;--pe-panel:#efe7d7;--pe-control:#fffcf6;--pe-ink:#13232e;--pe-muted:#4d5a63;
+ --pe-line:#8b8272;--pe-action:#a8432a;--pe-on:#fffaf2;--pe-focus:#1c5f87;
+ --pe-hero-a:#fbf4e6;--pe-hero-b:#eadfc8;--pe-danger:#9b2634
+}
+/* Tipografia condivisa da tutti i temi */
+:root[data-dr-play=true]{
+ --pe-sans:CastleSans,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --pe-serif:CastleSans,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --ch-radius:12px;--ch-radius-s:9px;--ch-shadow:0 1px 2px rgb(19 35 46/.06),0 6px 18px rgb(19 35 46/.07)
+}
+html[data-dr-play=true] body{font-family:var(--pe-sans)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-dr-play=true] body :is(h1,h2,.title18,.hero18 h1,.spot18 h2){font-family:var(--pe-serif)!important;letter-spacing:-.022em!important;font-weight:700!important;line-height:1.08!important}
+html[data-dr-play=true] body h1{text-transform:none}
+html[data-dr-play=true] body :is(.kicker18,.eyebrow,small.kicker,.label18){letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:600!important}
+
+/* Marchio: logo Castle House + "Play" */
+html[data-dr-play=true] body :is(.drPlayWordmark,.brand18 strong){font-family:var(--pe-serif)!important;font-weight:800!important;letter-spacing:-.035em!important;text-transform:none!important}
+html[data-dr-play=true] body .drPlayWordmark{display:inline-flex!important;align-items:center;gap:.42em;text-decoration:none!important}
+html[data-dr-play=true] body .drPlayWordmark::before{content:"";flex:0 0 auto;width:1em;height:1em;background:var(--pe-action);
+ -webkit-mask:url(/play93/castle-mark.svg) center/contain no-repeat;mask:url(/play93/castle-mark.svg) center/contain no-repeat}
+html[data-dr-play=true] body .play91-nav .play91-brand::after{content:none!important}
+
+/* Controlli: forma unica, area di tocco >= 44 px, focus evidente */
+html[data-dr-play=true] body :is(button,.btn,.button,a.cta18,a.primary18,select,input[type=search],input[type=text],input[type=url]):not([hidden]){border-radius:var(--ch-radius-s)!important}
+html[data-dr-play=true] body :is(button,select,input[type=search],input[type=text]){min-height:44px}
+html[data-dr-play=true] body :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:3px solid var(--pe-focus)!important;outline-offset:2px!important;box-shadow:none!important}
+html[data-dr-play=true] body :is(input,select):focus{border-color:var(--pe-focus)!important}
+
+/* Contenitori: superfici morbide invece di bordi pesanti */
+html[data-dr-play=true] body :is(.panel18,.box18,.filters19,.pick19,.card18,details.play91-browse,.ga17 .films){border-radius:var(--ch-radius)!important}
+html[data-dr-play=true] body :is(.film17,.card17,.tile18) :is(img,picture){border-radius:var(--ch-radius-s)!important}
+html[data-dr-play=true] body :is(.film17,.card17,.tile18){transition:transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){html[data-dr-play=true] body :is(.film17,.card17,.tile18):hover{transform:translateY(-2px);box-shadow:var(--ch-shadow)}}
+
+/* Intestazione: piu ariosa e allineata */
+html[data-dr-play=true] body :is(.mast18 .bar18,body>header>nav.play91-nav){align-items:center!important}
+html[data-dr-play=true] body :is(.mast18,body>header){border-bottom:1px solid color-mix(in srgb,var(--pe-line) 45%,transparent)!important}
+
+/* Dimensione definitiva dal primo disegno: le classi play91-* aggiunte dopo via JS non la cambiano (evita CLS) */
+html[data-dr-play=true][data-dr-play] body header nav a.brand18.drPlayWordmark.drPlayWordmark{font-size:26px!important;line-height:1.15!important;padding:0 13px 0 8px!important}
+html[data-dr-play=true][data-dr-play] body .mast18 nav a.brand18.drPlayWordmark.drPlayWordmark{font-size:clamp(26px,3vw,32px)!important}
+/* Mobile: il marchio non deve spingere a capo i comandi dell'intestazione */
+@media (max-width:520px){html[data-dr-play=true][data-dr-play] body header nav a.brand18.drPlayWordmark.drPlayWordmark{font-size:20px!important;gap:5px!important;padding-inline:0 4px!important}
+ html[data-dr-play=true] body>header:not(.mast18)>nav.play91-nav a:not(.play91-brand){letter-spacing:-.01em}}
+/* Sotto 390 px resta solo il simbolo; il nome resta disponibile ai lettori di schermo (aria-label=Play) */
+@media (max-width:389px){html[data-dr-play=true][data-dr-play] body header nav a.brand18.drPlayWordmark.drPlayWordmark{font-size:0!important;gap:0!important}
+ html[data-dr-play=true][data-dr-play] body header nav a.brand18.drPlayWordmark.drPlayWordmark::before{width:28px!important;height:28px!important}
+ html[data-dr-play=true][data-dr-play] body>header:not(.mast18)>nav.play91-nav a:not(.play91-brand){padding-inline:4px!important}}
+/* Scorciatoie della home: con testi EN/ES piu lunghi il link va a capo invece di sbordare (solo mobile) */
+@media (max-width:520px){html[data-dr-play=true] body nav.short33>a{white-space:normal!important;max-width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){html[data-dr-play=true] body *{transition:none!important;transform:none!important}}

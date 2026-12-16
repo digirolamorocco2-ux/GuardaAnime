@@ -1,0 +1,58 @@
+/* Play97 - "Film e Serie TV": allineamento editoriale alla Home di digirolamorocco.com.
+   Ultimo strato del bundle /play93/r.css (nessuna richiesta in piu). Valori ripresi dal CSS
+   autentico del portale (system-ui + Georgia, carta #fffdf9, inchiostro #242424, filetti #dedbd5,
+   raggi 10/12 px, nessuna ombra pesante, petrolio profondo). Nessun elemento di terzi copiato.
+   Il logo Castle House resta invariato; i temi scuri mantengono i propri colori. */
+
+/* 1. Palette editoriale (solo tema predefinito, come Play93) */
+:root[data-dr-play=true]:not([data-dr-theme]),:root[data-dr-play=true][data-dr-theme=classic]{
+ --pe-page:#fffdf9;--pe-panel:#f3efe6;--pe-control:#ffffff;--pe-ink:#242424;--pe-muted:#55524b;
+ --pe-line:#78776b;--pe-action:#173f45;--pe-on:#fffaf0;--pe-focus:#1c5f87;
+ --pe-hero-a:#fffdf9;--pe-hero-b:#f3efe6;--pe-danger:#9b2634;
+ --ed-rule:#dedbd5;--ed-card:#ffffff
+}
+/* Temi alternativi: solo il filetto editoriale, derivato dai loro colori */
+:root[data-dr-play=true][data-dr-theme]:not([data-dr-theme=classic]){
+ --ed-rule:color-mix(in srgb,var(--pe-ink,currentColor) 18%,transparent);--ed-card:var(--pe-control,transparent)
+}
+/* 2. Tipografia del portale: testo system-ui, titoli Georgia (nessun font scaricato) */
+:root[data-dr-play=true]{
+ --pe-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ --pe-serif:Georgia,"Times New Roman",serif;
+ --ch-radius:12px;--ch-radius-s:10px;--ch-shadow:none
+}
+html[data-dr-play=true] body :is(h1,h2,.title18,.hero18 h1,.spot18 h2){font-weight:400!important;letter-spacing:-.02em!important;line-height:1.12!important}
+html[data-dr-play=true] body h3{font-family:var(--pe-serif);font-weight:400;letter-spacing:-.01em}
+html[data-dr-play=true] body :is(.kicker18,.eyebrow,small.kicker,.label18){letter-spacing:.12em!important}
+
+/* 3. Marchio "Film e Serie TV": serif editoriale accanto al logo Castle House */
+html[data-dr-play=true] body :is(.drPlayWordmark,.brand18 strong){font-weight:400!important;letter-spacing:-.015em!important;white-space:nowrap}
+@media (max-width:480px){
+ /* Nome piu lungo di "Play": su telefono va a capo su due righe bilanciate e non viene mai nascosto */
+ html[data-dr-play=true][data-dr-play][data-dr-play] body :is(.drPlayWordmark,a.brand18,button.brand18).drPlayWordmark.drPlayWordmark{
+  font-size:16px!important;line-height:1.08!important;gap:6px!important;white-space:normal!important;text-wrap:balance;
+  width:max-content!important;min-width:0!important;max-width:8.4em!important;flex:0 0 auto!important;text-align:left!important;padding-inline:0 4px!important}
+ html[data-dr-play=true][data-dr-play][data-dr-play] body .drPlayWordmark.drPlayWordmark::before{width:22px!important;height:22px!important}
+ html[data-dr-play=true][data-dr-play][data-dr-play] body .brand18 strong{font-size:16px!important;line-height:1.08!important;white-space:normal!important;text-wrap:balance}
+}
+
+/* 4. Superfici: filetti sottili e carte bianche come il portale */
+html[data-dr-play=true] body :is(.panel18,.box18,.card18,details.play91-browse,.ga17 .films){box-shadow:none!important;border-color:var(--ed-rule)!important}
+html[data-dr-play=true] body :is(header.mast18,.mast18,.play91-nav){border-bottom-color:var(--ed-rule)!important;box-shadow:none!important}
+html[data-dr-play=true] body article.card{background:var(--ed-card)!important;border:1px solid var(--ed-rule)!important;border-radius:var(--ch-radius)!important;box-shadow:none!important;overflow:hidden}
+
+/* 5. Copertine: angoli 8 px, filetto, nessuna ombra */
+html[data-dr-play=true] body :is(article.card,.film17,.card17,.tile18) :is(img,picture){border-radius:8px!important}
+html[data-dr-play=true] body :is(.film17,.card17,.tile18):hover{box-shadow:none!important}
+
+/* 6. Menu e collegamenti di navigazione: pillole del portale (10 px, filetto) */
+html[data-dr-play=true] body :is(.mast18 nav a,.play91-nav nav a,nav.rc14-page a)[aria-current]{background:color-mix(in srgb,var(--pe-ink) 7%,transparent)!important;border:1px solid var(--ed-rule)!important;border-radius:10px!important}
+
+/* 7. Player: cornice editoriale coerente */
+html[data-dr-play=true] body video{border-radius:var(--ch-radius)!important;background:#000}
+
+/* 8. Pagina Scopri: collegamenti nel colore del tema invece del blu predefinito */
+html[data-dr-play=true] body main a:not([class]){color:inherit;text-decoration-thickness:1px;text-underline-offset:2px}
+
+/* 9. Contrasto: metadati delle schede (misurati a circa 3,1:1 sui pixel reali in Play96) */
+html[data-dr-play=true] body article.card .info :is(.meta,.meta *){color:var(--pe-muted)!important;opacity:1!important}
