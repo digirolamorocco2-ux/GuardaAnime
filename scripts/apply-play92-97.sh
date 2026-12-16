@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Castle House - Film e Serie TV: applica Play92..Play97 su un albero Play91 GIA COSTRUITO (cartella con public/,
+# play73-entry.mjs, wrangler.toml). NON e chiamato da deploy-release.sh: va collegato solo dopo collaudo in staging.
+# Nessuna rete, nessun deploy, nessun video aggiunto. play96 usa play96/catalog96.json (vuoto = 0 opere pubblicate).
+set -euo pipefail
+root="${1:?uso: scripts/apply-play92-97.sh <release_root>}"; repo="$(cd "$(dirname "$0")/.." && pwd)"
+python3 "$repo/play92/install.py" "$root";  python3 "$repo/play92/static-test.py" "$root"
+python3 "$repo/play93/install.py" "$root" --design; python3 "$repo/play93/static-test.py" "$root"
+python3 "$repo/play94/install.py" "$root"
+python3 "$repo/play96/test_rules.py"
+python3 "$repo/play96/install.py" "$root" "$repo/play96/catalog96.json"; python3 "$repo/play96/static-test.py" "$root"
+python3 "$repo/play97/install.py" "$root"
+python3 "$repo/play92/static-test.py" "$root"; python3 "$repo/play93/static-test.py" "$root"; python3 "$repo/play96/static-test.py" "$root"
+python3 "$repo/play73/check-config.py" "$root"
+for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
+echo "PASS Play92-Play97 applicati e verificati su $root"
