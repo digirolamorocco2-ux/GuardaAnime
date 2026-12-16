@@ -1,0 +1,10 @@
+/* Native controls remain fundamental; extra actions are keyboard and touch friendly. */
+.play90-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:8px 4px;max-width:100%}
+.play90-controls button,.play90-controls select{min-height:44px;font:inherit;max-width:100%;padding:5px 10px}
+.play90-controls label{display:grid;gap:2px;min-width:0;font-size:.86rem}
+.play90-controls :is(button,select):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.play90-status{flex-basis:100%;font-size:.84rem;line-height:1.35}
+.play90-status:empty{display:none}
+#play87-results li:focus-within{border-color:var(--pe-action,currentColor)}
+#play87-results .play87-save{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#play87-search .play88-collections a{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}

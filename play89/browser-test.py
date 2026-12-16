@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   q.fill('pokemon');expect(results).to_have_count(2);assert any('Pokémon' in a.inner_text() for a in results.all())
   q.fill('nonexistent 789234');expect(results).to_have_count(0);assert p.locator('#play87-status').inner_text()
   p.locator('#play87-clear').click();expect(q).to_have_value('');expect(f).to_have_value('all')
-  f.select_option('local');expect(results).to_have_count(27);assert 'collection=local' in p.url
+  f.select_option('local');expect(results).to_have_count(28);assert 'collection=local' in p.url
   expect(p.locator('#play87-form')).to_have_attribute('role','search')
   expect(p.locator('#play87-q')).to_have_attribute('aria-describedby','play87-status')
   # Favourite sync for existing video and legal external catalogue source.
@@ -43,10 +43,10 @@ with sync_playwright() as pw:
   results.filter(has_text='Bluey').locator('button').click();expect(results).to_have_count(1)
   p.locator('#play87-clear').click()
   f.select_option('archive');expect(results).to_have_count(8)
-  f.select_option('sport');expect(results).to_have_count(14)
+  f.select_option('sport');expect(results).to_have_count(15)
   q.fill('inter como');expect(results).to_have_count(1)
-  p.locator('#play87-clear').click();expect(p.locator('#sport87 article')).to_have_count(14)
-  f.select_option('gameplay');expect(results).to_have_count(4)
+  p.locator('#play87-clear').click();expect(p.locator('#sport87 article')).to_have_count(15)
+  f.select_option('gameplay');expect(results).to_have_count(5)
   assert any(a.get_attribute('href').endswith('#gameplay-87') for a in results.locator('a').all())
   for slug in ('football-87','gameplay-87','gameplay-88','animation-88','fantasmagorie-89'):
    clip=p.locator('#'+slug+' video');assert clip.evaluate('v=>v.controls&&v.playsInline')
@@ -64,9 +64,9 @@ with sync_playwright() as pw:
   results.filter(has_text='Heidi 3D').locator('button').click()
   expect(heidi.locator('.play88-card-save')).to_have_attribute('aria-pressed','false')
   p.goto(origin+'/local-video/catalogo?collection=gameplay#play87-search',wait_until='domcontentloaded')
-  expect(f).to_have_value('gameplay');expect(results).to_have_count(4)
+  expect(f).to_have_value('gameplay');expect(results).to_have_count(5)
   f.select_option('cartoon');q.fill('Tears of Steel');expect(results).to_have_count(0)
-  p.locator('#play87-clear').click();expect(p.locator('#family87 article')).to_have_count(14);assert 'collection=' not in p.url
+  p.locator('#play87-clear').click();expect(p.locator('#family87 article')).to_have_count(21);assert 'collection=' not in p.url
   desc=p.locator('#play89-fantasmagorie-description');desc.locator('summary').click();assert desc.evaluate('e=>e.open')
   expect(p.locator('#fantasmagorie-89 video')).to_have_attribute('aria-describedby','play89-fantasmagorie-description')
   p.locator('header nav .play89-favourites').click();expect(f).to_have_value('saved')

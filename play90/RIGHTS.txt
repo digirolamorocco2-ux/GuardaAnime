@@ -1,0 +1,25 @@
+PLAY MASTER 90 — provenance reviewed 2026-12-16 (Europe/Rome).
+The previous 96 rows and all 27 previous local videos are retained.
+The eight additional external rows in records.json link ONLY to the providers' own pages;
+no copies, no content extraction, no promise of free or unrestricted access.
+RaiPlay: I Puffi (1981), I Puffi — La nuova serie, Pimpa, Pimpa — Storia di Natale,
+Molang, Shaun vita da pecora. Exact provider pages in records.json.
+Inter Under 23: official club video channel; professional footage is never rehosted.
+0 A.D.: official Wildfire Games game information with trailers. Link only.
+MotionGraphicsAnimation.webm: original 1920x1080 VP8/Vorbis stereo, 48.003s,
+5,424,307 bytes, exact file SHA256 in clips.json; SHA1
+d03268bb36b2beac05ee3c645f91c2752e6ff7f7 matches Wikimedia Commons.
+Source: https://commons.wikimedia.org/wiki/File:MotionGraphicsAnimation.webm
+Rights: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Paulina S. Durán Segundo, Wiki Learning Tec de Monterrey, 2017.
+Supervision Mónica Muñoz Aragón, Juan Erostique Domínguez; sound Servando Antonio
+Chagoya Soriano; voice Alberto Díaz; thanks Leigh Thelmadatter.
+Music SANDR & Joey Shigrov — Memories, Argofox CC BY, source:
+https://www.youtube.com/watch?v=S1Q2PpM5To8 ; original supplier confirms CC BY.
+Original video unchanged; no download from YouTube. Poster extracted from original.
+English and Spanish subtitles converted from the original Commons TimedText SRT:
+https://commons.wikimedia.org/wiki/TimedText:MotionGraphicsAnimation.webm.en.srt
+https://commons.wikimedia.org/wiki/TimedText:MotionGraphicsAnimation.webm.es.srt
+Italian translation derived from Spanish; subtitle adaptations and still CC BY-SA 4.0.
+Subtitle contributors: history links on the title card. No endorsement implied.
+No new services, no purchases, no changes to Sottocittà.
