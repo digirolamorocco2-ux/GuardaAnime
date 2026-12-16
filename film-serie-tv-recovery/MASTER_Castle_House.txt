@@ -1,0 +1,733 @@
+================================================================
+ MASTER TXT - digirolamorocco.com - "Castle House"
+ Portale principale: Home, Graphic Novels, Music, Shop, Play, Series, Ultimate
+ Documento cumulativo: si aggiorna a ogni ciclo, senza cancellare i cicli precedenti.
+================================================================
+
+REGOLE PERMANENTI
+- Un solo agente assegnato al portale principale. Devin riceve compiti suddivisi da questo piano.
+- Vanno preservati: contenuti, account, acquisti, clienti, ordini, database, backup.
+- Senza approvazione scritta di Rocco sono vietati: commit, push, deploy, modifiche DNS,
+  modifiche WAF/regole Cloudflare, scritture su database o Stripe, nuovi servizi a pagamento,
+  operazioni irreversibili, passaggi LIVE.
+- Ogni ciclo si chiude con: esito, prove raccolte, problemi, prossimo ciclo proposto. Poi STOP.
+- I segreti (token, chiavi, password) non vanno mai scritti in questo file. Si annota solo il NOME
+  della variabile.
+
+LEGENDA STATO
+[V] verificato con prova   [?] da verificare   [X] problema confermato   [-] non applicabile
+
+================================================================
+ CICLO 1 - Inventario in sola lettura
+ Data: 2026-12-16 - Esecutore: Claude - Modalita: SOLA LETTURA
+================================================================
+
+1. ACCESSI EFFETTIVAMENTE DISPONIBILI
+[X] GitHub: nessun account collegato alla sessione. Repository privati non leggibili.
+[X] Cloudflare: connettore esistente ma NON collegato. Account, Pages/Workers, DNS, WAF non leggibili.
+[X] Stripe: connettore esistente ma NON collegato. Prodotti, prezzi, webhook non leggibili.
+[X] Database (D1/KV/R2 o esterni): nessun accesso.
+[X] Backup: nessun accesso. Esistenza e posizione dei backup NON verificate.
+[?] File locali o export del sito: nessun file fornito.
+
+2. VERIFICHE ESEGUITE SUL SITO PUBBLICO
+[X] Lettura automatica (fetch) di https://digirolamorocco.com -> rifiutata per robots.txt.
+[X] Browser cloud su https://digirolamorocco.com/ -> pagina con solo il testo
+    "Your request was blocked." (nessun contenuto, nessun menu).
+    Ipotesi: regola WAF / Bot Fight Mode / blocco IP datacenter di Cloudflare.
+[X] Ricerca web per "digirolamorocco.com" -> nessuna pagina del sito indicizzata nei risultati.
+
+3. PROBLEMI PRIORITARI EMERSI (provvisori, da confermare nel Ciclo 2)
+P1 [X] Blocco di accesso: il sito risponde "Your request was blocked." almeno a client
+       automatizzati/datacenter. RISCHIO: puo bloccare anche Googlebot, Bing,
+       le anteprime social (WhatsApp, Facebook, X, Telegram), alcuni utenti con VPN
+       o reti aziendali.
+P2 [X] Visibilita sui motori di ricerca: nessuna pagina del sito trovata con la ricerca web.
+       Possibile conseguenza di P1 e/o di robots.txt restrittivo.
+P3 [?] Backup: non e possibile confermare che esista un backup recente di codice,
+       contenuti e database. Va verificato PRIMA di qualsiasi modifica.
+P4 [?] Struttura delle 7 sezioni: esistenza e stato di ciascuna non verificabili.
+
+4. INVENTARIO SEZIONI (da compilare nel Ciclo 2)
+Sezione         | Esiste | URL | Sorgente (repo/file) | Contenuti | Manca | Dipendenze esterne
+Home            |   ?    |  ?  |          ?           |     ?     |   ?   |   ?
+Graphic Novels  |   ?    |  ?  |          ?           |     ?     |   ?   |   ?
+Music           |   ?    |  ?  |          ?           |     ?     |   ?   |   ?
+Shop            |   ?    |  ?  |          ?           |     ?     |   ?   |   Stripe ?
+Play            |   ?    |  ?  |          ?           |     ?     |   ?   |   ?
+Series          |   ?    |  ?  |          ?           |     ?     |   ?   |   ?
+Ultimate        |   ?    |  ?  |          ?           |     ?     |   ?   |   ?
+
+5. ESITO CICLO 1
+Inventario BLOCCATO per mancanza di accessi. Nessuna modifica eseguita. Nessun costo.
+Per proseguire serve UNA di queste opzioni (in ordine di preferenza):
+  A) Collegare in claude.ai i connettori GitHub, Cloudflare e Stripe (usati in sola lettura).
+  B) Fornire: export/zip del repository + screenshot o export della configurazione Cloudflare
+     (Pages/Workers, DNS, Security > WAF/Bots) + elenco prodotti Stripe (senza chiavi).
+  C) Assegnare il Ciclo 2 a Devin, che ha gia gli accessi, con la checklist qui sotto.
+
+================================================================
+ CICLO 2 - FASE 2A: Collegamento GitHub (permessi minimi)
+ Data: 2026-12-16 - Esecutore: Claude - Modalita: SOLA LETTURA
+================================================================
+Decisione D5: opzione A, con collegamenti PROGRESSIVI. Ordine: GitHub -> (poi) Cloudflare -> (poi) Stripe.
+Cloudflare e Stripe: NON richiesti in questa fase.
+Operazioni sul sito: SOSPESE finche i permessi GitHub non sono verificati.
+
+PERCORSO DI COLLEGAMENTO (fonte: documentazione ufficiale Claude, pagina "GitHub integration")
+ 1. claude.ai -> Customize -> Connectors (https://claude.ai/customize/connectors)
+ 2. Sotto "Your connectors" selezionare "GitHub Integration"
+ 3. Premere "Connect" e autorizzare su github.com
+ 4. Per i repository privati: installazione della Claude GitHub App su GitHub.
+    Scelta richiesta: "Only select repositories" (NON "All repositories").
+    Selezionare SOLO i repository del sito digirolamorocco.com.
+
+PERMESSI MINIMI ATTESI
+ - Integrazione chat: legge nomi file, contenuti file e contenuto dei branch.
+   NON legge cronologia commit, pull request, issue, metadati del repository.
+ - I permessi esatti della GitHub App sono mostrati da GitHub nella pagina di installazione:
+   da annotare qui prima di confermare (Rocco).
+ - Nessun accesso in scrittura viene usato da Claude in questo progetto finche non approvato.
+
+PERMESSI GITHUB REGISTRATI (verifica Claude, 2026-12-16 14:10)
+ [V] Account proprietario: digirolamorocco2-ux
+ [V] Repository visibili a Claude (3):
+       digirolamorocco2-ux/Digirolamorocco  privato  ultimo push 2026-12-16 06:55 UTC
+       digirolamorocco2-ux/GuardaAnime      PUBBLICO ultimo push 2026-12-16 06:09 UTC
+       digirolamorocco2-ux/Ultimate         privato  ultimo push 2026-12-13 11:05 UTC
+ [V] Nessun repository estraneo al progetto.
+ [X] L'installazione GitHub concede anche la SCRITTURA (can_push = true su tutti e 3).
+     Claude ha usato SOLO lettura (clone shallow, nessun commit/push/branch remoto).
+ [?] Elenco esatto dei permessi della GitHub App: da annotare (Rocco, da github.com).
+
+VERIFICA DI CHIUSURA FASE 2A
+ [V] Solo i repository del progetto sono visibili.
+ [V] Nessuna scrittura eseguita.
+ -> Fase 2A CHIUSA. Avviata Fase 2B (inventario codice, sola lettura).
+
+================================================================
+ CICLO 2 - FASE 2B: Inventario repository (SOLA LETTURA)
+ Data: 2026-12-16 - Metodo: git clone --depth 1, nessuna modifica remota
+================================================================
+
+A) Digirolamorocco - PORTALE PRINCIPALE (repo privato)
+ [V] Ultimo commit: a5b1ca1 2026-12-16 07:36 "feat(play): add safe opt-in native player..."
+ [V] Branch: solo main.
+ [V] Tipo: Cloudflare Worker con asset statici (wrangler.json).
+     Nome Worker: "3" - main: worker.mjs (435 KB, file unico) - asset: ./public
+     Domini: digirolamorocco.com e www.digirolamorocco.com (custom domain); workers_dev attivo.
+ [V] Database D1 collegati (3): digirolamorocco-catalog (CATALOG_DB),
+     digirolamorocco-newsletter (NEWSLETTER_DB), digirolamorocco-commerce (COMMERCE_DB).
+ [V] Stripe: STRIPE_ENABLED=true, STRIPE_PIANO_READY=true (variabili, nessuna chiave nel repo).
+ [V] Workflow GitHub: solo manuali (workflow_dispatch), permessi contents:read,
+     validazione + dry-run; nessun deploy automatico da GitHub.
+ [V] Segreti: nessun file di segreti tracciato; CLOUDFLARE_API_TOKEN solo come secret di Actions.
+ [V] Test: suite estesa (node --test, Playwright, test D1, Stripe, shop, preview).
+ [V] robots.txt del repo: consente tutto tranne /api/. Quindi il blocco visto nel Ciclo 1
+     NON viene dal repo: viene dalla configurazione Cloudflare (da verificare nel Ciclo 2C).
+
+ SEZIONI NEL CODICE
+ Sezione         | Esiste | Percorso                         | Note
+ Home            |  [V]   | /  (public/index.html)           | menu con Series e Play
+ Graphic Novels  |  [V]   | /graphic-novels/ + /comics/*     | 6 titoli (castaways, clover, come-on-inn,
+                 |        |                                  | cure-and-sin, once-dreamed, fuel)
+ Music           |  [V]   | /music/ + /game-music/           | discografie, copertine, streaming manifest
+ Shop            |  [V]   | /shop/* + /shop/stripe/          | prodotti per titolo, checkout Stripe, D1 commerce
+ Series          |  [V]   | /castle-house-series/            | aftergrid, tidehaven, animation
+ Play            |  [V]   | LINK ESTERNO play.digirolamorocco.com (+ cartella play/ = player video nativo)
+ Ultimate        |  [X]   | NESSUNA pagina/route /ultimate trovata nel portale
+ Extra           |  [V]   | /biblioteca/ (album, giochi, opere, software), /contact/, privacy, cookie, termini
+                 |        | Riferimenti a library.digirolamorocco.com (129) e fuel.digirolamorocco.com (2)
+
+B) GuardaAnime = PLAY (repo PUBBLICO) - IDENTITA VERIFICATA
+ Prove:
+  1. 56 riferimenti a play.digirolamorocco.com nel repo.
+  2. Ultimo commit ab2d5cc 2026-12-16 07:02 "Play Master 91: ...".
+  3. Il test del portale associa "guardaanime" a https://play.digirolamorocco.com/.
+  4. L'indice di ricerca del portale elenca "GuardaAnime" sotto la voce Play.
+  5. Worker Cloudflare dedicato: name = "guardaanime".
+ => Play e un repository SEPARATO, GIA incluso nell'autorizzazione GitHub. Non serve aggiungerlo.
+ [X] CRITICO: il repo NON contiene il sorgente pubblicato. wrangler.toml punta a ./public, che NON esiste.
+     I documenti del repo (PUBLICATION-STATUS.md, MASTER-IMPORT-STATUS.txt) confermano:
+     pacchetto RC9 da 178 file / 81,14 MB (SHA-256 c6bbcbc4...d878) mai importato;
+     catalogo da 41.537 record non presente su GitHub.
+     RISCHIO: l'unica copia del Play pubblicato potrebbe essere su Cloudflare + ZIP locale.
+ [X] Repo pubblico ma il README lo dichiara "Private project repository".
+ [X] Repo pesante (~941 MB di file tracciati, cartelle versione play55..play91 e rc13..rc30),
+     media video tracciati in Git (es. rc21/media/tears.part0-3, rc17/assets/caminandes-1.webm).
+ [!] SALVATAGGI E ACCOUNT DI PLAY: i dati nel browser (localStorage/IndexedDB) sono legati all'origine
+     play.digirolamorocco.com. Spostare Play sotto digirolamorocco.com/play FAREBBE PERDERE i salvataggi.
+     REGOLA: Play resta su play.digirolamorocco.com; il portale lo integra nel menu e nel design.
+     Persistenza completa: dichiarata "ancora da verificare" nei documenti del repo.
+
+C) Ultimate (repo privato)
+ [V] Progetto "Ultimate - Unified Native Intelligence & Studio" (app nativa Windows, AVVIA.cmd).
+ [X] Sorgenti 39.7 NON importati: il repo contiene solo documenti, 1 script Studio e manifest.
+ [X] Nessuna presenza nel portale web.
+ => Per il portale "Ultimate" serve una PAGINA DI PRESENTAZIONE, non il codice dell'app.
+    Contenuto da decidere con Rocco (D1 aggiornata).
+
+PROBLEMI PRIORITARI AGGIORNATI
+ P0 [~] AGGIORNATO in 2B-ter: release RC12 verificata (hash OK) e conservata nello spazio di lavoro
+        Claude; patch fino a play78 applicate con successo. Restano: media play79-91 (D9) e una
+        seconda copia di RC12 sotto il controllo di Rocco (R1).
+ P1 [X] Blocco "Your request was blocked." -> causa in Cloudflare (non nel repo).
+ P2 [X] Indicizzazione assente (conseguenza probabile di P1).
+ P3 [X] GuardaAnime pubblico in contrasto con il README "Private": decisione di Rocco (D6).
+ P4 [X] Ultimate assente dal portale.
+ P5 [X] Debito tecnico portale: worker.mjs monolitico da 435 KB, decine di CSS versionati
+        (editorial57, 88, 112, 1111...). Da consolidare SENZA rompere i test esistenti.
+ P6 [X] Permesso di scrittura GitHub concesso alla App (non usato).
+ P7 [?] Backup dei 3 database D1 (catalog, newsletter, commerce): da verificare in Cloudflare.
+
+================================================================
+ CICLO 2 - FASE 2B-bis: Recupero Play (SOLA LETTURA)
+ Data: 2026-12-16 14:20 - Nessun download di archivi, nessuna modifica
+================================================================
+CORREZIONE A P0: il sorgente di Play NON e perso. La produzione NON usa RC9 ne la cartella public/.
+Play viene costruito cosi (scripts/deploy-release.sh, commit Play91):
+  1. scarica la release GitHub RC12: GuardaAnime_RC12_Smart_Filters.zip
+  2. verifica SHA-256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94 (identico a quello documentato)
+  3. applica in ordine le patch del repo: rc13 ... rc30, play55 ... play91
+  4. pubblica tramite Cloudflare Workers Builds, SOLO da branch main e SOLO se lo SHA del checkout coincide.
+  5. verifica gli asset live (verify-live91.sh).
+  Modalita sicura gia prevista: GA_STAGE=<cartella> ricostruisce l'albero esatto ed esce PRIMA di ogni operazione Cloudflare.
+
+A) SORGENTI REALMENTE RECUPERATI / VERIFICATI
+ [V] Commit Play91 ab2d5cc25eb50588e9cd7bc28d6cdfa54449a4d6 = HEAD di main e di play-roadmap-91.
+     Contenuto: 11 file (play91/: browser-test, install, nav.js, records.json, refine.css,
+     static-test; scripts/deploy-release.sh, scripts/verify-live91.sh; workflow play73-check).
+ [V] Cronologia completa di main: 154 commit, scaricata in lettura.
+ [V] Tutte le patch rc13-rc30 e play55-play91 richiamate dallo script sono presenti nel repo.
+ [V] Asset di release RC12 ESISTE su GitHub: HTTP 200, 84.784.084 byte (~80,9 MB).
+ [?] SHA-256 dell'asset RC12: NON ancora verificato (richiede il download dell'archivio).
+
+B) BACKUP ACCESSIBILI SU GITHUB (branch)
+ backup/rc16-8282bfc  2026-12-12  57 file   - solo patch/documenti, nessun public/, nessuno zip
+ backup/rc17-676b343  2026-12-12  102 file  - idem
+ backup/rc18-8313f09  2026-12-12  113 file  - idem
+ backup/rc44-627637b  2026-12-13  481 file  - idem
+ tag RC12 (51247a9)   2026-12-12  35 file   - commit "Add files via upload", nessun public/, nessuno zip
+ Altri 29 branch di lavoro (play-roadmap-74..91, dev/*, work/*, feature/cineteca, legal-*, audio/*).
+ => I branch conservano le PATCH; la BASE dell'applicazione e SOLO nell'asset di release RC12.
+
+C) RIFERIMENTI SOLO STORICI (non recuperati, non necessari per la produzione attuale)
+ [-] GuardaAnime_3.0_RC9_Professional_Discovery.zip, 178 file, SHA-256 c6bbcbc4...d878: posizione ignota.
+     Non usato dalla build di produzione (la base e RC12).
+ [-] Copia locale "GuardaAnime_RC12_Smart_Filters (1).zip" (184 elementi): posizione ignota.
+     Ridondante SE l'asset di release supera la verifica SHA-256.
+
+D) NON VERIFICABILI CON GLI ACCESSI ATTUALI
+ [?] Elenco release complete e artefatti GitHub Actions: l'API GitHub rifiuta la lettura su GuardaAnime,
+     perche e letto come repo pubblico senza credenziali in questa sessione.
+     Sbloccabile solo collegando GuardaAnime con credenziali (accesso che include scrittura: NON fatto).
+ [?] Versione effettivamente in produzione su Cloudflare (serve Fase 2C).
+
+E) RISCHI NUOVI EMERSI
+ R1 [X] PUNTO UNICO DI GUASTO: l'intera base di Play dipende da UN asset di release. Se viene cancellato,
+        Play non e piu ricostruibile. Serve una seconda copia verificata fuori da GitHub.
+ R2 [X] DEPLOY AUTOMATICO: Cloudflare Workers Builds pubblica da main. Qualsiasi push su main di
+        GuardaAnime = potenziale deploy LIVE di Play. REGOLA per Devin: mai push su main senza approvazione.
+ R3 [X] Il repo pubblico espone anche lo script e i percorsi di build (impatto da valutare con D6).
+
+PROSSIMO PASSO PROPOSTO (richiede SI esplicito di Rocco)
+ 2B-ter: scaricare nel workspace l'asset GuardaAnime_RC12_Smart_Filters.zip (84.784.084 byte, da
+ github.com/digirolamorocco2-ux/GuardaAnime/releases/download/RC12/), verificare lo SHA-256 e
+ ricostruire l'albero esatto con GA_STAGE (nessuna operazione Cloudflare, nessun commit).
+ OUTPUT: hash confermato + elenco file dell'albero ricostruito + esito dei test statici.
+
+================================================================
+ CICLO 2 - FASE 2B-ter: Download RC12 e ricostruzione locale di Play
+ Data: 2026-12-16 14:30-14:45 - Autorizzazione Rocco: SOLO download release RC12 + staging sicuro
+================================================================
+1. RELEASE RC12 - TUTTI I CONTROLLI SUPERATI [V]
+ Provenienza: https://github.com/digirolamorocco2-ux/GuardaAnime/releases/download/RC12/
+              GuardaAnime_RC12_Smart_Filters.zip
+              -> 302 verso release-assets.githubusercontent.com/github-production-release-asset/
+                 1493231668/5eaa4803-5283-4393-b8fe-89d3ed51be7b -> HTTP 200
+ Dimensione:  84.784.084 byte (attesa 84.784.084)                      OK
+ SHA-256:     69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94  OK
+ Integrita:   unzip -t "No errors detected"                            OK
+ Voci:        184 (coincide con la copia locale "184 elementi")         OK
+ Percorsi:    nessun percorso assoluto, nessun "..", nessun link simbolico OK
+ File richiesti dallo script: wrangler.toml, worker.mjs, public/index.html,
+              public/catalog-2026-27.json.gz -> tutti presenti        OK
+ Contenuto principale: public/data (138 file), public/local-video (10), functions/api (2),
+              tests (13), scripts/build_pages.py, scripts/build_one_piece.py.
+ Conservazione: copia originale in sola lettura nello spazio di lavoro Claude
+              (rc12-original/), hash ricontrollato DOPO la ricostruzione: invariato.
+
+2. SICUREZZA DELLA MODALITA GA_STAGE - DIMOSTRATA PER DEPLOY/PUSH/CREDENZIALI [V]
+ - deploy-release.sh esce con GA_STAGE alla riga 115 di 139. Tutti i comandi wrangler
+   (dry-run, deployments list, deploy) e la verifica live sono DOPO quella riga.
+ - Prima della riga 115: nessun wrangler, nessun git push, nessuna API Cloudflare.
+   L'unico curl della release viene saltato usando GA_BASE (copia locale verificata).
+ - play83/postcheck-test.sh sostituisce curl con una funzione finta: nessuna richiesta reale.
+ - Ambiente Claude: wrangler assente, 0 variabili di credenziali Cloudflare;
+   clone GuardaAnime anonimo e in sola lettura (push impossibile da questa sessione).
+ - Esecuzione con: unshare -n (NESSUNA rete) + env -i (ambiente vuoto) + timeout.
+ [X] BLOCCO: lo staging NON e autosufficiente. 6 script scaricano 9 video da Wikimedia Commons
+     (upload.wikimedia.org), con controllo di dimensione e SHA-256 per ciascuno:
+       play79/install.py, play82/install.py, play87-90/media-install.py
+     Questi download NON erano autorizzati -> NON eseguiti.
+
+3. RICOSTRUZIONE LOCALE - ESITO PARZIALE (atteso) [~]
+ Base: RC12 verificata. Rete: assente. Esito: interrotta al passo 41 per mancanza di rete (previsto).
+ PASSI SUPERATI (40):
+   rc13/apply, rc14/apply, rc14/sections, rc15/apply, rc17, rc18, rc19 (apply, structure,
+   search, polish), rc20, rc21, rc22, rc24 (build_data, apply), rc26/performance,
+   rc27 (apply, cineteca), play75, play76, play77, rc30, play55, preferences58, play73, play78
+   + controlli: node --check (9 file), play73 check-config e test_install, play74/play75 node test,
+   static test play76, play77, play78.
+ PASS registrati: search75 (9 documenti), Play76 (9 pagine), Play77 (21 player locali),
+   Play78 (36 pagine editoriali), M78 static, "exact existing Worker, assets, unchanged
+   Durable Object migration and no route/account overrides", branding/idempotenza 36 pagine.
+ PASSO 41 FERMATO: play79/install.py -> "Could not resolve host: upload.wikimedia.org" (rete assente).
+ NON ESEGUITI: play79-play91 (install, media-install, static test) e controlli finali.
+ Albero GA_STAGE finale: NON creato (lo script copia solo a fine build completa).
+ Repository locale: invariato (una cartella __pycache__ generata e rimossa). Nessun commit/push.
+ Log completi: play91-logs/stage.log, steps.txt (spazio di lavoro Claude).
+
+4. NOTA PER PRESERVARE I SALVATAGGI
+ Il test M78 conferma che Play usa una migrazione Durable Object che NON deve cambiare.
+ Possibile sede di stato persistente lato server: verificarla in Fase 2C prima di ogni intervento.
+
+5. PROCEDURA PER COMPLETARE LA RICOSTRUZIONE (richiede autorizzazione D9)
+ Opzione A (consigliata): autorizzare il download dei 9 video Wikimedia Commons elencati qui sotto.
+   Ognuno viene accettato solo se dimensione e SHA-256 coincidono con quelli scritti nel repo.
+   Esecuzione: env -i + GA_BASE + GA_STAGE come sopra, ma con rete attiva (serve per i 9 media).
+   Restano esclusi wrangler, credenziali e push, come dimostrato al punto 2.
+ Opzione B: Rocco fornisce una cartella cache con i 9 file (variabili PLAY87_MEDIA_CACHE ecc.),
+   e la build gira di nuovo SENZA rete.
+ URL dei 9 media (licenze libere, Wikimedia Commons):
+   .../6/60/Planet_Earth_by_Muqeem_Khan.webm
+   .../7/7d/MotionGraphicsAnimation.webm
+   .../d/d7/Commons_challenge.webm
+   .../transcoded/0/0b/4K-Gameplayausschnitt_0AD_20221001_001.webm (1080p vp9)
+   .../transcoded/2/2c/Humorous_Phases_of_Funny_Faces_HD.webm (480p vp9)
+   .../transcoded/b/b8/Monkaa.webm (360p vp9)
+   .../transcoded/b/ba/Amateurfussball_Torschuss_von_oben.webm (1080p vp9)
+   .../transcoded/b/bc/0_A.D._-_Gameplay-Test_15052019_Full-HD.webm (480p vp9)
+   .../transcoded/f/f2/Fantasmagorie_(1908).webm (480p vp9)
+   (prefisso: https://upload.wikimedia.org/wikipedia/commons)
+ Criterio di chiusura: tutti i passi PASS fino a "node --check worker.mjs" finale,
+   albero GA_STAGE creato, hash SHA-256 di ogni file registrato in un manifest.
+
+================================================================
+ CICLO 2 - FASE 2B-quater: Media Wikimedia e completamento Play91
+ Data: 2026-12-16 14:45-15:00 - Autorizzazione Rocco: opzione A (solo i 9 media dichiarati)
+================================================================
+1. MEDIA DICHIARATI NEL REPO (9) - letti da local.json / clips.json, nessun altro URL ammesso
+ play79 monkaa-360.webm      19.387.979 B  06d100eb...f6a5
+ play79 planet-earth.webm     3.525.408 B  63e50bd7...3562
+ play82 humorous.webm        17.875.998 B  e70a3075...dfa3
+ play87 football.webm        11.895.452 B  ec7b5227...228e
+ play87 gameplay.webm        14.621.326 B  19c23364...2e9b
+ play88 gameplay-88.webm     23.001.818 B  81c908d8...698e
+ play88 animation-88.webm    10.453.833 B  f1098b7b...1ffb
+ play89 fantasmagorie-89.webm 7.532.730 B  6d92c638...0620
+ play90 motion-graphics-90.webm 5.424.307 B 68615c75...6e52
+ Totale atteso: 113.718.851 byte (~108 MB). Tutti sotto upload.wikimedia.org/wikipedia/commons/.
+
+2. ESITO DOWNLOAD - BLOCCO CONCRETO [X]
+ Primo tentativo (monkaa-360.webm): il proxy di rete della sessione ha rifiutato la connessione:
+   upload.wikimedia.org:443 -> connect_rejected, HTTP 403 ("host non consentito")
+ Script fermato al primo errore come previsto. 0 file scaricati. Cache svuotata.
+ Nessun host alternativo tentato.
+ Strumenti preparati e PRONTI (spazio di lavoro Claude):
+   tools/fetch_media.py  - scarica SOLO i 9 URL dichiarati; verifica https, host finale,
+                           HTTP 200, dimensione e SHA-256; si ferma al primo errore.
+   tools/curl-shim/curl  - sostituto locale di curl per la build: serve SOLO gli URL verificati
+                           dalla cache, rifiuta tutto il resto. Permette di usare lo script
+                           ORIGINALE deploy-release.sh senza modificarlo e SENZA rete.
+
+3. SALVATAGGI E DURABLE OBJECT - ANALISI STATICA (nessuna modifica) [V]
+ Durable Object: binding GA_ROOM, classe FilmRoom, migrazione "ga-film-room-1" (new_sqlite_classes).
+   Introdotto da rc30 (rc30/rooms.mjs). FilmRoom gestisce stanze WebSocket di visione condivisa;
+   nel codice non risultano scritture su storage (put/sql): non contiene salvataggi utente.
+   play73/check-config.py BLOCCA la build se binding o migrazione cambiano (gia PASS in 2B-ter).
+   Patch play79-play91: 0 righe che toccano migrations/durable_objects/FilmRoom.
+   play79/worker-install.py cambia solo assets.run_worker_first (allowlist WebM) con asserzione
+   che il resto del file resti identico.
+ Salvataggi utente: SOLO nel browser, legati all'origine play.digirolamorocco.com.
+   localStorage: dr_language_v1, play.language.v1, ga.watch.*, ga.video.*, ga.done.*, ga.profile,
+   ga-favorites, ga.speed19, ga.cover19, ga.lang21, ga.page22.1, ga.cursor.*
+   IndexedDB: database "GuardaAnimeCatalog".
+   Patch play79-91: nessuna rinomina o cancellazione di chiavi; unica removeItem
+   (play79/refine.js, 'ga.video.<slug>') eseguita solo su clic esplicito dell'utente.
+ => Compatibilita salvataggi: CONSERVATA nel codice fino a Play91, a condizione che
+    Play resti su play.digirolamorocco.com e che la migrazione DO resti "ga-film-room-1".
+
+4. CONSEGNE PRODOTTE
+ [V] MANIFEST_SHA256_RC12.txt  - SHA-256 e dimensione dei 184 file di RC12 + hash archivio.
+ [V] TEST_REPORT_Play91.txt    - 40 PASS, 1 FAIL bloccante (rete), elenco passi non eseguiti.
+ [V] GuardaAnime_RC12_Smart_Filters.zip - copia di backup verificata (hash identico).
+ [X] Albero Play91 ricostruito: NON disponibile (bloccato dai media).
+ [X] Backup Play91: NON disponibile (dipende dall'albero).
+ [X] Manifesto Play91: NON disponibile.
+
+5. PER SBLOCCARE (scelta di Rocco, D10)
+ A) Rocco consente l'host upload.wikimedia.org: claude.ai da browser -> Settings -> Capabilities
+    (domini consentiti). Una nuova chat applica sicuramente la modifica; questa potrebbe non vederla.
+    Poi: fetch_media.py -> build offline con curl-shim -> manifesto + backup Play91.
+ B) Rocco scarica i 9 file dagli URL dichiarati e li carica nella chat (~108 MB).
+    Claude verifica dimensione e SHA-256 di ciascuno prima dell'uso, poi build offline.
+ C) Delegare a Devin la stessa procedura (fetch_media.py + curl-shim + GA_STAGE senza rete).
+
+================================================================
+ CICLO 2 - FASE 2B-quinquies: Valutazione impostazione "Usa internet durante la creazione dei file"
+ Data: 2026-12-16 14:55 - Nessun download, nessuna modifica
+================================================================
+ Necessaria? SI, se e Claude a scaricare i 9 media: oggi il proxy della sessione rifiuta
+   upload.wikimedia.org (403). NON necessaria con l'opzione B (Rocco carica i file).
+ Limitabile ai soli URL verificati? NO a livello di piattaforma secondo la guida ufficiale:
+   per i piani individuali c'e un solo interruttore ("Allow network egress"); gli elenchi di domini
+   specifici sono descritti solo per gli owner Team/Enterprise. La limitazione ai 9 URL sarebbe
+   garantita SOLO dal nostro script (tools/fetch_media.py), non dalla piattaforma.
+ Rischi documentati: prompt injection (contenuti esterni che spingono a scaricare/eseguire codice)
+   ed esfiltrazione di dati verso l'esterno. Nel nostro spazio di lavoro ci sono i cloni dei repo
+   PRIVATI Digirolamorocco e Ultimate: sono i dati da proteggere.
+ Dubbio aperto: la guida non dice se la modifica vale per le chat gia aperte. Se vale solo per chat
+   nuove, la nuova chat NON avrebbe i file di questa (RC12, strumenti, log): andrebbero rifatti.
+ METODO PIU SICURO RACCOMANDATO: opzione B
+   - Rocco scarica i 9 file dagli URL dichiarati (elenco sezione 2B-quater) e li carica in chat.
+   - Claude verifica dimensione e SHA-256 di ciascuno PRIMA dell'uso (rifiuto al primo errore).
+   - Build con curl-shim, unshare -n (nessuna rete), env -i, GA_STAGE: lo script originale non viene toccato.
+   - L'impostazione internet resta DISATTIVATA.
+ ALTERNATIVA (A temporanea): attivare, scaricare con fetch_media.py, build offline, DISATTIVARE subito
+   dopo il download; registrare ora di attivazione e disattivazione.
+
+================================================================
+ CICLO 2D - Verso il LIVE: verifica di cio che e realmente pronto
+ Data: 2026-12-16 18:41-19:00 - Sola lettura + QA locale senza rete
+================================================================
+1. STATO DOPO LA PAUSA [V]
+ Spazio di lavoro intatto; RC12 hash OK; main invariati: portale a5b1ca1, Ultimate b34f5e2, Play ab2d5cc.
+
+2. COSA E GIA LIVE (o costruito da Cloudflare)
+ [V] Portale main a5b1ca1: check "Workers Builds: 3" (app cloudflare-workers-and-pages)
+     completed / SUCCESS alle 06:37 UTC del 2026-12-16. => ultima versione del portale gia costruita da Cloudflare.
+ [?] Play main ab2d5cc (Play91): pubblicato da Cloudflare Workers Builds da main (deploy-release.sh lo
+     consente SOLO con WORKERS_CI=1 su main). Esito della build NON leggibile: le API GitHub su
+     GuardaAnime richiedono credenziali; il collegamento con credenziali (che include scrittura)
+     e stato BLOCCATO dal controllo di sicurezza automatico. Nessun aggiramento tentato.
+     Verifica possibile da Rocco: GitHub -> GuardaAnime -> commit ab2d5cc -> spunta "Workers Builds".
+
+3. MIGLIORIE NON PUBBLICATE NEI BRANCH
+ dev/rc46-premium-interface: +42 / -40 rispetto a main -> linea DIVERGENTE e superata da Play91. NON pronta.
+ dev/os-evolution-cycle08: +1 / -40 ; dev/rc16: +2 / -103 -> vecchie. NON pronte.
+ play-roadmap-91 = main. Portale: solo main. Ultimate: dev/os-evolution-cycle08 = main.
+ => NESSUNA modifica verificata e non ancora pubblicata e disponibile per il LIVE.
+
+4. QA PORTALE (main a5b1ca1, unshare -n, env -i) [V]
+ node --check worker.mjs                PASS
+ node --test *.test.mjs                 129 test, 129 PASS, 0 FAIL
+ public-assets.test.py                  PASS - 1355 riferimenti HTML/CSS verificati
+ Repo invariato. Log: qa-logs/ (spazio di lavoro Claude).
+ Non eseguito: test browser Playwright (Playwright non installabile senza rete).
+
+5. MEDIA PLAY91 - SOLUZIONE SICURA SENZA DOWNLOAD MANUALI
+ Accesso upload.wikimedia.org: ancora 403 (un solo controllo, nessun ritentativo).
+ Il proxy indica che sui piani individuali i DOMINI CONSENTITI si impostano in
+ Settings > Capabilities (possibile consentire solo upload.wikimedia.org, non tutta Internet).
+ Soluzione gia presente nel repo: workflow "Manual release staging" (workflow_dispatch,
+ permissions contents:read). Su runner GitHub: ricostruisce Play91 da RC12 + 9 media con verifica
+ SHA-256, esegue tutti i test statici, node --check, test browser preferences58. NON fa deploy
+ (unico contatto Cloudflare: verifica read-only del token). Nessun file manuale.
+ Avvio: Rocco con un clic (GitHub -> Actions -> Manual release staging -> Run workflow su main),
+ oppure Claude dopo approvazione esplicita del collegamento con credenziali.
+ Nota sicurezza: rc16-publish.yml esegue deploy-release.sh su push a main che modifica il workflow,
+ ma il gate WORKERS_CI blocca il deploy fuori da Cloudflare. Il deploy reale avviene SOLO via
+ Cloudflare Workers Builds su push a main.
+
+6. ESITO
+ Nessuna autorizzazione LIVE da chiedere: non esiste un pacchetto nuovo, verificato e non pubblicato.
+ I prossimi miglioramenti del piano (Ultimate nel portale, sblocco P1, consolidamento CSS/worker)
+ vanno ancora sviluppati e richiedono decisioni D1/D4 e l'accesso Cloudflare (Fase 2C).
+
+================================================================
+ CICLO 3 - PLAY92: prestazioni, multilingua, grafica (copia isolata)
+ Data: 2026-12-16 19:29-20:10 - Nessun commit, push, workflow, deploy o spesa
+================================================================
+ Priorita aggiornate da Rocco: 1) prestazioni reali  2) redesign grafica e logo  3) multilingua IT/EN/ES.
+ Base: albero Play91 DIAGNOSTICO = RC12 verificata + patch rc13-play91 (85 passi PASS) con 9 video sostituiti
+   da segnaposto (hash aggiornati SOLO nella copia). Non pubblicabile.
+ Laboratorio: Worker reale su Node + ASSETS simil-Cloudflare + stub cloudflare:/HTMLRewriter; Chrome 158 + CDP;
+   mobile Slow 4G + CPU 4x e desktop; 3 ripetizioni; host esterni bloccati.
+ Errore di misura dichiarato e corretto: la prima serie di navigazione era invalida (cache disattivata da
+   Playwright route). Rimisurato tutto con lo strumento corretto.
+ Cause trovate: C1 bounds() del carosello (2,7 s CPU), C2 15-24 risorse render-blocking, C3 HTML home 428 KB,
+   C4 CLS da navigazione costruita via JS dopo il primo disegno (catalogo 0,649), C5 cache max-age=0,
+   C6 immagini pesanti/senza dimensioni, C7 font WOFF, C8 Cast SDK e API esterne al caricamento.
+ Patch play92 (copia isolata): M1 bounds() con requestAnimationFrame (nuovo file front-40c5f4aa50536d.js),
+   M2 cache92 nel Worker esistente per asset statici non-HTML (1 h + stale-while-revalidate 1 giorno).
+ Test PASS: play92 static, check-config, node --check, cache92 7/7, carosello identico prima/dopo.
+ Risultati mobile: TBT home 6,00 -> 2,33 s (-61%); nav home->catalogo FCP -45%, load -33%;
+   nav catalogo->player FCP -57%, load -66%. Desktop TBT home -79%. CLS e FCP prima visita INVARIATI.
+ NON eseguiti: test browser Playwright del repo, dispositivo reale, Lighthouse, video reali.
+ Multilingua: audit 239 stringhe/schemi non tradotti per EN ed ES su 6 pagine; <html lang> resta "it". NON corretto.
+ Grafica/logo: diagnosi fatta, redesign NON implementato (richiede prima il consolidamento CSS).
+ Consegne: RAPPORTO_QA_Play92.txt, QA_PRESTAZIONI_Play92_tabella.txt, AUDIT_MULTILINGUA_Play91.txt,
+   Play92_pacchetto_lavoro.zip (patch + strumenti + misure grezze).
+ Proposta P1-P7 nel rapporto; prossimo passo sicuro P1 (branch + "Manual release staging", senza deploy) -> D11.
+
+================================================================
+ CICLO 4 - PLAY93: unione CSS, multilingua IT/EN/ES, grafica e logo Castle House (copia isolata)
+ Data: 2026-12-16 20:47-21:35 - Nessun commit, push, merge, workflow, deploy, LIVE o spesa
+================================================================
+ Continua da Play92 (Ciclo 3) senza ripartire da zero. Originali conservati: RC12 (hash OK), albero
+ play91-before, clone GuardaAnime (git status pulito), patch play92.
+ Play93 (patch unica in 3 parti, installer + test statici):
+  A) 12 fogli refine -> 1 richiesta /play93/r.css (Worker esistente, cache immutable per hash).
+  B) Strato lingue unico, sola lettura: 246 testi + 72 etichette + 37 schemi + segmenti "·";
+     <html lang> corretto; 2 controlli legacy resi neutri alla lingua (player19, accesso.js).
+  C) Castle House: logo SVG originale (maschera CSS, segue i temi), icona SVG, palette sul solo tema
+     predefinito, DM Sans variabile gia presente, componenti uniformi; intestazione mobile corretta
+     (anche un a capo preesistente a 360 px).
+ Test PASS: static play92/play93, check-config, node --check; pixel 0,000% su 12 schermate (senza grafica);
+  bundle esatto; lingua corretta e residui solo titoli; memoria browser e cookie identici IT/EN/ES;
+  player avvia; carosello identico IT/EN; 0 testi che sbordano a 360 px; contrasto WCAG AA 9/9.
+ Prestazioni mobile Play91 -> Play93: home FCP -27%, TBT -70%, load -30%; episodi FCP -32%;
+  navigazione catalogo->player load -65%; desktop home TBT -80%.
+ Negativi dichiarati: prima versione del logo peggiorava il CLS (corretta); CLS di base ancora alto
+  (catalogo 0,65) per cause preesistenti; sinossi e testi legali non tradotti; elementi tardivi possono
+  mostrare l'italiano per un istante.
+ NON eseguiti: test browser del repo, Lighthouse, dispositivi reali, video reali, temi non predefiniti.
+ Consegne: RAPPORTO_QA_Play93.txt, QA_PRESTAZIONI_Play93_tabella.txt, Confronto_*.png (4),
+  Play93_pacchetto_lavoro.zip (play92 + play93 + strumenti + misure + schermate).
+ SHA-256 sorgenti play93: install.py a40d88b1...51f8, dict.json f7ed9a32...9385,
+  i18n.src.js 1b94317b...168b, castle.css 60ffea5f...6a6e.
+ Prossimo passo: D11 (branch di prova + "Manual release staging" con video reali, nessun deploy) e D12.
+
+================================================================
+ CICLO 5 - PLAY94: redesign integrale (icone, pulsanti, header, contrasto) - copia isolata
+ Data: 2026-12-16 22:04-22:55 - Nessun commit, push, branch, workflow, staging, deploy, LIVE o spesa
+================================================================
+ Autorizzazioni: alle 22:03 branch+staging autorizzati, alle 22:04 sostituito da "nessuno staging senza
+ ulteriore autorizzazione" -> NON eseguiti. Collegamento GuardaAnime in scrittura bloccato dal controllo
+ di sicurezza (19:xx): non aggirato.
+ Play94 = castle94.css (token 4/8/12, 83/167/250 ms, ombre, pulsanti, ricerca, header su una riga, dock)
+  + ui94 (18 icone SVG originali, correttore contrasto WCAG AA) unito allo strato lingue in 1 file.
+ Misure: contrasto sotto soglia 1.140 -> 184 (-84%; temi scuri 10 -> 0); CLS catalogo mobile 0,651 -> 0,375;
+  INP~ home 344 -> 232 ms. APERTI: TBT home mobile 1,80 -> 2,34 s, load 6,51 -> 7,96 s (causa da profilare);
+  92 testi sotto soglia nei temi chiari (metadati schede home).
+ Regressione PASS: player IT/EN/ES, memoria/cookie identici, carosello identico, 0 testi che sbordano.
+ Errori propri trovati e corretti: correttore durante la sfumatura del tema; ricalcolo tema a ogni blocco;
+  regola non verificabile rimossa.
+
+================================================================
+ CICLO 6 - PLAY96: scoperta legale di film, serie e anime - copia isolata
+ Data: 2026-12-16 22:23-23:10
+================================================================
+ Richiesta di Rocco (22:23). "Play95" non esiste: integrato sopra Play94.
+ Regola "LIVE ogni tre aggiornamenti collaudati": REGISTRATA, NON applicata da Claude (serve autorizzazione
+  esplicita per ogni LIVE; GitHub in scrittura bloccato; Cloudflare non collegato).
+ Basi: L. 633/1941 art. 32 (film: 70 anni dalla morte dell'ultimo tra regista, sceneggiatura, dialoghi,
+  musica originale), art. 25; pubblico dominio territoriale; NC -> solo link (sito con Shop).
+ Componenti: rules.py/rules.js (parita), Rights Desk (pagina senza codice), install.py (solo approvate,
+  player interno solo con file gia presente e hash uguale), pagina /play96/scopri/ IT/EN/ES.
+ Rights Desk: pagina privata su claude.ai (https://claude.ai/artifact/S2dXJ9C6PEJvecD1Aqx9EN) e file
+  Castle_House_Rights_Desk.html. Coda iniziale: 17 titoli gia su Play, tutti "in verifica".
+ Test PASS: regole 26/26 con parita; Desk 18/18; integrazione 4/24 pubblicate con esclusioni corrette;
+  pagina Scopri IT/EN/ES; regressione 0,000% su 11 schermate; nessun dato interno pubblico; nessun video aggiunto.
+ NON eseguiti: lettura Commons reale (rete bloccata); revisione giuridica dei titoli reali; link nel menu.
+ Consegne: RAPPORTO_Play94_Play96.txt, Play94_Confronto_*.png (5), Play96_RightsDesk.png,
+  Play96_Scopri_it_en_es.png, Castle_House_Rights_Desk.html, Play94_Play96_pacchetto_lavoro.zip.
+
+FASE 2C (prossima, solo dopo approvazione): collegamento Cloudflare in sola lettura per:
+ Worker "3" e "guardaanime" (versione in produzione, ultimo deploy), domini e sottodomini
+ (play, library, fuel), regola che blocca, export/backup D1, regole WAF/Bot.
+
+================================================================
+ PIANO DI CONSOLIDAMENTO - cicli successivi
+ (Ogni ciclo: input -> attivita -> output verificabile -> STOP e approvazione)
+================================================================
+
+CICLO 2 - Inventario completo (SOLA LETTURA)
+ 2.1 GitHub: elenco repository del sito, branch principale, framework, comando di build,
+     ultimo commit, branch aperti, file di configurazione (wrangler.toml, package.json, ecc.).
+     OUTPUT: tabella repo -> ruolo -> stato.
+ 2.2 Cloudflare: progetti Pages/Workers, repo collegato, domini, nomi delle variabili d'ambiente,
+     binding D1/KV/R2, cron, deploy recenti e quale e in produzione.
+     OUTPUT: tabella progetto -> repo -> dominio -> binding -> ultimo deploy.
+ 2.3 DNS: tutti i record di digirolamorocco.com e sottodomini, redirect, certificati.
+     OUTPUT: elenco con record orfani o in conflitto.
+ 2.4 Sicurezza: regole WAF, Bot Fight Mode, Super Bot Fight, blocco crawler AI, robots.txt gestito,
+     rate limiting, regole IP. Individuare la regola che genera "Your request was blocked."
+     OUTPUT: regola responsabile + elenco dei bot buoni attualmente bloccati.
+ 2.5 Backup: dove sono, ultima data, cosa coprono (codice, contenuti, media, database).
+     OUTPUT: tabella backup -> data -> copertura -> ripristino testato si/no.
+ 2.6 Contenuti: mappa delle pagine e degli asset per ognuna delle 7 sezioni (tabella punto 4).
+ 2.7 Stripe (sola lettura): modalita live/test, prodotti, prezzi, metodo di integrazione
+     (Payment Links / Checkout / webhook), endpoint webhook e stato.
+     OUTPUT: tabella prodotto -> prezzo -> collegato alla pagina Shop si/no.
+ 2.8 Database: schema, tabelle, numero di righe per tabella (senza leggere dati personali).
+ CRITERIO DI CHIUSURA: tabella del punto 4 compilata al 100%, nessuna casella "?" residua
+ nelle sezioni 1-2 di questo file.
+
+CICLO 3 - Messa in sicurezza (prima modifica, solo dopo approvazione)
+ 3.1 Backup completo e verificato di repo, contenuti, media, database e config Cloudflare
+     (export DNS e regole). Test di ripristino in ambiente separato.
+ 3.2 Branch di lavoro dedicato e ambiente di anteprima (preview deploy) separato dalla produzione.
+ CRITERIO: backup datato + ripristino di prova riuscito + URL di preview funzionante.
+
+CICLO 4 - Correzione problemi prioritari (in preview, poi produzione su approvazione)
+ 4.1 P1: correggere la regola che blocca: consentire bot verificati (Google, Bing),
+     anteprime social e utenti reali, mantenendo la protezione anti-abuso.
+ 4.2 P2: robots.txt e sitemap.xml corretti; meta title/description; Open Graph.
+ CRITERIO: la home risponde 200 a browser normale, Googlebot (test con Search Console)
+ e anteprima link WhatsApp/Facebook; sitemap valida.
+
+CICLO 5 - Struttura unica del portale
+ 5.1 Menu unico con le 7 voci, header/footer condivisi, stile coerente "Castle House".
+ 5.2 Mappa redirect 301 dai vecchi URL ai nuovi (nessun link esterno deve rompersi).
+ 5.3 Riutilizzo dei componenti e delle pagine esistenti; si riscrive solo cio che e rotto.
+ CRITERIO: tutte le 7 voci raggiungibili in preview; 0 link rotti (report crawler);
+ tutti i vecchi URL rispondono 200 o 301.
+
+CICLO 6 - Sezioni (ordine: Home, Shop, Graphic Novels, Music, Series, Play, Ultimate)
+ - Home: presentazione Castle House, blocco per ogni sezione, ultime uscite, contatti.
+ - Shop: collegare SOLO prodotti Stripe gia esistenti; nessun nuovo account o servizio.
+   Test acquisti SOLO in modalita test Stripe. Ordini e clienti esistenti intatti.
+ - Graphic Novels: catalogo a schede + pagina di dettaglio per titolo.
+ - Music: release con player incorporati dalle piattaforme gia in uso.
+ - Series: schede serie, episodi, trailer.
+ - Play: giochi/contenuti interattivi esistenti, incorporati o collegati.
+ - Ultimate: SOLO dopo la definizione di Rocco (vedi Decisioni aperte).
+ CRITERIO per ogni sezione: pagina in preview, contenuti reali (non segnaposto),
+ mobile ok, nessun errore console, link esterni funzionanti.
+
+CICLO 7 - Qualita e go-live (solo con approvazione scritta)
+ 7.1 Mobile, accessibilita di base, immagini ottimizzate, Lighthouse >= 85 su Home.
+ 7.2 Checklist go-live firmata da Rocco; backup immediatamente prima del passaggio;
+     piano di rollback (deploy precedente pronto in Cloudflare).
+ 7.3 Monitoraggio 48 ore: errori, Shop, webhook Stripe, indicizzazione.
+
+================================================================
+ DECISIONI APERTE (spettano a Rocco)
+================================================================
+ D1 Contenuto e scopo della sezione "Ultimate".
+ D2 Store e piattaforme ufficiali (Shop, musica, video).
+ D3 Lingue: solo italiano o italiano + inglese.
+ D4 Livello di protezione anti-bot desiderato dopo la correzione di P1.
+ D5 Metodo di accesso per il Ciclo 2: DECISO = opzione A, collegamenti progressivi.
+ D6 GuardaAnime/Play: lasciare pubblico o rendere privato? (rendere privato non cancella nulla,
+    ma va verificato che il deploy Cloudflare non dipenda dalla visibilita pubblica).
+ D7 ZIP RC9 di Play: posizione ignota (Rocco, 14:20). Non necessario: la produzione usa RC12 (vedi 2B-bis).
+ D8 Download asset RC12: AUTORIZZATO (Rocco, 14:28) ed ESEGUITO, tutti i controlli superati.
+ D9 Completare la ricostruzione: SCELTA opzione A (Rocco, 14:45). Esecuzione bloccata dalla rete (2B-quater).
+ D13 Regola "LIVE ogni tre aggiornamenti collaudati" (Rocco, 22:23): registrata; ogni LIVE richiede comunque
+     autorizzazione esplicita, backup e rollback. Attualmente impossibile da qui (GitHub scrittura bloccato).
+ D14 Aggiungere "Scoperta legale" (/play96/scopri/) al menu del sito? Verificare i 17 titoli nel Rights Desk.
+ D12 Approvazione visiva del redesign Castle House (Confronto_*.png) e dei testi EN/ES; fornire o approvare
+     le traduzioni di sinossi e testi legali (privacy, termini).
+ D11 Autorizzare P1: creare un branch di lavoro su GuardaAnime con play92 e avviare "Manual release staging"
+     (nessun deploy, nessun push su main)? Richiede collegamento GuardaAnime con credenziali (bloccato finora
+     dal controllo automatico senza approvazione esplicita).
+ D15 Nome pubblico "Film e Serie TV" (Rocco, 23:34): ATTUATO in copia isolata (Play97). Identificativi tecnici
+     invariati. Da approvare: resa del marchio su due righe nei telefoni, palette editoriale petrolio (#173f45)
+     al posto del rosso Castle (il logo resta identico), titoli Georgia come il portale.
+ D16 Modalita sviluppo autonomo (Rocco, 23:49): AUTORIZZATA per cicli brevi in copia isolata. LIVE solo con
+     autorizzazione valida + permessi disponibili: oggi NON disponibili (scrittura GitHub negata dal controllo di
+     sicurezza; Cloudflare non collegato). Nessuna spesa.
+ D17 LIVE richiesto da Rocco (23:57): NON eseguito. Repo reale = digirolamorocco2-ux/GuardaAnime (lettura OK);
+     la scrittura e rifiutata perche l'app GitHub di Claude non e installata su quell'account. Rimedio (solo Rocco):
+     installare l'app https://github.com/apps/claude/installations/select_target oppure ricollegare GitHub in
+     claude.ai > Connettori. Nessun tentativo di aggirare il blocco.
+ D10 Sblocco media: consentire upload.wikimedia.org (A), caricare i 9 file (B) o delegare a Devin (C)?
+
+================================================================
+ CONTINUITA CONDIVISA CLAUDE + CHATGPT (dal 2026-12-17 00:20) - LEGGERE PER PRIMO
+================================================================
+ Repository: digirolamorocco2-ux/GuardaAnime   Branch autorizzato: staging/film-serie-tv-play92-play97-recovery
+ main NON va modificato. Nome pubblico: Film e Serie TV (EN Films & TV Series, ES Películas y Series de TV).
+ Ultimo commit REMOTO verificato (Claude, 00:3x): 4b8f41b (ChatGPT) su base main 2724bac (Play91).
+   ChatGPT ha aggiunto film-serie-tv-recovery/{README.md,brand.py,test_brand.py}: patch isolata del solo titolo di
+   local-video/catalogo.html ("Film e Serie TV | Castle House Play"), non collegata al deploy. Test eseguito da
+   Claude: PASS 4 controlli offline. Il README di ChatGPT dice che i sorgenti Play92-97 non erano disponibili:
+   ora lo sono (vedi sotto).
+ Scrittura GitHub di Claude: NEGATA (403, app GitHub di Claude non installata su digirolamorocco2-ux).
+   Quindi Claude consegna ARTEFATTI per ChatGPT/Rocco: Castle_House_Play92-97.bundle + patch git (git am).
+ Commit locali di Claude sopra 4b8f41b (NON ancora sul remoto):
+   1) play92/ play93/ play94/ play96/ play97/ = sorgenti autentici dei cicli 3-7 (gli stessi collaudati sopra).
+      play96/catalog96.json = catalogo legale VUOTO (0 opere pubblicate finche Rocco non approva nel Rights Desk).
+      play96/static-test.py: ammesso catalogo vuoto (resta vietato <video>/<iframe> nella pagina Scopri).
+   2) scripts/apply-play92-97.sh: applica e verifica tutta la catena su un albero Play91 gia costruito.
+      NON collegato a scripts/deploy-release.sh (coerente con la regola di sicurezza del README di ChatGPT).
+   3) film-serie-tv-recovery/MASTER_Castle_House.txt = questo Master (unico, condiviso).
+ Test realmente eseguiti da Claude (00:3x): catena completa da Play91 diagnostico (9 video segnaposto) ->
+   apply-play92-97.sh exit 0: Play92 static, Play93 static, 26 regole Play96 (parita Python/JS), Play96 static
+   (0 opere), Play97 install, rilancio Play92/93/96 static, check-config play73, node --check. Hash prodotti
+   identici al laboratorio (brand97-aa79ef2f40d57c.js, castle97-882c0798d94289.css). I test browser/regressione del
+   Ciclo 7 sono stati eseguiti sull'albero di laboratorio equivalente (catalogo Play96 di prova), non ripetuti qui.
+ Decisione aperta D18: brand.py di ChatGPT e Play97 si sovrappongono. Play97 rinomina in tutte le pagine e lingue;
+   brand.py cambia un solo titolo e toglie il nome della pagina ("Catalogo video"). Proposta Claude: NON collegare
+   brand.py al deploy (Play97 lo rende superfluo; se eseguito dopo Play97 si ferma in sicurezza perche il titolo
+   atteso non c'e piu). File di ChatGPT lasciati intatti.
+ PROSSIMO PASSO ESATTO (chi ha scrittura sul branch):
+   git fetch origin staging/film-serie-tv-play92-play97-recovery && git checkout staging/film-serie-tv-play92-play97-recovery
+   git pull Castle_House_Play92-97.bundle staging/film-serie-tv-play92-play97-recovery   (oppure: git am *.patch)
+   git push origin staging/film-serie-tv-play92-play97-recovery        (MAI su main)
+   Poi: staging manuale = build RC12+play79..91 con media reali, quindi scripts/apply-play92-97.sh sull'albero,
+   rimisurare contrasto metadati con copertine reali e prestazioni; solo dopo collegare lo script a deploy-release.sh.
+ File locali non trasferiti: nessuno di codice. Restano solo nel laboratorio Claude gli alberi diagnostici
+   (diag/play9x, chain97) e gli strumenti di misura (tools/*), ricostruibili; schermate in deliver/.
+
+================================================================
+ REGISTRO CICLI
+================================================================
+ Ciclo 1 - 2026-12-16 - Sola lettura - Completato con accessi limitati - Nessuna modifica.
+ Ciclo 2 / Fase 2A - 2026-12-16 - Guida collegamento GitHub preparata - In attesa di Rocco - Nessuna modifica.
+ Ciclo 2 / Fase 2A - 2026-12-16 14:10 - Permessi GitHub verificati (3 repo, solo progetto) - CHIUSA.
+ Ciclo 2 / Fase 2B - 2026-12-16 - Inventario 3 repo in sola lettura; Play = GuardaAnime verificato - Nessuna modifica.
+ Ciclo 2 / Fase 2B-bis - 2026-12-16 14:25 - Recupero Play: base RC12 su GitHub Release trovata, patch fino a Play91 presenti; P0 ridimensionato - Nessuna modifica.
+ Ciclo 2 / Fase 2B-ter - 2026-12-16 14:45 - RC12 scaricata e verificata (hash OK); staging senza rete: 40 passi OK fino a play78, fermo a play79 (media Wikimedia non autorizzati) - Nessuna modifica remota.
+ Ciclo 8 - 2026-12-17 00:35 - Continuita con ChatGPT: branch letto, sorgenti Play92-97 trasferiti in commit locali + bundle; catena verificata da Play91; push negato (403).
+ Ciclo 7 - 2026-12-16 23:55 - Play97 identita "Film e Serie TV" + allineamento editoriale al portale; collaudato; nulla pubblicato.
+   Sorgenti: repo/play97/{install.py,brand97.src.js,castle97.css}. Applicazione: python3 play97/install.py <root> DOPO play96.
+   - Nome: IT "Film e Serie TV", EN "Films & TV Series", ES "Películas y Series de TV" in marchio, aria-label,
+     titoli (anche la parte prima del marchio tradotta), og:site_name/og:title/twitter:title/description (server,
+     base IT), condivisione, privacy, profilo, Rights/registro (etichette), pagine anime generate, dizionario i18n.
+     57 file pubblici aggiornati; /play73/editorial.js sostituito da /play97/brand97-<hash>.js (stessa funzione,
+     lingua letta come lo strato i18n: cookie > localStorage > browser); play55 sync usa il nome localizzato.
+   - Invariati (conteggio identico prima/dopo): GuardaAnimeCatalog 11, guardaanime.progress. 22,
+     guardaanime-cast-ready 27, GuardaAnime/registro 1, formato backup 'GuardaAnime-27' 3, *.workers.dev 15,
+     controllo hostname 1, chiavi ga.* 508, cookie tema/lingua. Worker, repo, D1, DO, route: invariati.
+   - Grafica (castle97.css nel bundle unico, 0 richieste in piu): testo system-ui e titoli Georgia come il portale
+     (DM Sans non piu scaricato), carta #fffdf9, inchiostro #242424, filetti #dedbd5, raggi 10/12 px, nessuna ombra,
+     azione petrolio #173f45; carte bianche con filetto, copertine 8 px, voce di menu attiva a pillola, player 12 px,
+     collegamenti di Scopri nel colore del tema. Temi scuri: colori propri invariati.
+   - File con hash rinominati e riferimenti aggiornati (HTML, Worker, _headers): i18n, ui (bundle unico), front play92.
+     front-4925 (RC legacy immutabile) intatto.
+   - Test: static Play92/93/96 PASS; check-config play73 PASS; node --check PASS; marchio IT/EN/ES su 4 pagine
+     desktop+360 px senza overflow (anche ES su due righe); salvataggi localStorage/cookie/IndexedDB identici dopo 9
+     pagine; player riproduce (bunny.webm); numero di video e h1 identici su 9 pagine; 0 nuovi errori JS (4 vs 5);
+     perfmetrics home (mediana 3): Task 6489 -> 5956 ms, RecalcStyle 3423 -> 3092 ms, Script 937 -> 828 ms.
+   - Contrasto metadati schede: stile calcolato ora #55524b (circa 7:1). La misura sui pixel nel laboratorio NON e
+     conclusiva: senza rete le copertine esterne non caricano e attivano il pannello scuro di riserva
+     (.card:has(img.posterUnavailable)), dove il correttore Play94 sceglie gia il colore chiaro. Da rimisurare in staging.
+   - Noto/aperto: titoli di opere in italiano non tradotti in EN/ES (nomi propri, come in Play96); rilevatore
+     carosello dello strumento QA non trova il carosello ne in 96 ne in 97 (limite dello strumento, carosello visibile
+     nelle schermate); il collegamento "Play" nel menu del portale (digirolamorocco.com) NON e stato toccato.
+   RIPRESA (istruzioni esatte): albero di lavoro /home/claude/diag/play97 = play96 + install Play97; ricostruibile con
+     rm -rf diag/play97 && cp -a diag/play96 diag/play97 && python3 diag/repo/play97/install.py diag/play97
+     server di laboratorio: node --import tools/cf-stub.mjs tools/devserver.mjs diag/play97 8797 (96 su 8796).
+   RELEASE CANDIDATA (regola D13): Play92+93+94+96+97 collaudati in copia isolata = pacchetto pronto, ma backup
+     remoto, staging e LIVE NON eseguibili: manca il permesso di scrittura su GuardaAnime. Rollback previsto: redeploy
+     del commit attuale di main (Workers Builds) - nessun dato utente coinvolto (salvataggi solo nel browser).
+   PROSSIMO CICLO Play98 (prestazioni, priorita 3): font di icone WOFF (fontTools) con unicode-range sui simboli
+     ⚙ ↗ → ↓ ‹ › ▶ ☆ ＋ ✦ ◉ al posto dei 158 span.ch94g (causa principale +46% ricalcolo stili, misurata in Play97
+     versione 23:27); correttore di contrasto con una sola scrittura; CLS catalogo mobile 0,375. Poi Play95 (gestione
+     semplificata film/serie/stagioni/episodi) e voce "Scoperta legale" nel menu (D14).
+ Ciclo 6 - 2026-12-16 23:10 - Play96 scoperta legale: regole, Rights Desk, integrazione; collaudato; nulla pubblicato.
+ Ciclo 5 - 2026-12-16 22:55 - Play94 redesign: contrasto -84%, CLS catalogo -42%; TBT/load home da recuperare; nulla pubblicato.
+ Ciclo 4 - 2026-12-16 21:35 - Play93 in copia isolata: CSS unificati, lingue IT/EN/ES, Castle House + logo; QA completo; nulla pubblicato.
+ Ciclo 3 - 2026-12-16 20:10 - Diagnosi prestazioni Play91 + patch play92 in copia isolata (TBT home -61%, navigazione -33/-66%); audit multilingua; redesign non avviato - Nessuna modifica remota.
+ Ciclo 2D - 2026-12-16 19:00 - Portale main gia costruito da Cloudflare (SUCCESS); QA portale 129/129 + 1355 asset; nessuna miglioria pronta non pubblicata; collegamento GuardaAnime con credenziali BLOCCATO dal controllo di sicurezza - Nessuna modifica.
+ Ciclo 2 / Fase 2B-sexies - 2026-12-16 15:00 - Decisione Rocco: internet resta DISATTIVATO; nessun nuovo download, nessuna nuova ricostruzione.
+   Prodotto manifesto autonomo dei 9 media (PLAY91_MEDIA_MANIFEST.txt, PLAY91_MEDIA.sha256, PLAY91_MEDIA_urls.txt),
+   generato dai JSON del repo @ ab2d5cc senza rete. Totale 113.718.851 byte.
+   Conservati nello spazio di lavoro Claude: RC12 originale (sola lettura), log dei 40 passi, tools/fetch_media.py,
+   tools/curl-shim. Nota: lo spazio di lavoro non e un archivio permanente; le copie durevoli sono quelle consegnate a Rocco.
+ Ciclo 2 / Fase 2B-quinquies - 2026-12-16 14:55 - Valutata impostazione internet: non limitabile per dominio; raccomandata opzione B - Nessun download.
+ Ciclo 2 / Fase 2B-quater - 2026-12-16 15:00 - Download media BLOCCATO (proxy 403 su upload.wikimedia.org); DO e salvataggi verificati staticamente; manifesto RC12, rapporto test e backup RC12 consegnati - Nessuna modifica remota.
