@@ -66,7 +66,7 @@ with sync_playwright() as pw:
   p.goto(origin+'/local-video/catalogo?collection=gameplay#play87-search',wait_until='domcontentloaded')
   expect(f).to_have_value('gameplay');expect(results).to_have_count(5)
   f.select_option('cartoon');q.fill('Tears of Steel');expect(results).to_have_count(0)
-  p.locator('#play87-clear').click();expect(p.locator('#family87 article')).to_have_count(21);assert 'collection=' not in p.url
+  p.locator('#play87-clear').click();expect(p.locator('#family87 article')).to_have_count(25);assert 'collection=' not in p.url
   desc=p.locator('#play89-fantasmagorie-description');desc.locator('summary').click();assert desc.evaluate('e=>e.open')
   expect(p.locator('#fantasmagorie-89 video')).to_have_attribute('aria-describedby','play89-fantasmagorie-description')
   p.locator('header nav .play89-favourites').click();expect(f).to_have_value('saved')

@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   p.reload(wait_until='domcontentloaded');expect(form).to_be_visible();expect(q).to_have_value('Molang');expect(results).to_have_count(1)
   q.press('Escape');expect(q).to_have_value('');assert 'q=' not in p.url
   p.locator('#play87-clear').click();expect(f).to_have_value('all')
-  p.locator('[data-play88-kind="official"]').click();expect(f).to_have_value('official');expect(results).to_have_count(69)
+  p.locator('[data-play88-kind="official"]').click();expect(f).to_have_value('official');expect(results).to_have_count(73)
   p.locator('[data-play88-kind="archive"]').click();expect(results).to_have_count(8)
   p.locator('#play87-clear').click();q.fill('Molang');expect(results).to_have_count(1)
   results.first.locator('button').click();expect(results.first.locator('button')).to_have_attribute('aria-pressed','true')
