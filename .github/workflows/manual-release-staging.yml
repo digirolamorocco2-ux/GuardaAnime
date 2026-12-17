@@ -22,6 +22,12 @@ jobs:
           node --check "$RUNNER_TEMP/ga-stage/worker.mjs"
           node --check "$RUNNER_TEMP/ga-stage/rooms.mjs"
           node --check anime-pages.mjs
+      - name: Apply Play92-Play99 on the reconstructed tree (branch staging, no deployment)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          bash scripts/apply-play92-97.sh "$RUNNER_TEMP/ga-stage"
+          node --check "$RUNNER_TEMP/ga-stage/play73-entry.mjs"
       - name: Install browser test dependencies
         run: |
           python3 -m pip install playwright
