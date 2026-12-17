@@ -13,7 +13,19 @@ out = pub / 'play98'; out.mkdir(exist_ok=True)
 tag = f'<script defer src="/play98/social98-{jh}.js"></script>'
 prof = pub / 'profilo' / 'index.html'; p = prof.read_text()
 assert '/spazio27/session.js' in p and p.count('</body>') == 1, 'profilo inatteso'
-if '/play98/social98-' not in p: prof.write_text(p.replace('</body>', tag + '</body>'))
+p = re.sub(r'<script defer src="/play98/social98-[0-9a-f]+\\.js"></script>', '', p); prof.write_text(p.replace('</body>', tag + '</body>'))
+# schede: film locali autorizzati (/local-video/<slug>.html con sessione profili) e pagine serie anime generate
+films = 0
+for f in sorted((pub / 'local-video').glob('*.html')):
+    t = f.read_text()
+    if not re.fullmatch(r'[a-z0-9-]+\.html', f.name) or '/spazio27/session.js' not in t or '<h1' not in t or t.count('</body>') != 1: continue
+    t = re.sub(r'<script defer src="/play98/social98-[0-9a-f]+\.js"></script>', '', t)
+    f.write_text(t.replace('</body>', tag + '</body>')); films += 1
+assert films >= 1, 'nessuna scheda film'
+ap = root / 'anime-pages.mjs'; a = ap.read_text()
+a = re.sub(r'<script defer src="/play98/social98-[0-9a-f]+\.js"></script>', '', a)
+assert a.count('</body>') == 1 and '/spazio27/session.js' in a, 'anime-pages inatteso'
+ap.write_text(a.replace('</body>', tag + '</body>'))
 # pagina raccolta condivisa: stessa testa del profilo (sessione, preferenze, marchio), corpo minimo
 head = p[:p.index('<body')]
 head = re.sub(r'<title>[^<]*</title>', '<title>Raccolta condivisa | Film e Serie TV</title>', head, count=1)
@@ -27,4 +39,4 @@ if 'social98-' not in m.group(1):
     e = e.replace(m.group(0), f'const DESIGN93=[{m.group(1)},"/play98/social98-{ch}.css"];', 1)
     mv = re.search(r"const V93='([0-9a-f]+)';", e); e = e.replace(mv.group(0), f"const V93='{h14(mv.group(1) + ch)}';", 1)
 entry.write_text(e)
-print(f'PASS Play98 installed: social98-{jh}.js su /profilo/ e /play98/raccolta/, social98-{ch}.css nel bundle')
+print(f'PASS Play98 installed: social98-{jh}.js su /profilo/, /play98/raccolta/, {films} schede film e pagine serie anime, social98-{ch}.css nel bundle')

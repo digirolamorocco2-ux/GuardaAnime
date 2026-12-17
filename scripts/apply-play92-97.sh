@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Castle House - Film e Serie TV: applica Play92..Play98 (nome file storico) su un albero Play91 GIA COSTRUITO (cartella con public/,
+# Castle House - Film e Serie TV: applica Play92..Play99 (nome file storico) su un albero Play91 GIA COSTRUITO (cartella con public/,
 # play73-entry.mjs, wrangler.toml). NON e chiamato da deploy-release.sh: va collegato solo dopo collaudo in staging.
 # Nessuna rete, nessun deploy, nessun video aggiunto. play96 usa play96/catalog96.json (vuoto = 0 opere pubblicate).
 set -euo pipefail
@@ -12,6 +12,7 @@ python3 "$repo/play96/install.py" "$root" "$repo/play96/catalog96.json"; python3
 python3 "$repo/play97/install.py" "$root"
 python3 "$repo/play98/install.py" "$root"; python3 "$repo/play98/static-test.py" "$root"   # Play98: social privato locale
 python3 "$repo/play92/static-test.py" "$root"; python3 "$repo/play93/static-test.py" "$root"; python3 "$repo/play96/static-test.py" "$root"
+python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
-echo "PASS Play92-Play98 applicati e verificati su $root"
+echo "PASS Play92-Play99 applicati e verificati su $root"
