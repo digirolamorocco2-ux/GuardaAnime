@@ -26,6 +26,7 @@ with sync_playwright() as pw:
   metrics=page.evaluate("""() => ({width:document.documentElement.scrollWidth,inner:innerWidth,cls:(window.__shifts||[]).reduce((a,b)=>a+b,0),portal:!!document.querySelector('a.play104-portal-link[href="https://digirolamorocco.com/"]'),hero:!!document.querySelector('.spot18.hero101')})""")
   assert metrics["width"]<=metrics["inner"]+1,(w,metrics)
   assert metrics["portal"],(w,"missing portal link")
+  assert metrics["hero"],(w,"hero absent: test cannot validate Play104 homepage")
   assert metrics["cls"]<0.1,(w,metrics)
   assert not errors,(w,errors)
   page.screenshot(path=f"/tmp/play106-{w}.png",full_page=True)
