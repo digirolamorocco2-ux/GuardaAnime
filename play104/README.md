@@ -22,3 +22,6 @@ Do not claim these requirements implemented: this update only records the user-a
 - Installer adds the responsive CSS layer to `DESIGN93` and an accessible static link back to `https://digirolamorocco.com/` in `public/index.html`.
 - **Not tested on reconstructed RC12 or Android browser**; run staging QA before any LIVE. The login/backend integration remains **unverified and unimplemented**, not a fake success. No new logo asset was created.
 - Read `play104/MASTER_CUMULATIVO_C4.txt` for current authoritative state, not C2.
+
+## C15 — GitHub-first continuity (mandatory)
+The authoritative cumulative Master is now `play104/MASTER_CUMULATIVO_C15.txt`. Every future cycle must save new source, tests, and an append-only cumulative Master on this staging branch. Never rely on chat-only artifacts for continuity. RC12 ZIP absence is a recorded blocker; do not retry identical searches without new evidence. No LIVE until three complete browser-validated updates.
