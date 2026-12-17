@@ -21,11 +21,15 @@ with sync_playwright() as pw:
   page.add_init_script("""window.__shifts=[];new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__shifts.push(e.value)}).observe({type:'layout-shift',buffered:true})""")
   errors=[]
   page.on("pageerror",lambda e:errors.append(str(e)))
-  page.goto(url,wait_until="domcontentloaded")
+  response=page.goto(url,wait_until="domcontentloaded")
+  assert response and response.status==200,(w,"home HTTP status",response.status if response else None)
+  assert page.locator("html[data-dr-play=true]").count()==1,(w,"not a real Play DOM")
   page.wait_for_timeout(1800)
   metrics=page.evaluate("""() => ({width:document.documentElement.scrollWidth,inner:innerWidth,cls:(window.__shifts||[]).reduce((a,b)=>a+b,0),portal:!!document.querySelector('a.play104-portal-link[href="https://digirolamorocco.com/"]'),hero:!!document.querySelector('.spot18.hero101')})""")
   assert metrics["width"]<=metrics["inner"]+1,(w,metrics)
   assert metrics["portal"],(w,"missing portal link")
+  assert page.locator("a.play104-portal-link").get_attribute("href")=="https://digirolamorocco.com/"
+  assert page.locator("a.play104-portal-link").is_visible(),(w,"portal link not visible")
   assert metrics["hero"],(w,"hero absent: test cannot validate Play104 homepage")
   assert metrics["cls"]<0.1,(w,metrics)
   assert not errors,(w,errors)
