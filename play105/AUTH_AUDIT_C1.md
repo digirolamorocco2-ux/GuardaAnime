@@ -12,3 +12,11 @@ DO NOT create a fake login UI or claim shared sign-in between play.digirolamoroc
 Play104 portal return is an ordinary link to https://digirolamorocco.com/ and is NOT SSO.
 
 Release rule: three independently completed and browser-tested updates (Play104, Play105, Play106) before LIVE consideration; no automated deployment from staging.
+
+## C8 — Findings from authentic source
+- `tests/profile_recovery.py` exercises `session27`, `gaStore27`, a PIN gate, backup encryption and a local guest profile; it runs against a local static HTTP server, not a remote login API.
+- `play98/social98.src.js` explicitly describes private data staying only on the current device and profile, with no server account. Its `isLocked()` consults `session27`.
+- `play97/brand97.src.js` handles presentation and language; no auth backend integration in the inspected code.
+- Therefore the available evidence supports **local PIN profiles**, not a verified cross-origin account login. Existing PIN UI must not be relabeled as online login.
+- To implement real login, locate the portal's authenticated endpoint/provider and establish secure origin/session rules; until then mark online login blocked and preserve local profiles.
+- No production backend or account credentials were changed in C8.
