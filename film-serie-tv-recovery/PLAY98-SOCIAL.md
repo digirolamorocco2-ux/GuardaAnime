@@ -34,3 +34,26 @@
    preventiva per i nuovi utenti, limiti di frequenza, filtro spam, blocco utenti, cancellazione e esportazione dati
    (GDPR), informativa privacy aggiornata, età minima. Ogni passo con revisione di sicurezza e approvazione di Rocco.
 5. Stanze di visione: restano limitate a contenuti autorizzati e senza testo libero; un'eventuale chat richiede il punto 4.
+
+## Play99 (2026-12-17, Claude) — completato e collaudato in laboratorio
+- **Errori della pagina Profilo — causa reale:** non variabili mancanti, ma la CSP della pagina (`<meta>` con hash
+  `sha256` degli script inline). In Play91 (produzione) 3 script inline erano già bloccati (8 errori JS); Play97, cambiando
+  testo dentro gli script, li ha portati a 9. `play99/csp99.py`, ultimo passo della catena, ricalcola per **ogni** meta CSP
+  gli hash dagli script inline effettivamente presenti, senza `unsafe-inline` e senza toccare le altre direttive.
+  Risultato: /profilo/ 0 errori JS (prima 6–8), 0 script bloccati su 10 pagine. Restano 2 avvisi solo in laboratorio:
+  su `localhost` la pagina chiama Jikan direttamente (in produzione usa `/api/jikan/`, consentito da `connect-src 'self'`).
+- **Profili secondari e PIN:** `play99/profiles-test.py` 14/14 (isolamento tra profili, prefisso `ga27.p.<id>.`, PIN 6–12
+  cifre, blocco, dati nascosti e intatti, PIN errato rifiutato, sblocco, profilo principale intatto). Il test ha trovato un
+  bug di Play98, corretto: in profilo bloccato le modifiche venivano scartate in silenzio; ora il social è in sola lettura e lo dice.
+- **Pulsanti "Valuta" e "Aggiungi a lista"** nelle 24 schede film locali autorizzate (`/local-video/*.html`) e nelle pagine
+  serie anime generate (`anime-pages.mjs`): voto 1–5 con nota e spoiler, scelta o creazione di una lista; stessi dati del
+  pannello Profilo. `play99/titlebar-test.py` 14/14 (anche EN/ES, 360 px senza overflow, player presente, nessun errore JS).
+- **D20 (da decidere):** le schede hanno già il pulsante nativo "+ Lista" (La mia lista/Preferiti). Le liste personali di
+  Play98 sono separate; valutare se unificarle.
+
+## Staging
+- `scripts/apply-play92-97.sh <albero>` applica Play92→Play99 (CSP99 per ultimo) e verifica tutto.
+- `.github/workflows/manual-release-staging.yml`: su branch diversi da main ora applica la catena dopo la ricostruzione con
+  media reali e poi esegue il test browser esistente. Nessun deploy. **Da avviare a mano** su GitHub → Actions →
+  "Manual release staging" → branch `staging/film-serie-tv-play92-play97-recovery` (Claude non può: `gh` non autenticato;
+  la rete di questa sessione blocca Wikimedia/Blender, quindi i media reali non sono scaricabili qui).

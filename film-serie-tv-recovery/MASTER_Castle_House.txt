@@ -639,6 +639,18 @@ CICLO 7 - Qualita e go-live (solo con approvazione scritta)
 ================================================================
  CONTINUITA CONDIVISA CLAUDE + CHATGPT (dal 2026-12-17 00:20) - LEGGERE PER PRIMO
 ================================================================
+ AGGIORNAMENTO 2026-12-17 (Claude, Ciclo 13 - Play99) - PREVALE sulle righe successive
+ Base: 0d08f5f (verificato). Fatti e collaudati in laboratorio:
+  1) Errori Profilo: causa = hash CSP non aggiornati (3 script bloccati gia in Play91, 9 dopo Play97). play99/csp99.py
+     (ultimo passo della catena) -> /profilo/ 0 errori JS; 0 script bloccati su 10 pagine.
+  2) Profili secondari + PIN: 14/14; corretto bug Play98 (scritture scartate in silenzio su profilo bloccato).
+  3) Pulsanti Valuta / Aggiungi a lista su 24 schede film locali e pagine serie anime: 14/14 (IT/EN/ES, 360 px).
+  4) Staging: manual-release-staging.yml applica Play92-99 sui branch (no deploy). NON eseguito: va avviato a mano
+     (Claude: gh non autenticato; rete della sessione blocca i media reali).
+ LIVE: SOSPESO (manca lo staging con media reali). Decisione aperta D20: unificare "+ Lista" nativo e liste personali.
+ Prossimo passo esatto: Rocco avvia Actions > "Manual release staging" sul branch; se verde -> candidato release con
+   backup SHA di main e rollback = redeploy di quel SHA, solo con via libera esplicito.
+
  AGGIORNAMENTO 2026-12-17 (Claude, Ciclo 12) - PREVALE sulle righe successive
  REGOLA PERMANENTE (Rocco 09:21): ogni 3 aggiornamenti collaudati -> LIVE SOLO se autorizzazione, permessi, backup,
    staging, controlli di sicurezza e rollback sono verificati; se un controllo fallisce: deploy sospeso e correzione.
@@ -724,6 +736,7 @@ CICLO 7 - Qualita e go-live (solo con approvazione scritta)
  Ciclo 2 / Fase 2B - 2026-12-16 - Inventario 3 repo in sola lettura; Play = GuardaAnime verificato - Nessuna modifica.
  Ciclo 2 / Fase 2B-bis - 2026-12-16 14:25 - Recupero Play: base RC12 su GitHub Release trovata, patch fino a Play91 presenti; P0 ridimensionato - Nessuna modifica.
  Ciclo 2 / Fase 2B-ter - 2026-12-16 14:45 - RC12 scaricata e verificata (hash OK); staging senza rete: 40 passi OK fino a play78, fermo a play79 (media Wikimedia non autorizzati) - Nessuna modifica remota.
+ Ciclo 13 - 2026-12-17 - Play99: CSP Profilo, test profili/PIN, pulsanti Valuta/Lista, staging preparato; LIVE sospeso.
  Ciclo 12 - 2026-12-17 - Play98 agg.1 social privato locale collaudato; LIVE sospeso (staging non verificabile).
  Ciclo 11 - 2026-12-17 09:3x - MUSICA (repo digirolamorocco, branch music/catalog-thousand-fragments-20261217): catalogo v2 verificato, 120 album di terzi tolti dagli originali, test 134/134; dettagli e prossimo passo in music/CONTINUITA-MUSICA.md. Sospeso per Play98 Social.
  Ciclo 10 - 2026-12-17 09:2x - Scrittura attiva: commit Play92-97 caricati sul branch sopra 59893d5; D19 allineata; test ripetuti.

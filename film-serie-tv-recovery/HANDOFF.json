@@ -5,7 +5,7 @@
   "branch": "staging/film-serie-tv-play92-play97-recovery",
   "baseline_main_sha": "2724bacb7507444a36279274a94c1feaea72666d",
   "verified_prior_branch_sha": "5dd072d379ad1a4995430147bc9c73a8ea868685",
-  "status": "Play92-Play98 on branch; Play98 update 1 (private local social) tested; LIVE suspended: no verified staging",
+  "status": "Play92-Play99 on branch, tested in lab; LIVE suspended until manual staging with real media passes",
   "verified_files": [
     "film-serie-tv-recovery/brand.py",
     "film-serie-tv-recovery/test_brand.py",
@@ -17,10 +17,10 @@
     "Claude reports three local commits and Castle_House_Play92-97.bundle and patches.zip, not accessible in this repository"
   ],
   "next_steps": [
-    "Staging: run scripts/apply-play92-97.sh on a GA_STAGE build with real media (Actions or local with network)",
-    "Play98 update 2: rate/list buttons on title pages",
-    "Fix preexisting /profilo/ JS errors",
-    "Music (repo digirolamorocco, branch music/catalog-thousand-fragments-20261217): update 2 catalog page, see music/CONTINUITA-MUSICA.md"
+    "Rocco: GitHub > Actions > Manual release staging > Run on staging/film-serie-tv-play92-play97-recovery; share the result",
+    "If green: release candidate = backup main SHA, merge plan, rollback = redeploy backup SHA (needs explicit go)",
+    "Decide D20",
+    "Music update 2 (repo digirolamorocco)"
   ],
   "restrictions": {
     "modify_main": false,
@@ -97,7 +97,22 @@
   },
   "live_rule": {
     "rule": "every 3 tested updates: LIVE only if authorization, permissions, backup, staging, security checks and rollback are verified (Rocco 2026-12-17 09:21)",
-    "status_2026_12_17": "SUSPENDED: manual-release-staging.yml cannot be dispatched by Claude (gh not authenticated) and deploy-release.sh does not yet apply play92-98; no verified staging with real media",
+    "status_2026_12_17": "SUSPENDED: staging with real media not yet run (dispatch manual-release-staging on the branch); Claude cannot dispatch (gh unauthenticated) and media hosts are blocked in this session",
     "to_unblock": "someone with Actions access: add apply step to staging (branch only) or dispatch manual staging; then browser regression on staging; only then LIVE via the documented main path with backup SHA"
+  },
+  "play99": {
+    "done": [
+      "CSP hash fix (play99/csp99.py, last chain step): /profilo/ 0 JS errors, 0 blocked scripts on 10 pages",
+      "secondary + PIN profiles test 14/14 (play99/profiles-test.py); fixed Play98 silent writes on locked profile",
+      "Rate / Add to list bar on 24 local film pages and generated anime series pages; test 14/14 (play99/titlebar-test.py)",
+      "manual-release-staging.yml applies Play92-99 on non-main branches (no deploy)"
+    ],
+    "not_done": [
+      "real-media staging run (needs manual dispatch in GitHub Actions)",
+      "D20 unify native \"+ Lista\" with personal lists"
+    ],
+    "lab_only_notes": [
+      "2 CSP console notices on /profilo/ only on localhost (direct Jikan call); production uses /api/jikan/"
+    ]
   }
 }
