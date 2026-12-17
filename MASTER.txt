@@ -532,3 +532,55 @@ F) SALVATAGGIO SU GITHUB PREDISPOSTO, NON ESEGUITO: patch Play105_C28_su_d2cc087
 GATE: rilasci 1/3 (Play104 C26 su staging). Play105 collaudato in laboratorio, non ancora su GitHub → diventa 2/3 solo dopo commit
  autorizzato e verifica remota. LIVE NO-GO. main invariato.
 ===== FINE C28 =====
+
+===== C29 — CLAUDE: SALVATAGGIO AUTORIZZATO DI PLAY105 C28 E CLS DELLE PAGINE SECONDARIE (18/12/2026, ~00:55) =====
+Autorizzazione (Rocco, 00:02): commit e push della sola patch Play105 C28 verificata su staging/film-serie-tv-play104.
+Non autorizzati: merge su main, workflow, LIVE, spese.
+
+A) CONTROLLI PRIMA DEL PUSH (tutti PASS)
+ HEAD remoto staging = d2cc087 (main 71786fd). Play105_C28.zip 5c82646b… OK, testzip OK, SHA256SUMS interni OK; Master C28 25418d1b… OK;
+ patch b78959f1… OK e identica a quella nello ZIP. 51 file, tutti di GuardaAnime (play104–106, CLAUDE.md, MASTER.txt,
+ scripts/apply-play92-97.sh — script di build, nessun workflow lo usa); nessun file .github, wrangler, .env o segreto.
+ Nessun workflow si avvia con push su questo branch (verifica C27, percorsi rc13–rc16 non toccati).
+
+B) COMMIT E PUSH (online, GitHub) — eseguiti con SALVA_SU_GITHUB_C28.sh
+ e34a244a21ed1e9ef9cc460f0b9457c1596cddff, padre d2cc087; push d2cc087..e34a244 su staging/film-serie-tv-play104.
+ Verifica remota: git ls-remote staging = e34a244, main invariato 71786fd; diff remoto d2cc087→e34a244 SHA-256 = b78959f1… (= patch).
+ Build ricostruita dai file del commit remoto (git archive: play104, play105, csp99) = build C28 collaudata (diff -r vuoto).
+
+C) TEST SULLA BUILD RICOSTRUITA DA GITHUB (laboratorio, qa-c29/build_da_github_e34a244) — invariati rispetto a C28
+ CLS Home 3 caricamenti: cls5.py 7/7 ≤ 0,10 (max 0,078); script GPT C25 7/7 PASS. PIN reali 22/22 a 393 e 1280 px.
+ Navigazione/accessibilità 7/7 (bersagli, focus, nomi, errori JS, role=search, menu+Esc, portale). Intestazione dopo scorrimento 0%.
+ tests/profile_recovery.py 4/4.
+
+GATE: rilasci 2/3 — avanzamento collaudato su GitHub (Play104 C26 d2cc087 + Play105 C28 e34a244). Lo staging ONLINE (deploy di
+ anteprima Cloudflare) resta DA VERIFICARE: nessun workflow avviato, nessun ambiente online testato. LIVE NO-GO.
+
+D) CLS DELLE PAGINE SECONDARIE — ANALISI E CORREZIONE (solo laboratorio, NON su GitHub)
+ Cause dimostrate confrontando la geometria con JS disattivato e attivo (strumenti/geometria.py, cls_pagina.py):
+ a) la Home ha una regola inline (html[data-ga-home]) che, finché .bar18 non esiste, nasconde la riga di ricerca separata e le voci
+    extra della barra statica; le pagine secondarie no → riga di ricerca di 66 px e barra statica a capo (128 px a 1280) poi
+    sostituite da .bar18 (160/132/80 px, già riservati da Play104);
+ b) lo script inline rc14 inserisce dopo la barra il titolo header.rc14-page: 62 px su tutte le 8 pagine e a tutte le larghezze
+    601–1920 → il banner scendeva di 62 px;
+ c) tra 601 e 899 px il banner ha 3 px di bordo sopra e sotto prima di .hero101 e 0 dopo; il contenuto del banner (area ampia)
+    si muoveva di 3 px nello stesso istante in cui la riga di link si muoveva di 108 px → 720 px restava a 0,381 dopo a) e b).
+ Correzione (play105/play105-nav.css, regola 4; solo ≥ 601 px e solo :not([data-ga-home]) → Home non toccata): stessa tecnica
+ della Home per a), riserva di 62 px sopra il banner finché il titolo non c'è per b), bordo finale 0 già all'inizio per c).
+ Risultati, 8 pagine (anime, cinema, serie-tv, novita, calendario, prossimamente, preferiti, profilo), massimo di 3 caricamenti:
+   720: tutte 0,051 · 768: tutte 0,001 · 800: 0,001 (cinema 0,055) · 1280: tutte 0,003  → 32/32 ≤ 0,10
+   prima (commit remoto C28): /anime/ 720 0,92 · 768 0,63 · 800 0,11 · 1280 0,88; main: 1,82 · 2,01 · 2,02 · 2,23.
+ Compromesso dichiarato: senza JavaScript, sopra 600 px, la barra delle pagine secondarie mostra solo il marchio (come la Home già fa).
+ Regressioni sulla build C29: CLS Home 7/7 (cls5 max 0,081; GPT 7/7 PASS), PIN 22/22 a 393 e 1280, nav/accessibilità 7/7,
+ intestazione 0% (Home, profilo, anime, cinema a 393/800/1280), mobile_qa 3/3, profile_recovery 4/4, contrasto 0/24, Play101 15/16.
+
+E) APERTI, NON DICHIARATI RISOLTI
+ - 1920 px, pagine secondarie: rc14 trasforma il contenuto principale in modo diverso per ogni pagina (es. /cinema/ inserisce
+   .rc14-section di 75 px; /anime/ nessuna; /profilo/ contenuto del tutto diverso): nessuna riserva unica corretta.
+   C28 remoto 0,89–1,02 su 6 pagine → C29 ~0,25; /anime/ 0,05–0,10 (C28 0,057); /profilo/ 0,120 → 0,017. Sopra 0,10: da fare.
+ - /profilo/ a 360 px: salto intermittente preesistente (C28 remoto 3 caricamenti su 8 a 0,51–0,68; C29 2 su 8). C29 non tocca
+   il mobile. Da analizzare.
+
+F) PATCH C29 su e34a244 (solo laboratorio): Play105_C29_su_e34a244.patch + SALVA_SU_GITHUB_C29.sh, NON eseguito; da usare solo
+ con nuova autorizzazione esplicita. Nessuna ulteriore modifica remota in C29 dopo e34a244.
+===== FINE C29 =====

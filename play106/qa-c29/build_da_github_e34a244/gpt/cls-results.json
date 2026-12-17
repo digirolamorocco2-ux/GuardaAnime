@@ -1,0 +1,3161 @@
+[
+  {
+    "width": 360,
+    "run": 1,
+    "cls_sum": 0.08179344296553498,
+    "shifts": [
+      {
+        "time": 893.4000000000233,
+        "value": 0.06232307259516461,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 702.296875,
+              "width": 360,
+              "height": 197.703125,
+              "top": 702.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 752.296875,
+              "width": 360,
+              "height": 147.703125,
+              "top": 752.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 336,
+              "height": 46,
+              "top": 0,
+              "right": 336,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 160,
+              "width": 336,
+              "height": 44,
+              "top": 160,
+              "right": 348,
+              "bottom": 204,
+              "left": 12
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo\"><span data-play78-it=\"Film e cortometraggi\" data-play78-en=\"Films and shorts\" data-play78-es=\"Películas y cortos\">Films and shorts</span></a>",
+            "previousRect": {
+              "x": 167.484375,
+              "y": 818.671875,
+              "width": 161.359375,
+              "height": 44,
+              "top": 818.671875,
+              "right": 328.84375,
+              "bottom": 862.671875,
+              "left": 167.484375
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 235.953125,
+              "y": 60,
+              "width": 56.046875,
+              "height": 44,
+              "top": 60,
+              "right": 292,
+              "bottom": 104,
+              "left": 235.953125
+            },
+            "currentRect": {
+              "x": 156.328125,
+              "y": 60,
+              "width": 76.984375,
+              "height": 44,
+              "top": 60,
+              "right": 233.3125,
+              "bottom": 104,
+              "left": 156.328125
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo#official86\"><span data-play78-it=\"Titoli celebri e archivi\" data-play78-en=\"Familiar titles and archives\" data-play78-es=\"Títulos conocidos y archivos\">Familiar titles a",
+            "previousRect": {
+              "x": 27.71875,
+              "y": 870.671875,
+              "width": 167.015625,
+              "height": 29.328125,
+              "top": 870.671875,
+              "right": 194.734375,
+              "bottom": 900,
+              "left": 27.71875
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ]
+      },
+      {
+        "time": 1054.4000000000233,
+        "value": 0.01947037037037037,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 752.296875,
+              "width": 360,
+              "height": 147.703125,
+              "top": 752.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 834.4375,
+              "width": 360,
+              "height": 65.5625,
+              "top": 834.4375,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"drPrefs58Slot\"><button id=\"drPrefs58Open\" type=\"button\" aria-haspopup=\"dialog\" aria-label=\"Appearance and language\">Appearance and language</button></div>",
+            "previousRect": {
+              "x": 0,
+              "y": 708.296875,
+              "width": 360,
+              "height": 44,
+              "top": 708.296875,
+              "right": 360,
+              "bottom": 752.296875,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 790.4375,
+              "width": 360,
+              "height": 44,
+              "top": 790.4375,
+              "right": 360,
+              "bottom": 834.4375,
+              "left": 0
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 360,
+    "run": 2,
+    "cls_sum": 0.08179344296553498,
+    "shifts": [
+      {
+        "time": 806.3000000000175,
+        "value": 0.06232307259516461,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 702.296875,
+              "width": 360,
+              "height": 197.703125,
+              "top": 702.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 752.296875,
+              "width": 360,
+              "height": 147.703125,
+              "top": 752.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 336,
+              "height": 46,
+              "top": 0,
+              "right": 336,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 160,
+              "width": 336,
+              "height": 44,
+              "top": 160,
+              "right": 348,
+              "bottom": 204,
+              "left": 12
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo\"><span data-play78-it=\"Film e cortometraggi\" data-play78-en=\"Films and shorts\" data-play78-es=\"Películas y cortos\">Films and shorts</span></a>",
+            "previousRect": {
+              "x": 167.484375,
+              "y": 818.671875,
+              "width": 161.359375,
+              "height": 44,
+              "top": 818.671875,
+              "right": 328.84375,
+              "bottom": 862.671875,
+              "left": 167.484375
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 235.953125,
+              "y": 60,
+              "width": 56.046875,
+              "height": 44,
+              "top": 60,
+              "right": 292,
+              "bottom": 104,
+              "left": 235.953125
+            },
+            "currentRect": {
+              "x": 156.328125,
+              "y": 60,
+              "width": 76.984375,
+              "height": 44,
+              "top": 60,
+              "right": 233.3125,
+              "bottom": 104,
+              "left": 156.328125
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo#official86\"><span data-play78-it=\"Titoli celebri e archivi\" data-play78-en=\"Familiar titles and archives\" data-play78-es=\"Títulos conocidos y archivos\">Familiar titles a",
+            "previousRect": {
+              "x": 27.71875,
+              "y": 870.671875,
+              "width": 167.015625,
+              "height": 29.328125,
+              "top": 870.671875,
+              "right": 194.734375,
+              "bottom": 900,
+              "left": 27.71875
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ]
+      },
+      {
+        "time": 950.8000000000175,
+        "value": 0.01947037037037037,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 752.296875,
+              "width": 360,
+              "height": 147.703125,
+              "top": 752.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 834.4375,
+              "width": 360,
+              "height": 65.5625,
+              "top": 834.4375,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"drPrefs58Slot\"><button id=\"drPrefs58Open\" type=\"button\" aria-haspopup=\"dialog\" aria-label=\"Appearance and language\">Appearance and language</button></div>",
+            "previousRect": {
+              "x": 0,
+              "y": 708.296875,
+              "width": 360,
+              "height": 44,
+              "top": 708.296875,
+              "right": 360,
+              "bottom": 752.296875,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 790.4375,
+              "width": 360,
+              "height": 44,
+              "top": 790.4375,
+              "right": 360,
+              "bottom": 834.4375,
+              "left": 0
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 360,
+    "run": 3,
+    "cls_sum": 0.08179344296553498,
+    "shifts": [
+      {
+        "time": 890.5,
+        "value": 0.06232307259516461,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 702.296875,
+              "width": 360,
+              "height": 197.703125,
+              "top": 702.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 752.296875,
+              "width": 360,
+              "height": 147.703125,
+              "top": 752.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 336,
+              "height": 46,
+              "top": 0,
+              "right": 336,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 160,
+              "width": 336,
+              "height": 44,
+              "top": 160,
+              "right": 348,
+              "bottom": 204,
+              "left": 12
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo\"><span data-play78-it=\"Film e cortometraggi\" data-play78-en=\"Films and shorts\" data-play78-es=\"Películas y cortos\">Films and shorts</span></a>",
+            "previousRect": {
+              "x": 167.484375,
+              "y": 818.671875,
+              "width": 161.359375,
+              "height": 44,
+              "top": 818.671875,
+              "right": 328.84375,
+              "bottom": 862.671875,
+              "left": 167.484375
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 235.953125,
+              "y": 60,
+              "width": 56.046875,
+              "height": 44,
+              "top": 60,
+              "right": 292,
+              "bottom": 104,
+              "left": 235.953125
+            },
+            "currentRect": {
+              "x": 156.328125,
+              "y": 60,
+              "width": 76.984375,
+              "height": 44,
+              "top": 60,
+              "right": 233.3125,
+              "bottom": 104,
+              "left": 156.328125
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo#official86\"><span data-play78-it=\"Titoli celebri e archivi\" data-play78-en=\"Familiar titles and archives\" data-play78-es=\"Títulos conocidos y archivos\">Familiar titles a",
+            "previousRect": {
+              "x": 27.71875,
+              "y": 870.671875,
+              "width": 167.015625,
+              "height": 29.328125,
+              "top": 870.671875,
+              "right": 194.734375,
+              "bottom": 900,
+              "left": 27.71875
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ]
+      },
+      {
+        "time": 1036.7999999999884,
+        "value": 0.01947037037037037,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 752.296875,
+              "width": 360,
+              "height": 147.703125,
+              "top": 752.296875,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 834.4375,
+              "width": 360,
+              "height": 65.5625,
+              "top": 834.4375,
+              "right": 360,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"drPrefs58Slot\"><button id=\"drPrefs58Open\" type=\"button\" aria-haspopup=\"dialog\" aria-label=\"Appearance and language\">Appearance and language</button></div>",
+            "previousRect": {
+              "x": 0,
+              "y": 708.296875,
+              "width": 360,
+              "height": 44,
+              "top": 708.296875,
+              "right": 360,
+              "bottom": 752.296875,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 790.4375,
+              "width": 360,
+              "height": 44,
+              "top": 790.4375,
+              "right": 360,
+              "bottom": 834.4375,
+              "left": 0
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 393,
+    "run": 1,
+    "cls_sum": 0.08611508978497157,
+    "shifts": [
+      {
+        "time": 829.1999999999825,
+        "value": 0.06655613916768761,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 718.171875,
+              "width": 393,
+              "height": 181.828125,
+              "top": 718.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 768.171875,
+              "width": 393,
+              "height": 131.828125,
+              "top": 768.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 369,
+              "height": 46,
+              "top": 0,
+              "right": 369,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 160,
+              "width": 369,
+              "height": 44,
+              "top": 160,
+              "right": 381,
+              "bottom": 204,
+              "left": 12
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 268.953125,
+              "y": 60,
+              "width": 56.046875,
+              "height": 44,
+              "top": 60,
+              "right": 325,
+              "bottom": 104,
+              "left": 268.953125
+            },
+            "currentRect": {
+              "x": 189.328125,
+              "y": 60,
+              "width": 76.984375,
+              "height": 44,
+              "top": 60,
+              "right": 266.3125,
+              "bottom": 104,
+              "left": 189.328125
+            }
+          },
+          {
+            "node": "<strong>Movies &amp; TV Series</strong>",
+            "previousRect": {
+              "x": 12,
+              "y": 73.359375,
+              "width": 101,
+              "height": 21,
+              "top": 73.359375,
+              "right": 113,
+              "bottom": 94.359375,
+              "left": 12
+            },
+            "currentRect": {
+              "x": 40,
+              "y": 64.734375,
+              "width": 102.390625,
+              "height": 38.265625,
+              "top": 64.734375,
+              "right": 142.390625,
+              "bottom": 103,
+              "left": 40
+            }
+          },
+          {
+            "node": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" data-i=\"search\" class=\"ch94i\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.25\"></circle><pat",
+            "previousRect": {
+              "x": 22,
+              "y": 121.5,
+              "width": 18,
+              "height": 21,
+              "top": 121.5,
+              "right": 40,
+              "bottom": 142.5,
+              "left": 22
+            },
+            "currentRect": {
+              "x": 22,
+              "y": 124.53125,
+              "width": 18,
+              "height": 14.9375,
+              "top": 124.53125,
+              "right": 40,
+              "bottom": 139.46875,
+              "left": 22
+            }
+          }
+        ]
+      },
+      {
+        "time": 971,
+        "value": 0.01955895061728395,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 768.171875,
+              "width": 393,
+              "height": 131.828125,
+              "top": 768.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 858.1875,
+              "width": 393,
+              "height": 41.8125,
+              "top": 858.1875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"drPrefs58Slot\"><button id=\"drPrefs58Open\" type=\"button\" aria-haspopup=\"dialog\" aria-label=\"Appearance and language\">Appearance and language</button></div>",
+            "previousRect": {
+              "x": 0,
+              "y": 724.171875,
+              "width": 393,
+              "height": 44,
+              "top": 724.171875,
+              "right": 393,
+              "bottom": 768.171875,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 814.1875,
+              "width": 393,
+              "height": 44,
+              "top": 814.1875,
+              "right": 393,
+              "bottom": 858.1875,
+              "left": 0
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 393,
+    "run": 2,
+    "cls_sum": 0.08611508978497157,
+    "shifts": [
+      {
+        "time": 832.2000000000116,
+        "value": 0.06655613916768761,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 718.171875,
+              "width": 393,
+              "height": 181.828125,
+              "top": 718.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 768.171875,
+              "width": 393,
+              "height": 131.828125,
+              "top": 768.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 369,
+              "height": 46,
+              "top": 0,
+              "right": 369,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 160,
+              "width": 369,
+              "height": 44,
+              "top": 160,
+              "right": 381,
+              "bottom": 204,
+              "left": 12
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 268.953125,
+              "y": 60,
+              "width": 56.046875,
+              "height": 44,
+              "top": 60,
+              "right": 325,
+              "bottom": 104,
+              "left": 268.953125
+            },
+            "currentRect": {
+              "x": 189.328125,
+              "y": 60,
+              "width": 76.984375,
+              "height": 44,
+              "top": 60,
+              "right": 266.3125,
+              "bottom": 104,
+              "left": 189.328125
+            }
+          },
+          {
+            "node": "<strong>Movies &amp; TV Series</strong>",
+            "previousRect": {
+              "x": 12,
+              "y": 73.359375,
+              "width": 101,
+              "height": 21,
+              "top": 73.359375,
+              "right": 113,
+              "bottom": 94.359375,
+              "left": 12
+            },
+            "currentRect": {
+              "x": 40,
+              "y": 64.734375,
+              "width": 102.390625,
+              "height": 38.265625,
+              "top": 64.734375,
+              "right": 142.390625,
+              "bottom": 103,
+              "left": 40
+            }
+          },
+          {
+            "node": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" data-i=\"search\" class=\"ch94i\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.25\"></circle><pat",
+            "previousRect": {
+              "x": 22,
+              "y": 121.5,
+              "width": 18,
+              "height": 21,
+              "top": 121.5,
+              "right": 40,
+              "bottom": 142.5,
+              "left": 22
+            },
+            "currentRect": {
+              "x": 22,
+              "y": 124.53125,
+              "width": 18,
+              "height": 14.9375,
+              "top": 124.53125,
+              "right": 40,
+              "bottom": 139.46875,
+              "left": 22
+            }
+          }
+        ]
+      },
+      {
+        "time": 981.1000000000058,
+        "value": 0.01955895061728395,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 768.171875,
+              "width": 393,
+              "height": 131.828125,
+              "top": 768.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 858.1875,
+              "width": 393,
+              "height": 41.8125,
+              "top": 858.1875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"drPrefs58Slot\"><button id=\"drPrefs58Open\" type=\"button\" aria-haspopup=\"dialog\" aria-label=\"Appearance and language\">Appearance and language</button></div>",
+            "previousRect": {
+              "x": 0,
+              "y": 724.171875,
+              "width": 393,
+              "height": 44,
+              "top": 724.171875,
+              "right": 393,
+              "bottom": 768.171875,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 814.1875,
+              "width": 393,
+              "height": 44,
+              "top": 814.1875,
+              "right": 393,
+              "bottom": 858.1875,
+              "left": 0
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 393,
+    "run": 3,
+    "cls_sum": 0.08611508978497157,
+    "shifts": [
+      {
+        "time": 833.3999999999942,
+        "value": 0.06655613916768761,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 718.171875,
+              "width": 393,
+              "height": 181.828125,
+              "top": 718.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 768.171875,
+              "width": 393,
+              "height": 131.828125,
+              "top": 768.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 369,
+              "height": 46,
+              "top": 0,
+              "right": 369,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 160,
+              "width": 369,
+              "height": 44,
+              "top": 160,
+              "right": 381,
+              "bottom": 204,
+              "left": 12
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 268.953125,
+              "y": 60,
+              "width": 56.046875,
+              "height": 44,
+              "top": 60,
+              "right": 325,
+              "bottom": 104,
+              "left": 268.953125
+            },
+            "currentRect": {
+              "x": 189.328125,
+              "y": 60,
+              "width": 76.984375,
+              "height": 44,
+              "top": 60,
+              "right": 266.3125,
+              "bottom": 104,
+              "left": 189.328125
+            }
+          },
+          {
+            "node": "<strong>Movies &amp; TV Series</strong>",
+            "previousRect": {
+              "x": 12,
+              "y": 73.359375,
+              "width": 101,
+              "height": 21,
+              "top": 73.359375,
+              "right": 113,
+              "bottom": 94.359375,
+              "left": 12
+            },
+            "currentRect": {
+              "x": 40,
+              "y": 64.734375,
+              "width": 102.390625,
+              "height": 38.265625,
+              "top": 64.734375,
+              "right": 142.390625,
+              "bottom": 103,
+              "left": 40
+            }
+          },
+          {
+            "node": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" data-i=\"search\" class=\"ch94i\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.25\"></circle><pat",
+            "previousRect": {
+              "x": 22,
+              "y": 121.5,
+              "width": 18,
+              "height": 21,
+              "top": 121.5,
+              "right": 40,
+              "bottom": 142.5,
+              "left": 22
+            },
+            "currentRect": {
+              "x": 22,
+              "y": 124.53125,
+              "width": 18,
+              "height": 14.9375,
+              "top": 124.53125,
+              "right": 40,
+              "bottom": 139.46875,
+              "left": 22
+            }
+          }
+        ]
+      },
+      {
+        "time": 977.6000000000058,
+        "value": 0.01955895061728395,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<main id=\"play83-content\" tabindex=\"-1\"><section id=\"detailPage\" hidden=\"\" aria-live=\"polite\"><div class=\"detailNav20\"><button type=\"button\" id=\"detailBack\" class=\"detail-back\"><span class=\"ch94g\"><sv",
+            "previousRect": {
+              "x": 0,
+              "y": 768.171875,
+              "width": 393,
+              "height": 131.828125,
+              "top": 768.171875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 858.1875,
+              "width": 393,
+              "height": 41.8125,
+              "top": 858.1875,
+              "right": 393,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "node": "<div class=\"drPrefs58Slot\"><button id=\"drPrefs58Open\" type=\"button\" aria-haspopup=\"dialog\" aria-label=\"Appearance and language\">Appearance and language</button></div>",
+            "previousRect": {
+              "x": 0,
+              "y": 724.171875,
+              "width": 393,
+              "height": 44,
+              "top": 724.171875,
+              "right": 393,
+              "bottom": 768.171875,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 814.1875,
+              "width": 393,
+              "height": 44,
+              "top": 814.1875,
+              "right": 393,
+              "bottom": 858.1875,
+              "left": 0
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 720,
+    "run": 1,
+    "cls_sum": 0.0667601953125,
+    "shifts": [
+      {
+        "time": 894.7000000000116,
+        "value": 0.0667601953125,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 696,
+              "height": 46,
+              "top": 0,
+              "right": 696,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 164,
+              "width": 696,
+              "height": 44,
+              "top": 164,
+              "right": 708,
+              "bottom": 208,
+              "left": 12
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo.html\">All videos</a>",
+            "previousRect": {
+              "x": 375.6875,
+              "y": 869.125,
+              "width": 304.3125,
+              "height": 30.875,
+              "top": 869.125,
+              "right": 680,
+              "bottom": 900,
+              "left": 375.6875
+            },
+            "currentRect": {
+              "x": 381.625,
+              "y": 869.125,
+              "width": 298.375,
+              "height": 30.875,
+              "top": 869.125,
+              "right": 680,
+              "bottom": 900,
+              "left": 381.625
+            }
+          },
+          {
+            "node": "<strong>Movies &amp; TV Series</strong>",
+            "previousRect": {
+              "x": 12,
+              "y": 72.25,
+              "width": 157,
+              "height": 30,
+              "top": 72.25,
+              "right": 169,
+              "bottom": 102.25,
+              "left": 12
+            },
+            "currentRect": {
+              "x": 47.5,
+              "y": 72.25,
+              "width": 200,
+              "height": 30,
+              "top": 72.25,
+              "right": 247.5,
+              "bottom": 102.25,
+              "left": 47.5
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 591.953125,
+              "y": 64,
+              "width": 56.046875,
+              "height": 44,
+              "top": 64,
+              "right": 648,
+              "bottom": 108,
+              "left": 591.953125
+            },
+            "currentRect": {
+              "x": 512.328125,
+              "y": 64,
+              "width": 76.984375,
+              "height": 44,
+              "top": 64,
+              "right": 589.3125,
+              "bottom": 108,
+              "left": 512.328125
+            }
+          },
+          {
+            "node": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" data-i=\"search\" class=\"ch94i\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.25\"></circle><pat",
+            "previousRect": {
+              "x": 22,
+              "y": 125.5,
+              "width": 18,
+              "height": 21,
+              "top": 125.5,
+              "right": 40,
+              "bottom": 146.5,
+              "left": 22
+            },
+            "currentRect": {
+              "x": 22,
+              "y": 128.53125,
+              "width": 18,
+              "height": 14.9375,
+              "top": 128.53125,
+              "right": 40,
+              "bottom": 143.46875,
+              "left": 22
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 720,
+    "run": 2,
+    "cls_sum": 0.0667601953125,
+    "shifts": [
+      {
+        "time": 840.2000000000116,
+        "value": 0.0667601953125,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 696,
+              "height": 46,
+              "top": 0,
+              "right": 696,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 164,
+              "width": 696,
+              "height": 44,
+              "top": 164,
+              "right": 708,
+              "bottom": 208,
+              "left": 12
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo.html\">All videos</a>",
+            "previousRect": {
+              "x": 375.6875,
+              "y": 869.125,
+              "width": 304.3125,
+              "height": 30.875,
+              "top": 869.125,
+              "right": 680,
+              "bottom": 900,
+              "left": 375.6875
+            },
+            "currentRect": {
+              "x": 381.625,
+              "y": 869.125,
+              "width": 298.375,
+              "height": 30.875,
+              "top": 869.125,
+              "right": 680,
+              "bottom": 900,
+              "left": 381.625
+            }
+          },
+          {
+            "node": "<strong>Movies &amp; TV Series</strong>",
+            "previousRect": {
+              "x": 12,
+              "y": 72.25,
+              "width": 157,
+              "height": 30,
+              "top": 72.25,
+              "right": 169,
+              "bottom": 102.25,
+              "left": 12
+            },
+            "currentRect": {
+              "x": 47.5,
+              "y": 72.25,
+              "width": 200,
+              "height": 30,
+              "top": 72.25,
+              "right": 247.5,
+              "bottom": 102.25,
+              "left": 47.5
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 591.953125,
+              "y": 64,
+              "width": 56.046875,
+              "height": 44,
+              "top": 64,
+              "right": 648,
+              "bottom": 108,
+              "left": 591.953125
+            },
+            "currentRect": {
+              "x": 512.328125,
+              "y": 64,
+              "width": 76.984375,
+              "height": 44,
+              "top": 64,
+              "right": 589.3125,
+              "bottom": 108,
+              "left": 512.328125
+            }
+          },
+          {
+            "node": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" data-i=\"search\" class=\"ch94i\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.25\"></circle><pat",
+            "previousRect": {
+              "x": 22,
+              "y": 125.5,
+              "width": 18,
+              "height": 21,
+              "top": 125.5,
+              "right": 40,
+              "bottom": 146.5,
+              "left": 22
+            },
+            "currentRect": {
+              "x": 22,
+              "y": 128.53125,
+              "width": 18,
+              "height": 14.9375,
+              "top": 128.53125,
+              "right": 40,
+              "bottom": 143.46875,
+              "left": 22
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 720,
+    "run": 3,
+    "cls_sum": 0.0667601953125,
+    "shifts": [
+      {
+        "time": 839.6000000000058,
+        "value": 0.0667601953125,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 0,
+              "y": 0,
+              "width": 696,
+              "height": 46,
+              "top": 0,
+              "right": 696,
+              "bottom": 46,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 12,
+              "y": 164,
+              "width": 696,
+              "height": 44,
+              "top": 164,
+              "right": 708,
+              "bottom": 208,
+              "left": 12
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo.html\">All videos</a>",
+            "previousRect": {
+              "x": 375.6875,
+              "y": 869.125,
+              "width": 304.3125,
+              "height": 30.875,
+              "top": 869.125,
+              "right": 680,
+              "bottom": 900,
+              "left": 375.6875
+            },
+            "currentRect": {
+              "x": 381.625,
+              "y": 869.125,
+              "width": 298.375,
+              "height": 30.875,
+              "top": 869.125,
+              "right": 680,
+              "bottom": 900,
+              "left": 381.625
+            }
+          },
+          {
+            "node": "<strong>Movies &amp; TV Series</strong>",
+            "previousRect": {
+              "x": 12,
+              "y": 72.25,
+              "width": 157,
+              "height": 30,
+              "top": 72.25,
+              "right": 169,
+              "bottom": 102.25,
+              "left": 12
+            },
+            "currentRect": {
+              "x": 47.5,
+              "y": 72.25,
+              "width": 200,
+              "height": 30,
+              "top": 72.25,
+              "right": 247.5,
+              "bottom": 102.25,
+              "left": 47.5
+            }
+          },
+          {
+            "node": "<button class=\"all19\" aria-expanded=\"false\" aria-controls=\"nav19\" aria-label=\"More sections\"><svg class=\"ch94i\" data-i=\"menu\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7h16M",
+            "previousRect": {
+              "x": 591.953125,
+              "y": 64,
+              "width": 56.046875,
+              "height": 44,
+              "top": 64,
+              "right": 648,
+              "bottom": 108,
+              "left": 591.953125
+            },
+            "currentRect": {
+              "x": 512.328125,
+              "y": 64,
+              "width": 76.984375,
+              "height": 44,
+              "top": 64,
+              "right": 589.3125,
+              "bottom": 108,
+              "left": 512.328125
+            }
+          },
+          {
+            "node": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\" data-i=\"search\" class=\"ch94i\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.25\"></circle><pat",
+            "previousRect": {
+              "x": 22,
+              "y": 125.5,
+              "width": 18,
+              "height": 21,
+              "top": 125.5,
+              "right": 40,
+              "bottom": 146.5,
+              "left": 22
+            },
+            "currentRect": {
+              "x": 22,
+              "y": 128.53125,
+              "width": 18,
+              "height": 14.9375,
+              "top": 128.53125,
+              "right": 40,
+              "bottom": 143.46875,
+              "left": 22
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "run": 1,
+    "cls_sum": 0.00046298255449459875,
+    "shifts": [
+      {
+        "time": 850.5,
+        "value": 0.00046298255449459875,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<form class=\"search\" id=\"search\" role=\"search\" lang=\"en\"><input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocompl",
+            "previousRect": {
+              "x": 23.03125,
+              "y": 133,
+              "width": 721.9375,
+              "height": 44,
+              "top": 133,
+              "right": 744.96875,
+              "bottom": 177,
+              "left": 23.03125
+            },
+            "currentRect": {
+              "x": 23.03125,
+              "y": 136,
+              "width": 721.9375,
+              "height": 44,
+              "top": 136,
+              "right": 744.96875,
+              "bottom": 180,
+              "left": 23.03125
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo.html\">All videos</a>",
+            "previousRect": {
+              "x": 399.578125,
+              "y": 878.5625,
+              "width": 328.421875,
+              "height": 21.4375,
+              "top": 878.5625,
+              "right": 728,
+              "bottom": 900,
+              "left": 399.578125
+            },
+            "currentRect": {
+              "x": 405.984375,
+              "y": 878.5625,
+              "width": 322.015625,
+              "height": 21.4375,
+              "top": 878.5625,
+              "right": 728,
+              "bottom": 900,
+              "left": 405.984375
+            }
+          },
+          {
+            "node": "<button id=\"theme\" aria-label=\"Change theme\">◐</button>",
+            "previousRect": {
+              "x": 646.96875,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 690.96875,
+              "bottom": 115,
+              "left": 646.96875
+            },
+            "currentRect": {
+              "x": 646.96875,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 690.96875,
+              "bottom": 118,
+              "left": 646.96875
+            }
+          },
+          {
+            "node": "<a class=\"avatar19\" href=\"/profilo\" aria-label=\"Open profile\" title=\"Main profile\">P</a>",
+            "previousRect": {
+              "x": 700.96875,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 744.96875,
+              "bottom": 115,
+              "left": 700.96875
+            },
+            "currentRect": {
+              "x": 700.96875,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 744.96875,
+              "bottom": 118,
+              "left": 700.96875
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "run": 2,
+    "cls_sum": 0.00046298255449459875,
+    "shifts": [
+      {
+        "time": 832.3999999999942,
+        "value": 0.00046298255449459875,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<form class=\"search\" id=\"search\" role=\"search\" lang=\"en\"><input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocompl",
+            "previousRect": {
+              "x": 23.03125,
+              "y": 133,
+              "width": 721.9375,
+              "height": 44,
+              "top": 133,
+              "right": 744.96875,
+              "bottom": 177,
+              "left": 23.03125
+            },
+            "currentRect": {
+              "x": 23.03125,
+              "y": 136,
+              "width": 721.9375,
+              "height": 44,
+              "top": 136,
+              "right": 744.96875,
+              "bottom": 180,
+              "left": 23.03125
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo.html\">All videos</a>",
+            "previousRect": {
+              "x": 399.578125,
+              "y": 878.5625,
+              "width": 328.421875,
+              "height": 21.4375,
+              "top": 878.5625,
+              "right": 728,
+              "bottom": 900,
+              "left": 399.578125
+            },
+            "currentRect": {
+              "x": 405.984375,
+              "y": 878.5625,
+              "width": 322.015625,
+              "height": 21.4375,
+              "top": 878.5625,
+              "right": 728,
+              "bottom": 900,
+              "left": 405.984375
+            }
+          },
+          {
+            "node": "<button id=\"theme\" aria-label=\"Change theme\">◐</button>",
+            "previousRect": {
+              "x": 646.96875,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 690.96875,
+              "bottom": 115,
+              "left": 646.96875
+            },
+            "currentRect": {
+              "x": 646.96875,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 690.96875,
+              "bottom": 118,
+              "left": 646.96875
+            }
+          },
+          {
+            "node": "<a class=\"avatar19\" href=\"/profilo\" aria-label=\"Open profile\" title=\"Main profile\">P</a>",
+            "previousRect": {
+              "x": 700.96875,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 744.96875,
+              "bottom": 115,
+              "left": 700.96875
+            },
+            "currentRect": {
+              "x": 700.96875,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 744.96875,
+              "bottom": 118,
+              "left": 700.96875
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "run": 3,
+    "cls_sum": 0.00046298255449459875,
+    "shifts": [
+      {
+        "time": 802.0999999999767,
+        "value": 0.00046298255449459875,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<form class=\"search\" id=\"search\" role=\"search\" lang=\"en\"><input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocompl",
+            "previousRect": {
+              "x": 23.03125,
+              "y": 133,
+              "width": 721.9375,
+              "height": 44,
+              "top": 133,
+              "right": 744.96875,
+              "bottom": 177,
+              "left": 23.03125
+            },
+            "currentRect": {
+              "x": 23.03125,
+              "y": 136,
+              "width": 721.9375,
+              "height": 44,
+              "top": 136,
+              "right": 744.96875,
+              "bottom": 180,
+              "left": 23.03125
+            }
+          },
+          {
+            "node": "<a href=\"/local-video/catalogo.html\">All videos</a>",
+            "previousRect": {
+              "x": 399.578125,
+              "y": 878.5625,
+              "width": 328.421875,
+              "height": 21.4375,
+              "top": 878.5625,
+              "right": 728,
+              "bottom": 900,
+              "left": 399.578125
+            },
+            "currentRect": {
+              "x": 405.984375,
+              "y": 878.5625,
+              "width": 322.015625,
+              "height": 21.4375,
+              "top": 878.5625,
+              "right": 728,
+              "bottom": 900,
+              "left": 405.984375
+            }
+          },
+          {
+            "node": "<button id=\"theme\" aria-label=\"Change theme\">◐</button>",
+            "previousRect": {
+              "x": 646.96875,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 690.96875,
+              "bottom": 115,
+              "left": 646.96875
+            },
+            "currentRect": {
+              "x": 646.96875,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 690.96875,
+              "bottom": 118,
+              "left": 646.96875
+            }
+          },
+          {
+            "node": "<a class=\"avatar19\" href=\"/profilo\" aria-label=\"Open profile\" title=\"Main profile\">P</a>",
+            "previousRect": {
+              "x": 700.96875,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 744.96875,
+              "bottom": 115,
+              "left": 700.96875
+            },
+            "currentRect": {
+              "x": 700.96875,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 744.96875,
+              "bottom": 118,
+              "left": 700.96875
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 800,
+    "run": 1,
+    "cls_sum": 0.0003322366898148148,
+    "shifts": [
+      {
+        "time": 824.3999999999942,
+        "value": 0.0003322366898148148,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<form class=\"search\" id=\"search\" role=\"search\" lang=\"en\"><input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocompl",
+            "previousRect": {
+              "x": 24,
+              "y": 133,
+              "width": 752,
+              "height": 44,
+              "top": 133,
+              "right": 776,
+              "bottom": 177,
+              "left": 24
+            },
+            "currentRect": {
+              "x": 24,
+              "y": 136,
+              "width": 752,
+              "height": 44,
+              "top": 136,
+              "right": 776,
+              "bottom": 180,
+              "left": 24
+            }
+          },
+          {
+            "node": "<button id=\"theme\" aria-label=\"Change theme\">◐</button>",
+            "previousRect": {
+              "x": 678,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 722,
+              "bottom": 115,
+              "left": 678
+            },
+            "currentRect": {
+              "x": 678,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 722,
+              "bottom": 118,
+              "left": 678
+            }
+          },
+          {
+            "node": "<a class=\"avatar19\" href=\"/profilo\" aria-label=\"Open profile\" title=\"Main profile\">P</a>",
+            "previousRect": {
+              "x": 732,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 776,
+              "bottom": 115,
+              "left": 732
+            },
+            "currentRect": {
+              "x": 732,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 776,
+              "bottom": 118,
+              "left": 732
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 800,
+    "run": 2,
+    "cls_sum": 0.0003322366898148148,
+    "shifts": [
+      {
+        "time": 817.7000000000116,
+        "value": 0.0003322366898148148,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<form class=\"search\" id=\"search\" role=\"search\" lang=\"en\"><input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocompl",
+            "previousRect": {
+              "x": 24,
+              "y": 133,
+              "width": 752,
+              "height": 44,
+              "top": 133,
+              "right": 776,
+              "bottom": 177,
+              "left": 24
+            },
+            "currentRect": {
+              "x": 24,
+              "y": 136,
+              "width": 752,
+              "height": 44,
+              "top": 136,
+              "right": 776,
+              "bottom": 180,
+              "left": 24
+            }
+          },
+          {
+            "node": "<button id=\"theme\" aria-label=\"Change theme\">◐</button>",
+            "previousRect": {
+              "x": 678,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 722,
+              "bottom": 115,
+              "left": 678
+            },
+            "currentRect": {
+              "x": 678,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 722,
+              "bottom": 118,
+              "left": 678
+            }
+          },
+          {
+            "node": "<a class=\"avatar19\" href=\"/profilo\" aria-label=\"Open profile\" title=\"Main profile\">P</a>",
+            "previousRect": {
+              "x": 732,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 776,
+              "bottom": 115,
+              "left": 732
+            },
+            "currentRect": {
+              "x": 732,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 776,
+              "bottom": 118,
+              "left": 732
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 800,
+    "run": 3,
+    "cls_sum": 0.0003322366898148148,
+    "shifts": [
+      {
+        "time": 863,
+        "value": 0.0003322366898148148,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<form class=\"search\" id=\"search\" role=\"search\" lang=\"en\"><input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocompl",
+            "previousRect": {
+              "x": 24,
+              "y": 133,
+              "width": 752,
+              "height": 44,
+              "top": 133,
+              "right": 776,
+              "bottom": 177,
+              "left": 24
+            },
+            "currentRect": {
+              "x": 24,
+              "y": 136,
+              "width": 752,
+              "height": 44,
+              "top": 136,
+              "right": 776,
+              "bottom": 180,
+              "left": 24
+            }
+          },
+          {
+            "node": "<button id=\"theme\" aria-label=\"Change theme\">◐</button>",
+            "previousRect": {
+              "x": 678,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 722,
+              "bottom": 115,
+              "left": 678
+            },
+            "currentRect": {
+              "x": 678,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 722,
+              "bottom": 118,
+              "left": 678
+            }
+          },
+          {
+            "node": "<a class=\"avatar19\" href=\"/profilo\" aria-label=\"Open profile\" title=\"Main profile\">P</a>",
+            "previousRect": {
+              "x": 732,
+              "y": 71,
+              "width": 44,
+              "height": 44,
+              "top": 71,
+              "right": 776,
+              "bottom": 115,
+              "left": 732
+            },
+            "currentRect": {
+              "x": 732,
+              "y": 74,
+              "width": 44,
+              "height": 44,
+              "top": 74,
+              "right": 776,
+              "bottom": 118,
+              "left": 732
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "run": 1,
+    "cls_sum": 0.03375934259626601,
+    "shifts": [
+      {
+        "time": 874.6999999999825,
+        "value": 0.0027687881257798938,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 215.171875,
+              "y": 64,
+              "width": 529.203125,
+              "height": 52,
+              "top": 64,
+              "right": 744.375,
+              "bottom": 116,
+              "left": 215.171875
+            },
+            "currentRect": {
+              "x": 312.296875,
+              "y": 74,
+              "width": 370.78125,
+              "height": 44,
+              "top": 74,
+              "right": 683.078125,
+              "bottom": 118,
+              "left": 312.296875
+            }
+          },
+          {
+            "node": "<input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-e",
+            "previousRect": {
+              "x": 912.359375,
+              "y": 74,
+              "width": 218.640625,
+              "height": 44,
+              "top": 74,
+              "right": 1131,
+              "bottom": 118,
+              "left": 912.359375
+            },
+            "currentRect": {
+              "x": 908.375,
+              "y": 74,
+              "width": 222.625,
+              "height": 44,
+              "top": 74,
+              "right": 1131,
+              "bottom": 118,
+              "left": 908.375
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 418.421875,
+              "y": 78,
+              "width": 73.921875,
+              "height": 40,
+              "top": 78,
+              "right": 492.34375,
+              "bottom": 118,
+              "left": 418.421875
+            },
+            "currentRect": {
+              "x": 524.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 617.65625,
+              "bottom": 118,
+              "left": 524.6875
+            }
+          },
+          {
+            "node": "<a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" data-play78-es=\"Buscar vídeos\">Find videos</span></a>",
+            "previousRect": {
+              "x": 312.296875,
+              "y": 78,
+              "width": 101.125,
+              "height": 40,
+              "top": 78,
+              "right": 413.421875,
+              "bottom": 118,
+              "left": 312.296875
+            },
+            "currentRect": {
+              "x": 312.296875,
+              "y": 74,
+              "width": 103.125,
+              "height": 44,
+              "top": 74,
+              "right": 415.421875,
+              "bottom": 118,
+              "left": 312.296875
+            }
+          }
+        ]
+      },
+      {
+        "time": 1110.5999999999767,
+        "value": 0.030990554470486112,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<h1 id=\"name18\">Humorous Phases of Funny Faces (1906)</h1>",
+            "previousRect": {
+              "x": 0.15625,
+              "y": 136,
+              "width": 498.21875,
+              "height": 75.09375,
+              "top": 136,
+              "right": 498.375,
+              "bottom": 211.09375,
+              "left": 0.15625
+            },
+            "currentRect": {
+              "x": 124.15625,
+              "y": 301.59375,
+              "width": 498.21875,
+              "height": 211.5,
+              "top": 301.59375,
+              "right": 622.375,
+              "bottom": 513.09375,
+              "left": 124.15625
+            }
+          },
+          {
+            "node": "<a class=\"\" href=\"/serie-locali/\">Local series</a>",
+            "previousRect": {
+              "x": 419.421875,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 520.6875,
+              "bottom": 118,
+              "left": 419.421875
+            },
+            "currentRect": {
+              "x": 416.140625,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 517.40625,
+              "bottom": 118,
+              "left": 416.140625
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 524.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 617.65625,
+              "bottom": 118,
+              "left": 524.6875
+            },
+            "currentRect": {
+              "x": 521.40625,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 614.375,
+              "bottom": 118,
+              "left": 521.40625
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "run": 2,
+    "cls_sum": 0.03375934259626601,
+    "shifts": [
+      {
+        "time": 907.3000000000175,
+        "value": 0.0027687881257798938,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 215.171875,
+              "y": 64,
+              "width": 529.203125,
+              "height": 52,
+              "top": 64,
+              "right": 744.375,
+              "bottom": 116,
+              "left": 215.171875
+            },
+            "currentRect": {
+              "x": 312.296875,
+              "y": 74,
+              "width": 370.78125,
+              "height": 44,
+              "top": 74,
+              "right": 683.078125,
+              "bottom": 118,
+              "left": 312.296875
+            }
+          },
+          {
+            "node": "<input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-e",
+            "previousRect": {
+              "x": 912.359375,
+              "y": 74,
+              "width": 218.640625,
+              "height": 44,
+              "top": 74,
+              "right": 1131,
+              "bottom": 118,
+              "left": 912.359375
+            },
+            "currentRect": {
+              "x": 908.375,
+              "y": 74,
+              "width": 222.625,
+              "height": 44,
+              "top": 74,
+              "right": 1131,
+              "bottom": 118,
+              "left": 908.375
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 418.421875,
+              "y": 78,
+              "width": 73.921875,
+              "height": 40,
+              "top": 78,
+              "right": 492.34375,
+              "bottom": 118,
+              "left": 418.421875
+            },
+            "currentRect": {
+              "x": 524.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 617.65625,
+              "bottom": 118,
+              "left": 524.6875
+            }
+          },
+          {
+            "node": "<a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" data-play78-es=\"Buscar vídeos\">Find videos</span></a>",
+            "previousRect": {
+              "x": 312.296875,
+              "y": 78,
+              "width": 101.125,
+              "height": 40,
+              "top": 78,
+              "right": 413.421875,
+              "bottom": 118,
+              "left": 312.296875
+            },
+            "currentRect": {
+              "x": 312.296875,
+              "y": 74,
+              "width": 103.125,
+              "height": 44,
+              "top": 74,
+              "right": 415.421875,
+              "bottom": 118,
+              "left": 312.296875
+            }
+          }
+        ]
+      },
+      {
+        "time": 1138.2000000000116,
+        "value": 0.030990554470486112,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<h1 id=\"name18\">Humorous Phases of Funny Faces (1906)</h1>",
+            "previousRect": {
+              "x": 0.15625,
+              "y": 136,
+              "width": 498.21875,
+              "height": 75.09375,
+              "top": 136,
+              "right": 498.375,
+              "bottom": 211.09375,
+              "left": 0.15625
+            },
+            "currentRect": {
+              "x": 124.15625,
+              "y": 301.59375,
+              "width": 498.21875,
+              "height": 211.5,
+              "top": 301.59375,
+              "right": 622.375,
+              "bottom": 513.09375,
+              "left": 124.15625
+            }
+          },
+          {
+            "node": "<a class=\"\" href=\"/serie-locali/\">Local series</a>",
+            "previousRect": {
+              "x": 419.421875,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 520.6875,
+              "bottom": 118,
+              "left": 419.421875
+            },
+            "currentRect": {
+              "x": 416.140625,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 517.40625,
+              "bottom": 118,
+              "left": 416.140625
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 524.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 617.65625,
+              "bottom": 118,
+              "left": 524.6875
+            },
+            "currentRect": {
+              "x": 521.40625,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 614.375,
+              "bottom": 118,
+              "left": 521.40625
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "run": 3,
+    "cls_sum": 0.03375934259626601,
+    "shifts": [
+      {
+        "time": 807.9000000000233,
+        "value": 0.0027687881257798938,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 215.171875,
+              "y": 64,
+              "width": 529.203125,
+              "height": 52,
+              "top": 64,
+              "right": 744.375,
+              "bottom": 116,
+              "left": 215.171875
+            },
+            "currentRect": {
+              "x": 312.296875,
+              "y": 74,
+              "width": 370.78125,
+              "height": 44,
+              "top": 74,
+              "right": 683.078125,
+              "bottom": 118,
+              "left": 312.296875
+            }
+          },
+          {
+            "node": "<input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-e",
+            "previousRect": {
+              "x": 912.359375,
+              "y": 74,
+              "width": 218.640625,
+              "height": 44,
+              "top": 74,
+              "right": 1131,
+              "bottom": 118,
+              "left": 912.359375
+            },
+            "currentRect": {
+              "x": 908.375,
+              "y": 74,
+              "width": 222.625,
+              "height": 44,
+              "top": 74,
+              "right": 1131,
+              "bottom": 118,
+              "left": 908.375
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 418.421875,
+              "y": 78,
+              "width": 73.921875,
+              "height": 40,
+              "top": 78,
+              "right": 492.34375,
+              "bottom": 118,
+              "left": 418.421875
+            },
+            "currentRect": {
+              "x": 524.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 617.65625,
+              "bottom": 118,
+              "left": 524.6875
+            }
+          },
+          {
+            "node": "<a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" data-play78-es=\"Buscar vídeos\">Find videos</span></a>",
+            "previousRect": {
+              "x": 312.296875,
+              "y": 78,
+              "width": 101.125,
+              "height": 40,
+              "top": 78,
+              "right": 413.421875,
+              "bottom": 118,
+              "left": 312.296875
+            },
+            "currentRect": {
+              "x": 312.296875,
+              "y": 74,
+              "width": 103.125,
+              "height": 44,
+              "top": 74,
+              "right": 415.421875,
+              "bottom": 118,
+              "left": 312.296875
+            }
+          }
+        ]
+      },
+      {
+        "time": 1039.5,
+        "value": 0.030990554470486112,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<h1 id=\"name18\">Humorous Phases of Funny Faces (1906)</h1>",
+            "previousRect": {
+              "x": 0.15625,
+              "y": 136,
+              "width": 498.21875,
+              "height": 75.09375,
+              "top": 136,
+              "right": 498.375,
+              "bottom": 211.09375,
+              "left": 0.15625
+            },
+            "currentRect": {
+              "x": 124.15625,
+              "y": 301.59375,
+              "width": 498.21875,
+              "height": 211.5,
+              "top": 301.59375,
+              "right": 622.375,
+              "bottom": 513.09375,
+              "left": 124.15625
+            }
+          },
+          {
+            "node": "<a class=\"\" href=\"/serie-locali/\">Local series</a>",
+            "previousRect": {
+              "x": 419.421875,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 520.6875,
+              "bottom": 118,
+              "left": 419.421875
+            },
+            "currentRect": {
+              "x": 416.140625,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 517.40625,
+              "bottom": 118,
+              "left": 416.140625
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 524.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 617.65625,
+              "bottom": 118,
+              "left": 524.6875
+            },
+            "currentRect": {
+              "x": 521.40625,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 614.375,
+              "bottom": 118,
+              "left": 521.40625
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1920,
+    "run": 1,
+    "cls_sum": 0.020157633105619452,
+    "shifts": [
+      {
+        "time": 927.8999999999942,
+        "value": 0.0012824956634898245,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 515.171875,
+              "y": 64,
+              "width": 518,
+              "height": 52,
+              "top": 64,
+              "right": 1033.171875,
+              "bottom": 116,
+              "left": 515.171875
+            },
+            "currentRect": {
+              "x": 612.296875,
+              "y": 74,
+              "width": 359.578125,
+              "height": 44,
+              "top": 74,
+              "right": 971.875,
+              "bottom": 118,
+              "left": 612.296875
+            }
+          },
+          {
+            "node": "<input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-e",
+            "previousRect": {
+              "x": 1201.625,
+              "y": 74,
+              "width": 269.375,
+              "height": 44,
+              "top": 74,
+              "right": 1471,
+              "bottom": 118,
+              "left": 1201.625
+            },
+            "currentRect": {
+              "x": 1197.5,
+              "y": 74,
+              "width": 273.5,
+              "height": 44,
+              "top": 74,
+              "right": 1471,
+              "bottom": 118,
+              "left": 1197.5
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 718.421875,
+              "y": 78,
+              "width": 73.921875,
+              "height": 40,
+              "top": 78,
+              "right": 792.34375,
+              "bottom": 118,
+              "left": 718.421875
+            },
+            "currentRect": {
+              "x": 824.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 917.65625,
+              "bottom": 118,
+              "left": 824.6875
+            }
+          },
+          {
+            "node": "<a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" data-play78-es=\"Buscar vídeos\">Find videos</span></a>",
+            "previousRect": {
+              "x": 612.296875,
+              "y": 78,
+              "width": 101.125,
+              "height": 40,
+              "top": 78,
+              "right": 713.421875,
+              "bottom": 118,
+              "left": 612.296875
+            },
+            "currentRect": {
+              "x": 612.296875,
+              "y": 74,
+              "width": 103.125,
+              "height": 44,
+              "top": 74,
+              "right": 715.421875,
+              "bottom": 118,
+              "left": 612.296875
+            }
+          }
+        ]
+      },
+      {
+        "time": 1184.5,
+        "value": 0.018875137442129628,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<h1 id=\"name18\">Humorous Phases of Funny Faces (1906)</h1>",
+            "previousRect": {
+              "x": 300,
+              "y": 136,
+              "width": 171.578125,
+              "height": 96.546875,
+              "top": 136,
+              "right": 471.578125,
+              "bottom": 232.546875,
+              "left": 300
+            },
+            "currentRect": {
+              "x": 462.234375,
+              "y": 308,
+              "width": 471.34375,
+              "height": 232.546875,
+              "top": 308,
+              "right": 933.578125,
+              "bottom": 540.546875,
+              "left": 462.234375
+            }
+          },
+          {
+            "node": "<a class=\"\" href=\"/serie-locali/\">Local series</a>",
+            "previousRect": {
+              "x": 719.421875,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 820.6875,
+              "bottom": 118,
+              "left": 719.421875
+            },
+            "currentRect": {
+              "x": 716.140625,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 817.40625,
+              "bottom": 118,
+              "left": 716.140625
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 824.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 917.65625,
+              "bottom": 118,
+              "left": 824.6875
+            },
+            "currentRect": {
+              "x": 821.40625,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 914.375,
+              "bottom": 118,
+              "left": 821.40625
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1920,
+    "run": 2,
+    "cls_sum": 0.020157633105619452,
+    "shifts": [
+      {
+        "time": 933.6000000000058,
+        "value": 0.0012824956634898245,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 515.171875,
+              "y": 64,
+              "width": 518,
+              "height": 52,
+              "top": 64,
+              "right": 1033.171875,
+              "bottom": 116,
+              "left": 515.171875
+            },
+            "currentRect": {
+              "x": 612.296875,
+              "y": 74,
+              "width": 359.578125,
+              "height": 44,
+              "top": 74,
+              "right": 971.875,
+              "bottom": 118,
+              "left": 612.296875
+            }
+          },
+          {
+            "node": "<input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-e",
+            "previousRect": {
+              "x": 1201.625,
+              "y": 74,
+              "width": 269.375,
+              "height": 44,
+              "top": 74,
+              "right": 1471,
+              "bottom": 118,
+              "left": 1201.625
+            },
+            "currentRect": {
+              "x": 1197.5,
+              "y": 74,
+              "width": 273.5,
+              "height": 44,
+              "top": 74,
+              "right": 1471,
+              "bottom": 118,
+              "left": 1197.5
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 718.421875,
+              "y": 78,
+              "width": 73.921875,
+              "height": 40,
+              "top": 78,
+              "right": 792.34375,
+              "bottom": 118,
+              "left": 718.421875
+            },
+            "currentRect": {
+              "x": 824.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 917.65625,
+              "bottom": 118,
+              "left": 824.6875
+            }
+          },
+          {
+            "node": "<a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" data-play78-es=\"Buscar vídeos\">Find videos</span></a>",
+            "previousRect": {
+              "x": 612.296875,
+              "y": 78,
+              "width": 101.125,
+              "height": 40,
+              "top": 78,
+              "right": 713.421875,
+              "bottom": 118,
+              "left": 612.296875
+            },
+            "currentRect": {
+              "x": 612.296875,
+              "y": 74,
+              "width": 103.125,
+              "height": 44,
+              "top": 74,
+              "right": 715.421875,
+              "bottom": 118,
+              "left": 612.296875
+            }
+          }
+        ]
+      },
+      {
+        "time": 1128.3000000000175,
+        "value": 0.018875137442129628,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<h1 id=\"name18\">Humorous Phases of Funny Faces (1906)</h1>",
+            "previousRect": {
+              "x": 300,
+              "y": 136,
+              "width": 171.578125,
+              "height": 96.546875,
+              "top": 136,
+              "right": 471.578125,
+              "bottom": 232.546875,
+              "left": 300
+            },
+            "currentRect": {
+              "x": 462.234375,
+              "y": 308,
+              "width": 471.34375,
+              "height": 232.546875,
+              "top": 308,
+              "right": 933.578125,
+              "bottom": 540.546875,
+              "left": 462.234375
+            }
+          },
+          {
+            "node": "<a class=\"\" href=\"/serie-locali/\">Local series</a>",
+            "previousRect": {
+              "x": 719.421875,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 820.6875,
+              "bottom": 118,
+              "left": 719.421875
+            },
+            "currentRect": {
+              "x": 716.140625,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 817.40625,
+              "bottom": 118,
+              "left": 716.140625
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 824.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 917.65625,
+              "bottom": 118,
+              "left": 824.6875
+            },
+            "currentRect": {
+              "x": 821.40625,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 914.375,
+              "bottom": 118,
+              "left": 821.40625
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "width": 1920,
+    "run": 3,
+    "cls_sum": 0.020157633105619452,
+    "shifts": [
+      {
+        "time": 953.4000000000233,
+        "value": 0.0012824956634898245,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<div class=\"links18 play91-primary play91-condensed\"><a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" da",
+            "previousRect": {
+              "x": 515.171875,
+              "y": 64,
+              "width": 518,
+              "height": 52,
+              "top": 64,
+              "right": 1033.171875,
+              "bottom": 116,
+              "left": 515.171875
+            },
+            "currentRect": {
+              "x": 612.296875,
+              "y": 74,
+              "width": 359.578125,
+              "height": 44,
+              "top": 74,
+              "right": 971.875,
+              "bottom": 118,
+              "left": 612.296875
+            }
+          },
+          {
+            "node": "<input id=\"q\" enterkeyhint=\"search\" placeholder=\"Title, studio or character\" aria-label=\"Search by title, studio, genre or character\" autocomplete=\"off\" role=\"combobox\" aria-autocomplete=\"list\" aria-e",
+            "previousRect": {
+              "x": 1201.625,
+              "y": 74,
+              "width": 269.375,
+              "height": 44,
+              "top": 74,
+              "right": 1471,
+              "bottom": 118,
+              "left": 1201.625
+            },
+            "currentRect": {
+              "x": 1197.5,
+              "y": 74,
+              "width": 273.5,
+              "height": 44,
+              "top": 74,
+              "right": 1471,
+              "bottom": 118,
+              "left": 1197.5
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 718.421875,
+              "y": 78,
+              "width": 73.921875,
+              "height": 40,
+              "top": 78,
+              "right": 792.34375,
+              "bottom": 118,
+              "left": 718.421875
+            },
+            "currentRect": {
+              "x": 824.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 917.65625,
+              "bottom": 118,
+              "left": 824.6875
+            }
+          },
+          {
+            "node": "<a class=\"play87-discover play91-key\" href=\"/local-video/catalogo#play87-search\"><span data-play78-it=\"Cerca video\" data-play78-en=\"Find videos\" data-play78-es=\"Buscar vídeos\">Find videos</span></a>",
+            "previousRect": {
+              "x": 612.296875,
+              "y": 78,
+              "width": 101.125,
+              "height": 40,
+              "top": 78,
+              "right": 713.421875,
+              "bottom": 118,
+              "left": 612.296875
+            },
+            "currentRect": {
+              "x": 612.296875,
+              "y": 74,
+              "width": 103.125,
+              "height": 44,
+              "top": 74,
+              "right": 715.421875,
+              "bottom": 118,
+              "left": 612.296875
+            }
+          }
+        ]
+      },
+      {
+        "time": 1164,
+        "value": 0.018875137442129628,
+        "hadRecentInput": false,
+        "sources": [
+          {
+            "node": "<h1 id=\"name18\">Humorous Phases of Funny Faces (1906)</h1>",
+            "previousRect": {
+              "x": 300,
+              "y": 136,
+              "width": 171.578125,
+              "height": 96.546875,
+              "top": 136,
+              "right": 471.578125,
+              "bottom": 232.546875,
+              "left": 300
+            },
+            "currentRect": {
+              "x": 462.234375,
+              "y": 308,
+              "width": 471.34375,
+              "height": 232.546875,
+              "top": 308,
+              "right": 933.578125,
+              "bottom": 540.546875,
+              "left": 462.234375
+            }
+          },
+          {
+            "node": "<a class=\"\" href=\"/serie-locali/\">Local series</a>",
+            "previousRect": {
+              "x": 719.421875,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 820.6875,
+              "bottom": 118,
+              "left": 719.421875
+            },
+            "currentRect": {
+              "x": 716.140625,
+              "y": 74,
+              "width": 101.265625,
+              "height": 44,
+              "top": 74,
+              "right": 817.40625,
+              "bottom": 118,
+              "left": 716.140625
+            }
+          },
+          {
+            "node": "<a class=\"play89-favourites play91-key\" href=\"/local-video/catalogo?collection=saved#play87-search\"><span data-play78-it=\"Preferiti\" data-play78-en=\"Favourites\" data-play78-es=\"Favoritos\">Favourites</",
+            "previousRect": {
+              "x": 824.6875,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 917.65625,
+              "bottom": 118,
+              "left": 824.6875
+            },
+            "currentRect": {
+              "x": 821.40625,
+              "y": 74,
+              "width": 92.96875,
+              "height": 44,
+              "top": 74,
+              "right": 914.375,
+              "bottom": 118,
+              "left": 821.40625
+            }
+          }
+        ]
+      }
+    ],
+    "overflow": false
+  }
+]

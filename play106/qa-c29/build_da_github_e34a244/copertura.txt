@@ -1,0 +1,4 @@
+/ 393 {'scrollY': 1500, 'headerTop': -1500, 'headerBottom': -694, 'copertura': '0%'}
+/ 1280 {'scrollY': 1500, 'headerTop': -1500, 'headerBottom': -683, 'copertura': '0%'}
+/profilo/ 393 {'scrollY': 1500, 'headerTop': -1500, 'headerBottom': -684, 'copertura': '0%'}
+/profilo/ 1280 {'scrollY': 1500, 'headerTop': -1500, 'headerBottom': -677, 'copertura': '0%'}

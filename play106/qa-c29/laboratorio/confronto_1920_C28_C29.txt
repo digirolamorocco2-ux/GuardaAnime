@@ -1,0 +1,2 @@
+p29r /anime/0.057/0.058/ /cinema/0.961/0.961/ /serie-tv/0.961/0.888/ /novita/0.932/0.932/ /calendario/0.928/0.988/ /prossimamente/1.015/0.389/ /preferiti/0.930/0.930/ /profilo/0.120/0.120/
+p29 /anime/0.103/0.050/ /cinema/0.251/0.251/ /serie-tv/0.251/0.251/ /novita/0.259/0.092/ /calendario/0.257/0.255/ /prossimamente/0.259/0.259/ /preferiti/0.258/0.255/ /profilo/0.017/0.016/

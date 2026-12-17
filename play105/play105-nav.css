@@ -15,3 +15,24 @@ html[data-dr-play=true] body header.mast18:has(> .spot18){position:relative!impo
 
 /* 2. Bersaglio minimo 24 px per i link di riga, senza cambiare testo o posizione orizzontale. */
 :is(html,html[data-dr-play]) body .line>a{display:inline-flex;align-items:center;min-height:24px}
+
+/* 4. C29 (Claude): CLS delle pagine secondarie tra 601 e 1920 px (preesistente, main 1,4-2,2 a 720-1280 px).
+   Cause misurate con JS disattivato vs attivo (play106/qa-c29/geometria_*.txt):
+   a) la Home nasconde, finché .bar18 non esiste, la ricerca separata e le voci extra della barra statica
+      (regola inline html[data-ga-home] ...); le pagine secondarie no → riga di ricerca di 66 px e barra statica
+      che va a capo (128 px a 1280) poi sostituite da .bar18 (160/132/80 px, già riservati da Play104);
+   b) lo script rc14 inserisce dopo la barra il titolo di pagina header.rc14-page, alto 62 px su tutte le 8 pagine
+      e a tutte le larghezze 601-1920 → il banner scendeva di 62 px.
+   c) tra 601 e 899 px il banner ha 3 px di bordo sopra e sotto prima di .hero101 e 0 dopo: il contenuto del banner
+      (immagine e testo, area molto ampia) si spostava di 3 px nello stesso istante in cui la riga di link si muoveva
+      di 108 px → a 720 px CLS 0,381 anche dopo (a) e (b).
+   Correzione: stessa tecnica della Home (a), riserva di 62 px sopra il banner solo finché il titolo non c'è (b),
+   bordo finale (0) già nello stato iniziale tra 601 e 899 px (c). La Home non è toccata (:not([data-ga-home])).
+   Mobile (≤ 600 px) escluso: lì il CLS delle pagine secondarie era già 0. */
+@media (min-width:601px){
+ html[data-dr-play=true]:not([data-ga-home]) body>header.mast18:not(:has(.bar18)) :is(nav>:not(:first-child),form){display:none!important}
+ html[data-dr-play=true]:not([data-ga-home]) body>header.mast18:not(:has(.rc14-page))>.spot18{margin-top:62px!important}
+}
+@media (min-width:601px) and (max-width:899px){
+ html[data-dr-play=true]:not([data-ga-home]) body .spot18:not(.hero101){border-top-width:0!important;border-bottom-width:0!important}
+}
