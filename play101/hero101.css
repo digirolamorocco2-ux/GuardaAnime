@@ -1,0 +1,11 @@
+/* Play101 - controlli del banner: pillola su superficie traslucida, bersagli 44 px, focus visibile */
+html[data-dr-play=true] body .spot18.hero101 .hero101-ctrl{position:absolute;right:clamp(12px,3vw,40px);bottom:clamp(14px,2.4vw,28px);z-index:3;display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(10,18,32,.72);border:1px solid rgba(255,255,255,.18);color:#fff}
+html[data-dr-play=true] body .spot18.hero101 button.hero101-btn:not(#h101-x){min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:0!important;background:transparent!important;color:#fff!important;font:600 18px/1 system-ui,sans-serif;cursor:pointer}
+html[data-dr-play=true] body .spot18.hero101 button.hero101-btn:hover:not(#h101-x){background:rgba(255,255,255,.14)!important}
+html[data-dr-play=true] body .spot18.hero101 button.hero101-btn:focus-visible{outline:3px solid #d8b45c;outline-offset:2px}
+html[data-dr-play=true] body .spot18.hero101 .hero101-toggle{font-size:14px!important;letter-spacing:-.1em}
+html[data-dr-play=true] body .spot18.hero101 .hero101-count{padding:0 10px 0 4px;font:600 13px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.86)}
+html[data-dr-play=true] body .spot18.hero101{touch-action:pan-y}
+@media (max-width:600px){html[data-dr-play=true] body .spot18.hero101 .hero101-ctrl{left:50%;right:auto;transform:translateX(-50%);bottom:10px}html[data-dr-play=true] body .spot18.hero101{padding-bottom:72px!important}}
+html[data-dr-play=true] body .spot18.hero101 :is(.slides18,.arrows18){display:none!important}
+html[data-dr-play=true] body .spot18.hero101 .hero101-count{white-space:nowrap}

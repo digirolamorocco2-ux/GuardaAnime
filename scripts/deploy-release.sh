@@ -112,6 +112,10 @@ python3 "$repo/play73/check-config.py" .
 node --check worker.mjs
 node --check public/spazio27/evening.js
 python3 "$repo/play73/check-config.py" .
+# Play100: Play92-Play99 applicati e verificati sullo stesso albero in staging E in produzione (una sola volta).
+# La catena non usa rete, segreti o Cloudflare; termina con check-config e node --check.
+bash "$repo/scripts/apply-play92-97.sh" "$PWD"
+test -s public/play98/raccolta/index.html
 if [ -n "${GA_STAGE:-}" ]; then
   cp -r . "$GA_STAGE"
   exit 0

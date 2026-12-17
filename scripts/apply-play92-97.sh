@@ -12,6 +12,9 @@ python3 "$repo/play96/install.py" "$root" "$repo/play96/catalog96.json"; python3
 python3 "$repo/play97/install.py" "$root"
 python3 "$repo/play98/install.py" "$root"; python3 "$repo/play98/static-test.py" "$root"   # Play98: social privato locale
 python3 "$repo/play92/static-test.py" "$root"; python3 "$repo/play93/static-test.py" "$root"; python3 "$repo/play96/static-test.py" "$root"
+python3 "$repo/play101/install.py" "$root"; node --check "$root"/public/play101/hero101-*.js   # Play101: banner Home dinamico
+python3 "$repo/play102/install.py" "$root"   # Play102: redesign Castle House Fluent
+python3 "$repo/play103/install.py" "$root"; node --check "$root"/public/preferences58.js   # Play103: banner cinematografico, barra, player, tema automatico
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done

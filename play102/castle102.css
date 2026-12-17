@@ -1,0 +1,35 @@
+/* Play102 - Castle House "Fluent" originale: principi Windows 11 (superfici stratificate, elevazione leggera,
+   raggi coerenti, focus visibile a due toni, indicatore di selezione) con identita propria blu notte e oro discreto.
+   Nessun asset, icona o marchio Microsoft. Nessun backdrop-filter (costo CPU misurato in Play94). Ultimo strato del bundle. */
+
+/* 1. Palette blu notte + oro (solo tema predefinito; gli altri 5 temi conservano i loro colori) */
+:root[data-dr-play=true]:not([data-dr-theme]),:root[data-dr-play=true][data-dr-theme=classic]{
+ --pe-page:#f5f6fa;--pe-panel:#eceff5;--pe-control:#ffffff;--pe-ink:#0e1a2b;--pe-muted:#46536a;--pe-line:#8b95a8;
+ --pe-action:#13284a;--pe-on:#ffffff;--pe-focus:#9a7430;--pe-hero-a:#f5f6fa;--pe-hero-b:#e9edf4;
+ --ed-rule:#dfe3ec;--ed-card:#ffffff;--ch-gold:#9a7430;--ch-gold-soft:#d8b45c;
+ --f-elev-1:0 1px 2px rgba(14,26,43,.08),0 1px 3px rgba(14,26,43,.06);--f-elev-2:0 2px 6px rgba(14,26,43,.10),0 6px 16px rgba(14,26,43,.08)
+}
+:root[data-dr-play=true][data-dr-theme]:not([data-dr-theme=classic]){--ch-gold:var(--pe-focus,#d8b45c);--f-elev-1:0 1px 2px rgba(0,0,0,.25);--f-elev-2:0 4px 14px rgba(0,0,0,.30)}
+/* 2. Forme coerenti: controlli 6 px, carte e pannelli 8 px */
+:root[data-dr-play=true]{--ch-radius:8px;--ch-radius-s:6px}
+/* 3. Focus a due toni: anello oro esterno + bordo chiaro interno, visibile su ogni superficie */
+html[data-dr-play=true] body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--ch-gold)!important;outline-offset:2px!important;box-shadow:0 0 0 4px var(--pe-control,#fff)!important}
+/* 4. Superfici ed elevazione: carte con ombra leggera, piu marcata al passaggio */
+html[data-dr-play=true] body :is(article.card,.film17,.s98,form.s98-pop){box-shadow:var(--f-elev-1)!important;border-radius:var(--ch-radius)!important}
+@media (hover:hover){html[data-dr-play=true] body :is(article.card,.film17):hover{box-shadow:var(--f-elev-2)!important;transform:translateY(-1px)}}
+html[data-dr-play=true] body :is(article.card,.film17){transition:box-shadow .167s ease,transform .167s ease}
+@media (prefers-reduced-motion:reduce){html[data-dr-play=true] body :is(article.card,.film17){transition:none;transform:none!important}}
+/* 5. Barra superiore: superficie piena, filetto sottile */
+html[data-dr-play=true] body header.mast18{background:var(--pe-control)!important;border-bottom:1px solid var(--ed-rule)!important;box-shadow:var(--f-elev-1)!important}
+/* 6. Navigazione: indicatore di selezione Fluent (barretta oro) su voce attiva, in alto e nella barra mobile */
+html[data-dr-play=true] body .play91-nav [aria-current=page]{position:relative;color:var(--pe-action)!important;font-weight:650}
+html[data-dr-play=true] body .play91-nav [aria-current=page]::after{content:'';position:absolute;left:30%;right:30%;bottom:2px;height:3px;border-radius:3px;background:var(--ch-gold)}
+html[data-dr-play=true] body nav.dock22{background:var(--pe-control)!important;border-top:1px solid var(--ed-rule)!important;box-shadow:0 -1px 3px rgba(14,26,43,.06)!important}
+html[data-dr-play=true] body nav.dock22 a[aria-current=page]{position:relative;color:var(--pe-action)!important}
+html[data-dr-play=true] body nav.dock22 a[aria-current=page]::before{content:'';position:absolute;top:4px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:var(--ch-gold)}
+/* 7. Banner: etichetta oro discreto, azione primaria blu notte */
+html[data-dr-play=true] body .spot18 .stamp18{color:var(--ch-gold)!important;letter-spacing:.14em!important}
+html[data-dr-play=true] body .spot18 .stamp18::before{background:var(--ch-gold)!important}
+html[data-dr-play=true] body .spot18 a#watch18:not(#p102-x){background:var(--pe-action)!important;color:var(--pe-on)!important;border-radius:var(--ch-radius-s)!important;box-shadow:var(--f-elev-1)!important}
+/* 8. Titoli di sezione: ritmo ordinato */
+html[data-dr-play=true] body .line h2{letter-spacing:-.02em!important}

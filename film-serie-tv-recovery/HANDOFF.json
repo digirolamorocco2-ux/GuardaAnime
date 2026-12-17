@@ -5,7 +5,7 @@
   "branch": "staging/film-serie-tv-play92-play97-recovery",
   "baseline_main_sha": "2724bacb7507444a36279274a94c1feaea72666d",
   "verified_prior_branch_sha": "5dd072d379ad1a4995430147bc9c73a8ea868685",
-  "status": "Play92-Play99 on branch, tested in lab; LIVE suspended until manual staging with real media passes",
+  "status": "Staging run 50031586345 PASS (3183f51). Local uncommitted patches Play100-102 ready; LIVE NO-GO",
   "verified_files": [
     "film-serie-tv-recovery/brand.py",
     "film-serie-tv-recovery/test_brand.py",
@@ -17,10 +17,10 @@
     "Claude reports three local commits and Castle_House_Play92-97.bundle and patches.zip, not accessible in this repository"
   ],
   "next_steps": [
-    "Rocco: GitHub > Actions > Manual release staging > Run on staging/film-serie-tv-play92-play97-recovery; share the result",
-    "If green: release candidate = backup main SHA, merge plan, rollback = redeploy backup SHA (needs explicit go)",
-    "Decide D20",
-    "Music update 2 (repo digirolamorocco)"
+    "Rocco: authorize commit/push of Play100-102 to the staging branch (not main)",
+    "Rocco: manual staging on the new commit; Claude verifies with c5_verify_staging_run.py (update expected SHA)",
+    "Rocco: decide R1 and check R2 in Cloudflare dashboard",
+    "Then release package (backup branch, rollback) and explicit LIVE authorization"
   ],
   "restrictions": {
     "modify_main": false,
@@ -113,6 +113,31 @@
     ],
     "lab_only_notes": [
       "2 CSP console notices on /profilo/ only on localhost (direct Jikan call); production uses /api/jikan/"
+    ]
+  },
+  "staging_runs": [
+    {
+      "id": 50031586345,
+      "sha": "3183f5114cf5f9f17eeab64156212ed76e579d48",
+      "conclusion": "success",
+      "checks": "21/21 (c5_verify_staging_run.py)"
+    }
+  ],
+  "play100_102_local": {
+    "state": "patch files only, not committed/pushed",
+    "play100": "deploy-release.sh runs apply chain once before GA_STAGE; staging workflow only confirms it",
+    "play101": "dynamic home hero: 21 authorized local films (pages with crediti-play and poster), novelty from play82/play79 manifests, autoplay 8s, pause, prev/next, swipe, keyboard, reduced-motion, IT/EN/ES",
+    "play102": "Castle House Fluent layer: night blue + discreet gold, elevation, 6/8 px radii, two-tone focus, selection indicators; no backdrop-filter",
+    "tests": [
+      "inserted deploy-release block on Play91 copy: exit 0, hashes = real staging",
+      "chain Play92-102: exit 0",
+      "play101 browser 17/17",
+      "play99 titlebar + profiles/PIN PASS",
+      "play98 social PASS",
+      "preferences58 staging test 360/1280 PASS",
+      "CSP 0 blocked (2 lab-only notices /profilo/)",
+      "WCAG audit 6 themes: 0 failures (Play99 and Play102)",
+      "perf home Play99->102: task +7%, recalc +6% (within noise, re-measure)"
     ]
   }
 }
