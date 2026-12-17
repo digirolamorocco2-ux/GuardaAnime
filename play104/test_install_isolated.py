@@ -12,7 +12,9 @@ with tempfile.TemporaryDirectory() as d:
     assert len(re.findall(r'"/play104/mobile-[0-9a-f]+\.css"',s))==1
     assert t.count('class="play104-portal-link"')==1
     assert 'href="https://digirolamorocco.com/"' in t
+    first_entry=s
     subprocess.run([sys.executable,str(here/"install.py"),str(root)],check=True)
+    assert (root/"play73-entry.mjs").read_text()==first_entry, "repeat install changed bundle version"
     assert (pub/"index.html").read_text().count('class="play104-portal-link"')==1
     assert len(re.findall(r'"/play104/mobile-[0-9a-f]+\.css"',(root/"play73-entry.mjs").read_text()))==1
     assert "play103" in (root/"play73-entry.mjs").read_text()
