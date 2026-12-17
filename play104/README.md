@@ -16,3 +16,9 @@ User provided screenshot of https://digirolamorocco.com/ on Android (17 Dec 2026
 **Mandatory:** a clearly visible, keyboard-accessible link from Film e Serie TV to https://digirolamorocco.com/ (works on mobile and desktop, no redirect loops); verify actual click/navigation. **Login must work**: discover the actual existing auth architecture, confirm supported login, logout, session persistence, errors, mobile behavior and origin/cookie constraints. Do NOT assert shared SSO or add insecure cross-domain cookies without verification. If no backend login is available, mark blocked and report evidence rather than showing a fake button.
 **Visual:** coordinate film branding with portal spiral logo using an authorized existing asset or original variant, preserving accessible name and sharp SVG/raster sizes. Fix first-render CLS, oversized header/search, banner split, huge title; test 360/393 px and desktop.
 Do not claim these requirements implemented: this update only records the user-approved target. No main/production changes.
+
+## C4 implemented by ChatGPT (before Claude)
+- Actual staging reconstruction now calls `play104/install.py` from `scripts/apply-play92-97.sh` after Play103 and before CSP99.
+- Installer adds the responsive CSS layer to `DESIGN93` and an accessible static link back to `https://digirolamorocco.com/` in `public/index.html`.
+- **Not tested on reconstructed RC12 or Android browser**; run staging QA before any LIVE. The login/backend integration remains **unverified and unimplemented**, not a fake success. No new logo asset was created.
+- Read `play104/MASTER_CUMULATIVO_C4.txt` for current authoritative state, not C2.
