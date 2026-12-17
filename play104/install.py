@@ -9,12 +9,14 @@ out=pub/"play104";out.mkdir(exist_ok=True)
 entry=root/"play73-entry.mjs"; s=entry.read_text()
 m=re.search(r"const DESIGN93=\[([^\]]*)\];",s)
 assert m and "castle103" in m.group(1), "Play103 CSS missing"
-parts=re.sub(r',"/play104/mobile-[0-9a-f]+\.css"','',m.group(1))
-s=s.replace(m.group(0),f'const DESIGN93=[{parts},"/play104/mobile-{h}.css"];',1)
-v=re.search(r"const V93='([0-9a-f]+)';",s)
-assert v, "bundle version missing"
-s=s.replace(v.group(0),f"const V93='{hashlib.sha256((v.group(1)+h).encode()).hexdigest()[:14]}';",1)
-entry.write_text(s)
+current=f'"/play104/mobile-{h}.css"'
+if current not in m.group(1):
+    parts=re.sub(r',"/play104/mobile-[0-9a-f]+\.css"','',m.group(1))
+    s=s.replace(m.group(0),f'const DESIGN93=[{parts},{current}];',1)
+    v=re.search(r"const V93='([0-9a-f]+)';",s)
+    assert v, "bundle version missing"
+    s=s.replace(v.group(0),f"const V93='{hashlib.sha256((v.group(1)+h).encode()).hexdigest()[:14]}';",1)
+    entry.write_text(s)
 # Static home link: no JS dependency, no fake authentication.
 index=pub/"index.html"; t=index.read_text(encoding="utf-8")
 link='<a class="play104-portal-link" href="https://digirolamorocco.com/" aria-label="Torna alla Home Digirolamo Rocco">Home Digirolamo Rocco</a>'
