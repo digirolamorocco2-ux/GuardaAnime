@@ -20,3 +20,9 @@ Play92/93: authenticated artifacts and dependencies; Play94: visual tokens and C
 
 ## Safety
 Never alter main, trigger LIVE, download unlicensed video, or spend money. Keep an immutable baseline SHA and reversible branch-only changes. No staging workflow has been triggered.
+
+## Continuation 2026-12-17
+- New independent `verify_handoff.py` checks checkout, expected repository, documented public translations and verified Play91/deploy paths. Run only on a local clone of the recovery branch.
+- Claude's reported v2 bundle (tip `ff54a18`) is not imported: preserve its history when authentic artifacts become available. Do not invent Play92–Play97.
+- D18: do not wire `brand.py` after Play97. D19: IT Film e Serie TV; EN Movies & TV Series; ES Películas y Series.
+- No staging or LIVE. Test script committed but not executed in a complete clone here.
