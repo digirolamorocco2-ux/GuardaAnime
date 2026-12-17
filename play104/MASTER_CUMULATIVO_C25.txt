@@ -1,0 +1,823 @@
+FILM E SERIE TV — PLAY104 C24 — MASTER CUMULATIVO
+17 dicembre 2026
+
+=== C23 AUTENTICO (CONSERVATO INTEGRALMENTE) ===
+FILM E SERIE TV — MASTER CUMULATIVO C18
+Data: 17 dicembre 2026
+Progetto pubblico: Film e Serie TV (nomi tecnici interni GuardaAnime mantenuti per compatibilità)
+Repository: digirolamorocco2-ux/GuardaAnime
+VINCOLI: nessuna spesa, modifica remota, commit, push, branch, PR, workflow o deploy senza autorizzazione esplicita.
+STATO: NO-GO LIVE; staging superato; C18 sola lettura.
+
+1. CONTINUITÀ C16-C17
+Branch staging: staging/film-serie-tv-play92-play97-recovery
+SHA staging: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+Main SHA confermato da GitHub C18: 2724bacb7507444a36279274a94c1feaea72666d
+Run staging 50078640141: status completed, conclusion success, head_sha 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+URL: https://github.com/digirolamorocco2-ux/GuardaAnime/actions/runs/50078640141
+Confronto C17: staging ahead 20, behind 0; merge-base main.
+Il Master C17 autentico locale è disponibile e conservato come Film_e_Serie_TV_Play103_Master_C17.txt.
+Play101 banner, Play102 interfaccia Castle House, Play103 tema e interfaccia cinematografica; Play99 CSP finale.
+
+2. AUDIT WORKFLOW SU MAIN (lettura contenuti GitHub)
+.github/workflows/cloudflare-credential-check.yml: workflow_dispatch; verifica presenza e stato token; nessun deploy.
+.github/workflows/deploy-cloudflare.yml: workflow_dispatch con input confirm=DEPLOY; job vincolato a refs/heads/play-editorial-73; contiene wrangler deploy e controllo LIVE; RISCHIO se attivato manualmente dal branch vecchio. Non è trigger automatico sul merge main.
+.github/workflows/manual-release-staging.yml: workflow_dispatch; ricostruzione e test, nessun deploy. Nella versione staging aggiunge ulteriori verifiche Play.
+.github/workflows/manual-validation.yml: workflow_dispatch; test sintassi.
+.github/workflows/play73-check.yml: push solo branch play-roadmap-77..83 e 86..91, più workflow_dispatch; QA senza deploy.
+.github/workflows/rc13-navigation.yml: workflow_dispatch e push su path rc13/** o proprio YAML; QA.
+.github/workflows/rc14-navigation.yml: workflow_dispatch e push su path rc14/** o proprio YAML; QA.
+.github/workflows/rc15-browser.yml: workflow_dispatch e push su path rc15/** o proprio YAML; QA.
+.github/workflows/rc15-episodes.yml: workflow_dispatch e push su rc15/** o proprio YAML; produce artefatto, non deploy.
+.github/workflows/rc16-catalog.yml: push su dev/rc16 e path rc16/** o proprio YAML; QA e artefatto.
+.github/workflows/rc16-publish.yml: workflow_dispatch e push main SOLO se cambia .github/workflows/rc16-publish.yml; invoca scripts/deploy-release.sh e quindi ha potenziale di deploy, benché lo script richieda WORKERS_CI=1, WORKERS_CI_BRANCH=main e WORKERS_CI_COMMIT_SHA coincidente. Non avviare. Non modificare questo YAML nel merge senza nuovo audit.
+Totale 11 YAML rilevati nella directory .github/workflows su main. Questo censimento dei file NON certifica lo stato enabled/disabled di ciascun workflow nell'API Actions; verificare prima del GO.
+
+3. CATENA DI PRODUZIONE
+scripts/deploy-release.sh nel commit staging: blocca invocazioni locali senza GA_STAGE o variabili WORKERS_CI valide; controlla SHA esatto; ricostruisce RC12 con SHA256 atteso 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94; applica RC e Play precedenti; richiama scripts/apply-play92-97.sh; questo installa Play101, Play102, Play103, esegue play99/csp99.py e check-config; in GA_STAGE esce senza API; altrimenti dry-run Wrangler, lettura deployments, deploy e postcheck.
+Attenzione: il nome dello script apply-play92-97.sh è storico, il contenuto include Play101-103. Lo script ha un commento storico inesatto che afferma di non essere chiamato da deploy-release.sh: la chiamata è invece presente. Non usare il commento come prova.
+
+4. RISCHI APERTI / NO-GO
+A) Cloudflare Workers Builds: non verificati branch collegato, build command, auto-build su main, deploy hook, credenziali, variabili WORKERS_CI, eventuali pipeline parallele. Nessun accesso amministrativo Cloudflare dimostrato in C18.
+B) Workflow Play73 manuale ancora presente: evitare qualsiasi dispatch da play-editorial-73.
+C) rc16-publish manuale resta un possibile trigger; non avviare. Il suo push path specifico non dovrebbe scattare se il YAML non cambia, ma controllare il diff finale.
+D) I due FAIL del verificatore C16 sono attribuiti dal rapporto a vecchie aspettative di SHA e step; non corretti né rieseguiti in C18.
+E) Non è stato eseguito un rollback reale; un revert Git da solo non garantisce il ripristino Worker, specie se Cloudflare non pubblica automaticamente o se una pipeline pubblica altro.
+F) I 20 commit contengono file di codice, QA, documenti e un .pyc in __pycache__; fare review completa e valutare pulizia in una fase autorizzata, senza assumere che tutto vada pubblicato automaticamente.
+
+5. BACKUP DI MAIN — PIANO, NON ESEGUITO
+Prima di qualunque modifica confermare HEAD main = 2724bacb7507444a36279274a94c1feaea72666d.
+Dopo autorizzazione creare branch immutabile nella pratica (non forzare push) con nome proposto backup/film-serie-tv-pre-play103-20261217 puntato a tale SHA. Proteggere da cancellazioni/force-push ove possibile. Conservare SHA e ZIP sorgente della release precedente, configurazione Wrangler e ID deployment Cloudflare esistente, evitando esportazione di segreti. Un branch Git NON è backup del deployment Cloudflare.
+
+6. PIANO DI RILASCIO — SOLO DOPO AUTORIZZAZIONE
+(1) Verificare su Cloudflare dashboard Workers & Pages > Workers Builds e Worker guardaanime: connessione Git, branch, comando build, deploy automatici, cronologia deployment, variabili richieste, custom domain e route.
+(2) Verificare API Actions stati enabled/disabled e controllare che non esistano altre automazioni esterne.
+(3) Verificare diff finale staging-main, trigger push e check dei 20 commit; aggiornare verificatore per SHA e step rinominato, rieseguire QA.
+(4) Acquisire deployment ID e configurazione del LIVE corrente per rollback.
+(5) Con autorizzazione separata creare branch backup di main, verificare ref.
+(6) Con autorizzazione esplicita a merge/deploy, scegliere UNA sola pipeline controllata; evitare deploy concorrenti e Play73.
+(7) Test post-release: HTTP, CSP, Play101/102/103, tema chiaro/scuro, mobile 360 px, desktop 1280 px, catalogo, player autorizzato, navigazione, sessioni e assenza errori; controllare deployment ID e SHA.
+(8) Se fallisce, preferire rollback a deployment Cloudflare precedente con verifica effettiva; coordinare eventuale revert Git per evitare che auto-build ripubblichi versione errata. Non assumere che revert da solo sia sufficiente.
+
+7. DECISIONE
+NO-GO per LIVE finché Cloudflare e la strategia di rollback non sono verificati. Nessun branch backup creato, nessun merge, nessun workflow avviato, nessun deploy, nessuna spesa in C18.
+
+8. COMANDO PER PROSEGUIRE
+'Completa nel migliore dei modi Film e Serie TV Play103 C19. Riparti dal Master C18, verifica gli stati enabled dei workflow e la configurazione Cloudflare se accessibile; prepara una checklist finale di GO/NO-GO, backup e rollback. Nessuna modifica remota, workflow, merge o LIVE senza mia autorizzazione esplicita. Aggiorna il Master TXT.'
+
+
+============================================================
+C19 — AUDIT FINALE DI SOLA LETTURA — 17 DICEMBRE 2026
+============================================================
+Fonte: GitHub connector, lettura REST workflow individuali, branch, run e compare.
+NON sono stati eseguiti commit, push, branch, PR, workflow, merge o deploy.
+
+1. STATO GITHUB VERIFICATO
+Repository: digirolamorocco2-ux/GuardaAnime
+main: 2724bacb7507444a36279274a94c1feaea72666d
+staging/film-serie-tv-play92-play97-recovery: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+Confronto main...staging: ahead 20, behind 0, 57 file modificati/aggiunti.
+Main protetto: false (GitHub branch endpoint); staging protetto: false.
+Staging run 50078640141: completed / success, head_sha 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4.
+
+2. STATO ENABLED EFFETTIVO (GitHub Actions workflow API)
+TUTTI risultano state=active (NON disabled):
+- cloudflare-credential-check.yml (ID 453374212)
+- deploy-cloudflare.yml (ID 450461328)
+- manual-release-staging.yml (ID 453345401)
+- manual-validation.yml (ID 453310898)
+- play73-check.yml (ID 455318683)
+- rc13-navigation.yml (ID 450554261)
+- rc14-navigation.yml (ID 450558011)
+- rc15-browser.yml (ID 450560819)
+- rc15-episodes.yml (ID 450559837)
+- rc16-catalog.yml (ID 451020209)
+- rc16-publish.yml (ID 451030904)
+Nota: active significa abilitato, NON che sia in esecuzione o che effettui deploy.
+
+3. RISCHI E TRIGGER DOCUMENTATI DAL C18
+- deploy-cloudflare.yml: workflow_dispatch con conferma DEPLOY e guardia branch play-editorial-73; non si attiva automaticamente al merge di main, ma può pubblicare manualmente una vecchia release.
+- rc16-publish.yml: workflow_dispatch oppure push su main SOLO se cambia .github/workflows/rc16-publish.yml; invoca scripts/deploy-release.sh. Lo script richiede WORKERS_CI=1, WORKERS_CI_BRANCH=main, WORKERS_CI_COMMIT_SHA=SHA checkout, quindi in un runner GitHub normale dovrebbe fallire prima del deploy. Verificare che non siano impostate variabili speciali esterne prima di considerarlo innocuo.
+- Altri workflow: test, verifiche e artefatti secondo i rispettivi trigger; non equivalgono a deploy Cloudflare.
+- scripts/deploy-release.sh: dopo Play73 applica Play92-99 e Play101-103 attraverso scripts/apply-play92-97.sh, poi in produzione può chiamare wrangler deploy. Nome tecnico storico non significa necessariamente pubblicazione del solo Play73.
+- main non protetto: rischio operativo di merge/push non revisionato.
+
+4. CLOUDFLARE — NON VERIFICATO DIRETTAMENTE
+Nessun connettore Cloudflare con accesso alla configurazione account/Workers Builds è stato usato. Non è confermato se Workers Builds sia attivo, quali branch attivino build automatiche, quale comando di deploy sia configurato, o quale sia l'ultimo deployment ID. Non assumere che il merge sia innocuo.
+Controlli manuali in Cloudflare Dashboard > Workers & Pages > guardaanime > Settings/Builds & deployments:
+[ ] Repository collegato e branch produzione effettivo
+[ ] Build automatiche su main, branch preview e regole di skip
+[ ] Build command, deploy command, variabili WORKERS_CI_* (senza copiare segreti)
+[ ] Nome Worker e route/dominio di produzione
+[ ] Versione/deployment ID attuale e opzione Rollback
+[ ] Conservazione di vars, bindings, Durable Objects, asset e migrazioni
+[ ] Eventuali trigger alternativi e deploy recenti
+
+5. CHECKLIST GO/NO-GO
+[PASS] main e staging SHA identificati
+[PASS] staging run 50078640141 completata con success
+[PASS] tutti gli 11 workflow GitHub controllati per state
+[PASS] differenza main->staging identificata: 20 commit / 57 file
+[BLOCK] Workers Builds Cloudflare e deploy automatico non verificati
+[BLOCK] Backup remoto main non creato (per divieto di modifiche remote)
+[BLOCK] Rollback Cloudflare non validato su deployment precedente
+[BLOCK] Nessuna autorizzazione esplicita a merge, push o LIVE
+Decisione: NO-GO LIVE fino alla risoluzione di tutti i BLOCK.
+
+6. BACKUP PREPARATO, NON ESEGUITO
+Nome proposto: backup/film-serie-tv-pre-play103-20261217
+Punto di origine: main SHA 2724bacb7507444a36279274a94c1feaea72666d.
+Prima di creare il branch verificare nuovamente SHA di main e assenza di branch omonimo. Solo dopo autorizzazione esplicita creare il branch esattamente da quel commit, senza cambiare main. Salvare anche deployment ID Cloudflare pre-rilascio, configurazione build e asset verificati.
+
+7. PIANO DI RILASCIO, NON ESEGUITO
+A) Confermare configurazione Cloudflare e assenza di deploy involontari.
+B) Identificare e congelare deployment precedente e rollback Cloudflare.
+C) Ottenere autorizzazione specifica al backup remoto.
+D) Creare backup del main esatto e verificarlo.
+E) Rieseguire QA su commit immutato e validare workflow di produzione.
+F) Ottenere autorizzazione specifica a merge e LIVE.
+G) Integrare commit staging su main in modo controllato; verificare HEAD.
+H) Effettuare un solo deploy tramite pipeline approvata; non avviare pipeline concorrenti.
+I) Smoke test desktop/mobile, player, accessibilità, navigazione, login e CSP.
+J) Registrare deployment ID, URL, SHA e test finali.
+
+8. ROLLBACK
+Se deploy Cloudflare fallisce: ripristinare il deployment/versione precedente tramite controllo Cloudflare, dopo averne identificato ID e compatibilità di bindings e migrazioni. Se anche main è stato modificato, preparare revert dei commit/merge introdotti, preferendo una PR di rollback verificata; non fare force-push. Verificare che il revert non scateni un nuovo deploy non voluto. Testare la versione ripristinata. Un revert Git da solo NON garantisce rollback immediato del Worker Cloudflare.
+
+9. CONTINUITÀ
+Questo Master C19 conserva integralmente il testo C18 come prefisso. I file ZIP e patch menzionati nei precedenti rapporti non sono stati recuperati né rivalidati in questo ciclo: non dichiarare SHA dei loro byte come verificati ora.
+Prossima azione consentita senza autorizzazione: audit Cloudflare in sola lettura tramite screenshot o accesso read-only, più eventuale lettura GitHub. Nessun cambiamento remoto.
+
+
+============================================================
+C20 — AGGIORNAMENTO CUMULATIVO (17 DICEMBRE 2026)
+============================================================
+Fonte primaria: Master C19 conservato integralmente sopra, byte per byte.
+VINCOLI: nessuna modifica remota, commit, push, branch, PR, workflow, merge, LIVE o spesa.
+
+1. VERIFICHE DIRETTE GITHUB C20 (sola lettura)
+Repository: digirolamorocco2-ux/GuardaAnime
+main: 2724bacb7507444a36279274a94c1feaea72666d (immutato)
+staging/film-serie-tv-play92-play97-recovery: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4 (immutato)
+Run 50078640141: completed / success; head_sha 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4.
+Directory .github/workflows: ancora 11 file con gli stessi nomi verificati in C19.
+Gli stati enabled/active degli 11 workflow sono stati verificati direttamente in C19; non interrogati nuovamente uno per uno in C20. Non attribuire nuovi cambiamenti di stato.
+Il confronto main->staging C19 indicava 20 commit e 57 file: non ricalcolato in C20, ma i due SHA sono invariati.
+
+2. CLOUDFLARE — EVIDENZE NUOVE
+Nessuno screenshot Cloudflare o dato autenticato Workers Builds fornito in C20. Nessun accesso account Cloudflare diretto disponibile in questo ciclo. Configurazione build, trigger automatici, deployment ID precedente, route, variabili di CI e disponibilità del rollback rimangono NON VERIFICATI. Non affermare che Workers Builds sia spento o che il merge sia sicuro.
+
+3. CHECKLIST FINALE GO/NO-GO
+[PASS] staging run success su SHA esatto.
+[PASS] SHA main e staging immutati.
+[PASS] workflow noti e trigger documentati in C18/C19.
+[BLOCK] Accesso in sola lettura o screenshot Cloudflare Workers & Pages > guardaanime > Builds & Deployments / Settings.
+[BLOCK] Verifica branch di produzione, deploy command, build automatiche, eventuali deploy su push main.
+[BLOCK] Identificazione deployment ID pre-rilascio, compatibilità binding e possibilità rollback.
+[BLOCK] Backup remoto di main non ancora creato, perché vietato.
+[BLOCK] Autorizzazione esplicita per ogni operazione remota e LIVE.
+ESITO: NO-GO LIVE.
+
+4. BACKUP PRONTO, NON ESEGUITO
+Branch proposto: backup/film-serie-tv-pre-play103-20261217
+Commit esatto: 2724bacb7507444a36279274a94c1feaea72666d
+Precondizioni: autorizzazione esplicita, controllo branch inesistente e riconferma main SHA. Creare un nuovo branch puntato al commit; non modificare main né avviare workflow. Conservare SHA del branch creato. Backup Git non sostituisce snapshot/versione Cloudflare.
+
+5. PIANO DI RILASCIO CONTROLLATO, NON ESEGUITO
+(1) Leggere configurazione Cloudflare e identificare il deployment attuale.
+(2) Confermare pipeline unica, impedendo deploy concorrenti/vecchia Play73 senza modifiche non autorizzate.
+(3) Preparare rollback Worker con ID versione precedente e verifica bindings/assets/DO.
+(4) Dopo consenso specifico, creare branch backup main e verificare SHA.
+(5) Rieseguire QA finale sulla stessa tree di staging, verificando SHA dei pacchetti originali se disponibili.
+(6) Dopo consenso separato per merge e LIVE, integrare su main e pubblicare una sola volta con pipeline approvata.
+(7) Testare URL pubblico: home, player, media range, navigazione, mobile 360px, desktop 1280px, tema, accessibilità, CSP, catalogo, eventuale login e funzionalità persistenti.
+(8) Registrare SHA, run, deployment ID, timestamp, esiti e possibili anomalie.
+
+6. ROLLBACK CONTROLLATO, NON ESEGUITO
+Se errore dopo deploy: selezionare la versione Cloudflare precedente già identificata e verificata; controllare route, asset, bindings e Durable Objects. Solo se main è stato alterato, preparare PR di revert controllata (non force push) e verificare che non inneschi un secondo deploy involontario. Eseguire smoke test sul LIVE ripristinato. Non presumere che revert Git equivalga a rollback immediato Cloudflare.
+
+7. ARTEFATTI E LIMITI
+Master C17, C18, C19 conservati come file separati nella directory locale di lavoro; C20 è un nuovo file, non sovrascrive i precedenti. Il contenuto completo di C19 è prefisso di C20. Non sono stati verificati nuovamente ZIP, patch o hash SHA-256 dei pacchetti di release; non inventare controlli. Nessun backup remoto creato.
+
+8. PROSSIMA EVIDENZA RICHIESTA
+Screenshot della pagina Cloudflare Workers & Pages > guardaanime > Settings / Builds & Deployments (oscurando segreti) e della cronologia Deployments con ID/versione precedente. La verifica serve prima di autorizzare il LIVE.
+
+
+============================================================
+C21 — EVIDENZA CLOUDFLARE DALLO SCREENSHOT UTENTE (17/12/2026, 16:27 ITALIA)
+============================================================
+Fonte: screenshot Cloudflare caricato in questa conversazione; la pagina mostra Builds > Production > Settings.
+Repository Git: digirolamorocco2-ux/GuardaAnime.
+Production branch: main.
+Disable builds: toggle OFF (builds non disabilitate).
+Build command: None.
+Deploy command: bash scripts/deploy-release.sh.
+Root directory: /.
+Queste sono impostazioni visibili, NON prova di un deploy già avvenuto.
+Valutazione: con builds abilitate e production branch main, un push/merge su main può attivare il processo automatico di build/deploy. Non eseguire merge come semplice operazione preparatoria. Lo script è lo stesso analizzato in C18-C20 e installa anche Play101-103 nello staging, ma la reale riuscita del deploy nativo e la configurazione dei trigger aggiuntivi non sono ancora collaudate.
+GO/NO-GO aggiornato:
+[PASS] screenshot autentico fornito dall'utente, repository/branch/comando/root identificati.
+[PASS] screenshot mostra builds non disabilitate.
+[BLOCK] Identificare deployment Cloudflare attuale, ID/versione, rollback disponibile e assets/bindings/DO.
+[BLOCK] Verificare che il processo nativo sia la sola pipeline produttiva e non vi siano deploy concorrenti.
+[BLOCK] Creare backup main solo dopo autorizzazione esplicita e ricontrollo SHA.
+[BLOCK] Autorizzazione esplicita al merge e al LIVE, riconoscendo che il merge può avviare deploy automaticamente.
+Esito C21: NO-GO LIVE; non cambiare Cloudflare senza autorizzazione.
+Procedura successiva: ottenere screenshot della cronologia Deployments del Worker guardaanime (senza segreti), leggere versione corrente e opzione Rollback; quindi preparare gate finale con un solo percorso di pubblicazione.
+Nessun commit, push, branch, PR, workflow, merge, deploy, modifica Cloudflare o spesa eseguita in C21.
+
+
+===== C22 — EVIDENZA CLOUDFLARE DEPLOYMENTS (2026-12-17) =====
+Fonte: screenshot utente Cloudflare Workers Deployments del 17 dicembre 2026 ore 16:28 circa, verificato visivamente.
+- Version ID attiva (prefisso visibile): 6bba9d5c. NON è l’ID completo.
+- Deployed: 21h ago (relativo all'ora dello screenshot).
+- Traffic: 100%; Requests/sec: 0.3; Error rate: 0% (valori istantanei, non garanzia di assenza difetti).
+- Riga deployment corrente: stato Ready, commit message troncato 'ci: keep manual Pla...'.
+- Altre versioni Ready visibili con prefissi 141db, 7a921, a6a99, a48f3, 9e141, 14246, 6f508, 090e7. Prefissi troncati e non verificati come rollback candidati.
+- Pulsante 'View rollout history' presente. Cronologia e ripristinabilità da verificare.
+- Screenshot precedente C21: Workers Builds repository digirolamorocco2-ux/GuardaAnime, production branch main, Disable builds OFF, deploy command bash scripts/deploy-release.sh, root /. Quindi un push/merge su main potrebbe causare deployment automatico.
+- Nessun deploy o rollback effettuato in C22.
+
+GO/NO-GO C22: NO-GO. Prima di autorizzare il LIVE: (1) copiare ID completo della versione attuale e controllare il relativo dettaglio/rollback; (2) verificare in Cloudflare il metodo di rollback e la cronologia rollout; (3) preparare backup Git main al SHA 2724bacb7507444a36279274a94c1feaea72666d, solo dopo autorizzazione; (4) verificare eventuali trigger GitHub Actions e Cloudflare; (5) eseguire gate QA di release e procedura di rollback testabile; (6) autorizzazione esplicita per merge/deploy.
+
+Piano di rollback: conservare prima l'ID completo della versione Cloudflare in servizio e verificare che la dashboard permetta il rollback a quella versione; preservare main su branch di backup (non ancora creato); se il deploy Play103 presenta regressioni, ripristinare la versione precedente in Cloudflare con controllo del traffico, e riconciliare il branch main tramite revert o altro intervento approvato. Non presumere che revert Git annulli immediatamente il deploy Worker.
+
+Azioni remote C22: NESSUNA. Nessuna spesa, commit, push, branch, PR, workflow, merge, rollback o LIVE.
+===== FINE C22 =====
+
+
+===== C23 — 17/12/2026 — IDENTIFICAZIONE VERSIONE CLOUDFLARE =====
+Fonte: ID completo fornito direttamente dall'utente, coerente con prefisso 6bba9d5c dello screenshot Cloudflare C22.
+Version ID produzione precedente: 6bba9d5c-9ff0-478a-863d-daff7c74099e
+GitHub main ultima verifica C20: 2724bacb7507444a36279274a94c1feaea72666d
+Staging candidato: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+Workflow staging run 50078640141: success (ultima verifica C20).
+Stato: NO-GO. L'ID versione e' noto, ma la possibilita' effettiva di rollback, l'associazione esatta versione/commit e le impostazioni Cloudflare non sono state validate tramite API.
+Procedura futura, solo previa autorizzazione esplicita:
+1) Rileggere HEAD main e staging e controllare che corrispondano agli SHA sopra.
+2) Creare backup immutabile del main attuale su branch/tag dedicato; verificare SHA.
+3) Verificare che versione Cloudflare sopra sia ripristinabile e registrare ID completo, route, variabili, DO, bindings e asset. Non esporre segreti.
+4) Verificare Workers Builds automatici su main e tutti i workflow deploy attivi; impedire deploy concorrenti.
+5) Ottenere autorizzazione separata al merge e al deploy; monitorare una sola pubblicazione.
+6) Collaudare LIVE: HTTP, contenuti Play101-103, CSP, responsive, player, media, accessibilita', error rate.
+7) Se difetti: rollback Cloudflare alla versione 6bba9d5c-9ff0-478a-863d-daff7c74099e, solo previa autorizzazione; coordinare main per evitare ridistribuzione automatica del candidato difettoso.
+Nessun commit, push, branch, PR, workflow, merge, deploy, rollback o spesa eseguiti nel C23.
+
+
+============================================================
+C24 — AUDIT DI CONTINUITÀ E GO/NO-GO (17/12/2026)
+============================================================
+ORIGINE: Master C23 autentico recuperato dalla Libreria; tutti i 23353 byte del C23 conservati senza modifiche come prefisso di questo file.
+
+VERIFICHE GITHUB C24 — LETTURA DIRETTA:
+Repository: digirolamorocco2-ux/GuardaAnime
+main HEAD: 2724bacb7507444a36279274a94c1feaea72666d
+staging/film-serie-tv-play92-play97-recovery HEAD: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+GitHub Actions run 50078640141: status completed; conclusion success; head_sha 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4.
+Gli 11 workflow erano active all'audit C19. Non ricontrollati singolarmente in C24: non dedurre che siano stati disabilitati.
+
+CLOUDFLARE — EVIDENZE E LIMITI:
+Screenshot C21: Workers Builds collegato al repository, production branch main, Disable builds OFF, deploy command bash scripts/deploy-release.sh, root /.
+Screenshot C22: versione live con traffico 100%, 0% errori nel momento dello screenshot, prefisso 6bba9d5c, cronologia versioni Ready.
+ID completo comunicato dall'utente in C23: 6bba9d5c-9ff0-478a-863d-daff7c74099e.
+Nessuna nuova schermata del menu di rollback e nessuna verifica Cloudflare autenticata in C24. Il solo ID non dimostra che la versione sia ripristinabile.
+
+CHECKLIST GO/NO-GO DEFINITIVA:
+[PASS] Commit main noto e invariato.
+[PASS] Commit staging noto e invariato.
+[PASS] Staging GitHub success sul commit previsto.
+[PASS] Build automatiche Cloudflare su main risultano abilitate nello screenshot.
+[PASS] ID completo della versione precedente noto.
+[BLOCK] Non verificata la disponibilità concreta dell'azione Rollback/Deploy previous version per l'ID Cloudflare.
+[BLOCK] Backup GitHub non creato (vietate modifiche remote).
+[BLOCK] Non verificati eventuali deploy concorrenti e lo stato effettivo delle build al momento del rilascio.
+[BLOCK] Non acquisita autorizzazione esplicita a merge, push o LIVE.
+ESITO: NO-GO LIVE.
+
+BACKUP PREPARATO — NON ESEGUITO:
+Branch proposto: backup/film-serie-tv-pre-play103-20261217
+Puntare esattamente a 2724bacb7507444a36279274a94c1feaea72666d, solo dopo conferma che main sia invariato, che il nome non esista già e dopo autorizzazione esplicita. Verificare che il backup non inneschi build indesiderate. Registrare SHA e link del branch. Conservare separatamente il deployment ID Cloudflare e configurazioni non segrete.
+
+PIANO RILASCIO CONTROLLATO — NON ESEGUITO:
+1. Verificare nella dashboard Cloudflare che la versione precedente sia selezionabile per il rollback, senza eseguirlo. Controllare compatibilità di asset, binding, Durable Objects e variabili.
+2. Confermare in Workers Builds la pipeline collegata a main e individuare eventuali deployment concorrenti. Non avviare manualmente vecchi workflow Play73.
+3. Ottenere autorizzazione specifica per creare backup; crearlo e verificarne l'HEAD.
+4. Rieseguire QA su commit staging immutato e verificare l'archivio/patch autentici, se accessibili.
+5. Ottenere una nuova autorizzazione specifica a merge e LIVE. Stabilire prima il controllo di un unico deploy automatico, evitando doppio deploy manuale.
+6. Dopo rilascio, registrare nuovo version ID, commit e timestamp; smoke test su home, player, media, CSP, responsive 360/1280, tema, accessibilità, navigazione e log/error rate.
+
+ROLLBACK PREPARATO — NON ESEGUITO:
+Se regressioni: impedire altri deploy concorrenti; con autorizzazione esplicita ripristinare la versione Cloudflare 6bba9d5c-9ff0-478a-863d-daff7c74099e solo dopo aver verificato che la dashboard ne consenta il rollback. Controllare stato del traffico, errori, asset, bindings e Durable Objects. Coordinare successivamente il ripristino GitHub tramite revert/PR controllata; NON force push. Un revert Git da solo non ripristina immediatamente il Worker e potrebbe attivare un nuovo build automatico.
+
+PROSSIMA EVIDENZA NECESSARIA:
+Screenshot del menu tre puntini della riga della versione 6bba9d5c nella pagina Cloudflare Deployments. Non selezionare azioni.
+
+INTEGRITÀ E LIMITI:
+C23 preservato byte per byte come prefisso. Gli SHA dei ZIP e patch non sono stati ricalcolati in C24. Non è stato eseguito alcun test su Cloudflare autenticato. Nessuna modifica remota, commit, push, branch, PR, workflow, merge, LIVE, rollback o spesa.
+===== FINE C24 =====
+
+
+============================================================
+C25 — BACKUP GITHUB AUTORIZZATO E CREATO — 17/12/2026
+============================================================
+Autorizzazione utente: creare esclusivamente il branch backup/film-serie-tv-pre-play103-20261217 dal commit main 2724bacb7507444a36279274a94c1feaea72666d, previa verifica main invariato. Vietati merge, workflow e deploy LIVE.
+Repository: digirolamorocco2-ux/GuardaAnime
+Verifica prima dell'operazione (GitHub API read-only): main HEAD = 2724bacb7507444a36279274a94c1feaea72666d; branch backup assente (404).
+Operazione eseguita: GitHub create_branch, branch_name=backup/film-serie-tv-pre-play103-20261217, sha=2724bacb7507444a36279274a94c1feaea72666d. API ha restituito il nome del branch creato.
+Verifica dopo l'operazione (GitHub API read-only): backup HEAD = 2724bacb7507444a36279274a94c1feaea72666d; main HEAD = 2724bacb7507444a36279274a94c1feaea72666d. MATCH esatto.
+URL: https://github.com/digirolamorocco2-ux/GuardaAnime/tree/backup/film-serie-tv-pre-play103-20261217
+Non sono stati effettuati commit di codice, push, merge, avvii di workflow o deploy LIVE da questa sessione. La creazione di un ref GitHub non prova da sola che non esistano automazioni esterne; non è stato richiesto di avviarle.
+Versione Cloudflare LIVE precedente identificata dall'utente: 6bba9d5c-9ff0-478a-863d-daff7c74099e. Rollback Cloudflare non ancora verificato operativamente.
+Candidato Play103 staging: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4; run 50078640141 success (verifiche precedenti).
+Stato decisionale: NO-GO LIVE fino ad autorizzazione esplicita separata e verifica rollback Cloudflare e pipeline unica.
+Prossimo passo: controllo in sola lettura dei dettagli della versione Cloudflare e delle opzioni di rollback, poi decisione specifica dell'utente per merge e LIVE. Non eseguire alcuna modifica remota senza consenso.
+===== FINE C25 =====
+
+
+===== C26 — 17/12/2026 — VERIFICA READ-ONLY E GATE RILASCIO =====
+Fonte primaria: Master C25 autentico recuperato dalla Libreria, conservato integralmente come prefisso byte-per-byte.
+Repository: digirolamorocco2-ux/GuardaAnime
+Verifiche dirette GitHub via connettore, sola lettura:
+- main HEAD: 2724bacb7507444a36279274a94c1feaea72666d
+- backup/film-serie-tv-pre-play103-20261217 HEAD: 2724bacb7507444a36279274a94c1feaea72666d
+- staging/film-serie-tv-play92-play97-recovery HEAD: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+- confronto main...staging: ahead 20, behind 0, 57 file modificati/aggiunti.
+Evidenze Cloudflare acquisite nei cicli precedenti, NON interrogate tramite API in C26:
+- Workers Builds collegato al repository GuardaAnime, production branch main, Disable builds OFF.
+- Deploy command: bash scripts/deploy-release.sh; root /.
+- Versione LIVE precedente riferita dallo screenshot e ID completo fornito dall'utente: 6bba9d5c-9ff0-478a-863d-daff7c74099e.
+- Rollout history disponibile; menu osservato 'View logs' / 'Retry build' NON dimostra disponibilità del rollback. Observability disattivata secondo l'utente.
+- Non è stata verificata la corrispondenza versione Cloudflare ↔ Git SHA, né la possibilità di rollback dalla UI/API, né la compatibilità di asset, bindings e Durable Objects.
+GO/NO-GO definitivo allo stato attuale: NO-GO.
+[PASS] Branch di backup remoto esistente, SHA uguale al main pre-release.
+[PASS] Branch candidato staging invariato.
+[PASS] Staging run 50078640141 success (verifica in cicli precedenti).
+[PASS] Configurazione di build automatica su main documentata da screenshot.
+[BLOCK] Ripristinabilità versione Cloudflare precedente non dimostrata.
+[BLOCK] Unica pipeline di deploy e assenza di concorrenza da garantire prima del merge.
+[BLOCK] Nessuna autorizzazione esplicita a merge, workflow o LIVE.
+
+PIANO DI RILASCIO, NON ESEGUITO:
+1. Accertare in Cloudflare in sola lettura come ripristinare la versione precedente; annotare opzione, permessi, asset/bindings/DO e ID completo. Se non verificabile, mantenere NO-GO.
+2. Controllare HEAD main, staging e backup immediatamente prima del rilascio; non procedere se divergono dagli SHA sopra.
+3. Verificare che GitHub Actions non esegua deploy concorrenti e che il push/merge su main inneschi al massimo una pubblicazione Cloudflare prevista.
+4. Solo con autorizzazione esplicita separata: integrare staging su main tramite percorso approvato. Le build automatiche attive potrebbero pubblicare immediatamente.
+5. Monitorare un singolo deploy, registrare nuovo version ID, commit e timestamp. Testare HTTP, Home Play101-103, mobile/desktop, tema, player, media, CSP, accessibilità, errori.
+
+ROLLBACK PREPARATO, NON ESEGUITO:
+A. In caso di regressione, fermare nuove pubblicazioni concorrenti con procedura approvata.
+B. Ripristinare con meccanismo Cloudflare ufficiale la versione 6bba9d5c-9ff0-478a-863d-daff7c74099e solo se prima confermata ripristinabile e previa autorizzazione.
+C. Verificare percentuale traffico, funzionalità e compatibilità di bindings/DO/assets.
+D. Se main contiene il candidato difettoso, predisporre PR di revert verso commit di backup 2724bacb... senza force push, controllando i trigger automatici; un revert Git non equivale a rollback immediato Cloudflare.
+E. Registrare nuova versione e prove post-ripristino.
+
+LIMITI E OPERAZIONI C26: nessun accesso autenticato a Cloudflare in questo ciclo, nessun nuovo screenshot di rollback, nessun deploy o rollback testato. Nessun commit, push, branch, PR, workflow, merge, LIVE o spesa. Non sovrascrivere Master precedenti.
+===== FINE C26 =====
+
+
+============================================================
+C27 — 17/12/2026 — VERIFICA UFFICIALE ROLLBACK E PIANO RELEASE
+============================================================
+FONTE: Master C26 autentico conservato integralmente come prefisso byte-per-byte.
+VINCOLI: nessuna modifica remota, branch, commit, push, PR, workflow, merge, LIVE, rollback o spesa.
+
+1. GITHUB — VERIFICA DIRETTA IN SOLA LETTURA
+Repository: digirolamorocco2-ux/GuardaAnime
+main: 2724bacb7507444a36279274a94c1feaea72666d
+staging/film-serie-tv-play92-play97-recovery: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+backup/film-serie-tv-pre-play103-20261217: 2724bacb7507444a36279274a94c1feaea72666d
+Run staging 50078640141: completed / success.
+I tre branch sono stati letti nuovamente; nessuna modifica effettuata.
+
+2. CLOUDFLARE — DOCUMENTAZIONE UFFICIALE (consultata 17/12/2026)
+https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/
+https://developers.cloudflare.com/workers/wrangler/commands/workers/
+Cloudflare Workers permette il rollback da dashboard (Workers & Pages > Worker > Deployments > menu della versione > Rollback) oppure con wrangler rollback <VERSION_ID> --name guardaanime. Il comando e' riportato SOLO come riferimento e NON eseguito.
+Il rollback crea un nuovo deployment e sposta il 100% del traffico sulla versione selezionata; propagazione e asset misti possono causare problemi temporanei.
+Limitazioni: soltanto le 100 versioni piu' recenti sono idonee; versioni eliminate non ripristinabili; modifiche incompatibili a Durable Objects, binding o risorse KV/R2/queue possono bloccare il rollback. Le risorse dati collegate non sono ripristinate al loro stato storico dal rollback del codice.
+Versione candidata rollback: 6bba9d5c-9ff0-478a-863d-daff7c74099e, rilevata dalla dashboard utente e confermata con ID completo. Non verificata direttamente via API Cloudflare; disponibilita' effettiva del comando Rollback ancora UNKNOWN. I menu View logs / Retry build osservati dall'utente sono menu di build, non prova dell'assenza del rollback Worker.
+
+3. RELEASE CONTROLLATA — UNICA PIPELINE
+Cloudflare Workers Builds: repository digirolamorocco2-ux/GuardaAnime; production branch main; builds abilitate; deploy command bash scripts/deploy-release.sh; root / (screenshot utente C21).
+GitHub workflow deploy-cloudflare.yml e rc16-publish.yml restano potenziali vettori manuali o condizionati; non avviarli. rc16-publish.yml ha trigger push main solo per modifiche al proprio YAML, secondo audit C18/C19; verificare nuovamente prima di ogni merge.
+La pipeline scelta proposta e' Workers Builds da main, SENZA dispatch GitHub Actions e SENZA deploy Wrangler separato. Attenzione: il merge su main puo' avviare immediatamente la build/deploy automatici; l'autorizzazione futura dovra' coprire esplicitamente questa conseguenza.
+Prima di GO: verificare Worker guardaanime corretto, versione corrente e disponibilita' del rollback, configurazioni/bindings/DO, eventuali build concorrenti e contenuto esatto del merge; validare i test sul commit finale. Conservare il backup GitHub gia' creato.
+
+4. CHECKLIST GO/NO-GO
+[PASS] main, staging e backup SHA verificati oggi.
+[PASS] staging run 50078640141 completata con successo.
+[PASS] documentazione ufficiale del rollback Cloudflare verificata.
+[PASS] versione Cloudflare pre-release identificata con UUID completo.
+[BLOCK] rollback della versione specifica non confermato da dashboard/API e compatibilita' binding/DO non verificata.
+[BLOCK] nessuna autorizzazione al merge o al LIVE.
+[CHECK] eventuali build concorrenti, nuova revisione trigger GitHub, QA del commit finale e disponibilita' risorse Cloudflare.
+DECISIONE: NO-GO LIVE; nessuna modifica remota.
+
+5. SEQUENZA FUTURA, SOLO DOPO AUTORIZZAZIONE ESPLICITA
+A. Controllo finale SHA e versione attiva Cloudflare; conferma backup.
+B. Conferma del comando rollback per versione precedente e compatibilita' delle risorse.
+C. Verifica che il solo Workers Builds pubblichi; evitare dispatch manuali e doppi deploy.
+D. Autorizzazione separata al merge su main con consapevolezza del deploy automatico.
+E. Monitoraggio di un solo build/deploy e registrazione SHA/versione Cloudflare.
+F. Smoke test di home, Play101-103, CSP, responsive 360/1280, player, media, catalogo, accessibilita', autenticazione e regressioni; controlli su traffico/errori.
+G. Se regressione: autorizzazione separata al rollback Cloudflare all'UUID sopra; coordinare eventuale revert Git per evitare che la build automatica ripubblichi la versione difettosa. Evitare force push.
+
+6. CONTINUITA' E LIMITI
+Il Master C26 e' stato preservato integralmente all'inizio di questo file. Nessuna nuova prova diretta dell'account Cloudflare; nessun controllo del comando Rollback nel menu della versione; nessun ZIP/patch autentico rivalidato in C27. Non considerare il rollback gia' eseguibile senza verifica specifica. Nessuna modifica remota, workflow, merge, LIVE o spesa.
+===== FINE C27 =====
+
+
+============================================================
+C28 — VERIFICA ROLLBACK E GATE FINALE — 17/12/2026
+============================================================
+CONTINUITÀ: il contenuto originale C27 precede integralmente questa sezione, senza alterazioni.
+VINCOLI: sola lettura remota; nessun commit, push, branch, PR, workflow, merge, LIVE, rollback o spesa.
+
+1. FONTI E VERIFICHE
+Fonte Cloudflare ufficiale: https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/
+Cloudflare conferma rollback da dashboard Workers & Pages > Worker > Deployments > menu tre punti della VERSIONE (non della build) > Rollback, oppure comando wrangler rollback <VERSION_ID> --name guardaanime. Il comando è qui documentato, NON eseguito.
+Cloudflare: https://developers.cloudflare.com/workers/wrangler/commands/workers/
+Rollback crea nuovo deployment con 100% del traffico alla versione selezionata; non ripristina automaticamente dati persistenti D1/KV/R2/DO. Non attraversa cambi di lifecycle delle classi Durable Object e può fallire se binding a risorse rimosse o modificate. Limite 100 versioni più recenti, secondo documentazione. Version skew asset possibile.
+Evidenze account: screenshot utente C21 con Workers Builds attivo su main, deploy command bash scripts/deploy-release.sh; screenshot C22 con versione live 6bba9d5c... e cronologia; ID completo fornito dall'utente 6bba9d5c-9ff0-478a-863d-daff7c74099e. Le schermate successive mostravano View logs / Retry build, che appartengono alla build e non confermano disponibilità dell'azione Rollback sulla versione. Observability disattivata: non modificata.
+Non esiste in questo ciclo accesso autenticato in sola lettura a Cloudflare per interrogare versioni, binding, migrazioni e compatibilità esatta. NON dichiarare rollback specifico garantito.
+
+2. STATO CONSOLIDATO
+Repository digirolamorocco2-ux/GuardaAnime. Main SHA noto: 2724bacb7507444a36279274a94c1feaea72666d. Staging SHA noto: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4. Backup Git già creato e verificato in C25: backup/film-serie-tv-pre-play103-20261217, puntato al main originale. Staging run 50078640141 completed/success. C26 verificò 20 commit e 57 file differenti. Non è stato eseguito alcun nuovo deploy in C28.
+
+3. CHECKLIST GO/NO-GO
+[PASS] Backup GitHub già presente, preservato e non sovrascritto.
+[PASS] Candidato Play103 staging identificato e test di staging storicamente superati.
+[PASS] Workers Builds di Cloudflare usa branch main e comando bash scripts/deploy-release.sh, secondo screenshot.
+[PASS] Metodo di rollback documentato ufficialmente.
+[BLOCK] Non confermata ripristinabilità specifica della versione Cloudflare 6bba9d5c-9ff0-478a-863d-daff7c74099e.
+[BLOCK] Non confrontati via API i binding, le classi DO, le migrazioni e gli asset delle due versioni.
+[BLOCK] Non esiste autorizzazione esplicita a merge, push o LIVE.
+DECISIONE: NO-GO LIVE, pur essendo pronto il piano operativo.
+
+4. UNICA PIPELINE DI RILASCIO PROPOSTA (NON ESEGUITA)
+A. Riconfermare SHA di main, staging e backup immediatamente prima del rilascio.
+B. Confermare che la versione precedente sia selezionabile per rollback dal menu VERSIONE nella scheda Deployments, e che non siano intervenute migrazioni/binding incompatibili.
+C. Verificare che non ci siano altri deploy concorrenti GitHub Actions/Cloudflare; nessun avvio manuale di deploy-cloudflare.yml, rc16-publish.yml o Retry build.
+D. Ottenere autorizzazione esplicita e separata al merge/push su main e al conseguente deploy automatico. Non interpretare autorizzazione al backup come autorizzazione al LIVE.
+E. Eseguire una sola integrazione controllata su main. Workers Builds è l'unica pipeline proposta per pubblicare; non avviare deploy manuale aggiuntivo.
+F. Verificare il run Cloudflare, versione nuova e traffico, poi smoke test del sito: HTTP, homepage, Play101-103, mobile/desktop, tema, player, media, catalogo, CSP, navigazione, accessibilità.
+G. Registrare nuova versione Cloudflare, SHA e test; se errori fermare nuovi deploy e richiedere consenso al rollback.
+
+5. ROLLBACK OPERATIVO (NON ESEGUITO)
+Target: 6bba9d5c-9ff0-478a-863d-daff7c74099e. In Cloudflare Workers & Pages > guardaanime > Deployments, aprire menu della versione storica e scegliere Rollback SOLTANTO previa autorizzazione. Alternativa CLI documentata: wrangler rollback 6bba9d5c-9ff0-478a-863d-daff7c74099e --name guardaanime (NON ESEGUIRE ora). Controllare compatibilità prima, traffico e URL dopo. Se main contiene release difettosa, pianificare separatamente il revert Git approvato evitando un secondo deploy automatico; mai force-push. Backup branch conserva sorgente ma non è backup dello stato dati Cloudflare.
+
+6. PROSSIMA EVIDENZA MINIMA
+Screenshot della scheda VERSIONI/Deployments di guardaanime con menu tre punti associato alla versione 6bba9d5c (non menu della build) che mostri Rollback; oppure accesso Cloudflare API read-only con confronto di bindings, Durable Objects e lifecycle, senza esporre token. Non attivare Observability e non fare Retry build.
+
+7. INTEGRITÀ MASTER
+Il prefisso C27 è preservato byte per byte; la presente appendice è l'unica aggiunta. Nessun artefatto ZIP/patch originale è stato recuperato o rivalidato in C28.
+===== FINE C28 =====
+
+
+============================================================
+C29 — GATE FINALE WORKERS BUILDS / ROLLBACK — 17/12/2026
+============================================================
+INTEGRITA': il Master C28 e' preservato integralmente, byte per byte, come prefisso di questo file.
+MODALITA': sola lettura e pianificazione. Nessun commit, push, branch, PR, workflow, merge, deploy, rollback o spesa.
+
+1. NUOVE VERIFICHE DOCUMENTALI UFFICIALI
+- https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/ (aggiornato 19 novembre 2026): rollback dalla scheda Worker > Deployments > menu tre punti della versione > Rollback, oppure Wrangler; genera un nuovo deployment al 100% sulla versione scelta.
+- Il rollback e' limitato alle 100 versioni piu' recenti; una versione eliminata non e' ripristinabile. I dati persistenti di KV, D1, R2 e Durable Objects non vengono ripristinati insieme al codice.
+- Non e' consentito attraversare modifiche al ciclo di vita delle classi Durable Object o ripristinare binding verso risorse eliminate. Altre differenze dei dati possono causare errori applicativi.
+- https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/ : dopo un cambio di versione, HTML e asset possono temporaneamente provenire da versioni diverse; verificare anche richieste di vecchie schede aperte.
+- https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/ : la build riuscita piu' recente non coincide necessariamente con la versione LIVE; verificare il deployment attivo e la sua percentuale prima di qualsiasi rilascio.
+- https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/ : i Version URLs non sono disponibili per Workers che implementano Durable Objects; non proporli come prova isolata del nostro Worker.
+
+2. STATO PROGETTO E PROVE PRECEDENTI
+Repository: digirolamorocco2-ux/GuardaAnime.
+Main: 2724bacb7507444a36279274a94c1feaea72666d.
+Staging: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4.
+Backup esistente: backup/film-serie-tv-pre-play103-20261217, puntato al main originale (verificato in C26/C27).
+Staging run 50078640141: completed/success (verificato in C27).
+Workers Builds screenshot utente: branch main; builds abilitate; deploy command bash scripts/deploy-release.sh; root /.
+Versione precedente Cloudflare, ID dichiarato dall'utente: 6bba9d5c-9ff0-478a-863d-daff7c74099e.
+Non sono stati forniti nuovi screenshot di dettaglio delle VERSIONI o accesso Cloudflare API autenticato in C29.
+
+3. GATE DEFINITIVO
+PASS: backup Git storico creato e SHA confermato in cicli precedenti.
+PASS: staging GitHub superato e commit candidato identificato.
+PASS: pipeline Workers Builds configurata su main secondo screenshot.
+PASS: procedura di rollback ufficiale documentata.
+BLOCK: nessuna prova che la versione UUID precedente sia oggi tra le 100 versioni ripristinabili e selezionabile come target.
+BLOCK: nessun confronto effettivo di Durable Object lifecycle, binding, risorse e schema dati tra versione precedente e candidata.
+BLOCK: nessuna autorizzazione esplicita per merge/push/deploy LIVE.
+ESITO: NO-GO per il rilascio LIVE. Non trasformare il GO documentale in autorizzazione tecnica.
+
+4. UNA SOLA PIPELINE, SENZA OPERAZIONI DUPLICATE
+Dopo superamento dei BLOCK e consenso esplicito: riconfermare HEAD di main/staging/backup; escludere run concorrenti; controllare eventuali trigger GitHub Actions; effettuare una sola integrazione su main. Consentire SOLO a Cloudflare Workers Builds di pubblicare mediante bash scripts/deploy-release.sh. Non avviare manualmente deploy-cloudflare.yml, rc16-publish.yml, Retry build o Wrangler deploy. Monitorare la build fino a conclusione; registrare nuova versione e traffico effettivo, non soltanto il successo della build. Smoke test di home, CSS/JS Play101-103, CSP, responsive 360/1280, player, media range, navigazione, catalogo, tema, accessibilita', funzionalita' persistenti, HTTP/errori.
+
+5. ROLLBACK PREPARATO, NON ESEGUITO
+Se dopo il LIVE si riscontrano regressioni: bloccare ulteriori deploy concorrenti; con nuova autorizzazione ripristinare da Cloudflare la versione 6bba9d5c-9ff0-478a-863d-daff7c74099e SOLO se disponibile e compatibile; controllare che il deployment attivo assegni 100% a tale versione e ripetere smoke test, includendo asset aperti da vecchie sessioni. Revert Git di main, se necessario, e' operazione distinta e richiede valutazione del trigger automatico; mai force push. Non presumere che rollback Cloudflare ripristini database o Durable Objects.
+
+6. PROSSIMA AZIONE MINIMA
+Richiedere evidenza dal pannello Cloudflare Worker > Deployments > versioni (non Builds) del menu Rollback associato al target e delle risorse/binding, oppure accesso read-only Cloudflare API. Non richiedere nuove ripetizioni dello staging gia' passato. Nessuna modifica remota eseguita.
+===== FINE C29 =====
+
+
+============================================================
+C30 — GATE FINALE WORKERS BUILDS E ROLLBACK (17/12/2026)
+============================================================
+Fonte cumulativa: Master C29 conservato integralmente byte-per-byte prima di questa appendice.
+VINCOLI: nessuna modifica remota, branch, commit, push, PR, workflow, merge, LIVE, rollback o spesa.
+
+1. RISCONTRI GITHUB C30 — CONNETTORE, SOLA LETTURA
+Repository: digirolamorocco2-ux/GuardaAnime
+main HEAD: 2724bacb7507444a36279274a94c1feaea72666d
+staging/film-serie-tv-play92-play97-recovery HEAD: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+backup/film-serie-tv-pre-play103-20261217 HEAD: 2724bacb7507444a36279274a94c1feaea72666d
+Staging run 50078640141: completed / success. Nessun nuovo staging avviato.
+
+2. CLOUDFLARE — DOCUMENTAZIONE UFFICIALE CONTROLLATA C30
+https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/
+https://developers.cloudflare.com/workers/versions-and-deployments/
+https://developers.cloudflare.com/workers/wrangler/commands/workers/
+Rollback da dashboard: Workers & Pages > Worker > Deployments > menu della versione da ripristinare > Rollback, se disponibile.
+Rollback Wrangler (SOLO DOCUMENTAZIONE, NON ESEGUIRE): wrangler rollback 6bba9d5c-9ff0-478a-863d-daff7c74099e --name guardaanime
+Il rollback crea un deployment al 100% sulla versione scelta, ma può non essere consentito se la versione è stata eliminata, se sono cambiati i lifecycle Durable Objects o se binding a risorse necessarie non sono più validi. I dati persistenti KV/D1/DO/R2 non vengono ripristinati dal rollback del codice. Il rollback può comportare propagazione graduale e version skew degli asset.
+Le versioni hanno conservazione soggetta ai limiti Cloudflare: le 100 versioni più recenti sono mantenute, e altre versioni possono essere eliminate dopo 30 giorni salvo siano in deployment. Non dedurre disponibilità effettiva del rollback da una sola voce nella cronologia.
+
+3. EVIDENZA ACCOUNT CLOUDFLARE E LIMITI
+Screenshot utente precedente: Workers Builds collega repo digirolamorocco2-ux/GuardaAnime, production branch main, builds abilitate, deploy command bash scripts/deploy-release.sh, root /.
+Screenshot utente precedente: Worker guardaanime, versione in servizio 6bba9d5c-9ff0-478a-863d-daff7c74099e, cronologia deployment presente.
+Non sono disponibili in C30 API autenticate Cloudflare né screenshot del menu Rollback specifico. L'utente ha visto View logs / Retry build nel menu della build: non è prova di rollback disponibile. Observability disattivata: non attivarla senza necessità/autorizzazione.
+Non è stato verificato un diff effettivo fra configurazione/bindings/DO del deployment attuale e del candidato Play103. Non affermare compatibilità provata.
+
+4. GO/NO-GO FINALE
+PASS: commit main, staging e backup verificati e coerenti.
+PASS: staging run completata con success.
+PASS: percorso di deploy principale identificato: Workers Builds dal branch main.
+PASS: versione Cloudflare pre-release identificata per ID completo.
+BLOCK: verifica operativa della selezionabilità del rollback e dei binding/lifecycle Durable Objects.
+BLOCK: autorizzazione esplicita separata al merge e al LIVE.
+Decisione C30: NO-GO LIVE; NON avviare merge perche' Workers Builds potrebbe pubblicare automaticamente.
+
+5. SEQUENZA PROPOSTA — NON ESEGUITA
+A. Leggere in Cloudflare, senza modifiche, i dettagli della versione corrente, il menu Deployments relativo alle versioni e i binding; confrontarli con il candidato. Se l'azione Rollback non è accessibile, mantenere NO-GO.
+B. Ricontrollare prima del rilascio main, staging, backup e stato del Worker; accertare che nessuna pipeline concorrente sia in esecuzione.
+C. Ottenere autorizzazione esplicita a un merge su main che POTREBBE attivare automaticamente Workers Builds. Non avviare manualmente altri workflow/deploy.
+D. Monitorare un'unica build Cloudflare, registrare ID deployment e SHA, testare Home, Play101-103, catalogo, CSP, responsive 360/1280, player, media, accessibilità, errori, bindings e DO.
+E. In caso di regressione, richiedere autorizzazione al rollback Cloudflare verso 6bba9d5c-9ff0-478a-863d-daff7c74099e; coordinare separatamente il ripristino di main per evitare ridistribuzione automatica del candidato. Evitare force push.
+F. Conservare log, ID versione, test e decisioni in un Master successivo.
+
+6. PROTEZIONE CONTINUITÀ
+Il Master C29 è il prefisso integrale di questo C30. I vecchi Master non sono sovrascritti. Non sono stati verificati nuovamente gli ZIP, le patch o gli hash di pacchetti; non attribuire loro nuove verifiche. Nessuna modifica remota eseguita.
+===== FINE C30 =====
+
+
+============================================================
+C31 — AUTORIZZAZIONE LIVE CONDIZIONATA E GATE PRE-RILASCIO
+Data: 17/12/2026
+============================================================
+Autorizzazione utente: merge controllato di Play103 su main e un'unica pipeline Cloudflare Workers Builds SOLO dopo verifica di backup, SHA, compatibilita rollback e assenza di deploy concorrenti. In caso di controllo non superato, fermarsi senza pubblicare.
+
+Verifiche GitHub in sola lettura (connector):
+- Repository: digirolamorocco2-ux/GuardaAnime
+- main: 2724bacb7507444a36279274a94c1feaea72666d
+- backup/film-serie-tv-pre-play103-20261217: 2724bacb7507444a36279274a94c1feaea72666d (backup confermato)
+- staging/film-serie-tv-play92-play97-recovery: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+- GitHub Actions run 50078640141: completed / success.
+- Ultime 20 run GitHub Actions elencate: tutte completed; questo NON dimostra l'assenza di deploy concorrenti su Cloudflare o di altre run fuori dal campione.
+
+Evidenze Cloudflare disponibili dai cicli precedenti:
+- Workers Builds collegato al repository, branch di produzione main, build abilitate, deploy command bash scripts/deploy-release.sh.
+- Versione LIVE precedente indicata dall'utente: 6bba9d5c-9ff0-478a-863d-daff7c74099e.
+- La cronologia deployment e' visibile, ma la compatibilita concreta del rollback della versione precedente con bindings, Durable Objects, asset e dati persistenti NON e' stata verificata tramite accesso Cloudflare autenticato in sola lettura.
+- Non e' stato possibile verificare l'assenza di build/deploy Cloudflare concorrenti.
+
+GATE FINALE: NO-GO. La condizione di rollback verificato NON e' soddisfatta. NON eseguire merge su main, workflow, deploy, rollback o cambiamenti Cloudflare.
+
+Per sbloccare: ottenere una prova in sola lettura della ripristinabilita della versione Cloudflare e della compatibilita bindings/DO/asset, oltre a controllare build/deploy Cloudflare correnti. Riconfermare SHA prima di ogni modifica; se tutti i gate sono PASS, seguire l'autorizzazione condizionata nei suoi limiti. Evitare pipeline concorrenti.
+
+Operazioni remote eseguite in questo ciclo: NESSUNA.
+===== FINE C31 =====
+
+
+===== C32 — RILASCIO GITHUB AUTORIZZATO — 17/12/2026 =====
+Autorizzazione utente: «Vai live comunque», successiva alla precedente autorizzazione condizionata.
+Repository: digirolamorocco2-ux/GuardaAnime
+Operazione realmente eseguita: aggiornamento fast-forward del ref main con expected_sha, force=false.
+Prima: main 2724bacb7507444a36279274a94c1feaea72666d
+Dopo: main 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4
+Risposta GitHub update_ref: success=true. Rilettura main: SHA nuovo confermato.
+Backup/film-serie-tv-pre-play103-20261217: SHA 2724bacb7507444a36279274a94c1feaea72666d, invariato.
+Preflight: compare main...staging ahead 20, behind 0; GitHub Actions in_progress 0 al controllo.
+Staging precedente: run 50078640141 completed success.
+Pipeline configurata da screenshot Cloudflare: Workers Builds su main, deploy command bash scripts/deploy-release.sh, builds abilitate.
+NON E' STATO AVVIATO MANUALMENTE alcun workflow o Wrangler deploy.
+STATO CLOUDFLARE: non verificato dopo l'aggiornamento; l'aggiornamento main può aver innescato build automatica. Non affermare che Play103 sia già LIVE senza prova da Cloudflare.
+Versione precedente Worker da preservare: 6bba9d5c-9ff0-478a-863d-daff7c74099e. Ripristinabilità specifica non verificata.
+Rollback: prima controllare Deployments e versione corrente; se necessario e autorizzato ripristinare versione precedente tramite Cloudflare e riallineare main evitando un nuovo deploy indesiderato. Non fare force push.
+NEXT: controllare Cloudflare Builds/Deployments, esito build e ID versione nuova, poi smoke test URL pubblico e errori; se build fallita non rilanciare automaticamente.
+===== FINE C32 =====
+
+
+===== PLAY104 C1 — 17/12/2026 — MOBILE REFINEMENT LOCAL =====
+BASE: Master Play103 C32 preserved byte-for-byte above.
+User screenshot: mobile home at play.digirolamorocco.com showing oversized header/search, separated banner, oversized film title.
+Additional user requirement: align with digirolamorocco.com Home and similar logo. Direct website inspection was unavailable; existing Play93 Castle House CSS and castle-mark.svg are the only confirmed visual design sources. Do not claim exact visual match to portal.
+Local candidate: play104-mobile.css. Applies only max-width 600px; uses existing --pe-* and --ch-* theme tokens, no new logo assets.
+Local test: structural assertions PASS. Real Android Chromium 360/393 px, CLS, dark theme and desktop regressions remain NOT RUN against authentic reconstructed RC12 production tree.
+INSTALL STATUS: NOT INSTALLED; CSS is a candidate overlay, not yet integrated into deploy-release.sh or CSS bundle. Requires authentic reconstructed release and browser QA before staging.
+RELEASE STATUS: Play103 on GitHub main 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4; user reported Cloudflare build success and mobile screenshot of the site. Play104 not published.
+NO REMOTE CHANGES, NO WORKFLOW, NO DEPLOY, NO EXPENSE.
+NEXT: retrieve actual main portal design tokens/logo (or user screenshot), reconstruct original release locally, validate CSS selector coverage, test 360/393px with Playwright, contrast and CLS, and prepare isolated staging only after approval.
+===== END PLAY104 C1 =====
+
+===== PLAY104 C2 — CONTINUITÀ GITHUB — 17/12/2026 =====
+Autorizzazione utente: creare branch staging e caricare i file Play104 per ripresa autonoma da Claude. NON autorizzato deploy LIVE.
+Repository: digirolamorocco2-ux/GuardaAnime
+Branch: staging/film-serie-tv-play104
+Base del branch: 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4 (Play103 main al momento della creazione).
+File salvati: play104/play104-mobile.css, play104/test_play104.py.
+La patch è un CANDIDATO NON INTEGRATO: nessuna modifica a scripts/apply-play92-97.sh o play73-entry.mjs; non viene caricata dal Worker in produzione.
+Test strutturali C1 riferiti dal Master; test browser Android 360/393 px, CLS, regressioni desktop e integrazione reale NON ancora verificati.
+Requisito aggiuntivo: coerenza con la Home digirolamorocco.com, logo simile ma originale, riutilizzo palette e identità Castle House. Verificare logo effettivo del portale prima di disegnare una nuova variante.
+Claude: leggere questo file e play104/README.md, recuperare patch e test dal branch, confrontare con DOM reale e CSS di produzione, integrare localmente e collaudare. Nessun merge, workflow o LIVE senza autorizzazione esplicita.
+===== FINE C2 =====
+
+
+===== PLAY104 C4 — IMPLEMENTAZIONE SU STAGING =====
+Autorizzazione utente: procedere ora con le modifiche, Claude successivamente.
+Screenshot di riferimento Home digirolamorocco.com ricevuto: spirale arancione, crema, verde petrolio, tipografia editoriale, controlli circolari e pillole.
+File implementati sul branch staging/film-serie-tv-play104:
+- play104/play104-mobile.css: correzione mobile 360/393, proporzioni banner e titolo, palette basata su token Castle House, link ritorno portale.
+- play104/install.py: installer guardato, registra CSS nel bundle DESIGN93 e aggiunge link statico accessibile https://digirolamorocco.com/ all'header della Home. Nessuna autenticazione simulata.
+- scripts/apply-play92-97.sh: richiama installer Play104 dopo Play103 e prima della CSP.
+Stato: codice integrato nel percorso di ricostruzione dello staging; NON pubblicato su main. Il test browser reale, il layout effettivo e il CLS restano da verificare su albero RC12 ricostruito.
+LOGIN: non è stata dimostrata l'esistenza di un sistema condiviso tra portale e Film e Serie TV. Nessuna modifica alle sessioni, ai cookie, ai provider OAuth o al backend. Resta BLOCCATO finché non viene individuato e verificato il flusso reale; evitare qualsiasi login fittizio.
+LOGO: riferimenti grafici ricevuti, nessun asset grafico nuovo generato o sostituito. Il marchio originale della Home non va copiato senza verificare asset e autorizzazioni.
+Vincoli: nessuna spesa, merge main, deploy Cloudflare, workflow dispatch. Claude può continuare dal branch senza allegati.
+===== FINE C4 =====
+
+
+===== C8 — 17/12/2026 =====
+Audit Play105: profili PIN locali session27 e gaStore27 confermati da tests/profile_recovery.py; play98/social98.src.js dichiara dati solo sul dispositivo. Login online condiviso non dimostrato e non implementato. Aggiornato play105/AUTH_AUDIT_C1.md, commit 2af02a25b9d1b5545a66b0baeef4a5ebebb660b9.
+Play106: aggiunto harness Playwright play106/mobile_qa.py per 360/393/1280 px, CLS, overflow, link Home e page errors; NON ancora eseguito su build reale. Commit 86eb9db05545ba1fd5dc09f289fd0bb2d8506148.
+Resta 0/3 update approvati per LIVE. Main invariato, nessun workflow, merge, deploy o spesa. La versione TXT locale C8 conserva integralmente il Master C7.
+===== FINE C8 =====
+
+
+===== C9 — VERIFICHE =====
+Playwright/Chromium disponibile in ambiente locale. Richiesta localhost reale bloccata dalla policy del browser: ERR_BLOCKED_BY_ADMINISTRATOR. Test sintetico con page.set_content 360/393/1280 PASS solo su fixture, NON su RC12 reale e NON sul CSS Play104.
+Play106/mobile_qa.py modificato per fallire se il banner hero101 manca: commit 6e8797e9dab8553b80a07da84f8fe094b28bd964.
+Login: profili PIN locali confermati; backend online condiviso non dimostrato. Nessuna modifica auth.
+0/3 update approvati, LIVE NO-GO; main invariato, nessun workflow, merge o deploy.
+Master TXT C9 scaricabile dalla chat conserva integralmente C8 e dettaglia i risultati. Per l'agente successivo verificare prima ricostruzione RC12 e test su DOM reale.
+===== FINE C9 =====
+
+
+===== C10 — RC12 AUTHENTICITY AND TEST STATUS =====
+Official GitHub release RC12: GuardaAnime_RC12_Smart_Filters.zip, 84784084 bytes, sha256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94. Asset metadata verified via GitHub API. ZIP not downloaded: local shell DNS could not resolve github.com; no authentic RC12 bytes available to rebuild.
+Local existing installer regression: PASS (repeatable); CSS structural checks: PASS. No real RC12 browser test; do NOT count these as mobile QA or login QA.
+Local PIN profile system confirmed, online shared login not verified. Release gate 0/3, LIVE NO-GO. Main untouched. Full chat TXT C10 is separately downloadable; this GitHub master preserves C9 and adds C10.
+===== END C10 =====
+
+
+===== C11 — RC12 SOURCE GATE =====
+Official release RC12: asset id 867929869, 84,784,084 bytes, sha256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94. GitHub API metadata confirmed. Container download blocked by github.com DNS; authentic archive bytes unavailable, SHA of bytes and full staging rebuild NOT executed.
+Play106/mobile_qa.py tightened: require HTTP 200, genuine html[data-dr-play=true] and visible portal link; commit 5a4a55ea855f73e17f937381c6e12e57044a2695. Chromium and Playwright installed, but actual Play104 DOM cannot be tested without authentic build. Login online not verified. Release gate 0/3, main unchanged, no workflow or LIVE.
+Full cumulative downloadable chat TXT C11 preserves prior C10.
+===== END C11 =====
+
+
+===== C12 — REAL SOURCE RECOVERY GATE =====
+Official RC12 release metadata reconfirmed: asset 867929869, 84,784,084 bytes, sha256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94. Actual ZIP download via container blocked by github.com DNS; no authentic bytes, so SHA-of-file, staging reconstruction and real mobile/login tests NOT performed. Do not count synthetic fixture tests.
+Updated play106/mobile_qa.py: optional CHROMIUM_BIN environment variable instead of fixed /usr/bin/chromium, commit 41b33d932cb013f56d3b3a8422f73aa9e26f0da6. Main unchanged; 0/3 updates approved; LIVE NO-GO. C12 full TXT downloadable in chat preserves C11.
+===== END C12 =====
+
+
+===== C13 — ALTERNATE RECOVERY =====
+Tried GitHub REST release asset endpoint /releases/assets/867929869 via connector: returns JSON metadata (1649 chars), NOT ZIP bytes. Therefore cannot verify archive SHA or rebuild staging. Library search did not surface authentic RC12 ZIP. No repeated DNS retry, no fake tests.
+Known authentic metadata: 84,784,084 bytes; SHA256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94. Need actual archive bytes via a supported transfer before real QA.
+No code changes to production, login or mobile; 0/3 completed, LIVE NO-GO. C13 Master downloadable in chat preserves C12.
+===== END C13 =====
+
+
+===== C14 — ARTIFACT CHECK AND OFFLINE VALIDATOR =====
+Searched conversation/Library and /mnt/data for GuardaAnime_RC12_Smart_Filters.zip: no authentic archive found. DNS github.com still unavailable in container. Full 84,784,084-byte RC12 cannot be recovered, no real staging reconstruction/browser QA. No fake PASS.
+Added play104/verify_rc12.py, checks exact size, SHA256, ZIP CRC and required files before reconstruction. Verified offline missing-file gate BLOCKED and wrong-size gate FAIL. Commit 5466173c97d558f5e0eef95f979d592ab86da63a. No production changes. 0/3 updates approved; LIVE NO-GO.
+===== END C14 =====
+
+
+===== C15 — GITHUB SOURCE OF TRUTH =====
+User directive: ALL important project source, patches, tests, cumulative Master and continuation notes must persist on GitHub staging, not only ephemeral chat attachments. Do not repeatedly search for missing RC12 ZIP. Mark it as known blocker, attempt again only with new source/transfer capability or explicit availability. Continue independent UI/auth QA tasks without pretending to have rebuilt RC12. Do not overwrite old Masters; add a new cumulative version per cycle. Keep main and LIVE unchanged until three truly validated updates.
+Current branch staging/film-serie-tv-play104. C15 saved to GitHub. No new UI code or browser test claimed in this continuity update.
+===== END C15 =====
+
+
+===== C16 — MOBILE CONTAINMENT AND AUTH =====
+Added scoped CSS for <=600 px to contain hero, navigation, search and action widths, reserve 16:9 image ratio, and reduce first-paint overflow risk; commit 08a95186ee18ee87f133111f7fac9d0fb1fe3552. Extended structural CSS tests; commit d545f0512aa32224c19f32235bb852c972def570. These are source-level changes, not real browser certification. Auth audit unchanged: local PIN profiles only verified, online shared login still blocked. RC12 known missing: no repetitive download attempt. 0/3 updates approved. No main/LIVE changes. C16 TXT downloadable in chat preserves C15.
+===== END C16 =====
+
+===== C18 — CLAUDE: PROVA REALE DI PLAY104–106 (17/12/2026 sera) =====
+Fonte: GitHub staging/film-serie-tv-play104 @ 40ad403376a085be47a55aa028634696d4ada723 (ultimo Master autentico C16; nessun C17 trovato su GitHub).
+main = 71786fd07e2e8ccfe3ff55053da3adcdbaada7a4 (Play92–103); backup/film-serie-tv-pre-play103-20261217 = 2724bacb.
+Albero di prova: ricostruzione di laboratorio da RC12 autentico già verificata in precedenza (castle103-f519f3b4d171f8.css = main),
++ play104/install.py + play99/csp99.py, servita dal Worker reale (devserver + cf-stub). Nessuna nuova ricerca RC12.
+Rete del laboratorio: bloccati cdn.myanimelist.net, api.jikan.moe, gstatic/accounts.google.com, digirolamorocco.com (copertine esterne assenti).
+MODIFICHE C18 (solo play104/play104-mobile.css, sezione «C18», e play106/mobile_qa.py):
+- Causa del CLS desktop trovata: il banner nasce .spot18 e riceve .hero101 da JS dopo ~1,2 s → layout cinematografico applicato già a .spot18
+  iniziale (15 regole Play103 replicate per lo stato pre-JS), altezza 680 px riservata ≥900 px, titolo/descrizione max 3 righe con altezza fissa.
+- «Aspetto e lingua» (.drPrefs58Slot, inserito da JS dopo ~1,3 s) fuori dal flusso ≥601 px: pillola fissa in basso a destra.
+- mobile_qa.py accetta anche un URL (necessario: il DOM reale della Home richiede il Worker) e QA_OUT per gli screenshot.
+RISULTATI REALI (DOM reale, Chrome):
+- CLS Home: main 360=0,232 393=0,000 1280=0,526 → Play104+C18 360=0,065 393=0,000 1280=0,102 (soglia 0,1: 1280 di poco sopra; residuo
+  prima di DOMContentLoaded, non isolato). Tablet 768/1024 e 1920 misurati PRIMA del fix finale: 0,558/0,463/0,256 → da rimisurare.
+- play106/mobile_qa.py: 360 PASS, 393 PASS, 1280 FAIL solo per CLS 0,1016 (overflow 0, link portale e banner presenti, 0 page errors).
+- Link «Home Digirolamo Rocco»: PASS 360 e 1280 — visibile, secondo elemento con Tab, Invio naviga a https://digirolamorocco.com/, nome accessibile.
+- Login/sessione: tests/profile_recovery.py PASS su Play104 (393×851, 320×640, 851×393, 1366×800) come su main. Profili PIN locali funzionanti.
+  Nessun login online: la richiesta ad accounts.google.com proviene dall'SDK Chromecast (gstatic cast_sender.js), NON da un login Google.
+- Contrasto WCAG (tools/contrast.py, temi dark e classic, 6 pagine × 2 larghezze): 0 testi sotto soglia su 24.
+- Play101 browser-test: 15/16 come main (l'unico False è overflow_360 = nessuno scorrimento: corretto).
+GATE: Play104 NON ancora «completamente collaudato» (CLS 1280 = 0,102 > 0,1; tablet da rimisurare) → 0/3 aggiornamenti; LIVE NO-GO.
+Nessun commit, push, workflow, merge o deploy in C18. Evidenze in play106/qa-c18/.
+PROSSIMO PASSO: isolare il residuo CLS pre-DOMContentLoaded a 1280 (font del wordmark? CSS bundle /play93/r.css caricato dopo il primo disegno?),
+rimisurare 768/1024/1920, poi commit autorizzato di Play104 = aggiornamento 1/3. Play105 (login online) resta bloccato finché non esiste un backend.
+===== FINE C18 =====
+
+===== C19 — CLAUDE: CLS PER LARGHEZZA, CAUSE E CORREZIONI (17/12/2026, ~22:00) =====
+Base: e562445bec19b52fe45d7e8ac7dfed0f0590b4df (C18 committato e pushato con autorizzazione; push senza workflow: 0 run).
+Metodo: build di laboratorio (RC12 autentico già verificato + Play92–103 = main 71786fd + play104/install.py + csp99), Worker reale,
+Chrome; CLS = somma layout-shift senza input, 3 caricamenti per larghezza, attesa 2,5 s.
+CAUSE TROVATE (misure sul DOM reale):
+- La barra finale (div.bar18) è creata da play91/nav.js durante gli script defer e sostituisce il <nav> statico:
+  ≤600 px 102→160 px, ≥601 px 74→80 px → banner spinto giù. Fix: min-height al <nav> statico (160/80 px).
+- Tablet 601–899 px: prima di JS il banner era affiancato (copertina 411 px, banner 689 px), dopo impilato (696 px, 870 px).
+  Fix: regole tablet di Play103 replicate per .spot18 iniziale + geometria esplicita identica nei due stati + titolo fisso a 2 righe.
+- «Aspetto e lingua» fisso: correzione C19 di un errore C18 (usciva dal bordo sinistro a 768 px): ora in basso a destra in tutte le larghezze.
+RISULTATI (CLS massimo su 3 caricamenti; main = Play103 senza Play104):
+  360 px  main 0,232 → 0,065 (media 0,022)   PASS
+  393 px  main 0,000 → 0,081 (media 0,027)   PASS
+  768 px  inizio C19 0,749 → 0,202            FAIL (residuo: cambio testo del titolo/descrizione all'arrivo di Play101)
+  1280 px main 0,526 → 0,113                  FAIL di poco (residuo transitorio prima di DOMContentLoaded, geometria iniziale = finale)
+  1920 px → 0,075                             PASS
+  Overflow orizzontale: nessuno a tutte le larghezze.
+REGRESSIONI (build finale C19): play106/mobile_qa.py 360 PASS, 393 PASS, 1280 FAIL solo CLS 0,113; tests/profile_recovery.py 4/4 OK
+  (profili PIN locali); contrasto WCAG 0 testi sotto soglia su 24; play101/browser-test.py 15/16 come main (overflow_360=False è corretto);
+  link «Home Digirolamo Rocco» invariato (C18 PASS).
+DIFETTO PREESISTENTE TROVATO (anche su main): a ~720–800 px la ricerca della barra si sovrappone al pulsante lingua «EN».
+GATE: Play104 NON supera tutti i collaudi (768 e 1280 sopra 0,1) → aggiornamenti completati 0/3; LIVE NO-GO.
+C19 NON committato (serve autorizzazione): patch Play104_C19_su_e562445.patch.
+PROSSIMO PASSO: 1) eliminare il cambio di testo del banner all'avvio (Play101 dovrebbe scrivere subito il titolo iniziale identico
+a quello statico, oppure il primo titolo statico = «novità» di Play101); 2) correggere la sovrapposizione della barra 720–800 px;
+3) rimisurare con python3 /tmp/cls5.py (copia in play106/qa-c19/cls5.py); con tutte le larghezze < 0,1 → Play104 = 1/3.
+===== FINE C19 =====
+
+===== C23 — CLAUDE: CAUSE DEL CLS PER LARGHEZZA, BARRA TABLET, 7 LARGHEZZE (17/12/2026, ~23:00) =====
+Base: e562445bec19b52fe45d7e8ac7dfed0f0590b4df (remoto invariato). C19 locale verificato: Play104_C19.zip ecd9caac…, patch a0249859…, 14/14 file OK.
+Metodo: build di laboratorio (RC12 autentico + Play92–103 = main + play104/install.py + csp99), Worker reale, Chrome.
+Tracciamento fotogramma per fotogramma dalla navigazione (play106/qa-c23/trace.py) + bisezione con CSS iniettato.
+CORREZIONI C23 (play104/play104-mobile.css):
+- div.bar18 nasce 74 px e poi diventa 80/132/160 px: riserva immediata dell'altezza finale per fascia
+  (≤600: 160; 601–760: statico 102→160; 761–899: 80→132; ≥900: 80).
+- Tipografia Play103 (pulsanti 48 px, descrizione 525 px, meta) applicata anche al banner iniziale tra 601 e 899 px.
+- Carosello Play76 (.slides18/.arrows18) nascosto anche prima di Play101 (come nello stato finale).
+- Barra 761–899 px: ricerca su seconda riga a tutta larghezza (prima il pulsante EN finiva sotto la ricerca, anche su main);
+  link primari nascosti in quella fascia (non entravano, come su main; restano nel Menu).
+- Pillola «Aspetto e lingua» in basso al centro (a destra copriva i controlli del banner, a sinistra «Crediti e fonte»).
+PROVATO E SCARTATO: banner statico pre-renderizzato con la novità di Play101 (tablet invariato, smartphone peggiorato a 0,11) → rimosso.
+RISULTATI (CLS massimo su 3 caricamenti, soglia 0,10):
+  360 px 0,000 PASS · 393 px 0,000 PASS (mobile_qa singolo: 0,078) · 720 px 0,055 PASS · 1280 px 0,038 PASS (era 0,113 in C19) ·
+  1920 px 0,022 PASS · 768 px 0,127 FAIL · 800 px 0,138 FAIL.
+  Overflow orizzontale: nessuno. Sovrapposizione ricerca/lingua 720–900 px: nessuna. Testi tagliati nella barra: nessuno.
+RESIDUO 768/800 (NON risolto): un unico salto costante (0,127 / 0,137) di un nodo non-elemento («?»/null), rettangolo 461×432 a x=307,
+  y≈137 → 768×432 a x=0. Bisezione: invariato nascondendo .spot18 intero, ::before/::after, cover, flash27, arrival27,
+  coverFallback76, hero101-ctrl, stamp, nav statico, form#search, header.rc14-page, drPrefs58Slot; nessun elemento con quella
+  geometria in nessun fotogramma. Ipotesi da verificare: contenuto di un iframe/anonimo creato da uno script della Home solo tra 761 e 899 px.
+REGRESSIONI: tests/profile_recovery.py 4/4 OK (profili PIN); contrasto WCAG 0/24 sotto soglia; play101/browser-test.py 15/16 come main;
+  link «Home Digirolamo Rocco» visibile a tutte le 7 larghezze. Nota: a 1920 px la pillola fissa copre in parte due riquadri sotto il banner.
+GATE: 768 e 800 px sopra 0,10 → Play104 non supera tutti i collaudi → 0/3; LIVE NO-GO. C23 NON committato (non autorizzato).
+PROSSIMO PASSO: individuare il nodo anonimo 761–899 px (PerformanceObserver con s.node in un browser con DevTools, oppure
+  disattivare uno alla volta gli script defer della Home), poi rimisurare con play106/qa-c23/cls5.py.
+===== FINE C23 =====
+
+
+=== APPENDICE C24 — VERIFICA LOCALE AUTENTICA ===
+ZIP C23: Play104_C23.zip, 7235242 byte
+SHA256 ZIP C23: 3308a38cb4e5d16382793e3e3012f9485a2a5953683643f00a21d12a7878bbb2
+CRC ZIP: PASS
+SHA256 manifest: 25 voci, PASS tutte
+Branch base dichiarato dal pacchetto: staging/film-serie-tv-play104 @ e562445bec19b52fe45d7e8ac7dfed0f0590b4df.
+GitHub: branch verificato esistente in sola lettura tramite connettore; HEAD remoto completo non accertato nel C24.
+CLS C23: 360=0;393=0;720=.055;768=.127;800=.138;1280=.038;1920=.022. Queste sono misure C23, NON nuovi test C24.
+Causa residua non dimostrata: PerformanceObserver sources=['?'] ai due breakpoint. Non applicare correzioni speculative.
+Per test reali serve ricostruzione RC12 e browser Chromium locale: patch base e562445, server localhost:8787, script qa/trace.py e qa/cls5.py, tre ripetizioni per larghezza.
+C24: recupero ZIP e Master C23 riuscito; verifica integrità riuscita; diagnosi e correzione CLS non concluse, nessun nuovo PASS dichiarato. Conteggio 0/3.
+Nessuna spesa, commit, push, workflow o LIVE.
+
+
+===== C25 — 17/12/2026 — VERIFICA LOCALE E GATE =====
+Base autentica: Play104_C24_VERIFICATO.zip, contenente Play104_C23/ e C24/MASTER_CUMULATIVO_C24.txt.
+C23: patch su e562445, sorgenti CSS/installatore, screenshot e QA conservati.
+Ambiente attuale: Chromium /usr/bin/chromium e Playwright disponibili.
+BLOCCO: non presente la distribuzione RC12 originale completa; patch C23 non contiene la Home completa. Tentativo git ls-remote in sola lettura fallito per DNS (github.com non risolvibile). Non è stato avviato alcun server della Home reale.
+Nessuna nuova misura CLS o correzione CSS dimostrata; non dichiarare PASS. Misure C23: 360=0, 393=0, 720=0.055, 768=0.127 FAIL, 800=0.138 FAIL, 1280=0.038, 1920=0.022.
+Strumento C25_CLS_DIAGNOSTICA.py: 3 caricamenti a ciascuna delle 7 larghezze, PerformanceObserver con sources, screenshot, controllo overflow, limitato a localhost; da eseguire dopo ricostruzione RC12 autentica.
+Prossima azione: ottenere build RC12 originale verificata o directory staging completa da Claude; ricostruire Play92–103, applicare C23, riprodurre e attribuire il layout shift, poi correggere soltanto la causa verificata e ripetere QA.
+Contatore aggiornamenti completati: 0/3. Nessuna spesa, commit, push, workflow o LIVE.
+===== FINE C25 =====

@@ -359,3 +359,86 @@ Nessun commit, push, workflow, merge o deploy in C18. Evidenze in play106/qa-c18
 PROSSIMO PASSO: isolare il residuo CLS pre-DOMContentLoaded a 1280 (font del wordmark? CSS bundle /play93/r.css caricato dopo il primo disegno?),
 rimisurare 768/1024/1920, poi commit autorizzato di Play104 = aggiornamento 1/3. Play105 (login online) resta bloccato finché non esiste un backend.
 ===== FINE C18 =====
+
+===== C19 — CLAUDE: CLS PER LARGHEZZA, CAUSE E CORREZIONI (17/12/2026, ~22:00) =====
+Base: e562445bec19b52fe45d7e8ac7dfed0f0590b4df (C18 committato e pushato con autorizzazione; push senza workflow: 0 run).
+Metodo: build di laboratorio (RC12 autentico già verificato + Play92–103 = main 71786fd + play104/install.py + csp99), Worker reale,
+Chrome; CLS = somma layout-shift senza input, 3 caricamenti per larghezza, attesa 2,5 s.
+CAUSE TROVATE (misure sul DOM reale):
+- La barra finale (div.bar18) è creata da play91/nav.js durante gli script defer e sostituisce il <nav> statico:
+  ≤600 px 102→160 px, ≥601 px 74→80 px → banner spinto giù. Fix: min-height al <nav> statico (160/80 px).
+- Tablet 601–899 px: prima di JS il banner era affiancato (copertina 411 px, banner 689 px), dopo impilato (696 px, 870 px).
+  Fix: regole tablet di Play103 replicate per .spot18 iniziale + geometria esplicita identica nei due stati + titolo fisso a 2 righe.
+- «Aspetto e lingua» fisso: correzione C19 di un errore C18 (usciva dal bordo sinistro a 768 px): ora in basso a destra in tutte le larghezze.
+RISULTATI (CLS massimo su 3 caricamenti; main = Play103 senza Play104):
+  360 px  main 0,232 → 0,065 (media 0,022)   PASS
+  393 px  main 0,000 → 0,081 (media 0,027)   PASS
+  768 px  inizio C19 0,749 → 0,202            FAIL (residuo: cambio testo del titolo/descrizione all'arrivo di Play101)
+  1280 px main 0,526 → 0,113                  FAIL di poco (residuo transitorio prima di DOMContentLoaded, geometria iniziale = finale)
+  1920 px → 0,075                             PASS
+  Overflow orizzontale: nessuno a tutte le larghezze.
+REGRESSIONI (build finale C19): play106/mobile_qa.py 360 PASS, 393 PASS, 1280 FAIL solo CLS 0,113; tests/profile_recovery.py 4/4 OK
+  (profili PIN locali); contrasto WCAG 0 testi sotto soglia su 24; play101/browser-test.py 15/16 come main (overflow_360=False è corretto);
+  link «Home Digirolamo Rocco» invariato (C18 PASS).
+DIFETTO PREESISTENTE TROVATO (anche su main): a ~720–800 px la ricerca della barra si sovrappone al pulsante lingua «EN».
+GATE: Play104 NON supera tutti i collaudi (768 e 1280 sopra 0,1) → aggiornamenti completati 0/3; LIVE NO-GO.
+C19 NON committato (serve autorizzazione): patch Play104_C19_su_e562445.patch.
+PROSSIMO PASSO: 1) eliminare il cambio di testo del banner all'avvio (Play101 dovrebbe scrivere subito il titolo iniziale identico
+a quello statico, oppure il primo titolo statico = «novità» di Play101); 2) correggere la sovrapposizione della barra 720–800 px;
+3) rimisurare con python3 /tmp/cls5.py (copia in play106/qa-c19/cls5.py); con tutte le larghezze < 0,1 → Play104 = 1/3.
+===== FINE C19 =====
+
+===== C23 — CLAUDE: CAUSE DEL CLS PER LARGHEZZA, BARRA TABLET, 7 LARGHEZZE (17/12/2026, ~23:00) =====
+Base: e562445bec19b52fe45d7e8ac7dfed0f0590b4df (remoto invariato). C19 locale verificato: Play104_C19.zip ecd9caac…, patch a0249859…, 14/14 file OK.
+Metodo: build di laboratorio (RC12 autentico + Play92–103 = main + play104/install.py + csp99), Worker reale, Chrome.
+Tracciamento fotogramma per fotogramma dalla navigazione (play106/qa-c23/trace.py) + bisezione con CSS iniettato.
+CORREZIONI C23 (play104/play104-mobile.css):
+- div.bar18 nasce 74 px e poi diventa 80/132/160 px: riserva immediata dell'altezza finale per fascia
+  (≤600: 160; 601–760: statico 102→160; 761–899: 80→132; ≥900: 80).
+- Tipografia Play103 (pulsanti 48 px, descrizione 525 px, meta) applicata anche al banner iniziale tra 601 e 899 px.
+- Carosello Play76 (.slides18/.arrows18) nascosto anche prima di Play101 (come nello stato finale).
+- Barra 761–899 px: ricerca su seconda riga a tutta larghezza (prima il pulsante EN finiva sotto la ricerca, anche su main);
+  link primari nascosti in quella fascia (non entravano, come su main; restano nel Menu).
+- Pillola «Aspetto e lingua» in basso al centro (a destra copriva i controlli del banner, a sinistra «Crediti e fonte»).
+PROVATO E SCARTATO: banner statico pre-renderizzato con la novità di Play101 (tablet invariato, smartphone peggiorato a 0,11) → rimosso.
+RISULTATI (CLS massimo su 3 caricamenti, soglia 0,10):
+  360 px 0,000 PASS · 393 px 0,000 PASS (mobile_qa singolo: 0,078) · 720 px 0,055 PASS · 1280 px 0,038 PASS (era 0,113 in C19) ·
+  1920 px 0,022 PASS · 768 px 0,127 FAIL · 800 px 0,138 FAIL.
+  Overflow orizzontale: nessuno. Sovrapposizione ricerca/lingua 720–900 px: nessuna. Testi tagliati nella barra: nessuno.
+RESIDUO 768/800 (NON risolto): un unico salto costante (0,127 / 0,137) di un nodo non-elemento («?»/null), rettangolo 461×432 a x=307,
+  y≈137 → 768×432 a x=0. Bisezione: invariato nascondendo .spot18 intero, ::before/::after, cover, flash27, arrival27,
+  coverFallback76, hero101-ctrl, stamp, nav statico, form#search, header.rc14-page, drPrefs58Slot; nessun elemento con quella
+  geometria in nessun fotogramma. Ipotesi da verificare: contenuto di un iframe/anonimo creato da uno script della Home solo tra 761 e 899 px.
+REGRESSIONI: tests/profile_recovery.py 4/4 OK (profili PIN); contrasto WCAG 0/24 sotto soglia; play101/browser-test.py 15/16 come main;
+  link «Home Digirolamo Rocco» visibile a tutte le 7 larghezze. Nota: a 1920 px la pillola fissa copre in parte due riquadri sotto il banner.
+GATE: 768 e 800 px sopra 0,10 → Play104 non supera tutti i collaudi → 0/3; LIVE NO-GO. C23 NON committato (non autorizzato).
+PROSSIMO PASSO: individuare il nodo anonimo 761–899 px (PerformanceObserver con s.node in un browser con DevTools, oppure
+  disattivare uno alla volta gli script defer della Home), poi rimisurare con play106/qa-c23/cls5.py.
+===== FINE C23 =====
+
+===== C26 — CLAUDE: CAUSA REALE DEL CLS A 768/800 PX E CORREZIONE MINIMA (17/12/2026, ~23:15) =====
+Fonti: Play104_C25.zip (b59aa872…, testzip OK; C23 interno 25/25 SHA OK) e MASTER C25 allegato (1498e0e4…, identico a quello nello ZIP).
+Build: ricostruzione locale RC12 autentica già verificata (Play92–103 = main 71786fd, castle103-f519f3b4d171f8) + C23 da e562445,
+servita dal Worker reale (devserver + cf-stub). Nessuna ricerca remota.
+1) C25_CLS_DIAGNOSTICA.py (GPT) eseguito senza modifiche sulla build C23: 360 .082, 393 .086, 720 .067, 768 .165 FAIL, 800 .178 FAIL,
+   1280 .034, 1920 .020 → conferma indipendente di C23. Sorgente del salto: node=null, 461×432 a x=307 → 768×432 a x=0.
+2) Attribuzione (qa-c26/attrib.py: intercetta removeChild/remove/replaceWith/replaceChildren/innerHTML/textContent con stack): nessun nodo
+   rimosso ha quella geometria → la sorgente non è un nodo DOM.
+3) CAUSA REALE: pseudo-elemento .spot18::before. Stile calcolato prima di JS a 768 px: left 307,2 px, width 460,8 px, height 432 px
+   (regola del tema html[data-dr-play="true"] body .spot18::before, ancorata a destra, 60%); dopo .hero101 Play103 (≤899 px) lo stende
+   a tutta larghezza. Gli pseudo-elementi compaiono come sorgente «null» nel PerformanceObserver: per questo la bisezione su elementi falliva.
+   Sopra 900 px la geometria del velo era già allineata dal C18; tra 601 e 899 px no.
+4) CORREZIONE MINIMA (una regola, play104-mobile.css, solo 601–899 px): .spot18:not(.hero101)::before con la geometria finale
+   (left 0, larghezza piena, altezza 100vw×9/16, sfumatura identica). Verifica: ::before prima e dopo JS = left 0, 768×432.
+RISULTATI (3 caricamenti per larghezza, due script indipendenti):
+  script Claude cls5.py (1024 px alto): 360 .065 · 393 .000 · 720 .055 · 768 .000 · 800 .000 · 1280 .038 · 1920 .022  → 7/7 ≤ 0,10
+  script GPT C25 invariato (900 px alto):  360 .093 · 393 .086 · 720 .067 · 768 .0005 · 800 .0003 · 1280 .034 · 1920 .020 → 7/7 PASS
+REGRESSIONI: play106/mobile_qa.py 360/393/1280 PASS; tests/profile_recovery.py 4/4 OK (profili PIN); contrasto WCAG 0/24 sotto soglia;
+  play101/browser-test.py 15/16 come main (overflow_360=False corretto); a 7 larghezze: 0 sovrapposizioni ricerca/barra, 0 testi tagliati,
+  0 controlli sotto la pillola «Aspetto e lingua», link al portale visibile e corretto, nessuno scorrimento orizzontale.
+LIMITI: copertine esterne (MyAnimeList/Jikan) e SDK Chromecast bloccati nel laboratorio; misure su Chrome desktop con viewport emulati,
+  non su dispositivi Android/iOS reali.
+GATE: Play104 supera ora i collaudi di CLS, sovrapposizioni e regressioni in laboratorio. Il conteggio passa a 1/3 SOLO dopo commit
+  autorizzato e staging GitHub verificato (regola: tre aggiornamenti completamente collaudati). Oggi: 0/3, LIVE NO-GO.
+Nessuna spesa, commit, push, workflow o LIVE in C26.
+===== FINE C26 =====

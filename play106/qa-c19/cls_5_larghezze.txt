@@ -1,0 +1,5 @@
+W360: CLS max=0.065 media=0.022 su 3 caricamenti; overflow=False; shift maggiore=[0.053572
+W393: CLS max=0.081 media=0.027 su 3 caricamenti; overflow=False; shift maggiore=[0.054725
+W768: CLS max=0.202 media=0.202 su 3 caricamenti; overflow=False; shift maggiore=[0.191517
+W1280: CLS max=0.113 media=0.113 su 3 caricamenti; overflow=False; shift maggiore=[0.07386
+W1920: CLS max=0.075 media=0.075 su 3 caricamenti; overflow=False; shift maggiore=[0.05638

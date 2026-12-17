@@ -1,0 +1,10 @@
+profili PIN: exit 0 OK=4
+contrasto: pagine con testi sotto soglia 0 su 24
+Play101: 15/16 False: overflow_360 
+V 360 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}
+V 393 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}
+V 720 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}
+V 768 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}
+V 800 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}
+V 1280 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}
+V 1920 {'ricercaSovrapposta': 0, 'testiTagliati': 0, 'sottoPillola': 0, 'portale': True, 'scroll': False}

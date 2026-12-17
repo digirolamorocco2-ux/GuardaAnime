@@ -1,0 +1,149 @@
+{
+ "label": "c26",
+ "data": {
+  "dark/412/": {
+   "checked": 580,
+   "fail": [],
+   "unmeasurable": 204,
+   "theme_attr": "dark"
+  },
+  "dark/412/local-video/catalogo": {
+   "checked": 602,
+   "fail": [],
+   "unmeasurable": 23,
+   "theme_attr": "dark"
+  },
+  "dark/412/local-video/spring": {
+   "checked": 84,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "dark"
+  },
+  "dark/412/local-video/episodi": {
+   "checked": 160,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "dark"
+  },
+  "dark/412/film/": {
+   "checked": 116,
+   "fail": [],
+   "unmeasurable": 25,
+   "theme_attr": "dark"
+  },
+  "dark/412/serie-locali/": {
+   "checked": 207,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "dark"
+  },
+  "dark/1350/": {
+   "checked": 580,
+   "fail": [],
+   "unmeasurable": 204,
+   "theme_attr": "dark"
+  },
+  "dark/1350/local-video/catalogo": {
+   "checked": 599,
+   "fail": [],
+   "unmeasurable": 22,
+   "theme_attr": "dark"
+  },
+  "dark/1350/local-video/spring": {
+   "checked": 81,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "dark"
+  },
+  "dark/1350/local-video/episodi": {
+   "checked": 158,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "dark"
+  },
+  "dark/1350/film/": {
+   "checked": 116,
+   "fail": [],
+   "unmeasurable": 25,
+   "theme_attr": "dark"
+  },
+  "dark/1350/serie-locali/": {
+   "checked": 207,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "dark"
+  },
+  "classic/412/": {
+   "checked": 580,
+   "fail": [],
+   "unmeasurable": 204,
+   "theme_attr": "classic"
+  },
+  "classic/412/local-video/catalogo": {
+   "checked": 602,
+   "fail": [],
+   "unmeasurable": 23,
+   "theme_attr": "classic"
+  },
+  "classic/412/local-video/spring": {
+   "checked": 84,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "classic"
+  },
+  "classic/412/local-video/episodi": {
+   "checked": 160,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "classic"
+  },
+  "classic/412/film/": {
+   "checked": 116,
+   "fail": [],
+   "unmeasurable": 25,
+   "theme_attr": "classic"
+  },
+  "classic/412/serie-locali/": {
+   "checked": 207,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "classic"
+  },
+  "classic/1350/": {
+   "checked": 580,
+   "fail": [],
+   "unmeasurable": 204,
+   "theme_attr": "classic"
+  },
+  "classic/1350/local-video/catalogo": {
+   "checked": 599,
+   "fail": [],
+   "unmeasurable": 22,
+   "theme_attr": "classic"
+  },
+  "classic/1350/local-video/spring": {
+   "checked": 81,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "classic"
+  },
+  "classic/1350/local-video/episodi": {
+   "checked": 158,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "classic"
+  },
+  "classic/1350/film/": {
+   "checked": 116,
+   "fail": [],
+   "unmeasurable": 25,
+   "theme_attr": "classic"
+  },
+  "classic/1350/serie-locali/": {
+   "checked": 207,
+   "fail": [],
+   "unmeasurable": 0,
+   "theme_attr": "classic"
+  }
+ }
+}

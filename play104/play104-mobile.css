@@ -46,7 +46,7 @@ html[data-dr-play=true] body .play104-portal-link:focus-visible{outline:3px soli
    1) «Aspetto e lingua» (.drPrefs58Slot) viene inserito da JS dopo ~1,3 s sopra il contenuto: fuori dal flusso, pillola fissa.
    2) Il banner cambia altezza quando ruota il titolo: altezza riservata e testo limitato a un numero massimo di righe. */
 @media (min-width:601px){
- :is(html,html[data-dr-play]) body .drPrefs58Slot{position:fixed!important;right:clamp(12px,2vw,24px)!important;bottom:clamp(12px,2vw,24px)!important;z-index:45!important;margin:0!important;padding:0!important;max-width:none!important;display:block!important}
+ :is(html,html[data-dr-play]) body .drPrefs58Slot{position:fixed!important;left:auto!important;right:clamp(12px,2vw,24px)!important;bottom:clamp(12px,2vw,24px)!important;width:auto!important;max-width:calc(100vw - 32px)!important;z-index:45!important;margin:0!important;padding:0!important;display:block!important}
  :is(html,html[data-dr-play]) body .drPrefs58Slot button{box-shadow:0 8px 24px rgba(7,12,24,.28)!important}
 }
 @media (min-width:900px){
@@ -83,4 +83,73 @@ html[data-dr-play=true] body .play104-portal-link:focus-visible{outline:3px soli
 @media (min-width:900px){
  :is(html,html[data-dr-play]) body .spot18 #name18{min-height:3.06em!important}
  :is(html,html[data-dr-play]) body .spot18 #story18{min-height:4.8em!important}
+}
+
+/* C19 (Claude): la barra finale (div.bar18) è creata da play91/nav.js durante gli script defer e sostituisce il <nav> statico.
+   Altezze misurate sul DOM reale: statico 102 px → bar18 160 px (≤600 px); statico 74 px → bar18 80 px (≥601 px).
+   Si riserva l'altezza finale al <nav> statico, così il banner non scende quando arriva la barra. */
+@media (max-width:600px){:is(html,html[data-dr-play]) body header.mast18>nav:not([class]){min-height:160px!important;box-sizing:border-box!important}}
+@media (min-width:601px){:is(html,html[data-dr-play]) body header.mast18>nav:not([class]){min-height:80px!important;box-sizing:border-box!important}}
+
+/* C19: tablet 601–899 px — stesso layout impilato (immagine 16:9 sopra, testo sotto) già prima che JS aggiunga .hero101. */
+@media (min-width:601px) and (max-width:899px){
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101){min-height:0!important;display:flex!important;flex-direction:column!important}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) #cover18{position:relative!important;inset:auto!important;height:auto!important;aspect-ratio:16/9!important;z-index:0!important;transform:none}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101)::before{background:linear-gradient(0deg,#070c18 0%,rgba(7,12,24,0) 30%)!important;height:calc(100vw*9/16)!important;bottom:auto!important}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .copy18{max-width:none!important;padding:20px 20px 84px!important;margin-top:-8px}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .actions18 a{flex:1 1 auto;justify-content:center}
+}
+/* C19: tablet 601–899 px — geometria esplicita identica prima e dopo JS (misurata: copertina 411→696 px, banner 689→870 px). */
+@media (min-width:601px) and (max-width:899px){
+ :is(html,html[data-dr-play]) body .spot18.spot18{box-sizing:border-box!important;padding:38px 36px 0!important;height:auto!important;min-height:0!important}
+ :is(html,html[data-dr-play]) body .spot18.spot18 #cover18{display:block!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;margin:0!important;left:auto!important;right:auto!important}
+ :is(html,html[data-dr-play]) body .spot18.spot18 .copy18{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:20px 4px 88px!important}
+ :is(html,html[data-dr-play]) body .spot18.spot18 #name18{min-height:2.1em!important}
+ :is(html,html[data-dr-play]) body .spot18.spot18 #story18{min-height:3.2em!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important}
+}
+@media (min-width:601px) and (max-width:899px){
+ :is(html,html[data-dr-play]) body .spot18.spot18 #name18{height:2.1em!important;min-height:0!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important}
+ :is(html,html[data-dr-play]) body .spot18.spot18 #meta18{min-height:1.5em!important}
+ :is(html,html[data-dr-play]) body .spot18.spot18 .stamp18{min-height:1.4em!important;display:block!important}
+}
+
+/* C23 (Claude): tracciamento fotogramma per fotogramma dalla navigazione (768 px).
+   1) div.bar18 nasce 74 px e poi diventa 80 px (≥601 px) / 160 px (≤600 px): altezza riservata subito.
+   2) All'arrivo di .hero101 testi e pulsanti prendono la tipografia Play103 (pulsanti 44→48 px, descrizione 460→525 px):
+      stessa tipografia già sul banner iniziale anche tra 601 e 899 px. */
+@media (max-width:600px){:is(html,html[data-dr-play]) body header.mast18>.bar18{min-height:160px!important;box-sizing:border-box!important}}
+@media (min-width:601px){:is(html,html[data-dr-play]) body header.mast18>.bar18{min-height:80px!important;box-sizing:border-box!important}}
+@media (min-width:601px) and (max-width:899px){
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .stamp18{color:#e8c178!important;letter-spacing:.18em!important;font:700 12px/1.4 system-ui,sans-serif!important;text-transform:uppercase}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) #name18{color:#fff!important;-webkit-text-fill-color:#fff!important;font:400 clamp(38px,5.4vw,76px)/1.02 Georgia,"Times New Roman",serif!important;letter-spacing:-.03em!important;margin:14px 0 16px!important;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) #meta18{color:#c9d3e6!important;font:600 14px/1.5 system-ui,sans-serif!important}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) #story18{color:#e6ebf5!important;font:400 clamp(16px,1.3vw,18px)/1.6 system-ui,sans-serif!important;max-width:52ch}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .actions18{display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin-top:22px!important}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .actions18 a{min-height:48px!important;display:inline-flex!important;align-items:center!important;gap:8px;padding:0 24px!important;border-radius:999px!important;font:700 16px/1 system-ui,sans-serif!important;text-decoration:none!important;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .actions18 a#watch18{background:#e8c178!important;color:#141006!important;border:0!important;box-shadow:0 8px 24px rgba(232,193,120,.28)}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .actions18 a#watch18 *{color:#141006!important;fill:#141006!important}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .actions18 a:not(#watch18){background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important}
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101) .credits76Jump{color:#dfe6f3!important;text-underline-offset:5px}
+}
+/* C23: il carosello Play76 (.slides18/.arrows18) viene inserito da carousel.js prima che Play101 aggiunga .hero101 e lo nasconda:
+   comparsa transitoria (16:9 a destra) = salto misurato 0,127 a 768 px. Nascosto anche nello stato iniziale, come nello stato finale. */
+:is(html,html[data-dr-play]) body .spot18 :is(.slides18,.arrows18){display:none!important}
+/* C23: 761–899 px — la colonna «nav» (marchio, Menu, EN) è più larga della sua traccia (418 px a 768) e il pulsante EN finiva
+   sotto la ricerca (anche su main). Ricerca su una seconda riga a tutta larghezza, come già avviene a 720 px. */
+@media (min-width:761px) and (max-width:899px){
+ :is(html,html[data-dr-play]) body header.mast18>.bar18{grid-template-columns:minmax(0,1fr) 44px 44px!important;grid-template-areas:"nav theme avatar" "search search search"!important;row-gap:8px!important}
+ :is(html,html[data-dr-play]) body header.mast18>.bar18>form#search{width:100%!important;max-width:none!important}
+}
+/* C23: riserva dell'altezza finale della barra per fascia (misurata): 601–760 px statico 102 → 160; 761–899 px 80 → 132; ≥900 px 80 → 80. */
+@media (min-width:601px) and (max-width:760px){:is(html,html[data-dr-play]) body header.mast18>:is(nav:not([class]),.bar18){min-height:160px!important;box-sizing:border-box!important}}
+@media (min-width:761px) and (max-width:899px){:is(html,html[data-dr-play]) body header.mast18>:is(nav:not([class]),.bar18){min-height:132px!important;box-sizing:border-box!important}}
+/* C23: 761–899 px i link primari non entrano nella barra (come su main): nascosti, restano nel Menu.
+   Pillola «Aspetto e lingua» in basso al centro: a destra copriva i controlli di rotazione, a sinistra il link «Crediti e fonte». */
+@media (min-width:761px) and (max-width:899px){:is(html,html[data-dr-play]) body header.mast18>.bar18 .play91-primary{display:none!important}}
+@media (min-width:601px){:is(html,html[data-dr-play]) body .drPrefs58Slot{left:50%!important;right:auto!important;transform:translateX(-50%)!important}}
+/* C26 (Claude): causa reale del CLS a 768/800 px = pseudo-elemento .spot18::before (sorgente «null» nel PerformanceObserver).
+   Prima di .hero101 il tema lo ancora a destra (left 307 px, larghezza 60%, alto 432 px a 768); dopo, Play103 lo stende a tutta larghezza.
+   Stessa geometria finale già nello stato iniziale, solo tra 601 e 899 px (sopra 900 px era già allineata dal C18). */
+@media (min-width:601px) and (max-width:899px){
+ :is(html,html[data-dr-play]) body .spot18:not(.hero101)::before{content:""!important;position:absolute!important;top:0!important;right:0!important;bottom:auto!important;left:0!important;inset:0 0 auto 0!important;width:auto!important;height:calc(100vw*9/16)!important;clip-path:none!important;z-index:-1!important;pointer-events:none!important;background:linear-gradient(0deg,#070c18 0%,rgba(7,12,24,0) 30%)!important}
 }

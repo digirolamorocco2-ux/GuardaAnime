@@ -1,0 +1,3 @@
+profili PIN: exit 0 OK=4
+contrasto: pagine con testi sotto soglia 0 su 24
+Play101: 15/16 False: overflow_360 
