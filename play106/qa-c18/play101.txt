@@ -1,0 +1,17 @@
+titoli_unici                     True
+parte_da_novita                  True
+link_autorizzati                 True
+rotazione_automatica             True
+pausa_stato                      True
+pausa_ferma                      True
+manuale_annunciato               True
+nessuna_ripetizione_consecutiva  True
+tastiera                         True
+ricarica_non_ripete              True
+errori_js                        []
+swipe                            True
+overflow_360                     False
+bersagli_44px                    True
+movimento_ridotto_in_pausa       True
+lingua_en                        True
+lingua_es                        True

@@ -1,0 +1,7 @@
+PASS 360 {'width': 360, 'inner': 360, 'cls': 0.06538017781575521, 'portal': True, 'hero': True}
+PASS 393 {'width': 393, 'inner': 393, 'cls': 0, 'portal': True, 'hero': True}
+Traceback (most recent call last):
+  File "/tmp/wt104/play106/mobile_qa.py", line 42, in <module>
+    assert metrics["cls"]<0.1,(w,metrics)
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: (1280, {'width': 1280, 'inner': 1280, 'cls': 0.10158742189407349, 'portal': True, 'hero': True})
