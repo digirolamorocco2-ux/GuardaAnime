@@ -639,6 +639,17 @@ CICLO 7 - Qualita e go-live (solo con approvazione scritta)
 ================================================================
  CONTINUITA CONDIVISA CLAUDE + CHATGPT (dal 2026-12-17 00:20) - LEGGERE PER PRIMO
 ================================================================
+ AGGIORNAMENTO 2026-12-17 09:0x (Claude, Ciclo 9) - prevale sulle righe piu sotto di questa sezione
+ HEAD remoto verificato: 5dd072d (ChatGPT: AGENTS.md, HANDOFF.json, ARCHITECTURE.md), discendente di 4b8f41b.
+ I 3 commit di Claude sono stati ribasati su 5dd072d senza conflitti; rimosso un file .pyc entrato per errore.
+ Aggiunto 1 commit "handoff": HANDOFF.json (sezione claude_import, test, decisioni D18/D19, next_steps),
+ una riga di AGENTS.md e una di ARCHITECTURE.md (stato di Play92-97). File di ChatGPT altrimenti invariati.
+ Test rieseguiti sul nuovo HEAD: apply-play92-97.sh da Play91 exit 0; test_brand.py 4/4.
+ D19 (nuova, decide Rocco): nomi tradotti diversi - AGENTS.md: EN "Movies & TV Series", ES "Películas y Series";
+   Play97: EN "Films & TV Series", ES "Películas y Series de TV". Per cambiare: mappa NAMES in play97/brand97.src.js
+   e stringhe EN/ES in play97/install.py, poi rieseguire la catena.
+ Push di Claude: vedi esito in fondo al commit/consegna (bundle + patch + MANIFEST SHA-256 in caso di rifiuto).
+
  Repository: digirolamorocco2-ux/GuardaAnime   Branch autorizzato: staging/film-serie-tv-play92-play97-recovery
  main NON va modificato. Nome pubblico: Film e Serie TV (EN Films & TV Series, ES Películas y Series de TV).
  Ultimo commit REMOTO verificato (Claude, 00:3x): 4b8f41b (ChatGPT) su base main 2724bac (Play91).
@@ -682,6 +693,7 @@ CICLO 7 - Qualita e go-live (solo con approvazione scritta)
  Ciclo 2 / Fase 2B - 2026-12-16 - Inventario 3 repo in sola lettura; Play = GuardaAnime verificato - Nessuna modifica.
  Ciclo 2 / Fase 2B-bis - 2026-12-16 14:25 - Recupero Play: base RC12 su GitHub Release trovata, patch fino a Play91 presenti; P0 ridimensionato - Nessuna modifica.
  Ciclo 2 / Fase 2B-ter - 2026-12-16 14:45 - RC12 scaricata e verificata (hash OK); staging senza rete: 40 passi OK fino a play78, fermo a play79 (media Wikimedia non autorizzati) - Nessuna modifica remota.
+ Ciclo 9 - 2026-12-17 09:0x - Riconciliazione con HEAD 5dd072d di ChatGPT; rebase pulito; handoff aggiornato; catena ritestata.
  Ciclo 8 - 2026-12-17 00:35 - Continuita con ChatGPT: branch letto, sorgenti Play92-97 trasferiti in commit locali + bundle; catena verificata da Play91; push negato (403).
  Ciclo 7 - 2026-12-16 23:55 - Play97 identita "Film e Serie TV" + allineamento editoriale al portale; collaudato; nulla pubblicato.
    Sorgenti: repo/play97/{install.py,brand97.src.js,castle97.css}. Applicazione: python3 play97/install.py <root> DOPO play96.

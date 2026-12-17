@@ -4,8 +4,8 @@
   "repository": "digirolamorocco2-ux/GuardaAnime",
   "branch": "staging/film-serie-tv-play92-play97-recovery",
   "baseline_main_sha": "2724bacb7507444a36279274a94c1feaea72666d",
-  "verified_prior_branch_sha": "4b8f41b2f5d9e12d998b821512f9905220a02582",
-  "status": "handoff metadata committed; original Play92–Play97 artifacts not yet imported",
+  "verified_prior_branch_sha": "5dd072d379ad1a4995430147bc9c73a8ea868685",
+  "status": "Claude original Play92-Play97 sources imported on top of ChatGPT handoff commits (local commits; see claude_import)",
   "verified_files": [
     "film-serie-tv-recovery/brand.py",
     "film-serie-tv-recovery/test_brand.py",
@@ -17,11 +17,11 @@
     "Claude reports three local commits and Castle_House_Play92-97.bundle and patches.zip, not accessible in this repository"
   ],
   "next_steps": [
-    "Obtain authentic Claude bundle or patch ZIP",
-    "Verify provenance, SHA-256, commit ancestry and changes",
-    "Review Play97 overlap with brand.py (do not execute brand.py after Play97)",
-    "Build and test staging in isolation",
-    "Review video rights and performance before release"
+    "Push these commits to the branch (agent with write access) or apply Castle_House_Play92-97 bundle/patches",
+    "Rocco: decide D18 and D19",
+    "Build staging with real RC12 media, run scripts/apply-play92-97.sh, browser regression, re-measure contrast and performance",
+    "Only after staging passes: wire scripts/apply-play92-97.sh into scripts/deploy-release.sh (branch only)",
+    "Then Play98: icon font instead of 158 DOM spans; Play95: simplified film/series/season/episode management"
   ],
   "restrictions": {
     "modify_main": false,
@@ -29,5 +29,49 @@
     "spend": false,
     "force_push": false
   },
-  "handoff_note": "This JSON records verified baseline before the handoff commits; obtain current HEAD from GitHub and reconcile, do not treat prior SHA as current HEAD."
+  "handoff_note": "This JSON records verified baseline before the handoff commits; obtain current HEAD from GitHub and reconcile, do not treat prior SHA as current HEAD.",
+  "claude_import": {
+    "base_sha": "5dd072d379ad1a4995430147bc9c73a8ea868685",
+    "commits": [
+      "recovery: add authentic Play92-Play97 sources (Claude cycles 3-7), empty legal catalog",
+      "recovery: add unwired apply-play92-97.sh chain with static gates (not called by deploy)",
+      "docs: shared Claude+ChatGPT Master for Film e Serie TV continuity",
+      "handoff: record Claude Play92-97 import, tests and open decisions"
+    ],
+    "files": [
+      "play92/",
+      "play93/",
+      "play94/",
+      "play96/",
+      "play97/",
+      "scripts/apply-play92-97.sh",
+      "film-serie-tv-recovery/MASTER_Castle_House.txt"
+    ],
+    "not_changed": [
+      "main",
+      "scripts/deploy-release.sh",
+      "film-serie-tv-recovery/brand.py",
+      "film-serie-tv-recovery/test_brand.py",
+      "film-serie-tv-recovery/README.md",
+      "ARCHITECTURE.md content except Play92-97 line"
+    ],
+    "tests_run_2026_12_17": [
+      "scripts/apply-play92-97.sh on a diagnostic Play91 tree (9 placeholder videos, no network): exit 0",
+      "play92/play93/play96 static tests PASS (before and after Play97); play96 rules 26/26 Python/JS parity",
+      "play73/check-config.py PASS; node --check on entry, brand97, ui bundle",
+      "film-serie-tv-recovery/test_brand.py PASS 4/4"
+    ],
+    "tests_from_lab_not_repeated": [
+      "browser regression IT/EN/ES, saves/cookies/IndexedDB, player, 360 px headers, perf (Claude cycle 7, equivalent tree)"
+    ],
+    "not_verified": [
+      "build with real RC12 media and real posters",
+      "staging deploy",
+      "contrast of card metadata with real posters"
+    ]
+  },
+  "open_decisions": [
+    "D18: brand.py overlaps Play97; proposal: do not wire brand.py into deploy (fails closed after Play97)",
+    "D19: localized names differ: AGENTS.md says EN \"Movies & TV Series\", ES \"Películas y Series\"; Play97 implements EN \"Films & TV Series\", ES \"Películas y Series de TV\". Owner (Rocco) must choose; change only the NAMES map in play97/brand97.src.js, the IT/EN/ES strings in play97/install.py RULES, then rerun the chain"
+  ]
 }

@@ -13,4 +13,4 @@ This file is for ChatGPT, Claude, OpenHands and other coding agents.
 9. Update the handoff record and Master after every verified cycle. If write access fails, export patches/bundle and a manifest with SHA-256; do not bypass restrictions.
 10. No spending. Prepare releases only after three tested updates; LIVE requires separately verified authorization, backup, staging and rollback.
 
-For the next agent: inspect `film-serie-tv-recovery/HANDOFF.json` first. The original Play92–Play97 bundles are NOT yet imported into this repository.
+For the next agent: inspect `film-serie-tv-recovery/HANDOFF.json` first. Claude imported its original Play92–Play97 sources (play92/…play97/, scripts/apply-play92-97.sh) on this branch; see HANDOFF.json `claude_import` and open decisions D18/D19.
