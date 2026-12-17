@@ -13,7 +13,7 @@ server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/"
 with sync_playwright() as pw:
- browser=pw.chromium.launch(headless=True)
+ browser=pw.chromium.launch(headless=True,executable_path="/usr/bin/chromium")
  for w,h in [(360,800),(393,851),(1280,800)]:
   context=browser.new_context(viewport={"width":w,"height":h},is_mobile=w<600,has_touch=w<600)
   page=context.new_page()
