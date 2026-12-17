@@ -1,6 +1,6 @@
 """Play106: local-only visual stability QA. Usage: python3 play106/mobile_qa.py <staged_public_dir>.
 Requires playwright + installed Chromium. No remote network and no deploy."""
-import sys,threading
+import sys,threading,os
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
@@ -13,7 +13,7 @@ server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/"
 with sync_playwright() as pw:
- browser=pw.chromium.launch(headless=True,executable_path="/usr/bin/chromium")
+ browser=pw.chromium.launch(headless=True,executable_path=os.environ.get("CHROMIUM_BIN") or None)
  for w,h in [(360,800),(393,851),(1280,800)]:
   context=browser.new_context(viewport={"width":w,"height":h},is_mobile=w<600,has_touch=w<600)
   page=context.new_page()
