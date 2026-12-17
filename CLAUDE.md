@@ -1,7 +1,7 @@
 # CLAUDE.md — continuità Castle House Play / Film e Serie TV (per Claude, ChatGPT e altri agenti)
 
 1. Fonte di verità: GitHub `digirolamorocco2-ux/GuardaAnime`, branch `staging/film-serie-tv-play104`. Mai fidarsi solo di allegati in chat.
-2. Leggere per primo l'ultimo `play104/MASTER_CUMULATIVO_C*.txt` (oggi C26), poi `play104/README.md`, `play105/AUTH_AUDIT_C1.md`.
+2. Leggere per primo l'ultimo `play104/MASTER_CUMULATIVO_C*.txt` (oggi C28), poi `play104/README.md`, `play105/AUTH_AUDIT_C1.md`.
 3. Regole: nessuna spesa, commit, push, workflow, merge o LIVE senza autorizzazione esplicita di Rocco. LIVE solo dopo tre
    aggiornamenti completamente collaudati nel browser reale. Non inventare risultati; non ripetere ricerche RC12 già fallite.
 4. Test reali: costruire l'albero (RC12 + `scripts/apply-play92-97.sh`, oppure lo staging manuale di GitHub), servirlo con il Worker
@@ -14,3 +14,6 @@
 7. Misura del CLS per larghezza (360/393/768/1280/1920, 3 caricamenti): `python3 play106/qa-c19/cls5.py http://127.0.0.1:8787/ 3`.
 8. Tracciamento fotogramma per fotogramma: `python3 play106/qa-c23/trace.py <larghezza> <altezza>`; CLS a 7 larghezze: `play106/qa-c23/cls5.py`.
 9. Layout shift con sorgente «null»: verificare gli pseudo-elementi (::before/::after) con getComputedStyle(el,"::before") prima e dopo JS; attribuzione DOM: `play106/qa-c26/attrib.py`.
+10. Play105 (C28): `play105/install.py` va dopo Play104 e prima di CSP99. Il link al portale sulle pagine secondarie è disattivato di default (`PLAY105_LINK_PAGINE=1` solo per prove).
+11. Autenticazione = profili locali con PIN (`spazio27/session.js`). Non esiste login online: non crearlo né simularlo. Test reale: `play106/qa-c28/strumenti/auth_reale.py BASE CHROME [W H]`.
+12. Prima di dichiarare risolto un problema di layout, misurare anche dopo lo scorrimento (`scroll_cover.py`) e su una pagina secondaria (`cls_pagina.py`), non solo la Home appena caricata.

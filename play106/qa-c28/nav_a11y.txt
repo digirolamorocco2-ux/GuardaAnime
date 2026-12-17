@@ -1,0 +1,140 @@
+
+=== 360px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 519
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "A.play87-discover«Cerca video»", "A.play91-key«Serie locali»", "A.play89-favourites«Preferiti»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []
+
+=== 393px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 519
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "A.play87-discover«Cerca video»", "A.play91-key«Serie locali»", "A.play89-favourites«Preferiti»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []
+
+=== 720px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 527
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "A.play87-discover«Cerca video»", "A.play91-key«Serie locali»", "A.play89-favourites«Preferiti»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []
+
+=== 768px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Navigazione principale", "Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 525
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»", "INPUT«Cerca un anime per titolo, stu»", "BUTTON«Cerca»", "BUTTON«Frieren»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []
+
+=== 800px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Navigazione principale", "Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 525
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»", "INPUT«Cerca un anime per titolo, stu»", "BUTTON«Cerca»", "BUTTON«Frieren»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []
+
+=== 1280px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Navigazione principale", "Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 528
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "A.play87-discover«Cerca video»", "A.play91-key«Serie locali»", "A.play89-favourites«Preferiti»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []
+
+=== 1920px ===
+  lang : "it"
+  title : "Home | Film e Serie TV"
+  landmark : {"header": true, "nav": ["Navigazione principale", "Scopri le raccolte", "Scorciatoie Home"], "main": 1, "h1": 2}
+  skip : {"href": "#play83-content", "target": true}
+  ricerca : {"role": "search", "inputNome": "Cerca un anime per titolo, studio, genere o personaggio", "tipo": "text", "action": null}
+  portale : {"visibile": true, "href": "https://digirolamorocco.com/", "nome": "Torna alla Home Digirolamo Rocco"}
+  menu : {"expanded": "false", "controls": "nav19", "haspopup": null}
+  controlliVisibili : 528
+  senzaNome : []
+  soloPlaceholder : []
+  piccoli24 : []
+  idDuplicati : []
+  tab_primi : ["A.play83Skip«Vai al contenuto»", "A.play104-portal-link«Torna alla Home Digirolamo Roc»", "BUTTON.brand18«Film e Serie TV · Home»", "A.play87-discover«Cerca video»", "A.play91-key«Serie locali»", "A.play89-favourites«Preferiti»", "BUTTON.all19«Altre sezioni»", "BUTTON«Impostazioni»"]
+  tab_senzaAnello : []
+  tab_fuoriVista : []
+  menu_test : {"expanded_prima": "false", "expanded_dopo": "true", "aperto": ["BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTON.open", "BUTTO
+  ricerca_test : {"url": "/anime", "risultati": 118, "h1": "Humorous Phases of Funny Faces (1906)"}
+  errori_js : []

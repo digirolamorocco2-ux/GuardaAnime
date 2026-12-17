@@ -1,0 +1,7 @@
+W360: CLS max=0.075 media=0.047 su 3 caricamenti; overflow=False; shift maggiore=[0.05357246297200521, 1005, ['MAIN.', 'DIV.links18.play91-primary', 'BUTTON.all19', 'STRONG.', 'svg.ch94i']]
+W393: CLS max=0.000 media=0.000 su 3 caricamenti; overflow=False; shift maggiore=None
+W720: CLS max=0.055 media=0.055 su 3 caricamenti; overflow=False; shift maggiore=[0.05469242222607136, 945, ['DIV.links18.play91-primary', 'A.', 'STRONG.', 'BUTTON.all19', 'svg.ch94i']]
+W768: CLS max=0.000 media=0.000 su 3 caricamenti; overflow=False; shift maggiore=[0.0004280928988009691, 1100, ['FORM.search', 'A.', 'BUTTON.', 'A.avatar19']]
+W800: CLS max=0.000 media=0.000 su 3 caricamenti; overflow=False; shift maggiore=[0.0004276022315025329, 904, ['FORM.search', 'A.', 'BUTTON.', 'A.avatar19']]
+W1280: CLS max=0.038 media=0.038 su 3 caricamenti; overflow=False; shift maggiore=[0.034864373779296874, 1139, ['H1.', 'A.', 'A.play89-favourites.play91-key']]
+W1920: CLS max=0.022 media=0.022 su 3 caricamenti; overflow=False; shift maggiore=[0.01679640480324074, 1174, ['H1.', 'A.', 'A.', 'A.play89-favourites.play91-key']]

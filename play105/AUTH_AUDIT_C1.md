@@ -20,3 +20,8 @@ Release rule: three independently completed and browser-tested updates (Play104,
 - Therefore the available evidence supports **local PIN profiles**, not a verified cross-origin account login. Existing PIN UI must not be relabeled as online login.
 - To implement real login, locate the portal's authenticated endpoint/provider and establish secure origin/session rules; until then mark online login blocked and preserve local profiles.
 - No production backend or account credentials were changed in C8.
+
+## C28 — Real browser verification of local PIN profiles (Claude)
+- Test `play106/qa-c28/strumenti/auth_reale.py` on the real Worker build, 393×851 and 1280×800: 22/22 PASS each (PIN validation, salted PBKDF2 600k digest only, per-tab session, cross-tab lock, 5-failure backoff, 15-min inactivity lock, persistence after browser restart, no external auth requests).
+- Found and fixed a pre-existing layout defect that made «Attiva PIN» and «Backup cifrato» unclickable (sticky header covering the viewport): see `play105/play105-nav.css` rule 3.
+- Still no online login, account backend or SSO. None was created or simulated.

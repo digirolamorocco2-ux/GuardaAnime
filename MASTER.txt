@@ -442,3 +442,93 @@ GATE: Play104 supera ora i collaudi di CLS, sovrapposizioni e regressioni in lab
   autorizzato e staging GitHub verificato (regola: tre aggiornamenti completamente collaudati). Oggi: 0/3, LIVE NO-GO.
 Nessuna spesa, commit, push, workflow o LIVE in C26.
 ===== FINE C26 =====
+===== C27 — CLAUDE: COMMIT E PUSH AUTORIZZATI DEL C26 SU STAGING, VERIFICA REMOTA (17/12/2026, ~23:20) =====
+Autorizzazione (Rocco, 22:58): commit e push della patch C26 verificata, esclusivamente su staging/film-serie-tv-play104.
+Non autorizzati: merge su main, workflow, Cloudflare LIVE, spese.
+CONTROLLI PRIMA DEL PUSH (tutti PASS):
+ 1) HEAD remoto staging/film-serie-tv-play104 = e562445bec19b52fe45d7e8ac7dfed0f0590b4df (git ls-remote); main = 71786fd.
+    Play104_C26.zip: SHA-256 84bd839b… OK, testzip OK, SHA256SUMS interni 29/29 OK; Master C26 c167fc42… OK.
+ 2) Patch basata su e562445 = HEAD remoto → nessuna modifica successiva sovrascritta. Contenuto in stage identico al byte
+    alla patch verificata (SHA-256 aea33a0f89dfe8cd21ff2df9ff93922f57d879c6901e4b747712f85b0dde2ab8). 52 file:
+    play104/play104-mobile.css, CLAUDE.md, MASTER.txt, Master C19–C26, evidenze play106/qa-c19, qa-c23, qa-c26.
+    Righe rimosse: 2, entrambe volute (CLAUDE.md «oggi C18»; vecchia regola pillola sostituita nel C23).
+ 3) Nessun file in .github/, wrangler.toml, .env o altri progetti; nessun segreto (le parole «token» sono descrizioni nei Master).
+    Trigger push dei workflow: nessuno include questo branch (play73-check: elenco play-roadmap-*; rc13–rc16: percorsi rc1x/**
+    o branch dev/rc16/main, non toccati); gli altri sono solo workflow_dispatch. Elenco webhook non leggibile (API negata dal proxy).
+COMMIT E PUSH: d2cc087602597152a37efc120836a1bf3c5cf07c (padre e562445), push e562445..d2cc087 su staging/film-serie-tv-play104.
+VERIFICA REMOTA (tutti PASS):
+ - git ls-remote: staging = d2cc087; main invariato 71786fd.
+ - fetch del branch: albero remoto identico al commit verificato; diff remoto e562445→d2cc087 SHA-256 aea33a0f… = patch C26.
+ - play104-mobile.css remoto identico; regola .spot18:not(.hero101)::before presente; 19 file in play106/qa-c26.
+ - Build ricostruita dai file del commit remoto (git archive) = build C26 collaudata (diff -r senza differenze).
+ - Velo .spot18::before a 768 px dalla build remota: senza JS 0px/768px/432px, con JS (.hero101) 0px/768px/432px.
+ - CLS dalla build remota, 3 caricamenti (cls5.py, 1024 px alto): 360 .075 · 393 .000 · 720 .055 · 768 .000 · 800 .000 ·
+   1280 .038 · 1920 .023 → 7/7 ≤ 0,10, nessuno scorrimento orizzontale.
+NON FATTO: nessun workflow avviato, nessun deploy di anteprima o LIVE, nessun merge. Il Master C27 e questo resoconto NON sono nel
+ repository (l'autorizzazione copriva solo la patch C26): vanno inclusi nel prossimo commit autorizzato.
+GATE: aggiornamento 1 (Play104 C26) collaudato in laboratorio, salvato e verificato su staging GitHub → rilasci 1/3.
+ Non è stato verificato un ambiente di staging online (richiede un workflow non autorizzato). LIVE: NO-GO.
+===== FINE C27 =====
+
+===== C28 — CLAUDE: PLAY105 NAVIGAZIONE, RICERCA, ACCESSIBILITÀ E VERIFICA REALE DEI PROFILI CON PIN (17/12/2026, ~23:58) =====
+Base: GuardaAnime staging/film-serie-tv-play104 @ d2cc087602597152a37efc120836a1bf3c5cf07c (Play104 C26), Master C27 autentico
+(cbe6fa8e…). Nessuna spesa, commit, push, workflow, merge o LIVE in C28.
+
+A) VERIFICA IN SOLA LETTURA DEL COMMIT REMOTO (online, GitHub)
+ - git ls-remote: staging = d2cc087, main = 71786fd (invariato). fetch: albero locale = d2cc087, nessuna modifica locale.
+ - Regola C26 .spot18:not(.hero101)::before presente nel CSS remoto. Correzioni CLS Play104 preservate (Play105 non tocca play104/).
+
+B) PLAY105 — RISULTATI COLLAUDATI IN LABORATORIO (build RC12 + Play92–103 + Play104 C26 + Play105, Worker reale)
+ Audit iniziale a 7 larghezze (qa-c28/nav_a11y_prima.json): skip link, landmark, nomi accessibili, menu (aria-expanded/controls,
+ focus nel pannello, Esc e ritorno del focus) e ricerca funzionavano già. Difetti reali trovati e corretti:
+ 1) Campo di ricerca senza indicatore di focus (WCAG 2.4.7) → anello sulla barra di ricerca con il colore di focus del tema:
+    contrasto 10,52:1 (scuro) e 3,96:1 (classico), soglia 3:1.
+ 2) Link «Tutti i video» alti 20–21 px (WCAG 2.5.8) → minimo 24 px.
+ 3) DIFETTO GRAVE PREESISTENTE (presente anche su main/Play103): Play94 rende sticky :is(.mast18,body>header), ma l'intestazione
+    contiene anche il banner (800–940 px). Scorrendo, l'intestazione restava ferma e copriva il 95–100% dello schermo:
+    contenuti della Home invisibili e, su /profilo/, pulsanti «Attiva PIN» e «Backup cifrato» NON cliccabili (393 e 1280 px).
+    Misura: copertura dopo 1500 px di scorrimento main 100%, Play104 95%, Play105 0% (Home, /profilo/, /anime/).
+    Correzione: header.mast18:has(> .spot18){position:relative} — lo sticky resta dove l'intestazione è solo la barra.
+ 4) role="search" sul modulo di ricerca (9 pagine), così le tecnologie assistive lo trovano come area di ricerca.
+ Link al portale: resta SOLO nella Home (come Play104). Esteso alle pagine secondarie, /anime/ a 360 px ha mostrato un salto
+ intermittente (CLS 0,60–0,67 in 3 caricamenti su 33; 0 su 26 senza il link) → disattivato di default (PLAY105_LINK_PAGINE=1
+ solo per prove). Da riprendere con una riserva di spazio collaudata.
+ File: play105/play105-nav.css, play105/install.py (idempotente, dopo Play104, prima di CSP99), play105/test_play105.py,
+ riga in scripts/apply-play92-97.sh. La catena Play104→Play105→CSP99 riproduce byte per byte la build collaudata.
+
+C) AUTENTICAZIONE — VERIFICA REALE (laboratorio). Il sistema esistente è di PROFILI LOCALI CON PIN (spazio27/session.js):
+ nessun login online, nessun account server, nessun SSO con digirolamorocco.com. Non è stato creato né simulato un login online.
+ qa-c28/strumenti/auth_reale.py sul Worker, interfaccia reale di /profilo/, 393×851 e 1280×800: 22/22 PASS ciascuno.
+ Coperti: prima visita senza PIN; PIN deboli/in sequenza/conferma diversa rifiutati; PIN salvato solo come sale + digest
+ PBKDF2-SHA-256 600.000 iterazioni (mai in chiaro); ricarica nella stessa scheda mantiene la sessione; nuova scheda chiede il PIN;
+ da bloccato i dati privati non sono leggibili; PIN errato → «PIN errato. Riprova.»; «Blocca ora» blocca anche le altre schede;
+ dopo 5 errori «Troppi tentativi. Riprova tra 15 s.» e anche il PIN giusto viene rifiutato durante l'attesa; inattività: aperto a
+ 14 min, bloccato a 16 min (15 min predefiniti); dopo il riavvio del browser PIN ancora richiesto e dati conservati; Home senza
+ errori JS con profilo protetto; nessuna richiesta di autenticazione verso server esterni.
+ Prima della correzione 3) lo stesso test falliva al passo 2: «Attiva PIN» coperto dall'intestazione (qa-c28/auth_393_prima.log).
+ tests/profile_recovery.py (recupero, codici monouso, backup cifrato): 4/4 OK.
+
+D) TEST BROWSER ALLE 7 LARGHEZZE E REGRESSIONI (laboratorio, build finale)
+ CLS Home, 3 caricamenti:  cls5.py 360 .075 · 393 .000 · 720 .055 · 768 .000 · 800 .000 · 1280 .038 · 1920 .022 → 7/7 ≤ 0,10
+                           script GPT C25 invariato: .082 · .086 · .067 · .0005 · .0003 · .034 · .020 → 7/7 PASS
+ Velo C26 a 768/800/1280: left 0, larghezza piena. Nessuno scorrimento orizzontale; 0 sovrapposizioni ricerca/barra; 0 testi tagliati;
+ 0 controlli sotto la pillola; link al portale visibile e corretto a 7/7.
+ nav_a11y 7/7: nessun controllo senza nome, nessun bersaglio < 24 px, focus visibile su tutti i primi 25 elementi, ricerca
+ role=search, menu aria-expanded true → Esc false con focus di ritorno, ricerca «felix» → 47 schede, nessun errore JS.
+ mobile_qa 3/3 PASS; contrasto WCAG 0/24 pagine sotto soglia; Play101 15/16 come main (overflow_360=False corretto).
+ APERTO, PREESISTENTE: CLS delle pagine secondarie (/anime/) tra 720 e 1280 px. main: 720 1,82 · 768 2,01 · 800 2,02 · 1280 2,23 ·
+ 1920 1,39; Play105: 0,92 · 0,63 · 0,11 · 0,88 · 0,06 (360/393: 0). Migliorato ma sopra 0,10: causa diversa dalla Home (dopo JS la
+ barra passa a due righe e spinge il banner di ~108 px). NON dichiarato risolto: priorità del prossimo ciclo.
+
+E) VERIFICA ONLINE (sola lettura, browser cloud, play.digirolamorocco.com, nessun accesso, nessun PIN impostato)
+ La versione pubblica è diversa dalla build di main/staging: barra compatta, banner fuori dall'intestazione su Home, /profilo/ senza
+ banner. A ~1040 px e a 500 px lo scorrimento funziona e «Attiva PIN» è raggiungibile: il difetto 3) riguarda main/staging, non
+ l'attuale LIVE. Nessuna modifica online.
+
+F) SALVATAGGIO SU GITHUB PREDISPOSTO, NON ESEGUITO: patch Play105_C28_su_d2cc087.patch + script SALVA_SU_GITHUB_C28.sh (controlla
+ HEAD remoto = d2cc087, SHA della patch, assenza di .github/wrangler/segreti; commit e push SOLO su staging/film-serie-tv-play104).
+ Da eseguire solo con nuova autorizzazione esplicita.
+
+GATE: rilasci 1/3 (Play104 C26 su staging). Play105 collaudato in laboratorio, non ancora su GitHub → diventa 2/3 solo dopo commit
+ autorizzato e verifica remota. LIVE NO-GO. main invariato.
+===== FINE C28 =====

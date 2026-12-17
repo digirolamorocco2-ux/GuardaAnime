@@ -1,0 +1,5 @@
+mobile_qa PASS: 3
+profile_recovery exit 0 OK=4
+contrasto: pagine con testi sotto soglia 0 su 24
+Play101: 15/16 False: overflow_360 
+nav_a11y (7 larghezze): 7/7 bersagli ok, 7/7 focus ok, 7/7 nomi ok, 7/7 senza errori JS, ricerca role=search 7/7, menu expanded true 7/7, Esc→false 7/7 (focus torna su «Altre sezioni»)

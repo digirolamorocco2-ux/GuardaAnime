@@ -1,0 +1,16 @@
+== p103
+/anime/ 360 CLS 0.000
+/anime/ 393 CLS 0.000
+/anime/ 720 CLS 1.818
+/anime/ 768 CLS 2.005
+/anime/ 800 CLS 2.015
+/anime/ 1280 CLS 2.231
+/anime/ 1920 CLS 1.388
+== p105
+/anime/ 360 CLS 0.667
+/anime/ 393 CLS 0.000
+/anime/ 720 CLS 0.866
+/anime/ 768 CLS 0.596
+/anime/ 800 CLS 0.104
+/anime/ 1280 CLS 0.815
+/anime/ 1920 CLS 0.054

@@ -1,0 +1,17 @@
+/* Play105 C28 (Claude): navigazione e accessibilità. Solo staging, nessun cambio di autenticazione.
+   Misurato prima della correzione sul Worker reale (play106/qa-c28/nav_a11y_prima.json):
+   1) il campo di ricerca #q, a fuoco, non mostrava alcun indicatore (outline none, nessuna ombra, bordo invariato) → WCAG 2.4.7;
+   2) i link «Tutti i video» delle righe erano alti 20-21 px → sotto il bersaglio minimo di 24 px (WCAG 2.5.8);
+   3) su tutte le pagine con banner l'intestazione sticky copriva lo schermo dopo lo scorrimento (vedi regola 3). */
+
+/* 1. Anello di focus sull'intera barra di ricerca, con il colore di focus già definito dal tema (chiaro e scuro). */
+:is(html,html[data-dr-play]) body form#search:focus-within{outline:3px solid var(--pe-focus,#9a7430)!important;outline-offset:2px!important}
+
+/* 3. Intestazione che copriva lo schermo durante lo scorrimento (difetto preesistente, presente anche su main/Play103).
+   Play94 rende sticky :is(.mast18,body>header), ma header.mast18 contiene anche il banner .spot18 (alto 800-940 px):
+   dopo lo scorrimento l'intestazione restava ferma e copriva il 95-100% dello schermo, nascondendo i contenuti e i
+   pulsanti di /profilo/ («Attiva PIN», «Backup cifrato»). Si toglie lo sticky solo quando l'intestazione contiene il banner. */
+html[data-dr-play=true] body header.mast18:has(> .spot18){position:relative!important;top:auto!important}
+
+/* 2. Bersaglio minimo 24 px per i link di riga, senza cambiare testo o posizione orizzontale. */
+:is(html,html[data-dr-play]) body .line>a{display:inline-flex;align-items:center;min-height:24px}
