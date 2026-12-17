@@ -639,6 +639,20 @@ CICLO 7 - Qualita e go-live (solo con approvazione scritta)
 ================================================================
  CONTINUITA CONDIVISA CLAUDE + CHATGPT (dal 2026-12-17 00:20) - LEGGERE PER PRIMO
 ================================================================
+ AGGIORNAMENTO 2026-12-17 (Claude, Ciclo 12) - PREVALE sulle righe successive
+ REGOLA PERMANENTE (Rocco 09:21): ogni 3 aggiornamenti collaudati -> LIVE SOLO se autorizzazione, permessi, backup,
+   staging, controlli di sicurezza e rollback sono verificati; se un controllo fallisce: deploy sospeso e correzione.
+   Dopo ogni pubblicazione: GitHub, Master e HANDOFF.json aggiornati.
+ STATO LIVE: SOSPESO. Motivo verificato: nessuno staging con media reali. manual-release-staging.yml esiste ma Claude
+   non puo avviarlo (gh non autenticato) e deploy-release.sh non applica ancora play92-98. main intatto.
+ PLAY98 aggiornamento 1 (social privato locale) COMPLETATO e collaudato sul branch GuardaAnime:
+   play98/{install.py,social98.src.js,social98.css,static-test.py,browser-test.py}; film-serie-tv-recovery/PLAY98-SOCIAL.md.
+   apply-play92-97.sh ora applica anche Play98 (catena da Play91 exit 0). Browser 15/15. Social pubblico NON attivato:
+   mancano account server, database utenti e moderazione (vedi PLAY98-SOCIAL.md).
+ MUSICA (repo digirolamorocco): aggiornamento 1 su branch music/catalog-thousand-fragments-20261217 (269b74e, 7280576).
+ Prossimo passo esatto: (1) staging reale di Play92-98; (2) Play98 agg. 2 pulsanti Valuta/Lista nelle schede;
+   (3) correggere i 6 errori JS preesistenti di /profilo/; (4) Musica agg. 2 pagina catalogo.
+
  AGGIORNAMENTO 2026-12-17 09:2x (Claude, Ciclo 10) - PREVALE su tutto il resto di questa sezione
  Scrittura GitHub di Claude: ATTIVA dalle 09:14 (configurata da Rocco). Push solo sul branch autorizzato; main intatto.
  HEAD remoto trovato: 59893d5 (ChatGPT: verify_handoff.py + nota README con D18/D19). Commit di Claude ribasati
@@ -710,6 +724,8 @@ CICLO 7 - Qualita e go-live (solo con approvazione scritta)
  Ciclo 2 / Fase 2B - 2026-12-16 - Inventario 3 repo in sola lettura; Play = GuardaAnime verificato - Nessuna modifica.
  Ciclo 2 / Fase 2B-bis - 2026-12-16 14:25 - Recupero Play: base RC12 su GitHub Release trovata, patch fino a Play91 presenti; P0 ridimensionato - Nessuna modifica.
  Ciclo 2 / Fase 2B-ter - 2026-12-16 14:45 - RC12 scaricata e verificata (hash OK); staging senza rete: 40 passi OK fino a play78, fermo a play79 (media Wikimedia non autorizzati) - Nessuna modifica remota.
+ Ciclo 12 - 2026-12-17 - Play98 agg.1 social privato locale collaudato; LIVE sospeso (staging non verificabile).
+ Ciclo 11 - 2026-12-17 09:3x - MUSICA (repo digirolamorocco, branch music/catalog-thousand-fragments-20261217): catalogo v2 verificato, 120 album di terzi tolti dagli originali, test 134/134; dettagli e prossimo passo in music/CONTINUITA-MUSICA.md. Sospeso per Play98 Social.
  Ciclo 10 - 2026-12-17 09:2x - Scrittura attiva: commit Play92-97 caricati sul branch sopra 59893d5; D19 allineata; test ripetuti.
  Ciclo 9 - 2026-12-17 09:0x - Riconciliazione con HEAD 5dd072d di ChatGPT; rebase pulito; handoff aggiornato; catena ritestata.
  Ciclo 8 - 2026-12-17 00:35 - Continuita con ChatGPT: branch letto, sorgenti Play92-97 trasferiti in commit locali + bundle; catena verificata da Play91; push negato (403).
