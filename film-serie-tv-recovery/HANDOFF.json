@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project": "Castle House — Film e Serie TV",
+  "repository": "digirolamorocco2-ux/GuardaAnime",
+  "branch": "staging/film-serie-tv-play92-play97-recovery",
+  "baseline_main_sha": "2724bacb7507444a36279274a94c1feaea72666d",
+  "verified_prior_branch_sha": "4b8f41b2f5d9e12d998b821512f9905220a02582",
+  "status": "handoff metadata committed; original Play92–Play97 artifacts not yet imported",
+  "verified_files": [
+    "film-serie-tv-recovery/brand.py",
+    "film-serie-tv-recovery/test_brand.py",
+    "film-serie-tv-recovery/README.md",
+    "play91/install.py",
+    "scripts/deploy-release.sh"
+  ],
+  "reported_not_verified": [
+    "Claude reports three local commits and Castle_House_Play92-97.bundle and patches.zip, not accessible in this repository"
+  ],
+  "next_steps": [
+    "Obtain authentic Claude bundle or patch ZIP",
+    "Verify provenance, SHA-256, commit ancestry and changes",
+    "Review Play97 overlap with brand.py (do not execute brand.py after Play97)",
+    "Build and test staging in isolation",
+    "Review video rights and performance before release"
+  ],
+  "restrictions": {
+    "modify_main": false,
+    "deploy_live": false,
+    "spend": false,
+    "force_push": false
+  },
+  "handoff_note": "This JSON records verified baseline before the handoff commits; obtain current HEAD from GitHub and reconcile, do not treat prior SHA as current HEAD."
+}
