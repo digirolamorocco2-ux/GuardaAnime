@@ -1,0 +1,30 @@
+/* Play104 C1 LOCAL CANDIDATE. Castle House family: use existing theme tokens and castle-mark.svg.
+   No new logo artwork until source portal logo is verified. No changes to player or desktop. */
+@media (max-width:600px){
+ html[data-dr-play=true] body{overflow-x:clip!important}
+ html[data-dr-play=true] body header.mast18{max-width:100%;overflow:clip}
+ html[data-dr-play=true] body header.mast18 .bar18{gap:6px!important;padding:8px 12px!important;flex-wrap:wrap!important}
+ html[data-dr-play=true] body header nav a.brand18.drPlayWordmark.drPlayWordmark{font-size:clamp(17px,4.7vw,21px)!important;line-height:1.15!important;min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+ html[data-dr-play=true] body nav.play91-nav{min-height:48px!important;padding:6px 12px!important;gap:6px!important}
+ html[data-dr-play=true] body nav.play91-nav :is(a,button){min-height:44px!important}
+ html[data-dr-play=true] body nav.short33{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important;margin:8px 12px 12px!important}
+ html[data-dr-play=true] body nav.short33>a{min-width:0!important;padding:10px 6px!important;font-size:clamp(12px,3.3vw,14px)!important;line-height:1.2!important;min-height:44px!important}
+ html[data-dr-play=true] body :is(input[type=search],.search18 input){min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+ html[data-dr-play=true] body .spot18.hero101{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:0 0 58px!important;background:var(--pe-hero-a,#f7f3ea)!important;color:var(--pe-ink,#13232e)!important}
+ html[data-dr-play=true] body .spot18.hero101 #cover18{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;z-index:0!important}
+ html[data-dr-play=true] body .spot18.hero101::before{content:none!important}
+ html[data-dr-play=true] body .spot18.hero101 .copy18{position:relative!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:18px 16px 14px!important;background:var(--pe-hero-a,#f7f3ea)!important;color:var(--pe-ink,#13232e)!important}
+ html[data-dr-play=true] body .spot18.hero101 #name18{font-family:var(--pe-serif,system-ui)!important;font-size:clamp(25px,7vw,32px)!important;line-height:1.12!important;letter-spacing:-.025em!important;margin:8px 0 12px!important;color:var(--pe-ink,#13232e)!important;-webkit-text-fill-color:var(--pe-ink,#13232e)!important;text-shadow:none!important;overflow-wrap:anywhere!important}
+ html[data-dr-play=true] body .spot18.hero101 :is(#meta18,#story18,.stamp18){color:var(--pe-muted,#4d5a63)!important}
+ html[data-dr-play=true] body .spot18.hero101 #story18{font-size:15px!important;line-height:1.45!important;margin:10px 0!important}
+ html[data-dr-play=true] body .spot18.hero101 .actions18{gap:8px!important;margin-top:14px!important}
+ html[data-dr-play=true] body .spot18.hero101 .actions18 a{flex:1 1 125px!important;min-width:0!important;padding:0 12px!important;min-height:44px!important;font-size:14px!important;border-radius:var(--ch-radius-s,9px)!important}
+ html[data-dr-play=true] body .spot18.hero101 .actions18 a#watch18{background:var(--pe-action,#a8432a)!important;color:var(--pe-on,#fffaf2)!important;box-shadow:none!important}
+ html[data-dr-play=true] body .spot18.hero101 .actions18 a#watch18 *{color:var(--pe-on,#fffaf2)!important;fill:currentColor!important}
+ html[data-dr-play=true] body .spot18.hero101 .actions18 a:not(#watch18){background:var(--pe-control,#fffcf6)!important;color:var(--pe-ink,#13232e)!important;border:1px solid var(--pe-line,#8b8272)!important}
+ html[data-dr-play=true] body .spot18.hero101 .credits76Jump{color:var(--pe-ink,#13232e)!important}
+ html[data-dr-play=true] body .spot18.hero101 .hero101-ctrl{bottom:8px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;min-height:44px!important}
+ html[data-dr-play=true] body .spot18.hero101 :is(img,video){max-width:100%}
+ html[data-dr-play=true] body .drPrefs58Slot{margin:8px auto 0!important;padding:0 12px!important}
+}
+@media (prefers-reduced-motion:reduce){html[data-dr-play=true] body .spot18.hero101 *{animation:none!important;transition:none!important}}
