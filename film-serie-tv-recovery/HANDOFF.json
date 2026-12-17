@@ -72,6 +72,6 @@
   },
   "open_decisions": [
     "D18: brand.py overlaps Play97; proposal: do not wire brand.py into deploy (fails closed after Play97)",
-    "D19: localized names differ: AGENTS.md says EN \"Movies & TV Series\", ES \"Películas y Series\"; Play97 implements EN \"Films & TV Series\", ES \"Películas y Series de TV\". Owner (Rocco) must choose; change only the NAMES map in play97/brand97.src.js, the IT/EN/ES strings in play97/install.py RULES, then rerun the chain"
+    "D19 RESOLVED as recorded in README 2026-12-17: IT Film e Serie TV; EN Movies & TV Series; ES Películas y Series. Play97 aligned (brand97 NAMES + install.py); old Play97 EN/ES labels are still recognised by the brand layer so they are replaced, not duplicated"
   ]
 }

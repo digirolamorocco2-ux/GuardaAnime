@@ -1,4 +1,4 @@
-/* Play97 - nome pubblico "Film e Serie TV" (IT) / "Films & TV Series" (EN) / "Películas y Series de TV" (ES).
+/* Play97 - nome pubblico "Film e Serie TV" (IT) / "Movies & TV Series" (EN) / "Películas y Series" (ES).
    Solo presentazione: storage, chiavi, route, URL, crediti legali e identificativi tecnici restano invariati.
    La lingua si legge con la stessa regola dello strato i18n (cookie > localStorage > browser), quindi non
    dipende dall'ordine dei defer. */
@@ -11,7 +11,7 @@
  const mode=pick('dr_language_v1',pick('dr-language-mode',pick('play.language.v1','auto')));
  const nav=(navigator.language||'en').slice(0,2).toLowerCase();
  const lang=mode==='auto'?(['it','en','es'].includes(nav)?nav:'en'):mode;
- const NAMES={it:'Film e Serie TV',en:'Films & TV Series',es:'Películas y Series de TV'};
+ const NAMES={it:'Film e Serie TV',en:'Movies & TV Series',es:'Películas y Series'};
  const NAME=NAMES[lang]||NAMES.it;
  const HOME={it:'Home',en:'Home',es:'Inicio'}[lang]||'Home';
  window.drBrand97={lang,name:NAME,names:NAMES};
@@ -32,7 +32,7 @@
   }});
   while(walk.nextNode()){const n=walk.currentNode,v=n.data.replace(old,NAME).replace(otherRe||/$^/,NAME);if(v!==n.data)n.data=v}
  }
- const mark=/^(?:◀|←)?(?:guardaanime|play|filmeserietv|films&tvseries|películasyseriesdetv)\.?$/i;
+ const mark=/^(?:◀|←)?(?:guardaanime|play|filmeserietv|films&tvseries|películasyseriesdetv|movies&tvseries|películasyseries)\.?$/i;
  function wordmark(el){
   const txt=el.textContent.replace(/\s+/g,'').trim();
   if(!mark.test(txt))return;

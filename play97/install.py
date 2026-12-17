@@ -1,5 +1,5 @@
 """Play97 - Identita "Film e Serie TV" + allineamento editoriale al portale. Applicare DOPO play96.
- - Nome pubblico: GuardaAnime / Play -> "Film e Serie TV" (IT), "Films & TV Series" (EN), "Películas y Series de TV" (ES)
+ - Nome pubblico: GuardaAnime / Play -> "Film e Serie TV" (IT), "Movies & TV Series" (EN), "Películas y Series" (ES)
    in titoli, metadati SEO, marchio, testi, condivisione, privacy, pagine anime generate, dizionario i18n.
  - Identificativi tecnici INVARIATI: IndexedDB GuardaAnimeCatalog, chiavi guardaanime.progress.*, ga.*,
    evento guardaanime-cast-ready, formato backup GuardaAnime-27, dati crittografici GuardaAnime/registro,
@@ -12,7 +12,7 @@ from pathlib import Path
 import hashlib, re, sys
 
 root = Path(sys.argv[1]); pub = root / 'public'; here = Path(__file__).parent
-IT, EN, ES = 'Film e Serie TV', 'Films & TV Series', 'Películas y Series de TV'
+IT, EN, ES = 'Film e Serie TV', 'Movies & TV Series', 'Películas y Series'
 h14 = lambda s: hashlib.sha256(s.encode()).hexdigest()[:14]
 changed = {}
 
