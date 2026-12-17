@@ -5,7 +5,7 @@
   "branch": "staging/film-serie-tv-play92-play97-recovery",
   "baseline_main_sha": "2724bacb7507444a36279274a94c1feaea72666d",
   "verified_prior_branch_sha": "5dd072d379ad1a4995430147bc9c73a8ea868685",
-  "status": "Claude original Play92-Play97 sources imported on top of ChatGPT handoff commits (local commits; see claude_import)",
+  "status": "Play92-Play98 on branch; Play98 update 1 (private local social) tested; LIVE suspended: no verified staging",
   "verified_files": [
     "film-serie-tv-recovery/brand.py",
     "film-serie-tv-recovery/test_brand.py",
@@ -17,11 +17,10 @@
     "Claude reports three local commits and Castle_House_Play92-97.bundle and patches.zip, not accessible in this repository"
   ],
   "next_steps": [
-    "Push these commits to the branch (agent with write access) or apply Castle_House_Play92-97 bundle/patches",
-    "Rocco: decide D18 and D19",
-    "Build staging with real RC12 media, run scripts/apply-play92-97.sh, browser regression, re-measure contrast and performance",
-    "Only after staging passes: wire scripts/apply-play92-97.sh into scripts/deploy-release.sh (branch only)",
-    "Then Play98: icon font instead of 158 DOM spans; Play95: simplified film/series/season/episode management"
+    "Staging: run scripts/apply-play92-97.sh on a GA_STAGE build with real media (Actions or local with network)",
+    "Play98 update 2: rate/list buttons on title pages",
+    "Fix preexisting /profilo/ JS errors",
+    "Music (repo digirolamorocco, branch music/catalog-thousand-fragments-20261217): update 2 catalog page, see music/CONTINUITA-MUSICA.md"
   ],
   "restrictions": {
     "modify_main": false,
@@ -73,5 +72,32 @@
   "open_decisions": [
     "D18: brand.py overlaps Play97; proposal: do not wire brand.py into deploy (fails closed after Play97)",
     "D19 RESOLVED as recorded in README 2026-12-17: IT Film e Serie TV; EN Movies & TV Series; ES Películas y Series. Play97 aligned (brand97 NAMES + install.py); old Play97 EN/ES labels are still recognised by the brand layer so they are replaced, not duplicated"
-  ]
+  ],
+  "play98": {
+    "update_1": "private local social (profile avatar/bio, lists, ratings with hidden spoilers, shareable collections without personal data)",
+    "files": [
+      "play98/install.py",
+      "play98/social98.src.js",
+      "play98/social98.css",
+      "play98/static-test.py",
+      "play98/browser-test.py",
+      "film-serie-tv-recovery/PLAY98-SOCIAL.md"
+    ],
+    "tests": [
+      "scripts/apply-play92-97.sh from Play91 now applies Play92-Play98: exit 0",
+      "play98/static-test.py PASS",
+      "play98/browser-test.py 15/15 on lab server"
+    ],
+    "not_tested": [
+      "locked (PIN) profile path in browser",
+      "non-main local profile namespace in browser",
+      "real staging build"
+    ],
+    "known_bug_preexisting": "/profilo/ throws 6 JS errors ($, openDetail, E undefined) already in Play97"
+  },
+  "live_rule": {
+    "rule": "every 3 tested updates: LIVE only if authorization, permissions, backup, staging, security checks and rollback are verified (Rocco 2026-12-17 09:21)",
+    "status_2026_12_17": "SUSPENDED: manual-release-staging.yml cannot be dispatched by Claude (gh not authenticated) and deploy-release.sh does not yet apply play92-98; no verified staging with real media",
+    "to_unblock": "someone with Actions access: add apply step to staging (branch only) or dispatch manual staging; then browser regression on staging; only then LIVE via the documented main path with backup SHA"
+  }
 }
