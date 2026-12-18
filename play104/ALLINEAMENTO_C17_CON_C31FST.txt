@@ -1,0 +1,12 @@
+# C17 — Riallineamento con sviluppo più recente (19 dicembre 2026)
+
+Il prompt C17 si riferiva al Master C16, ma il branch contiene già sviluppi C18–C31-FST. **Non applicare modifiche retrograde**.
+
+HEAD letto: e64935f189cb58f55d3d76ccc110c4ada32b0103.
+Master recente: play104/MASTER_CUMULATIVO_C31FST.txt (110928 caratteri). Stato dichiarato: C30/C31/C31-FST collaudati in laboratorio; test Home CLS 7/7, secondarie 8×7 larghezze, PIN locale 22/22 su 393/1280, mobile_qa 3/3. Correzioni schede senza locandina e profilo mobile già presenti nel percorso C31-FST. Non confondere questi risultati dichiarati con collaudi ripetuti in questo ciclo.
+
+Login: profili locali PIN, non SSO; login online condiviso non verificato. Nessuna modifica all'autenticazione.
+
+GATE: il Master più recente indica 3/3 su GitHub ma C30/C31/C31-FST non sono tutti pubblicati o verificati su staging Cloudflare. LIVE NO-GO fino a verifiche e autorizzazione esplicita.
+
+C17 è un checkpoint di riallineamento, NON una nuova release e NON un test eseguito. Il documento C31-FST rimane fonte tecnica più recente. Nessun cambiamento a CSS, JS, installer, main o Cloudflare.
