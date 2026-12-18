@@ -1,0 +1,40 @@
+== /anime/ light 393
+15.58 SPAN.fallback19 «Cowboy Bebop» rgb(255, 255, 255) su rgb(30, 37, 38) 0px
+18.43 SMALL.flag19 «Serie TV» rgb(255, 255, 255) su rgba(15, 21, 22, 0.92) 12px
+17.48 BUTTON.fav «♡» rgb(14, 26, 43) su rgb(255, 255, 255) 22px
+14.86 BUTTON.open «Cowboy Bebop» rgb(247, 245, 235) su rgb(29, 33, 34) 14px
+11.53 DIV.meta «1998 · 26 ep. · ★ 8,6» rgb(192, 224, 217) su rgb(29, 33, 34) 13px
+14.86 SPAN.genres24 «Azione · Avventura» rgb(247, 245, 235) su rgb(29, 33, 34) 13px
+11.53 SMALL.source75 «Fonte scheda: MyAnimeList + » rgb(192, 224, 217) su rgb(29, 33, 34) 11.68px
+17.48 A.episodeLink19 «Guida episodi» rgb(14, 26, 43) su rgb(255, 255, 255) 13px
+sotto 4,5: 0 su 8
+== /anime/ light 1280
+15.58 SPAN.fallback19 «Cowboy Bebop» rgb(255, 255, 255) su rgb(30, 37, 38) 0px
+18.43 SMALL.flag19 «Serie TV» rgb(255, 255, 255) su rgba(15, 21, 22, 0.92) 12px
+17.48 BUTTON.fav «♡» rgb(14, 26, 43) su rgb(255, 255, 255) 22px
+14.86 BUTTON.open «Cowboy Bebop» rgb(247, 245, 235) su rgb(29, 33, 34) 15px
+11.53 DIV.meta «1998 · 26 ep. · ★ 8,6» rgb(192, 224, 217) su rgb(29, 33, 34) 13px
+14.86 SPAN.genres24 «Azione · Avventura» rgb(247, 245, 235) su rgb(29, 33, 34) 13px
+11.53 SMALL.source75 «Fonte scheda: MyAnimeList + » rgb(192, 224, 217) su rgb(29, 33, 34) 11.68px
+17.48 A.episodeLink19 «Guida episodi» rgb(14, 26, 43) su rgb(255, 255, 255) 13px
+sotto 4,5: 0 su 8
+== /anime/ dark 393
+15.58 SPAN.fallback19 «Cowboy Bebop» rgb(255, 255, 255) su rgb(30, 37, 38) 0px
+18.43 SMALL.flag19 «Serie TV» rgb(255, 255, 255) su rgba(15, 21, 22, 0.92) 12px
+10.77 BUTTON.fav «♡» rgb(247, 245, 235) su rgb(45, 58, 61) 22px
+14.86 BUTTON.open «Cowboy Bebop» rgb(247, 245, 235) su rgb(29, 33, 34) 14px
+11.53 DIV.meta «1998 · 26 ep. · ★ 8,6» rgb(192, 224, 217) su rgb(29, 33, 34) 13px
+14.86 SPAN.genres24 «Azione · Avventura» rgb(247, 245, 235) su rgb(29, 33, 34) 13px
+11.53 SMALL.source75 «Fonte scheda: MyAnimeList + » rgb(192, 224, 217) su rgb(29, 33, 34) 11.68px
+10.77 A.episodeLink19 «Guida episodi» rgb(247, 245, 235) su rgb(45, 58, 61) 13px
+sotto 4,5: 0 su 8
+== /anime/ dark 1280
+15.58 SPAN.fallback19 «Cowboy Bebop» rgb(255, 255, 255) su rgb(30, 37, 38) 0px
+18.43 SMALL.flag19 «Serie TV» rgb(255, 255, 255) su rgba(15, 21, 22, 0.92) 12px
+10.77 BUTTON.fav «♡» rgb(247, 245, 235) su rgb(45, 58, 61) 22px
+14.86 BUTTON.open «Cowboy Bebop» rgb(247, 245, 235) su rgb(29, 33, 34) 15px
+11.53 DIV.meta «1998 · 26 ep. · ★ 8,6» rgb(192, 224, 217) su rgb(29, 33, 34) 13px
+14.86 SPAN.genres24 «Azione · Avventura» rgb(247, 245, 235) su rgb(29, 33, 34) 13px
+11.53 SMALL.source75 «Fonte scheda: MyAnimeList + » rgb(192, 224, 217) su rgb(29, 33, 34) 11.68px
+10.77 A.episodeLink19 «Guida episodi» rgb(247, 245, 235) su rgb(45, 58, 61) 13px
+sotto 4,5: 0 su 8

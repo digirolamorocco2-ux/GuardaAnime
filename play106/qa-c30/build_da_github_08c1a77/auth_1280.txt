@@ -1,0 +1,24 @@
+PASS 1 prima visita: profilo principale aperto senza PIN (nessun login online richiesto)
+PASS 2 PIN debole (cifre ripetute) rifiutato — Scegli da 6 a 12 cifre, evitando sequenze e ripetizioni.
+PASS 2b PIN in sequenza rifiutato — Scegli da 6 a 12 cifre, evitando sequenze e ripetizioni.
+PASS 2c conferma diversa rifiutata — I PIN non coincidono.
+PASS 3 PIN attivato sul profilo
+PASS 4 PIN mai salvato in chiaro (solo sale + digest) — minuti inattività=15
+PASS 5 ricarica nella stessa scheda: sessione mantenuta
+PASS 6 nuova scheda: richiesto il PIN (sessione per scheda)
+PASS 6b dati privati non leggibili da bloccato
+PASS 7 PIN errato: messaggio chiaro, resta bloccato — PIN errato. Riprova.
+PASS 8 PIN corretto: profilo aperto e dati presenti
+PASS 9 «Blocca ora»: scheda corrente bloccata
+PASS 9b «Blocca ora»: anche l'altra scheda perde l'accesso
+PASS 10 5 errori consecutivi: attesa obbligatoria — Troppi tentativi. Riprova tra 15 s.
+PASS 10b durante l'attesa anche il PIN giusto è rifiutato — Attendi 15 s prima di riprovare.
+PASS 10c dopo l'attesa il PIN giusto apre e azzera il contatore
+PASS 11 inattività: ancora aperto a 14 min, bloccato dopo 16 min
+PASS 12 riavvio browser: PIN ancora richiesto (protezione persistente)
+PASS 13 riavvio browser: dati del profilo conservati
+PASS 14 Home con profilo protetto: nessun errore JS
+PASS 15 logout finale
+PASS 16 nessuna richiesta di autenticazione verso server esterni — host esterni: api.jikan.moe, www.gstatic.com
+
+RISULTATO 1280x800: 22/22 PASS

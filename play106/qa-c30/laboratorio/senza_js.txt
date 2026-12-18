@@ -1,0 +1,8 @@
+/ 360 barra: 9 ['Home Digirolamo Ro→https://digirolamorocco.com/', 'Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#pl
+/ 1280 barra: 9 ['Home Digirolamo Ro→https://digirolamorocco.com/', 'Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#p
+/anime/ 360 barra: 14 ['Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#play87-search', 'Home[btn]', 'Catalogo[btn]', 'V
+/anime/ 1280 barra: 17 ['Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#play87-search', 'Home[btn]', 'Catalogo[btn]', '
+/cinema/ 360 barra: 14 ['Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#play87-search', 'Home[btn]', 'Catalogo[btn]', '
+/cinema/ 1280 barra: 17 ['Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#play87-search', 'Home[btn]', 'Catalogo[btn]', 
+/profilo/ 360 barra: 14 ['Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#play87-search', 'Home[btn]', 'Catalogo[btn]', 
+/profilo/ 1280 barra: 17 ['Film e Serie TV[btn]', 'Cerca video→/local-video/catalogo#play87-search', 'Preferiti→/local-video/catalogo?collection=saved#play87-search', 'Home[btn]', 'Catalogo[btn]',

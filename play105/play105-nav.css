@@ -29,10 +29,98 @@ html[data-dr-play=true] body header.mast18:has(> .spot18){position:relative!impo
    Correzione: stessa tecnica della Home (a), riserva di 62 px sopra il banner solo finché il titolo non c'è (b),
    bordo finale (0) già nello stato iniziale tra 601 e 899 px (c). La Home non è toccata (:not([data-ga-home])).
    Mobile (≤ 600 px) escluso: lì il CLS delle pagine secondarie era già 0. */
-@media (min-width:601px){
+/* C30: (a) e (b) valgono SOLO con JavaScript attivo (scripting: enabled). Senza JavaScript la barra statica resta
+   navigabile e non c'è uno spazio vuoto di 62 px che nessuno script riempirà. */
+@media (min-width:601px) and (scripting: enabled){
  html[data-dr-play=true]:not([data-ga-home]) body>header.mast18:not(:has(.bar18)) :is(nav>:not(:first-child),form){display:none!important}
  html[data-dr-play=true]:not([data-ga-home]) body>header.mast18:not(:has(.rc14-page))>.spot18{margin-top:62px!important}
 }
 @media (min-width:601px) and (max-width:899px){
  html[data-dr-play=true]:not([data-ga-home]) body .spot18:not(.hero101){border-top-width:0!important;border-bottom-width:0!important}
 }
+
+/* 5. C30 (Claude): CLS delle pagine di sezione a 1920 px (e su schermi alti, dove il contenuto è visibile sotto il banner).
+   Causa misurata fotogramma per fotogramma (play106/qa-c30/laboratorio/trace_*.txt): le 7 pagine di sezione nascono come copia
+   della Home e mostrano #ga17home (raccolte della Home, 617 px); lo script rc14 lo nasconde ([hidden]) e sezione rapida,
+   filtri e titolo risalgono di oltre 600 px dentro lo schermo. /profilo/ e la Home tengono #ga17home: esclusi.
+   Subito dopo, lo script della Home riempie #home-collections (~2.500 px) prima che il routing scelga la vista: la sezione
+   scende di oltre 2.500 px e poi risale.
+   Correzione: le 7 pagine sono marcate dall'installatore (html[data-p105-sezione]); #ga17home e #home-collections sono
+   nascosti solo con JavaScript attivo e solo finché la vista Home non è quella corrente ([data-view="top"][aria-current=page],
+   impostato da go('top')/identify('top')): tornando alla Home dentro l'applicazione restano visibili. */
+@media (min-width:601px) and (scripting: enabled){
+ html[data-dr-play=true][data-p105-sezione] body:not(:has([data-view="top"][aria-current="page"])) :is(#ga17home,#home-collections){display:none}
+}
+
+/* 6. C30 (Claude): navigazione senza JavaScript. La Home (regola inline html[data-ga-home] …) nascondeva tutte le voci della barra
+   statica salvo il marchio, anche senza JavaScript, quando nessuno script le sostituirà. Senza JavaScript si mostrano i link reali
+   (a[href]); i pulsanti che funzionano solo con JavaScript e la ricerca (senza action) restano nascosti. */
+@media (scripting: none){
+ html[data-dr-play=true] body>header.mast18>nav:not([class])>a[href]{display:inline-flex!important}
+}
+
+/* 7. C30 (Claude): altre tre cause misurate a 1920 px sulle pagine di sezione (trace_cinema/trace_calendario).
+   a) /cinema/ e /serie-tv/: rc14 inserisce .rc14-section (75 px) prima di #browseView → riserva finché non esiste; la riserva
+      sostituisce il margine di 12 px che #browseView ha già prima della sezione, quindi vale 75 + 12 = 87 px;
+   b) su queste pagine il titolo .rc14-page viene inserito vuoto e riceve il testo solo nel secondo script → per un fotogramma
+      è più basso (~29 px) e poi torna a 62 px → altezza minima pari a quella finale (62 px, misurata 601-1920);
+   c) la barra statica è larga 1320 px finché il parser non legge un blocco <style> successivo nel body che la porta a 1380 px
+      (padding 15px clamp(16px,3vw,34px)) → valore finale anticipato nel bundle, solo dove la larghezza massima conta (≥ 1321 px). */
+@media (min-width:601px) and (scripting: enabled){
+ html[data-dr-play=true][data-p105-sezione="extra"] body:not(:has(.rc14-section)) #browseView{margin-top:87px}
+ html[data-dr-play=true]:not([data-ga-home]) body .rc14-page{min-height:62px;box-sizing:border-box}
+}
+@media (min-width:1321px){
+ html[data-dr-play=true][data-p105-sezione] body>header.mast18>nav:not([class]){max-width:1380px;padding:15px clamp(16px,3vw,34px)}
+}
+
+/* 8. C30 (Claude): riga dei filtri delle pagine di sezione. Nel <head> .filters è flex (selettori da 153 px), un blocco <style>
+   nel body letto più tardi la rende grid repeat(auto-fit,minmax(150px,1fr)) (2 colonne ≤ 700 px): i controlli si spostavano.
+   Valore finale anticipato nel bundle; [hidden] escluso, così lo script può sempre nasconderla. */
+@media (min-width:601px){
+ html[data-dr-play=true][data-p105-sezione] body .filters:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+@media (min-width:601px) and (max-width:700px){
+ html[data-dr-play=true][data-p105-sezione] body .filters:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 10. C31 (Claude): salto di /profilo/ (e di tutte le pagine secondarie) a ≤ 600 px al primo caricamento a freddo.
+   Riprodotto ritardando preferences58.js (play106/qa-c31/strumenti/freddo.py): gli script che lo seguono partono dopo il primo
+   disegno; prima di JS l'intestazione è barra statica 206 px + riga di ricerca 66 px con banner nascosto dal tema
+   (html:not([data-ga-home]) body .spot18{display:none!important}), dopo è barra 160 + titolo 62 + banner 569-684 px + pillola 52.
+   CLS con script ritardato: /profilo/ 0,626, /anime/ 0,640. A cache calda tutto avviene prima del disegno (CLS 0): da qui
+   l'intermittenza. Correzione, solo ≤ 600 px, solo con JS, fuori dalla Home: stessa tecnica della Home e di Play105 ≥ 601 px. */
+@media (max-width:600px) and (scripting: enabled){
+ html[data-dr-play=true]:not([data-ga-home]) body>header.mast18:not(:has(.bar18)) :is(nav>:not(:first-child),form){display:none!important}
+ html[data-dr-play=true]:not([data-ga-home]) body>header.mast18>nav:not([class]){min-height:160px;box-sizing:border-box}
+ html[data-dr-play=true]:not([data-ga-home]) body>header.mast18:not(:has(.rc14-page))>.spot18{margin-top:62px!important}
+ html[data-dr-play=true]:not([data-ga-home]) body .spot18:not(.hero101){display:flex!important}
+ html[data-dr-play=true]:not([data-ga-home]) body:not(:has(.drPrefs58Slot)) main{margin-top:52px}
+}
+
+/* 11. Play106 C31-FST (Claude): picchi a 1920 px su novita/calendario/prossimamente/preferiti (0,11-0,146, ~1 caricamento su 3).
+   Sorgenti misurate (play106/qa-c31-fst): (a) la vista nasconde dopo il primo disegno la sezione rapida (48 px + 12) e i filtri:
+   il titolo #heading risaliva da 911 a 851 px; (b) la paginazione e #streamingSection compaiono, spariscono e ricompaiono mentre
+   la lista viene ricostruita, in fondo allo schermo (980-1080 px).
+   (a) sulle 4 pagine «vista» sezione rapida e filtri nascosti salvo vista ricerca (l'unica che li mostra);
+   (b) paginazione e sezione streaming visibili dopo 0,9 s (stesse pagine). #status resta sempre visibile (aria-live). */
+@media (min-width:601px) and (scripting: enabled){
+ html[data-dr-play=true][data-p105-sezione="vista"] body:not(:has([data-view="search"][aria-current="page"])) :is(section.quick,.filters){display:none}
+ html[data-dr-play=true][data-p105-sezione="vista"] body :is(.pagination,#streamingSection){animation:p106reveal 0s linear .9s both}
+}
+@keyframes p106reveal{from{visibility:hidden}to{visibility:visible}}
+
+/* 12. Play106 C31-FST (Claude): schede Film e Serie TV — titolo tipografico e leggibilità.
+   a) Il titolo della scheda è un <button class="open"> dentro <h3>: lo stile generico dei pulsanti gli dava fondo, bordo e angoli
+      (sembrava un campo di testo). Ora è un titolo: nessun riquadro, colore del testo della scheda, area cliccabile ≥ 44 px,
+      sottolineatura al passaggio e anello di focus da tastiera.
+   b) Schede senza locandina (img.posterUnavailable): studio.css dà a .info un fondo scuro (#1d2122) anche nel tema chiaro, dove il
+      testo restava scuro: anno/voto 2,09:1, generi 1,08:1, fonte 2,09:1 (minimo 4,5:1). Testo chiaro con i colori del tema scuro.
+   body:not(#p106-x) serve solo ad alzare la specificità sopra editorial.css (il suo :is() contiene #summary28). */
+:is(html,html[data-dr-play]) body:not(#p106-x) main article.card h3>button.open{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:inherit!important;text-align:left;justify-content:flex-start;padding:0 2px!important;min-height:44px;width:100%;font-weight:700;line-height:1.2;text-wrap:balance;cursor:pointer}
+:is(html,html[data-dr-play]) body:not(#p106-x) main article.card h3>button.open:hover{text-decoration:underline;text-underline-offset:3px}
+:is(html,html[data-dr-play]) body:not(#p106-x) main article.card h3>button.open:focus-visible{outline:3px solid var(--pe-focus,#9a7430)!important;outline-offset:2px}
+:is(html,html[data-dr-play]) body:not(#p106-x) .card:has(img.posterUnavailable) .info{color:#f7f5eb}
+:is(html,html[data-dr-play]) body:not(#p106-x) .card:has(img.posterUnavailable) .info :is(.meta,.source75,small){color:#c0e0d9!important}
+:is(html,html[data-dr-play]) body:not(#p106-x) .card:has(img.posterUnavailable) .info :is(.genres24,h3,h3>button.open){color:#f7f5eb!important}
+:is(html,html[data-dr-play]) body:not(#p106-x) main article.card a.episodeLink19{padding-inline:12px!important;gap:6px}

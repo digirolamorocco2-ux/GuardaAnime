@@ -1,0 +1,24 @@
+dark/412/                              tema_attivo=dark     controllati= 580 sotto_soglia=  0 non_misurabili=204
+dark/412/local-video/catalogo          tema_attivo=dark     controllati= 602 sotto_soglia=  0 non_misurabili= 23
+dark/412/local-video/spring            tema_attivo=dark     controllati=  84 sotto_soglia=  0 non_misurabili=  0
+dark/412/local-video/episodi           tema_attivo=dark     controllati= 160 sotto_soglia=  0 non_misurabili=  0
+dark/412/film/                         tema_attivo=dark     controllati= 116 sotto_soglia=  0 non_misurabili= 25
+dark/412/serie-locali/                 tema_attivo=dark     controllati= 207 sotto_soglia=  0 non_misurabili=  0
+dark/1350/                             tema_attivo=dark     controllati= 580 sotto_soglia=  0 non_misurabili=204
+dark/1350/local-video/catalogo         tema_attivo=dark     controllati= 599 sotto_soglia=  0 non_misurabili= 22
+dark/1350/local-video/spring           tema_attivo=dark     controllati=  81 sotto_soglia=  0 non_misurabili=  0
+dark/1350/local-video/episodi          tema_attivo=dark     controllati= 158 sotto_soglia=  0 non_misurabili=  0
+dark/1350/film/                        tema_attivo=dark     controllati= 116 sotto_soglia=  0 non_misurabili= 25
+dark/1350/serie-locali/                tema_attivo=dark     controllati= 207 sotto_soglia=  0 non_misurabili=  0
+classic/412/                           tema_attivo=classic  controllati= 580 sotto_soglia=  0 non_misurabili=204
+classic/412/local-video/catalogo       tema_attivo=classic  controllati= 602 sotto_soglia=  0 non_misurabili= 23
+classic/412/local-video/spring         tema_attivo=classic  controllati=  84 sotto_soglia=  0 non_misurabili=  0
+classic/412/local-video/episodi        tema_attivo=classic  controllati= 160 sotto_soglia=  0 non_misurabili=  0
+classic/412/film/                      tema_attivo=classic  controllati= 116 sotto_soglia=  0 non_misurabili= 25
+classic/412/serie-locali/              tema_attivo=classic  controllati= 207 sotto_soglia=  0 non_misurabili=  0
+classic/1350/                          tema_attivo=classic  controllati= 580 sotto_soglia=  0 non_misurabili=204
+classic/1350/local-video/catalogo      tema_attivo=classic  controllati= 599 sotto_soglia=  0 non_misurabili= 22
+classic/1350/local-video/spring        tema_attivo=classic  controllati=  81 sotto_soglia=  0 non_misurabili=  0
+classic/1350/local-video/episodi       tema_attivo=classic  controllati= 158 sotto_soglia=  0 non_misurabili=  0
+classic/1350/film/                     tema_attivo=classic  controllati= 116 sotto_soglia=  0 non_misurabili= 25
+classic/1350/serie-locali/             tema_attivo=classic  controllati= 207 sotto_soglia=  0 non_misurabili=  0

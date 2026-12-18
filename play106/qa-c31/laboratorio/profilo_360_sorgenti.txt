@@ -1,0 +1,19 @@
+/profilo/ 360 CLS 1.333
+   0.827 t=800
+       MAIN.#play83-content [0,225,360,575]→[0,275,360,525]
+       DIV.recent19# [19,473,322,260]→[0,0,0,0]
+       DIV.links18# [0,0,336,46]→[12,108,336,44]
+       DIV.settings19# [19,745,322,55]→[0,0,0,0]
+       BUTTON.all19# [236,8,56,44]→[215,8,77,44]
+   0.506 t=875
+       MAIN.#play83-content [0,275,360,525]→[0,0,0,0]
+       DIV.drPrefs58Slot# [0,231,360,44]→[0,0,0,0]
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000
+/profilo/ 360 CLS 0.000

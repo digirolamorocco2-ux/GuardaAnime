@@ -32,6 +32,8 @@ if current not in m.group(1):
 
 LINK = ('<a class="play104-portal-link" href="https://digirolamorocco.com/" '
         'aria-label="Torna alla Home Digirolamo Rocco">Home Digirolamo Rocco</a>')
+SEZIONI = {f"{d}/index.html": ("extra" if d in ("cinema", "serie-tv") else "catalogo" if d == "anime" else "vista")
+           for d in ("anime", "cinema", "serie-tv", "novita", "calendario", "prossimamente", "preferiti")}
 pages_link = pages_role = 0
 for page in sorted(pub.rglob("*.html")):
     t = page.read_text(encoding="utf-8"); orig = t
@@ -39,6 +41,11 @@ for page in sorted(pub.rglob("*.html")):
     if os.environ.get("PLAY105_LINK_PAGINE") == "1" and head and "play104-portal-link" not in t:
         t = t[:head.end()] + LINK + t[head.end():]
     t = re.sub(r'<form class="search" id="search"(?![^>]*\brole=)', '<form class="search" id="search" role="search"', t, count=1)
+    # C30: marca le pagine di sezione (rc14 nasconde #ga17home) per la regola 5 del CSS; esclusi Home e /profilo/.
+    rel = page.relative_to(pub).as_posix()
+    if rel in SEZIONI and "data-p105-sezione" not in t:
+        # "extra": pagine in cui rc14 aggiunge anche .rc14-section prima di #browseView (cinema, serie-tv).
+        t = re.sub(r"<html\b", f'<html data-p105-sezione="{SEZIONI[rel]}"', t, count=1)
     if t != orig:
         pages_link += ("play104-portal-link" in t) and ("play104-portal-link" not in orig)
         pages_role += ('role="search"' in t) and ('role="search"' not in orig)

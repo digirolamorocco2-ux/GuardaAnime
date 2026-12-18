@@ -584,3 +584,174 @@ E) APERTI, NON DICHIARATI RISOLTI
 F) PATCH C29 su e34a244 (solo laboratorio): Play105_C29_su_e34a244.patch + SALVA_SU_GITHUB_C29.sh, NON eseguito; da usare solo
  con nuova autorizzazione esplicita. Nessuna ulteriore modifica remota in C29 dopo e34a244.
 ===== FINE C29 =====
+
+===== C30 — CLAUDE: SALVATAGGIO AUTORIZZATO DI C29, CLS A 1920 PX, NAVIGAZIONE SENZA JAVASCRIPT (18/12/2026, ~01:25) =====
+Autorizzazione (Rocco, 00:46): commit e push della sola patch C29 verificata su staging/film-serie-tv-play104.
+Non autorizzati: merge su main, workflow, LIVE, spese. Richiesta delle 01:13: chiudere solo le operazioni C30 verificabili.
+
+A) CONTROLLI PRIMA DEL PUSH (tutti PASS)
+ HEAD remoto staging = e34a244 (main 71786fd). Play105_C29.zip 802cddfa… OK, testzip OK, SHA256SUMS interni OK; Master C29 94693eee…
+ e patch 8ad797e6… identici a quelli consegnati. 45 file, solo play105/, play106/qa-c29/, Master C29, CLAUDE.md, MASTER.txt;
+ nessun file .github, wrangler, .env, segreto o di altri progetti.
+
+B) COMMIT E PUSH (online, GitHub) — eseguiti con SALVA_SU_GITHUB_C29.sh
+ 08c1a77a101c8bea56704bab2d9991b76bb09a08, padre e34a244; push e34a244..08c1a77 su staging/film-serie-tv-play104.
+ Verifica: ls-remote staging = 08c1a77, main invariato 71786fd; diff remoto SHA-256 = 8ad797e6… (= patch C29);
+ build ricostruita da git archive del commit remoto = build C29 collaudata (diff -r vuoto); test strutturale PASS.
+
+C) TEST SULLA BUILD DA GITHUB 08c1a77 (laboratorio, qa-c30/build_da_github_08c1a77) — invariati
+ CLS Home cls5 7/7 ≤ 0,10 (max 0,078), GPT C25 7/7 PASS; 8 pagine secondarie a 720/768/800/1280: 32/32 ≤ 0,051;
+ PIN 22/22 a 393 e 1280; nav/accessibilità 7/7; intestazione 0%; mobile_qa 3/3; profile_recovery 4/4; contrasto 0/24; Play101 15/16.
+
+GATE: 3/3 — avanzamento collaudato su GitHub (Play104 C26 d2cc087, Play105 C28 e34a244, Play105 C29 08c1a77).
+ Lo staging ONLINE (anteprima Cloudflare) resta DA VERIFICARE. 3/3 NON autorizza automaticamente il LIVE: serve una nuova
+ autorizzazione esplicita e la verifica dello staging online. LIVE NO-GO. main invariato.
+
+D) C30 IN LABORATORIO (NON su GitHub) — play105/play105-nav.css regole 4-8 e play105/install.py
+ Navigazione senza JavaScript (strumenti/nojs.py): prima, sopra 600 px le pagine secondarie (C29) e la Home (regola inline
+ preesistente) mostravano solo il marchio. Ora le regole di riserva valgono solo con @media (scripting: enabled) e con
+ @media (scripting: none) i link reali della barra statica (a[href]) sono visibili, anche in Home (9 voci, 4 link interni).
+ I pulsanti che funzionano solo con JavaScript e la ricerca (senza action) restano come prima.
+ CLS a 1920 px, cause misurate fotogramma per fotogramma (strumenti/trace_main.py):
+  1) le 7 pagine di sezione nascono come copia della Home: #ga17home (617 px) e #home-collections (~2.500 px) visibili finché il
+     routing non sceglie la vista → nascosti solo con JS e solo finché la vista Home non è corrente
+     ([data-view="top"][aria-current=page]); verificato che tornando alla Home dall'interno di /anime/ ricompaiono;
+  2) /cinema/ e /serie-tv/: .rc14-section (75 px) inserita prima di #browseView → riserva 87 px (75 + margine esistente di 12);
+  3) titolo .rc14-page inserito vuoto e riempito nel secondo script → min-height 62 px (valore finale);
+  4) barra statica 1320 → 1380 px quando il parser legge un <style> successivo nel body → valore finale anticipato (≥ 1321 px);
+  5) riga dei filtri flex → grid per un altro <style> nel body → valore finale anticipato ([hidden] escluso).
+  Le pagine sono marcate dall'installatore: html data-p105-sezione="extra" (cinema, serie-tv) o "vista" (anime, novita,
+  calendario, prossimamente, preferiti); Home e /profilo/ esclusi.
+ Risultati 1920×1080 (C28 remoto → C29 → C30): anime 0,057 → 0,05–0,10 → 0,001; cinema 0,96 → 0,25 → 0,026; serie-tv 0,96 → 0,25
+  → 0,026; novita 0,93 → 0,26 → 0,049 (picchi 0,11–0,155 in ~1 caricamento su 3); calendario 0,93–0,99 → 0,26 → 0,052 (picco 0,114);
+  prossimamente 1,0 → 0,26 → 0,057; preferiti 0,93 → 0,26 → 0,054 (picco 0,110); profilo 0,120 → 0,017 → 0,018.
+ Regressioni C30 (laboratorio): CLS Home cls5 7/7 (max 0,078), GPT 7/7 PASS; 8 pagine a 720/768/800/1280: 32/32 ≤ 0,051;
+  PIN 22/22 a 393 e 1280; nav/accessibilità 7/7; intestazione 0%; mobile_qa 3/3; profile_recovery 4/4.
+  NON rieseguiti su C30: contrasto e Play101 (C30 non cambia colori né la Home con JavaScript attivo).
+
+E) DA FARE (cause note, NON corrette in C30)
+ - Picchi intermittenti a 1920 px su novita/calendario/preferiti (0,11–0,155): causa dimostrata (qa trace): la vista nasconde la
+   sezione rapida (48 px + 12) e il titolo #heading risale di 60 px (911 → 851). La sezione resta visibile su anime, cinema,
+   serie-tv; è [hidden] su novita, calendario, prossimamente, preferiti. Correzione proposta, non applicata: nascondere
+   section.quick su quelle 4 pagine solo con JS e solo prima che il routing marchi la vista.
+ - /profilo/ a 360 px: salto intermittente preesistente (C28 3/8, C29 2/8). NON analizzato in C30.
+ - Staging online (Cloudflare) da verificare; nessun workflow avviato.
+
+F) CONSEGNA: Play105_C30_su_08c1a77.patch + SALVA_SU_GITHUB_C30.sh (PREDISPOSTO, NON ESEGUITO). Nessuna modifica remota dopo 08c1a77.
+===== FINE C30 =====
+
+===== C31 — CLAUDE: STABILITÀ CLS E PAGINE DI ACQUISTO (18/12/2026, ~09:15) =====
+Base: GuardaAnime 08c1a77 (staging/film-serie-tv-play104) + Play105_C30.zip verificato (fa939a7b…, testzip OK, SHA256SUMS interni OK;
+08c1a77 + patch C30 dello ZIP = area di lavoro; build ricostruita = build C30). Portale: digirolamorocco main a5b1ca1 (copia pulita).
+Nessuna spesa, commit, push, workflow, merge, deploy, LIVE; nessun acquisto, addebito, rimborso o modifica Stripe/Cloudflare.
+
+A) GUARDAANIME — CLS (laboratorio)
+ 1) /profilo/ a 360 px (e TUTTE le pagine secondarie ≤ 600 px) — CAUSA DIMOSTRATA E CORRETTA.
+    Il salto compare solo al primo caricamento a freddo (1 su 10, t ≈ 800 ms): preferences58.js arriva dopo il primo disegno e
+    con esso tutti gli script successivi. Riprodotto a comando ritardando quello script (strumenti/freddo.py): /profilo/ 0,626,
+    /anime/ 0,640. Prima di JS: barra statica 206 px + ricerca 66 px, banner nascosto dal tema
+    (html:not([data-ga-home]) body .spot18{display:none!important}); dopo: barra 160 + titolo 62 + banner 569-684 px + pillola 52.
+    Correzione (play105-nav.css regola 10, solo ≤ 600 px, solo con JS, fuori dalla Home): barra statica ridotta al marchio e alta
+    160 px, riserva 62 px per il titolo, banner visibile prima di .hero101, riserva 52 px per la pillola.
+    A freddo dopo: /anime/ 0,028 · /novita/ 0,020-0,023 · /profilo/ 0,028-0,030 (360/393). Home invariata (0,063/0,080).
+ 2) Picchi a 1920 px su novita/calendario/preferiti — NON RISOLTI. Tentate due versioni di una regola che nasconde sezione rapida e
+    filtri sulle pagine «vista» (prima del routing; poi salvo vista ricerca): nessun beneficio dimostrato (massimi 0,086-0,146),
+    quindi RIMOSSE. Stato C31 (4 caricamenti, 1920×1080): anime 0,001 · cinema 0,026 · serie-tv 0,026 · novita 0,015-0,057 ·
+    calendario 0,051-0,114 · prossimamente 0,057-0,113 · preferiti 0,046-0,110 · profilo 0,017-0,018. Causa residua: rendering
+    asincrono di stato/paginazione/risultati dopo il routing; serve uno scheletro della lista risultati (prossimo ciclo).
+ Risultati C31 (build finale, qa-c31/laboratorio): Home cls5 7/7 (max 0,078), GPT C25 7/7 PASS; pagine secondarie
+ 360/393/720/768/800/1280 tutte ≤ 0,051 (una misura 0,040); PIN 22/22 a 393 e 1280; nav/accessibilità 7/7; senza JS: Home 9 voci,
+ secondarie 14 (360) / 17 (1280); intestazione 0%; mobile_qa 3/3; profile_recovery 4/4; contrasto 0/24; Play101 15/16 (come main).
+
+B) PAGINE E PERCORSI DI ACQUISTO REALMENTE PRESENTI
+ - GuardaAnime (Film e Serie TV): NESSUN percorso di acquisto (unica occorrenza «Stripe» = personaggio «Star and Stripe»).
+ - Portale digirolamorocco.com: /shop/ (indice), 10 pagine prodotto, /shop/stripe/ (carrello, checkout, pagina d'ordine, recupero
+   codice, download), API /api/stripe/{products,checkout,webhook,order,download,diagnostics} in worker.mjs; cartaceo «Once Dreamed»
+   venduto su Peecho (esterno).
+ - Online, sola lettura: /api/stripe/products → checkout attivo, «At the Piano» 12,99 € acquistabile (unico); altri 8 non
+   acquistabili («Everything Flows» senza prezzo). /api/stripe/diagnostics → mode live, ready true, tutte le verifiche true
+   (diagnostica PUBBLICA: andrebbe disattivata, STRIPE_DIAGNOSTICS=false; non modificato).
+
+C) DIFETTO CRITICO TROVATO E CORRETTO (portale, public/shop/stripe/cart.js v53, identico online)
+ Il pulsante «Vai al pagamento» legge d.deferred prima di «const d = await r.json()» nello stesso blocco: ReferenceError (zona morta
+ temporale) prima della fetch → «Pagamento non disponibile», ZERO richieste di checkout (verificato nel browser su main a5b1ca1).
+ Con il server live pronto, oggi nessun cliente può avviare il pagamento di «At the Piano».
+ Correzione: cart.js riscritto leggibile (v131) con la stessa logica di sicurezza; variabili separate (catalog/out).
+
+D) MIGLIORAMENTI DELLA PAGINA D'ORDINE (portale)
+ Schede con titolo, prezzo e stato separati; acquistabili in cima; non acquistabili in sezione propria dopo il riepilogo;
+ riepilogo ordine (articoli, totale, condizioni, consenso, pulsante; laterale e fisso su desktop ≥ 900 px); risolto il testo
+ schiacciato a 74 px dei prodotti senza copertina (griglia imposta da rocco-edition-6.css); caselle ≥ 24 px; messaggi d'errore
+ precisi con «Nessun addebito effettuato» (503, 400, 409 scaduta, rete assente, rete lenta con limite 20 s); stato «Apertura del
+ pagamento sicuro…» con aria-busy; nota «nessun dato della carta passa da questo sito».
+
+E) COLLAUDI DEL PORTALE — distinzione richiesta
+ SIMULATI (Playwright, risposte /api/stripe/* finte, checkout.stripe.com intercettato): checkout-client-browser.test.py 28/28 —
+   catalogo e ordinamento, prezzi = catalogo reale, nessun duplicato, consenso obbligatorio, POST reale con corpo corretto,
+   idempotenza, 503/400/409/rete assente/rete lenta, URL non Stripe rifiutato, reindirizzamento solo a checkout.stripe.com, codice
+   ricordato solo su richiesta, pagina d'ordine paid/pending/expired/revoked, codice non valido, catalogo lento, layout 360/768/1280
+   senza scorrimento né testo schiacciato, nessun errore JS. Su main a5b1ca1 il clic produce 0 richieste.
+ AUTOMATICI DEL REPOSITORY: node --test 129/129 (main e C31); public-assets 1355 riferimenti OK.
+ INTEGRAZIONE VERIFICATA (sola lettura): prodotti e diagnostica online; cart.js online = v53 difettoso; Peecho: collegamento valido,
+   prezzo 21,90 € = sito.
+ TRANSAZIONI REALI: NESSUNA. Nessun checkout reale, nessuna sessione Stripe creata, nessun addebito, rimborso o webhook reale.
+ Backend (lettura del codice, worker.mjs, non modificato): controllo Origin, Content-Type, limite 4 KB, consenso, ordini idempotenti
+ con token salvato come hash, scadenza 1 h/2 h, webhook firmato e coerente in modalità/importo/valuta, revoca su rimborso totale o
+ contestazione, download solo per ordini pagati con token Bearer. Pagina d'ordine: X-Frame-Options DENY, nosniff,
+ Permissions-Policy, meta referrer no-referrer, codice solo nell'hash. Nessun segreto nel repository fuori dai test.
+ Collegamenti: 0 interni rotti su /shop/ e 10 pagine prodotto; 9 link d'acquisto, tutti verso prodotti del catalogo.
+
+F) APERTI
+ - Picchi CLS a 1920 px su calendario/prossimamente/preferiti/novita (0,11-0,146 in parte dei caricamenti).
+ - Portale: diagnostica Stripe pubblica; nessuna Content-Security-Policy; «Everything Flows» senza prezzo; Peecho mostra la stima di
+   spedizione del paese rilevato (sito: «stimata 10 € in Italia»).
+ - Staging online da verificare: GuardaAnime non ha uno staging Cloudflare; il portale non pubblica da GitHub Actions (vedi
+   PIANO_STAGING_E_ROLLBACK_C31.txt).
+GATE: GuardaAnime 3/3 su GitHub (08c1a77); C30+C31 solo in laboratorio. Portale: correzione checkout solo in laboratorio. LIVE NO-GO.
+===== FINE C31 =====
+===== C31-FST — CLAUDE: FILM E SERIE TV PLAY104–106, UI CINEMATOGRAFICA E CLS (18/12/2026) — TERZO AGGIORNAMENTO COLLAUDATO (LABORATORIO) =====
+Base: GuardaAnime 08c1a77 (staging/film-serie-tv-play104, Master C29 autentico) + lavoro C30/C31 di laboratorio.
+Verificato all'avvio: area di lavoro = 08c1a77 + Play105_C31_su_08c1a77.patch (sha256 d936f910…).
+Nessuna spesa, commit, push, workflow, merge, migrazione al Portale o LIVE. Il collaudo è solo di laboratorio (Chrome headless,
+server locale con build ricostruita: RC12 + Play92–104 + Play105 + CSP99). Nulla di questo ciclo è verificato online.
+
+A) CLS A 1920 px SULLE PAGINE «VISTA» — RISOLTO (play105-nav.css regola 11; install.py)
+ Cause misurate: (1) la vista nasconde in ritardo la sezione rapida e i filtri (il titolo risale di 60 px); (2) paginazione e area
+ streaming compaiono/scompaiono durante il rendering asincrono.
+ Correzione: le pagine novita/calendario/prossimamente/preferiti sono marcate data-p105-sezione="vista" (anime ora «catalogo», così il
+ catalogo resta invariato); con JS e ≥ 601 px sezione rapida e filtri nascosti fin dal primo disegno, salvo nella vista Ricerca;
+ paginazione e #streamingSection restano nel layout ma invisibili per 0,9 s (visibility: non conta nel CLS, nessuno spostamento).
+ Prima: 0,11–0,146 in parte dei caricamenti. Dopo, 1920×1080, 4 caricamenti: novita 0,001–0,003 · calendario 0,003–0,004 ·
+ prossimamente 0,001–0,004 · preferiti 0,001–0,002 · anime 0,001 · cinema/serie-tv 0,026 · profilo 0,018.
+ Funzionale: paginazione visibile dopo il ritardo, #status sempre visibile, ricerca da /novita/ → vista Ricerca con sezione rapida
+ visibile e «49 schede trovate».
+
+B) /profilo/ A 360 px — già corretto in C31 (regola 10), riconfermato: a freddo 0,028 (360) / 0,030 (393); normale 0,000.
+
+C) SCHEDE FILM E SERIE TV — LEGGIBILITÀ E GRAFICA (play105-nav.css regola 12)
+ Difetto trovato: tema chiaro, schede senza locandina (img.posterUnavailable, caso reale quando una locandina esterna non carica):
+ studio.css dà a .info un fondo scuro (#1d2122) ma il testo restava scuro: anno/episodi/voto 2,09:1, generi 1,08:1, fonte 2,09:1.
+ Il titolo era un pulsante bianco con bordo e angoli, simile a un campo di testo.
+ Correzione: titolo come vero titolo tipografico (nessun riquadro, grassetto, allineato a sinistra, area cliccabile ≥ 44 px,
+ sottolineatura al passaggio, anello di focus da tastiera); testo chiaro nelle schede senza locandina; margine interno al
+ collegamento «Guida episodi». Specificità alzata con body:not(#p106-x) perché editorial.css usa un :is() con #summary28.
+ Dopo: /anime/ 393 e 1280, tema chiaro e scuro: 0 elementi sotto 4,5:1 su 8 (minimo 10,77; meta 11,53; generi 14,86).
+ Home: 0 su 6 in entrambi i temi.
+ Home, banner, menu e ricerca: rivisti negli screenshot; nessun difetto misurabile residuo, non modificati per non rischiare CLS.
+
+D) COLLAUDI SULLA BUILD FINALE (laboratorio, play106/qa-c31fst/laboratorio)
+ Home cls5 7/7 (max 0,055 a 720) · Home GPT C25 7/7 PASS (max 0,086) · pagine secondarie 8 × 7 larghezze: tutte ≤ 0,051
+ (720 px = 0,051 come C31) · a freddo mobile: secondarie 0,020–0,030, Home 0,064/0,078 · PIN reale 22/22 a 393 e 1280 ·
+ nav/accessibilità 7/7 larghezze senza difetti · senza JS: Home 9 voci, secondarie 14 (360) / 17 (1280) · intestazione che copre
+ la pagina 0% · mobile_qa 3/3 · profile_recovery 4/4 · contrasto pagine 0 sotto soglia su 24 · Play101 15/16, identico a C31 e main
+ (overflow_360 False come prima) · test_play105.py strutturale + installazione PASS.
+ Screenshot autentici: play106/qa-c31fst/screenshot (Home, catalogo, cinema 1920, serie-tv 393 scuro, novita 1920, profilo 360).
+ Limite dichiarato: in laboratorio le locandine esterne (MyAnimeList, Jikan, Simkl) non sono raggiungibili; le schede mostrano il
+ ripiego grafico. Login, contenuti, collegamenti e funzioni: invariati (nessun file JS o di autenticazione modificato).
+
+E) FILE MODIFICATI: play105/play105-nav.css (regole 11–12), play105/install.py (marcatore «catalogo»), play105/test_play105.py,
+ CLAUDE.md, MASTER.txt, questo Master, play106/qa-c31fst/.
+F) CONSEGNA: Play106_C31FST_su_08c1a77.patch + ZIP con SHA256SUMS + SALVA_SU_GITHUB_C31FST.sh (PREDISPOSTO, NON ESEGUITO).
+GATE: 3/3 su GitHub fino a 08c1a77; C30 + C31 + C31-FST costituiscono il terzo aggiornamento collaudato SOLO IN LABORATORIO.
+Il salvataggio su staging e qualsiasi migrazione o LIVE richiedono nuova autorizzazione esplicita. LIVE NO-GO.
+===== FINE C31-FST =====

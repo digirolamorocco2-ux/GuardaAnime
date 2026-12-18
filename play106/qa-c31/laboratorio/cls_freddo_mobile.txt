@@ -1,0 +1,8 @@
+/anime/ 360 ritardo 900 CLS 0.028
+/anime/ 393 ritardo 900 CLS 0.023
+/novita/ 360 ritardo 900 CLS 0.020
+/novita/ 393 ritardo 900 CLS 0.023
+/profilo/ 360 ritardo 900 CLS 0.028
+/profilo/ 393 ritardo 900 CLS 0.030
+/ 360 ritardo 900 CLS 0.063
+/ 393 ritardo 900 CLS 0.080
