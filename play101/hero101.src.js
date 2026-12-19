@@ -1,1 +1,1 @@
-placeholder-will-replace
+CONTENT_PLACEHOLDER
