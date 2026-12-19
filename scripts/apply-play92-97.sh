@@ -21,6 +21,7 @@ python3 "$repo/play107/install.py" "$root"  # Play107: CSS e script UI scritti n
 python3 "$repo/play108/install.py" "$root"  # Play108: Jikan pubblico dismesso 2026-10-01; usa mirror Jikan v4 compatibile
 python3 "$repo/play109/install.py" "$root"  # Play109: evita CLS su home top view (catalogo locale, niente sostituzione online)
 python3 "$repo/play112/install.py" "$root"; python3 "$repo/play112/static-test.py" "$root"  # Play112: riserve di spazio CLS prima del primo paint
+python3 "$repo/play113/install.py" "$root"; python3 "$repo/play113/static-test.py" "$root"; node --check "$root/public/play113/sources113.js"  # Play113: fonti ufficiali verificate come embed con player a facciata
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
