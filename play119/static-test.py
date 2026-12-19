@@ -1,4 +1,4 @@
-"""Verifica statica Play119: salto al contenuto, preconnect, immagini async.
+"""Verifica statica Play119: preconnect per le copertine, immagini async.
 
 Uso: python3 play119/static-test.py <release_root>
 """
@@ -7,9 +7,6 @@ import sys
 from pathlib import Path
 
 pub = Path(sys.argv[1]) / "public"
-css = pub / "play119" / "a11y.css"
-assert css.is_file(), css
-assert ".skip119:focus" in css.read_text(encoding="utf-8")
 
 HOSTS = ("https://cdn.myanimelist.net", "https://media.kitsu.app", "https://s4.anilist.co")
 
@@ -18,16 +15,10 @@ assert pages
 
 with_main = [f for f in pages if 'id="play83-content"' in f.read_text(encoding="utf-8")]
 assert len(with_main) > 20, len(with_main)
-
 for f in with_main:
     t = f.read_text(encoding="utf-8")
-    body = re.search(r"<body\b[^>]*>", t, re.I)
-    assert body, f
-    first = t[body.end():].lstrip()
-    assert first.startswith('<a class="skip119" href="#play83-content">'), f
-    assert 'href="/play119/a11y.css"' in t, f
-    assert '<link rel="stylesheet" href="/play118/contrast.css">' not in t or \
-        t.index('href="/play119/a11y.css"') < t.index('href="/play118/contrast.css"'), f
+    assert 'class="skip119"' not in t, f
+    assert t.count('play83Skip') == 1, f
 
 hinted = 0
 for f in pages:
@@ -39,6 +30,6 @@ for f in pages:
     assert not re.search(r"<img(?![^>]*\bdecoding=)[^>]*>", t, re.I), f
 
 print(
-    f"PASS Play119: salto al contenuto su {len(with_main)} pagine, "
-    f"{hinted} preconnect verso le origini delle copertine, nessuna img senza decoding async"
+    f"PASS Play119: {hinted} preconnect verso le origini delle copertine, "
+    f"nessuna img senza decoding async, un solo salto al contenuto su {len(with_main)} pagine"
 )
