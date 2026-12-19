@@ -67,7 +67,11 @@ node --check public/play77/player.js
 node --check public/local-video/controls.js
 node --check public/spazio27/video.js
 # Preserve all previous static assertions before expanding the local catalogue.
-python3 "$repo/play79/install.py" public
+if [ -n "${GA_MEDIA_CACHE:-}" ] && [ -d "$GA_MEDIA_CACHE" ]; then
+  python3 "$repo/play79/install.py" public "$GA_MEDIA_CACHE"
+else
+  python3 "$repo/play79/install.py" public
+fi
 python3 "$repo/play79/worker-install.py" .
 node --check worker.mjs
 python3 "$repo/play73/check-config.py" .
