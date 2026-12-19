@@ -1,0 +1,34 @@
+:root{--p118-ink:#0e1a2b;--p118-line:#e3e7ef;--p118-accent:#a63c05}
+
+/* I pannelli "streaming" usano --panel e --pe-* del tema scuro: su pagina chiara
+   il testo finiva chiaro su chiaro (o scuro su scuro). */
+#streamingSection{
+  --panel:#ffffff!important;
+  --pe-panel:#ffffff!important;
+  --pe-ink:#0e1a2b!important;
+  --pe-page:#0e1a2b!important;
+  --pe-muted:#4a5568!important;
+  background:#fff!important;
+  border:1px solid var(--p118-line);
+  border-radius:18px;
+  padding:2px 18px;
+}
+#streamingSection > section,
+#local-streaming,
+#direct{background:transparent!important;border:0}
+#streamingSection :is(h1,h2,h3,h4,p,li,span,div,summary,label,strong){color:var(--p118-ink)!important}
+#streamingSection a{color:var(--p118-accent)!important}
+
+/* riepiloghi e numerazione pagina: il colore arriva da var(--pe-ink) chiaro */
+summary,
+#page{--pe-ink:#0e1a2b!important}
+
+/* etichetta sopra la copertina del banner: pastiglia scura, leggibile su ogni poster */
+body .kind20{
+  --pe-muted:#f5f6fa!important;
+  background:rgba(10,14,15,.78)!important;
+  color:#f5f6fa!important;
+  padding:2px 8px;
+  border-radius:999px;
+  display:inline-block;
+}
