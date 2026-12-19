@@ -10,7 +10,7 @@
  const pick=(k,fb)=>{const v=ck(k)||ls(k);return L.includes(v)?v:fb};
  const mode=pick('dr_language_v1',pick('dr-language-mode',pick('play.language.v1','auto')));
  const nav=(navigator.language||'en').slice(0,2).toLowerCase();
- const lang=mode==='auto'?(['it','en','es'].includes(nav)?nav:'en'):mode;
+ const lang=mode==='auto'?(['it','en','es'].includes(nav)?nav:'it'):mode;
  const NAMES={it:'Film e Serie TV',en:'Movies & TV Series',es:'Películas y Series'};
  const NAME=NAMES[lang]||NAMES.it;
  const HOME={it:'Home',en:'Home',es:'Inicio'}[lang]||'Home';

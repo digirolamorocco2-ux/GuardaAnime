@@ -9,7 +9,7 @@ const local=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const choose=(k,fb)=>{const v=cookie(k)||local(k);return langs.includes(v)?v:fb};
 const mode=choose('dr_language_v1',choose('dr-language-mode',choose('play.language.v1','auto')));
 const auto=(navigator.language||'en').slice(0,2).toLowerCase();
-const lang=mode==='auto'?(['it','en','es'].includes(auto)?auto:'en'):mode;
+const lang=mode==='auto'?(['it','en','es'].includes(auto)?auto:'it'):mode;
 document.documentElement.lang=lang;
 if(lang==='it')return;
 const col=lang==='en'?0:1;
