@@ -12,8 +12,7 @@ Nessuna rimozione di CSS, script o immagini esistenti senza prova.
 Nessun download o riuso dei video incorporati: resta il player a facciata.
 
 STATO
-Staging pronto e verificato. Pubblicazione non eseguita, in attesa di
-autorizzazione esplicita.
+PUBBLICATO IN PRODUZIONE il 19/12/2026 su autorizzazione esplicita dell'utente.
 
 1. CONTINUITÀ
 Play119  preconnect alle origini delle copertine, decoding async, un solo salto al contenuto.
@@ -97,3 +96,32 @@ play122/screenshots/            immagini di verifica
 
 I master precedenti (GuardaAnime_3.0_RC9_Master.txt, RC10, play104/MASTER_CUMULATIVO_*.txt)
 restano intatti e valgono come storico.
+
+9. PUBBLICAZIONE LIVE (19/12/2026)
+Autorizzazione esplicita dell'utente alla pubblicazione del commit b579057.
+Merge su main: 44f6220 (merge --no-ff di staging/film-serie-tv-play120-editorial).
+Deploy: Cloudflare Workers Builds sul push di main, nessun comando manuale,
+nessuna credenziale Cloudflare usata da questa sessione. La build di produzione
+e' quella di scripts/deploy-release.sh, che ricostruisce l'albero dalla release
+RC12 verificata per sha256 e applica tutti i Play, Play122 compreso.
+Pubblicato osservato alle 22:59 UTC del 19/12/2026.
+URL: https://play.digirolamorocco.com
+Marcatori verificati in produzione:
+  /play122/catalog.css        200, ETag 36d8b69adee428be2d55a433b20634c4
+  /play122/sources122.json    200, registro castle-house-play122-fonti v1
+  Home                        contiene «In evidenza dal catalogo»
+Risultati delle verifiche in produzione (play122/verify-live.py):
+  Home 1440 e 393, chiaro e scuro: un solo H1, nessun overflow, nessun
+  contenuto misto, zero errori in console, fascia editoriale presente.
+  Catalogo 1366: CLS 0,0170 (scatti 0,0047 link di testata, 0,0082 link di
+  testata, 0,0041 sezione fonti), riga di stato delle fonti presente,
+  undici schede di fonte, sette player, nessun iframe caricato prima del clic.
+  Ricerca del catalogo «spring»: 1 risultato su 22.
+  Ponte di ricerca /local-video/catalogo?q=spring: campo compilato e un
+  risultato sia a 393 sia a 1366.
+  Temi chiaro e scuro: nessuna regressione visibile.
+Nessuna regressione grave: rollback non eseguito.
+Screenshot di produzione: play122/screenshots-live/.
+Rollback, se servisse: git revert -m 1 44f6220 (il push riattiva la build di
+Cloudflare) oppure git reset --hard 7b9b92b con push forzato sul ramo main.
+
