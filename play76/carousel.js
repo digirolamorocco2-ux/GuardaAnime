@@ -8,10 +8,10 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0, start = null;
   const imageState = () => {
-    if (!cover.complete) { if (intro) intro.hidden = motion.matches; return; }
-    if (intro) intro.hidden = true;
+    if (!cover.complete) { return; }
     spot.dataset.coverError = String(!cover.naturalWidth);
-    spot.classList.toggle('arrived27', Boolean(cover.naturalWidth));
+    // Avoid toggling arrived27 on cover load: the CSS animation (transform) was
+    // being measured as layout shift. Keep the badge static to reduce CLS.
   };
   cover.addEventListener('load', imageState);
   cover.addEventListener('error', imageState);
