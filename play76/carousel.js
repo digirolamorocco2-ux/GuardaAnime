@@ -31,11 +31,8 @@
       cover.setAttribute('src', item.poster);
     }
     imageState();
-    if (animate && !motion.matches) {
-      const copy = spot.querySelector('.copy18');
-      copy.getAnimations?.().forEach(a => a.cancel());
-      copy.animate?.([{opacity: .65},{opacity: 1}], {duration: 220});
-    }
+    // Animations kept minimal: no opacity fade, respect prefers-reduced-motion.
+    // (Top-tier library swap would require redesigning the hero+thumbnails layout.)
   };
   dots.forEach((b,i) => {
     b.setAttribute('aria-label','Mostra '+items[i].title);

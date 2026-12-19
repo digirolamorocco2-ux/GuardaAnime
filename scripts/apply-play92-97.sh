@@ -18,6 +18,7 @@ python3 "$repo/play103/install.py" "$root"; node --check "$root"/public/preferen
 python3 "$repo/play104/install.py" "$root"  # Play104: mobile layout + portal return; staging only   # Play103: banner cinematografico, barra, player, tema automatico
 python3 "$repo/play105/install.py" "$root"  # Play105: navigazione, ricerca e accessibilità; staging only
 python3 "$repo/play107/install.py" "$root"  # Play107: CSS e script UI scritti nell'HTML statico (Workers Assets non esegue il Worker sui file esistenti)
+python3 "$repo/play108/install.py" "$root"  # Play108: Jikan pubblico dismesso 2026-10-01; usa mirror Jikan v4 compatibile
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
