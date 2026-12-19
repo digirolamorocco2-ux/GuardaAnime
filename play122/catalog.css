@@ -1,0 +1,54 @@
+/* Play122 — catalogo: due blocchi nascono dal JavaScript dopo il primo
+   disegno (la barra s98 dentro #play87-search e la fascia filtri dentro
+   #play91-local). Il segnaposto riserva l'altezza che quei blocchi
+   occuperanno; play122/catalog-cls.js lo accorcia quando arrivano. */
+
+#play87-search > .p122-search-space {
+  height: 159px;
+}
+
+#play91-local > .p122-tools-space {
+  height: 342px;
+}
+
+@media (min-width: 401px) {
+  #play87-search > .p122-search-space {
+    height: 139px;
+  }
+
+  #play91-local > .p122-tools-space {
+    height: 293px;
+  }
+}
+
+@media (min-width: 601px) {
+  #play91-local > .p122-tools-space {
+    height: 256px;
+  }
+}
+
+@media (min-width: 761px) {
+  #play87-search > .p122-search-space {
+    height: 138px;
+  }
+
+  #play91-local > .p122-tools-space {
+    height: 262px;
+  }
+}
+
+@media (min-width: 821px) {
+  #play91-local > .p122-tools-space {
+    height: 228px;
+  }
+}
+
+.p122-sources-note {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--pe-accent, #b4451f);
+  border-radius: 0 10px 10px 0;
+  background: var(--pe-panel, #f3f4f6);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}

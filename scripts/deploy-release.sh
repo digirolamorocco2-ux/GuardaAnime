@@ -18,8 +18,13 @@ repo="$(pwd)"
 trap 'rm -rf "$tmp"' EXIT
 if [ -n "${GA_BASE:-}" ]; then cp "$GA_BASE" "$tmp/release.zip"; else curl --fail --location --retry 3 https://github.com/digirolamorocco2-ux/GuardaAnime/releases/download/RC12/GuardaAnime_RC12_Smart_Filters.zip -o "$tmp/release.zip"; fi
 echo "69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94  $tmp/release.zip" | sha256sum -c -
-unzip -tq "$tmp/release.zip"
-unzip -q "$tmp/release.zip" -d "$tmp/source"
+if command -v unzip >/dev/null 2>&1; then
+  unzip -tq "$tmp/release.zip"
+  unzip -q "$tmp/release.zip" -d "$tmp/source"
+else
+  python3 -m zipfile -t "$tmp/release.zip" >/dev/null
+  python3 -m zipfile -e "$tmp/release.zip" "$tmp/source"
+fi
 config="$(find "$tmp/source" -name wrangler.toml -type f -print -quit)"
 test -n "$config"
 cd "$(dirname "$config")"

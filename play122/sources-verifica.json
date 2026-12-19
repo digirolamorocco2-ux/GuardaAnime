@@ -1,0 +1,149 @@
+{
+ "format": "castle-house-play122-verifica",
+ "version": 1,
+ "data": "2026-12-19T22:28:20+00:00",
+ "metodo": "oEmbed pubblico + pagina del video con gl=IT, senza chiavi API",
+ "nota": "La pagina con gl=IT risponde come se la richiesta arrivasse dall'Italia; resta una verifica indiretta, da ripetere da un collegamento italiano.",
+ "items": [
+  {
+   "id": "PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+   "kind": "playlist",
+   "title": "Holly e Benji – La serie completa",
+   "channel": "Yamato Animation",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "Holly e Benji - La serie completa",
+    "author": "Yamato Animation",
+    "author_url": "/@YamatoEntertainment"
+   },
+   "italia": {
+    "ok": false,
+    "status": "SCONOSCIUTO",
+    "reason": "",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  },
+  {
+   "id": "PL8jk9jEnr_70g4kcPxml7cpwVq7n9MemL",
+   "kind": "playlist",
+   "title": "Holly e Benji – seconda playlist",
+   "channel": "Yamato Animation",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "Holly e Benji",
+    "author": "Yamato Animation",
+    "author_url": "/@YamatoEntertainment"
+   },
+   "italia": {
+    "ok": false,
+    "status": "SCONOSCIUTO",
+    "reason": "",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  },
+  {
+   "id": "PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+   "kind": "playlist",
+   "title": "Fire Force – stagione 1, sottotitoli italiani",
+   "channel": "Yamato Animation",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "FIRE FORCE: Season 1 [Sub Ita]",
+    "author": "Yamato Animation",
+    "author_url": "/@YamatoEntertainment"
+   },
+   "italia": {
+    "ok": false,
+    "status": "SCONOSCIUTO",
+    "reason": "",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  },
+  {
+   "id": "qboYyPUBUys",
+   "kind": "video",
+   "title": "Esplorazioni Pokémon – ep. 1",
+   "channel": "Il Canale Pokémon Italiano Ufficiale",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "Benvenuto, Pikachu! | Episodio 1 della serie Esplorazioni Pokémon",
+    "author": "Il Canale Pokémon Italiano Ufficiale",
+    "author_url": "https://www.youtube.com/@PokemonUfficiale"
+   },
+   "italia": {
+    "ok": false,
+    "status": "LOGIN_REQUIRED",
+    "reason": "Accedi per confermare di non essere un bot",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  },
+  {
+   "id": "ZRsngtNbCyo",
+   "kind": "video",
+   "title": "Gundam SEED – Special Digest",
+   "channel": "GUNDAM CHANNEL INTL",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "Special Digest | \"MOBILE SUIT GUNDAM SEED\"",
+    "author": "GUNDAM CHANNEL INTL",
+    "author_url": "https://www.youtube.com/@GundamInfo"
+   },
+   "italia": {
+    "ok": false,
+    "status": "LOGIN_REQUIRED",
+    "reason": "Accedi per confermare di non essere un bot",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  },
+  {
+   "id": "onKE2Ucs6oo",
+   "kind": "video",
+   "title": "Gundam SEED Destiny – Special Digest",
+   "channel": "GUNDAM CHANNEL INTL",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "Special Digest | \"MOBILE SUIT GUNDAM SEED DESTINY\"",
+    "author": "GUNDAM CHANNEL INTL",
+    "author_url": "https://www.youtube.com/@GundamInfo"
+   },
+   "italia": {
+    "ok": false,
+    "status": "LOGIN_REQUIRED",
+    "reason": "Accedi per confermare di non essere un bot",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  },
+  {
+   "id": "PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+   "kind": "playlist",
+   "title": "Gundam SEED ECLIPSE",
+   "channel": "GUNDAM CHANNEL INTL",
+   "embed": {
+    "ok": true,
+    "status": 200,
+    "title": "Mobile Suit Gundam SEED ECLIPSE",
+    "author": "GUNDAM CHANNEL INTL",
+    "author_url": "/@GundamInfo"
+   },
+   "italia": {
+    "ok": false,
+    "status": "SCONOSCIUTO",
+    "reason": "",
+    "regionRestriction": "",
+    "isAvailableInCountry": ""
+   }
+  }
+ ]
+}

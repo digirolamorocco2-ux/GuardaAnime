@@ -1,0 +1,99 @@
+FILM E SERIE TV — MASTER CUMULATIVO PLAY122
+19 dicembre 2026
+Progetto pubblico: Film e Serie TV — sezione Play di digirolamorocco.com
+Repository: digirolamorocco2-ux/GuardaAnime
+Ramo di lavoro: staging/film-serie-tv-play120-editorial
+Base Play122: 3cfa2e9 (Play121)
+Main e origin/main: 7b9b92b (backup Play120)
+
+VINCOLI RISPETTATI
+Nessuna spesa. Nessun merge su main. Nessun deploy LIVE. Nessuna PR verso main.
+Nessuna rimozione di CSS, script o immagini esistenti senza prova.
+Nessun download o riuso dei video incorporati: resta il player a facciata.
+
+STATO
+Staging pronto e verificato. Pubblicazione non eseguita, in attesa di
+autorizzazione esplicita.
+
+1. CONTINUITÀ
+Play119  preconnect alle origini delle copertine, decoding async, un solo salto al contenuto.
+Play120  palette a dichiarazione unica, un solo H1, dimensioni delle immagini,
+         fascia editoriale a sei categorie, ponte di ricerca verso il catalogo.
+Play121  CLS di /film/ da 0,148 a 0,0006; spazio riservato a guida, idee e sala;
+         guardia H1; selettori confinati.
+Play122  CLS del catalogo, audit di caricamento, ordine editoriale della Home,
+         registro delle fonti legali.
+
+2. PLAY122 — CLS DEL CATALOGO
+Prima: 0,109-0,193 secondo la larghezza. Dopo: 0,0041-0,0170.
+360 0,0041 | 393 0,0041 | 720 0,0080 | 768 0,0076 | 800 0,0087
+1280 0,0161 | 1366 0,0170 | 1920 0,0144
+Cause: barra social98 dentro #play87-search (118 px), fascia filtri dentro
+#play91-local (228-342 px in due ondate), classi play91-nav applicate a runtime
+(-8 px di testata), crescita del modulo di ricerca (+20 px), voci di menu
+inserite in orizzontale. Residui accettati: 0,004-0,010.
+Rimedio: due segnaposto con altezza riservata per cinque fasce di larghezza
+(play122/catalog.css) e un MutationObserver che li accorcia prima del disegno
+(play122/catalog-cls.js). La testata del catalogo nasce già nella forma finale.
+Senza JavaScript i segnaposto sono nascosti da noscript.
+
+3. PLAY122 — CARICAMENTO
+FCP 216 -> 212 ms, LCP invariato, richieste 64 -> 63, trasferito 1 572 -> 1 431 KB
+(il calo dipende dal caricamento pigro delle immagini, non è un risparmio).
+Costo: DOMContentLoaded +117 ms per la lettura del riferimento che il
+compensatore fa una volta sola. Fogli bloccanti 15 -> 16 (catalog.css, 1,0 KB),
+script bloccanti nel head sempre uno (session.js). Nessun foglio o script
+rimosso: non è stata dimostrata l'inutilità di nessuno.
+
+4. PLAY122 — HOME EDITORIALE
+Le fonti ufficiali (#featuredLegal) precedono il player per file locali (#direct).
+Il riquadro in evidenza ha un titolo proprio: «In evidenza dal catalogo».
+Matrice Home 7 larghezze x 2 temi: 14 casi su 14 OK.
+
+5. PLAY122 — FONTI LEGALI (report Claude del 19/12/2026)
+Confronto completo: 26 righe di contenuto e 12 righe di identificativi.
+6 titoli e 7 raccolte già integrate, 13 voci senza identificativo, 7 escluse
+(VIZ Media, Muse Asia, Ani-One Asia, Char's Counterattack, Pokémon 2, i titoli
+Yamato senza raccolta, Nosferatu).
+Verifica del 19/12/2026: tutte e sette le raccolte rispondono 200 a oEmbed e
+l'autore corrisponde al canale del titolare. La riproducibilità dall'Italia non
+è verificabile da un data center (YouTube risponde LOGIN_REQUIRED, non un
+blocco geografico): resta da confermare da un collegamento italiano.
+Nessun contenuto nuovo incorporato: nessuna delle 13 voci senza identificativo
+soddisfa i quattro requisiti (ID, canale del titolare, permesso di
+incorporamento, riproducibilità in Italia).
+Registro pubblicato: /play122/sources122.json. Esito della verifica:
+play122/sources-verifica.json. Riga di stato sul catalogo in IT, EN, ES.
+
+6. VERIFICHE
+Test statici Play119, Play120, Play121, Play122: PASS.
+Catalogo: 22 schede, 22 immagini, barra 104 px, 5 filtri su 5, nessun bersaglio
+sotto 44 px salvo i segnalibri 40x40 preesistenti, un solo H1, nessun overflow,
+temi chiaro e scuro a 393 e 1366 px, ricerca, ordinamento, coda, serata e
+segnalibro funzionanti.
+Screenshot: play122/screenshots, 12 immagini (catalogo, Home, /film/ x
+desktop/mobile x chiaro/scuro).
+
+7. BACKUP E ROLLBACK
+Backup del ramo precedente: backup/film-serie-tv-pre-play122-20261219 (3cfa2e9).
+Rollback completo: git reset --hard 3cfa2e9 sul ramo di staging.
+Rollback parziale: togliere le due righe play122 da scripts/apply-play92-97.sh
+e ricostruire; i file aggiunti restano innocui perché nessuna pagina li richiama
+oltre a quelle modificate.
+
+8. FILE
+play122/catalog.css             altezze riservate e riga di stato delle fonti
+play122/catalog-cls.js          compensazione prima del disegno
+play122/install.py              segnaposto, collegamenti, testata, Home, nota fonti
+play122/static-test.py          controlli statici
+play122/verify.py               CLS, funzioni, temi, screenshot
+play122/perf.py                 richieste, byte, tempi, risorse bloccanti
+play122/verify-sources.py       verifica oEmbed e gl=IT delle fonti
+play122/build-registry.py       costruisce il registro di confronto
+play122/sources122.json         registro delle fonti (pubblicato)
+play122/sources-verifica.json   esito della verifica del 19/12/2026
+play122/RAPPORTO-PLAY122.md     rapporto tecnico
+play122/screenshots/            immagini di verifica
+
+I master precedenti (GuardaAnime_3.0_RC9_Master.txt, RC10, play104/MASTER_CUMULATIVO_*.txt)
+restano intatti e valgono come storico.

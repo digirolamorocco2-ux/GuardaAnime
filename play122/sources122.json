@@ -1,0 +1,528 @@
+{
+ "format": "castle-house-play122-fonti",
+ "version": 1,
+ "data": "19/12/2026",
+ "riferimento": "Report — Fonti legali da incorporare per Film e Serie TV (19/12/2026)",
+ "confronto": {
+  "righe_report": 26,
+  "titoli_integrati": 6,
+  "fonti_integrate": 7,
+  "integrato": 6,
+  "senza_id": 13,
+  "escluso": 7
+ },
+ "regola": "Si incorpora solo ciò che ha un identificativo, un canale del titolare, il permesso di incorporamento e la riproducibilità in Italia. Senza tutti e quattro i requisiti la voce resta nel registro e non produce un player.",
+ "items": [
+  {
+   "titolo": "Holly e Benji – La serie completa",
+   "tipo": "Serie anime",
+   "lingua": "Audio italiano",
+   "genere": "Sport, calcio",
+   "canale": "Yamato Animation",
+   "durata": "129 episodi",
+   "stato_report": "Candidato",
+   "id": "PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+   "id_aggiuntivi": [],
+   "verdetto": "integrato",
+   "motivo": "incorporabile, canale ufficiale confermato; visibilità dall'Italia non verificabile da qui",
+   "verifica": {
+    "id": "PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+    "kind": "playlist",
+    "title": "Holly e Benji – La serie completa",
+    "channel": "Yamato Animation",
+    "embed": {
+     "ok": true,
+     "status": 200,
+     "title": "Holly e Benji - La serie completa",
+     "author": "Yamato Animation",
+     "author_url": "/@YamatoEntertainment"
+    },
+    "italia": {
+     "ok": false,
+     "status": "SCONOSCIUTO",
+     "reason": "",
+     "regionRestriction": "",
+     "isAvailableInCountry": ""
+    }
+   }
+  },
+  {
+   "titolo": "Fire Force – stagione 1",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli italiani",
+   "genere": "Azione, sovrannaturale",
+   "canale": "Yamato Animation",
+   "durata": "26 video",
+   "stato_report": "Candidato",
+   "id": "PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+   "id_aggiuntivi": [],
+   "verdetto": "integrato",
+   "motivo": "incorporabile, canale ufficiale confermato; visibilità dall'Italia non verificabile da qui",
+   "verifica": {
+    "id": "PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+    "kind": "playlist",
+    "title": "Fire Force – stagione 1, sottotitoli italiani",
+    "channel": "Yamato Animation",
+    "embed": {
+     "ok": true,
+     "status": 200,
+     "title": "FIRE FORCE: Season 1 [Sub Ita]",
+     "author": "Yamato Animation",
+     "author_url": "/@YamatoEntertainment"
+    },
+    "italia": {
+     "ok": false,
+     "status": "SCONOSCIUTO",
+     "reason": "",
+     "regionRestriction": "",
+     "isAvailableInCountry": ""
+    }
+   }
+  },
+  {
+   "titolo": "Esplorazioni Pokémon – ep. 1 «Benvenuto, Pikachu!»",
+   "tipo": "Episodio anime",
+   "lingua": "Audio italiano",
+   "genere": "Avventura, famiglia",
+   "canale": "Il Canale Pokémon Italiano Ufficiale",
+   "durata": "23:47",
+   "stato_report": "Candidato",
+   "id": "qboYyPUBUys",
+   "id_aggiuntivi": [],
+   "verdetto": "integrato",
+   "motivo": "incorporabile, canale ufficiale confermato; visibilità dall'Italia non verificabile da qui (YouTube chiede l'accesso alle richieste da datacenter)",
+   "verifica": {
+    "id": "qboYyPUBUys",
+    "kind": "video",
+    "title": "Esplorazioni Pokémon – ep. 1",
+    "channel": "Il Canale Pokémon Italiano Ufficiale",
+    "embed": {
+     "ok": true,
+     "status": 200,
+     "title": "Benvenuto, Pikachu! | Episodio 1 della serie Esplorazioni Pokémon",
+     "author": "Il Canale Pokémon Italiano Ufficiale",
+     "author_url": "https://www.youtube.com/@PokemonUfficiale"
+    },
+    "italia": {
+     "ok": false,
+     "status": "LOGIN_REQUIRED",
+     "reason": "Accedi per confermare di non essere un bot",
+     "regionRestriction": "",
+     "isAvailableInCountry": ""
+    }
+   }
+  },
+  {
+   "titolo": "Pokémon – stagione 11, ep. 20 «Pikachu contro Raichu»",
+   "tipo": "Episodio anime",
+   "lingua": "Audio italiano",
+   "genere": "Avventura, famiglia",
+   "canale": "Pokémon TV",
+   "durata": "21 min",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Archivio Luce",
+   "tipo": "Documentari, cinegiornali",
+   "lingua": "Audio italiano",
+   "genere": "Storia, società",
+   "canale": "Cinecittà Luce",
+   "durata": "circa 30.000 clip brevi",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Pokémon – stagione 1 e Oro e Argento",
+   "tipo": "Serie anime",
+   "lingua": "Audio italiano",
+   "genere": "Avventura, famiglia",
+   "canale": "Pokémon TV",
+   "durata": "rilascio a scaglioni",
+   "stato_report": "Da verificare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Pokémon il Film – Mewtwo contro Mew",
+   "tipo": "Film anime",
+   "lingua": "Audio italiano",
+   "genere": "Avventura, famiglia",
+   "canale": "Pokémon TV",
+   "durata": "film",
+   "stato_report": "Da verificare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Gundam SEED e SEED Destiny",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli italiani",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "98 episodi in tutto",
+   "stato_report": "Da verificare",
+   "id": "onKE2Ucs6oo",
+   "id_aggiuntivi": [
+    "ZRsngtNbCyo",
+    "onKE2Ucs6oo"
+   ],
+   "verdetto": "integrato",
+   "motivo": "incorporabile, canale ufficiale confermato; visibilità dall'Italia non verificabile da qui (YouTube chiede l'accesso alle richieste da datacenter)",
+   "verifica": {
+    "id": "onKE2Ucs6oo",
+    "kind": "video",
+    "title": "Gundam SEED Destiny – Special Digest",
+    "channel": "GUNDAM CHANNEL INTL",
+    "embed": {
+     "ok": true,
+     "status": 200,
+     "title": "Special Digest | \"MOBILE SUIT GUNDAM SEED DESTINY\"",
+     "author": "GUNDAM CHANNEL INTL",
+     "author_url": "https://www.youtube.com/@GundamInfo"
+    },
+    "italia": {
+     "ok": false,
+     "status": "LOGIN_REQUIRED",
+     "reason": "Accedi per confermare di non essere un bot",
+     "regionRestriction": "",
+     "isAvailableInCountry": ""
+    }
+   }
+  },
+  {
+   "titolo": "Gundam Wing e After War Gundam X",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli italiani",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "49 episodi (Wing)",
+   "stato_report": "Da verificare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Pokémon 2 – La forza di uno",
+   "tipo": "Film anime",
+   "lingua": "Audio italiano",
+   "genere": "Avventura, famiglia",
+   "canale": "Pokémon TV",
+   "durata": "film, per un periodo limitato (agosto 2025)",
+   "stato_report": "Probabilmente scaduto",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "finestra di pubblicazione dichiarata chiusa",
+   "verifica": null
+  },
+  {
+   "titolo": "Arte, High School of the Dead, Lupin III, Mila e Shiro, Plunderer",
+   "tipo": "Serie anime",
+   "lingua": "vari",
+   "genere": "vari",
+   "canale": "Yamato Animation",
+   "durata": "nessuna playlist al 19/12/2026",
+   "stato_report": "Non trovato sul canale",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "nessuna raccolta sul canale al 19/12/2026",
+   "verifica": null
+  },
+  {
+   "titolo": "Mobile Suit Gundam SEED – Special Digest",
+   "tipo": "Riassunto",
+   "lingua": "Giapponese, sottotitoli inglesi",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "31:11",
+   "stato_report": "Candidato",
+   "id": "ZRsngtNbCyo",
+   "id_aggiuntivi": [],
+   "verdetto": "integrato",
+   "motivo": "incorporabile, canale ufficiale confermato; visibilità dall'Italia non verificabile da qui (YouTube chiede l'accesso alle richieste da datacenter)",
+   "verifica": {
+    "id": "ZRsngtNbCyo",
+    "kind": "video",
+    "title": "Gundam SEED – Special Digest",
+    "channel": "GUNDAM CHANNEL INTL",
+    "embed": {
+     "ok": true,
+     "status": 200,
+     "title": "Special Digest | \"MOBILE SUIT GUNDAM SEED\"",
+     "author": "GUNDAM CHANNEL INTL",
+     "author_url": "https://www.youtube.com/@GundamInfo"
+    },
+    "italia": {
+     "ok": false,
+     "status": "LOGIN_REQUIRED",
+     "reason": "Accedi per confermare di non essere un bot",
+     "regionRestriction": "",
+     "isAvailableInCountry": ""
+    }
+   }
+  },
+  {
+   "titolo": "Mobile Suit Gundam SEED ECLIPSE",
+   "tipo": "Fumetto animato",
+   "lingua": "Sottotitoli inglesi",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "48 video",
+   "stato_report": "Candidato",
+   "id": "PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+   "id_aggiuntivi": [],
+   "verdetto": "integrato",
+   "motivo": "incorporabile, canale ufficiale confermato; visibilità dall'Italia non verificabile da qui",
+   "verifica": {
+    "id": "PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+    "kind": "playlist",
+    "title": "Gundam SEED ECLIPSE",
+    "channel": "GUNDAM CHANNEL INTL",
+    "embed": {
+     "ok": true,
+     "status": 200,
+     "title": "Mobile Suit Gundam SEED ECLIPSE",
+     "author": "GUNDAM CHANNEL INTL",
+     "author_url": "/@GundamInfo"
+    },
+    "italia": {
+     "ok": false,
+     "status": "SCONOSCIUTO",
+     "reason": "",
+     "regionRestriction": "",
+     "isAvailableInCountry": ""
+    }
+   }
+  },
+  {
+   "titolo": "Gundam Build Real",
+   "tipo": "Serie live-action",
+   "lingua": "Giapponese, sottotitoli inglesi e altri",
+   "genere": "Fantascienza, azione",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "6 episodi",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Gundam Breaker Battlogue",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli inglesi",
+   "genere": "Mecha, azione",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "6 episodi",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "The Final Test",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli in più lingue",
+   "genere": "Commedia, educativo",
+   "canale": "Duolingo",
+   "durata": "uscita 13/10/2025",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Gundam SEED doppiato in inglese",
+   "tipo": "Serie anime",
+   "lingua": "Audio inglese",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "campagna fino a fine marzo 2027",
+   "stato_report": "Da verificare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Mobile Suit Gundam 00",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli inglesi",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "50 episodi, a rotazione",
+   "stato_report": "Da verificare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Death Note, Hunter x Hunter, Sailor Moon, Naruto, Inuyasha",
+   "tipo": "Serie anime",
+   "lingua": "Giapponese, sottotitoli inglesi",
+   "genere": "vari",
+   "canale": "VIZ Media",
+   "durata": "serie complete",
+   "stato_report": "Bloccato in Italia",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "canale non disponibile in Italia secondo il report",
+   "verifica": null
+  },
+  {
+   "titolo": "Char’s Counterattack",
+   "tipo": "Film anime",
+   "lingua": "Giapponese, sottotitoli inglesi",
+   "genere": "Mecha, fantascienza",
+   "canale": "GUNDAM CHANNEL INTL",
+   "durata": "film",
+   "stato_report": "Bloccato in Italia",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "canale non disponibile in Italia secondo il report",
+   "verifica": null
+  },
+  {
+   "titolo": "Muse Asia",
+   "tipo": "Canale",
+   "lingua": "Sottotitoli inglesi e cinesi",
+   "genere": "simulcast",
+   "canale": "Muse Asia",
+   "durata": "catalogo stagionale",
+   "stato_report": "Bloccato in Italia",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "canale non disponibile in Italia secondo il report",
+   "verifica": null
+  },
+  {
+   "titolo": "Ani-One Asia",
+   "tipo": "Canale",
+   "lingua": "Sottotitoli inglesi",
+   "genere": "simulcast",
+   "canale": "Ani-One Asia",
+   "durata": "catalogo stagionale",
+   "stato_report": "Bloccato in Italia",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "canale non disponibile in Italia secondo il report",
+   "verifica": null
+  },
+  {
+   "titolo": "Le Voyage dans la Lune (Méliès)",
+   "tipo": "Film di pubblico dominio",
+   "lingua": "muta",
+   "genere": "Fantascienza",
+   "canale": "pubblico dominio",
+   "durata": "circa 14 min",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "L’arrivée d’un train en gare de La Ciotat (Lumière)",
+   "tipo": "Film di pubblico dominio",
+   "lingua": "muta",
+   "genere": "Documentario",
+   "canale": "pubblico dominio",
+   "durata": "meno di 1 min",
+   "stato_report": "Candidato",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "The Great Train Robbery (Porter)",
+   "tipo": "Film di pubblico dominio",
+   "lingua": "muta",
+   "genere": "Western",
+   "canale": "pubblico dominio",
+   "durata": "circa 12 min",
+   "stato_report": "Da verificare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "senza-id",
+   "motivo": "nessun identificativo nel report: niente player finché non c'è un ID verificato",
+   "verifica": null
+  },
+  {
+   "titolo": "Nosferatu (Murnau)",
+   "tipo": "Film di pubblico dominio",
+   "lingua": "muta",
+   "genere": "Horror",
+   "canale": "pubblico dominio",
+   "durata": "1 h 34 min",
+   "stato_report": "Non incorporare",
+   "id": "",
+   "id_aggiuntivi": [],
+   "verdetto": "escluso",
+   "motivo": "opera ancora protetta in Italia (Murnau, 1922)",
+   "verifica": null
+  }
+ ],
+ "canali_ufficiali": [
+  {
+   "title": "Yamato Animation",
+   "url": "https://www.youtube.com/channel/UCH0Zv73o8yMbH5h44FtehVw",
+   "it": "Canale ufficiale con serie complete e clip in italiano.",
+   "en": "Official channel with complete series and clips in Italian.",
+   "es": "Canal oficial con series completas y clips en italiano."
+  },
+  {
+   "title": "Il Canale Pokémon Italiano Ufficiale",
+   "url": "https://www.youtube.com/@PokemonUfficiale",
+   "it": "Canale italiano ufficiale Pokémon.",
+   "en": "Official Italian Pokémon channel.",
+   "es": "Canal oficial italiano de Pokémon."
+  },
+  {
+   "title": "Pokémon TV",
+   "url": "https://www.youtube.com/@OfficialPokémonTV",
+   "it": "Canale internazionale ufficiale con rilasci a scaglioni.",
+   "en": "Official international channel with staggered releases.",
+   "es": "Canal internacional oficial con estrenos escalonados."
+  },
+  {
+   "title": "GUNDAM CHANNEL INTL",
+   "url": "https://www.youtube.com/@GundamInfo",
+   "it": "Canale internazionale ufficiale Gundam; i titoli ruotano.",
+   "en": "Official international Gundam channel; titles rotate.",
+   "es": "Canal internacional oficial de Gundam; los títulos rotan."
+  }
+ ]
+}
