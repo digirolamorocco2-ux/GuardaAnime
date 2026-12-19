@@ -793,7 +793,8 @@ F) HOME EDITORIALE (solo index.html, body.play120)
  Fascia con ricerca (?q= → catalogo, play120/search-bridge.js) e 6 categorie, palette crema #faf6ed, verde petrolio #0f4d4a,
  arancio #d9602f, inchiostro caldo #292820; testo statico, nessuna animazione, nessun contenuto remoto. La crema vale solo per il
  tema predefinito/classic: chi sceglie un tema in preferences58 mantiene il proprio. Corretto anche un contrasto reale della
- ricerca avanzata (1,59:1): ora usa --pe-ink.
+ ricerca avanzata (1,59:1): ora usa --pe-ink. I due controlli della fascia si agganciano per id (#p120q, #p120go) perché play73
+ impone fondo, bordo e raggio di campi e pulsanti con !important e specificità (0,5,3).
 
 G) MISURE (laboratorio, 1366×900, tre caricamenti, prima → dopo)
  Home CLS 0,0417 → 0,0417 · contrasto 0–6 (instabile per blocchi iniettati dal JS) → 0 · immagini senza dimensioni 24 → 1

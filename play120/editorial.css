@@ -78,42 +78,45 @@ html[data-dr-play=true][data-dr-theme=classic] body.play120 {
   flex-wrap: wrap;
 }
 
-.play120Input {
+/* play73 impone fondo, bordo e raggio dei campi con !important e una
+   specificita' di (0,5,3): i due controlli della fascia si agganciano per id,
+   che vince sempre sulle classi. */
+#p120q {
   flex: 1 1 260px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--p120-line);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--p120-ink);
+  border: 1px solid var(--p120-line) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--p120-ink) !important;
   font-size: 16px;
 }
 
-.play120Input::placeholder {
+#p120q::placeholder {
   color: #857b69;
 }
 
-.play120Input:focus-visible,
-.play120Btn:focus-visible,
+#p120q:focus-visible,
+#p120go:focus-visible,
 .play120Cats a:focus-visible {
   outline: 3px solid var(--p120-orange);
   outline-offset: 2px;
 }
 
-.play120Btn {
+#p120go {
   min-height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--p120-petrol);
-  border-radius: 10px;
-  background: var(--p120-petrol);
-  color: #fff;
+  border: 1px solid var(--p120-petrol) !important;
+  border-radius: 10px !important;
+  background: var(--p120-petrol) !important;
+  color: #fff !important;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.play120Btn:hover {
-  background: #0b3d3a;
+#p120go:hover {
+  background: #0b3d3a !important;
 }
 
 .play120Cats {

@@ -39,7 +39,7 @@ BAND = """<section class="play120Band" aria-labelledby="p120Title">
 <p class="play120Lead" data-play78-it="Cortometraggi da vedere qui, film e serie dalle fonti ufficiali. Cerca un titolo o parti da una categoria." data-play78-en="Short films to watch here, films and series from official sources. Search a title or start from a category." data-play78-es="Cortometrajes para ver aqu&iacute;, pel&iacute;culas y series en fuentes oficiales. Busca un t&iacute;tulo o empieza por una categor&iacute;a.">Cortometraggi da vedere qui, film e serie dalle fonti ufficiali. Cerca un titolo o parti da una categoria.</p>
 <form class="play120Search" action="/local-video/catalogo.html" method="get" role="search">
 <label class="play120Lbl" for="p120q" data-play78-it="Cerca nel catalogo" data-play78-en="Search the catalogue" data-play78-es="Buscar en el cat&aacute;logo">Cerca nel catalogo</label>
-<div class="play120Row"><input class="play120Input" id="p120q" name="q" type="search" autocomplete="off" placeholder="Titolo, genere, anno"><button class="play120Btn" type="submit" data-play78-it="Cerca" data-play78-en="Search" data-play78-es="Buscar">Cerca</button></div>
+<div class="play120Row"><input class="play120Input" id="p120q" name="q" type="search" autocomplete="off" placeholder="Titolo, genere, anno"><button class="play120Btn" id="p120go" type="submit" data-play78-it="Cerca" data-play78-en="Search" data-play78-es="Buscar">Cerca</button></div>
 </form>
 <ul class="play120Cats">
 <li><a href="/film/"><span class="p120CatName" data-play78-it="Film" data-play78-en="Films" data-play78-es="Pel&iacute;culas">Film</span><span class="p120CatNote" data-play78-it="Lungometraggi e classici" data-play78-en="Features and classics" data-play78-es="Largometrajes y cl&aacute;sicos">Lungometraggi e classici</span></a></li>
@@ -167,6 +167,8 @@ def install() -> None:
             h1 += n
 
         if f.parent == pub and f.name == "index.html":
+            t = t.replace('<button class="play120Btn" type="submit"',
+                          '<button class="play120Btn" id="p120go" type="submit"', 1)
             anchor = '<div class="play86Links">' if '<div class="play86Links">' in t else '<div id="ga17home">'
             if "play120Band" not in t and anchor in t:
                 t = t.replace(anchor, BAND + anchor, 1)
