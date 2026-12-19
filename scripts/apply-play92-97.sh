@@ -17,6 +17,7 @@ python3 "$repo/play102/install.py" "$root"   # Play102: redesign Castle House Fl
 python3 "$repo/play103/install.py" "$root"; node --check "$root"/public/preferences58.js
 python3 "$repo/play104/install.py" "$root"  # Play104: mobile layout + portal return; staging only   # Play103: banner cinematografico, barra, player, tema automatico
 python3 "$repo/play105/install.py" "$root"  # Play105: navigazione, ricerca e accessibilità; staging only
+python3 "$repo/play107/install.py" "$root"  # Play107: overlay CSS prudente; staging only
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
