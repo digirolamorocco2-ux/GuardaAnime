@@ -24,6 +24,9 @@ python3 "$repo/play112/install.py" "$root"; python3 "$repo/play112/static-test.p
 python3 "$repo/play113/install.py" "$root"; python3 "$repo/play113/static-test.py" "$root"; node --check "$root/public/play113/sources113.js"  # Play113: fonti ufficiali verificate come embed con player a facciata
 python3 "$repo/play114/install.py" "$root"; python3 "$repo/play114/static-test.py" "$root"  # Play114: fonti ufficiali in cima al catalogo + icona come il sito principale
 python3 "$repo/play115/install.py" "$root"; python3 "$repo/play115/static-test.py" "$root"  # Play115: CSS prima degli script, niente primo paint senza stile
+python3 "$repo/play116/install.py" "$root"; python3 "$repo/play116/static-test.py" "$root"  # Play116: fonti ufficiali subito dopo la ricerca del catalogo
+python3 "$repo/play117/install.py" "$root"; python3 "$repo/play117/static-test.py" "$root"  # Play117: copertine anime/serie che rispondevano 403
+python3 "$repo/play118/install.py" "$root"; python3 "$repo/play118/static-test.py" "$root"  # Play118: contrasto testi su pagine chiare
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
