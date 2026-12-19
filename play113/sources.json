@@ -1,0 +1,144 @@
+{
+  "format": "castle-house-play113",
+  "version": 1,
+  "source": "Report — Fonti legali da incorporare per Film e Serie TV (19/12/2026)",
+  "note": "Solo gli ID verificati nel report. Nessun titolo è approvato: la visibilità dall'Italia va confermata video per video.",
+  "items": [
+    {
+      "title": "Holly e Benji – La serie completa",
+      "channel": "Yamato Animation",
+      "type": "Serie anime",
+      "lang": "Audio italiano",
+      "genre": "Sport, calcio",
+      "length": "129 episodi",
+      "status": "candidato",
+      "kind": "playlist",
+      "id": "PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+      "it": "Serie anime sul canale Yamato Animation. Disponibilità in Italia da confermare.",
+      "en": "Anime series on the Yamato Animation channel. Availability in Italy still to be confirmed.",
+      "es": "Serie anime en el canal Yamato Animation. Disponibilidad en Italia por confirmar."
+    },
+    {
+      "title": "Holly e Benji – seconda playlist",
+      "channel": "Yamato Animation",
+      "type": "Serie anime",
+      "lang": "Audio italiano",
+      "genre": "Sport, calcio",
+      "length": "playlist aggiuntiva",
+      "status": "candidato",
+      "kind": "playlist",
+      "id": "PL8jk9jEnr_70g4kcPxml7cpwVq7n9MemL",
+      "it": "Seconda raccolta dello stesso titolo sul canale Yamato Animation.",
+      "en": "Second collection of the same title on the Yamato Animation channel.",
+      "es": "Segunda colección del mismo título en el canal Yamato Animation."
+    },
+    {
+      "title": "Fire Force – stagione 1, sottotitoli italiani",
+      "channel": "Yamato Animation",
+      "type": "Serie anime",
+      "lang": "Giapponese, sottotitoli italiani",
+      "genre": "Azione, sovrannaturale",
+      "length": "26 video",
+      "status": "candidato",
+      "kind": "playlist",
+      "id": "PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+      "it": "Prima stagione con sottotitoli italiani sul canale Yamato Animation.",
+      "en": "First season with Italian subtitles on the Yamato Animation channel.",
+      "es": "Primera temporada con subtítulos en italiano en el canal Yamato Animation."
+    },
+    {
+      "title": "Esplorazioni Pokémon – ep. 1",
+      "channel": "Il Canale Pokémon Italiano Ufficiale",
+      "type": "Episodio anime",
+      "lang": "Audio italiano",
+      "genre": "Avventura, famiglia",
+      "length": "23:47",
+      "status": "candidato",
+      "kind": "video",
+      "id": "qboYyPUBUys",
+      "it": "Primo episodio sul canale italiano ufficiale Pokémon; la serie completa è su K2.",
+      "en": "First episode on the official Italian Pokémon channel; the full series airs on K2.",
+      "es": "Primer episodio en el canal oficial italiano de Pokémon; la serie completa se emite en K2."
+    },
+    {
+      "title": "Gundam SEED – Special Digest",
+      "channel": "GUNDAM CHANNEL INTL",
+      "type": "Riassunto",
+      "lang": "Giapponese, sottotitoli inglesi",
+      "genre": "Mecha, fantascienza",
+      "length": "31:11",
+      "status": "candidato",
+      "kind": "video",
+      "id": "ZRsngtNbCyo",
+      "it": "Riassunto ufficiale della serie sul canale internazionale Gundam.",
+      "en": "Official series digest on the international Gundam channel.",
+      "es": "Resumen oficial de la serie en el canal internacional de Gundam."
+    },
+    {
+      "title": "Gundam SEED Destiny – Special Digest",
+      "channel": "GUNDAM CHANNEL INTL",
+      "type": "Riassunto",
+      "lang": "Giapponese, sottotitoli inglesi",
+      "genre": "Mecha, fantascienza",
+      "length": "riassunto ufficiale",
+      "status": "candidato",
+      "kind": "video",
+      "id": "onKE2Ucs6oo",
+      "it": "Riassunto ufficiale della seconda serie sul canale internazionale Gundam.",
+      "en": "Official digest of the second series on the international Gundam channel.",
+      "es": "Resumen oficial de la segunda serie en el canal internacional de Gundam."
+    },
+    {
+      "title": "Gundam SEED ECLIPSE",
+      "channel": "GUNDAM CHANNEL INTL",
+      "type": "Fumetto animato",
+      "lang": "Sottotitoli inglesi",
+      "genre": "Mecha, fantascienza",
+      "length": "48 video",
+      "status": "candidato",
+      "kind": "playlist",
+      "id": "PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+      "it": "Raccolta ufficiale sul canale internazionale Gundam.",
+      "en": "Official collection on the international Gundam channel.",
+      "es": "Colección oficial en el canal internacional de Gundam."
+    }
+  ],
+  "channels": [
+    {
+      "title": "Yamato Animation",
+      "url": "https://www.youtube.com/channel/UCH0Zv73o8yMbH5h44FtehVw",
+      "it": "Canale ufficiale con serie complete e clip in italiano.",
+      "en": "Official channel with complete series and clips in Italian.",
+      "es": "Canal oficial con series completas y clips en italiano."
+    },
+    {
+      "title": "Il Canale Pokémon Italiano Ufficiale",
+      "url": "https://www.youtube.com/@PokemonUfficiale",
+      "it": "Canale italiano ufficiale Pokémon.",
+      "en": "Official Italian Pokémon channel.",
+      "es": "Canal oficial italiano de Pokémon."
+    },
+    {
+      "title": "Pokémon TV",
+      "url": "https://www.youtube.com/@OfficialPokémonTV",
+      "it": "Canale internazionale ufficiale con rilasci a scaglioni.",
+      "en": "Official international channel with staggered releases.",
+      "es": "Canal internacional oficial con estrenos escalonados."
+    },
+    {
+      "title": "GUNDAM CHANNEL INTL",
+      "url": "https://www.youtube.com/@GundamInfo",
+      "it": "Canale internazionale ufficiale Gundam; i titoli ruotano.",
+      "en": "Official international Gundam channel; titles rotate.",
+      "es": "Canal internacional oficial de Gundam; los títulos rotan."
+    }
+  ],
+  "blocked": [
+    {
+      "title": "PLAYLIST ITALIA",
+      "kind": "playlist",
+      "id": "PL4Rv2Fmq8w80bm7O0IU06B89dSSMkfhzg",
+      "reason": "Canale non ufficiale: non va incorporato né mostrato."
+    }
+  ]
+}
