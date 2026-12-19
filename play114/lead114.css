@@ -1,0 +1,23 @@
+.play114Lead {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+}
+.play114Lead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #75968e;
+  border-radius: 12px;
+  background: #222a2b;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.play114Lead a:hover {
+  background: #2b3536;
+}
+.play114Lead b {
+  font-weight: 700;
+}

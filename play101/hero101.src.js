@@ -16,7 +16,10 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(n
 const head=items.filter(isNew).slice(0,3),rest=shuffle(items.filter(x=>!head.includes(x)));
 let order=[...head,...rest],pos=0;
 let last='';try{last=sessionStorage.getItem('ga.hero101.last')||''}catch{}
-if(order[0].slug===last)pos=1; // al ricaricamento non si riparte dallo stesso titolo
+// la scheda scritta nell'HTML resta la prima: al caricamento non cambia titolo né copertina
+const watch0=spot.querySelector('#watch18'),m0=watch0&&/^\/local-video\/([a-z0-9-]+)\.html$/.exec(watch0.getAttribute('href')||'');
+const start=m0?order.findIndex(x=>x.slug===m0[1]):-1;
+if(start>=0)pos=start;else if(order[0].slug===last)pos=1; // senza scheda statica: al ricaricamento non si riparte dallo stesso titolo
 const q=s=>spot.querySelector(s),cover=q('#cover18'),copy=q('.copy18');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 function render(i,announce){
