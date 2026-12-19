@@ -1,0 +1,131 @@
+/* Play107 — overlay CSS prudente per tutte le pagine Play.
+   Nessun cambio di palette, contenuti, player o JavaScript. Token --pe-* esistenti. */
+
+/* 1. Focus visibile da tastiera. */
+html[data-dr-play="true"] body:not(#p107-x) :is(a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{
+  outline:3px solid var(--pe-focus,#095e5e)!important;
+  outline-offset:2px!important;
+}
+html[data-dr-play="true"] body:not(#p107-x) form#search:focus-within{
+  outline:3px solid var(--pe-focus,#095e5e)!important;
+  outline-offset:2px!important;
+}
+
+/* 2. Titolo scheda come testo, non come campo; stessa regola già collaudata in Play105. */
+html[data-dr-play="true"] body:not(#p107-x) article.card h3>button.open{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  color:inherit!important;
+  text-align:left;
+  justify-content:flex-start;
+  padding:0 2px!important;
+  min-height:44px;
+  width:100%;
+  font-weight:700;
+  line-height:1.3;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+html[data-dr-play="true"] body:not(#p107-x) article.card h3>button.open:hover{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* 3. Schede senza locandina: solo dove il contenitore ha il fondo scuro di studio.css. */
+html[data-dr-play="true"] body:not(#p107-x) :is(.grid,.ga-shelf-track) .card:has(img.posterUnavailable) .info{color:#f7f5eb}
+html[data-dr-play="true"] body:not(#p107-x) :is(.grid,.ga-shelf-track) .card:has(img.posterUnavailable) .info :is(.meta,.source75,small){color:#c0e0d9!important}
+html[data-dr-play="true"] body:not(#p107-x) :is(.grid,.ga-shelf-track) .card:has(img.posterUnavailable) .info :is(.genres24,h3,h3>button.open){color:#f7f5eb!important}
+/* 3b. Stessa scheda nella riga «official19» con fondo chiaro: testo scuro del tema, non chiaro su chiaro. */
+html[data-dr-play="true"] body:not(#p107-x) .official19 .collection-row:not(.ga-shelf-track) .card:has(img.posterUnavailable) .info :is(.genres24,h3,h3>button.open){color:var(--pe-ink,#13232e)!important}
+html[data-dr-play="true"] body:not(#p107-x) .official19 .collection-row:not(.ga-shelf-track) .card:has(img.posterUnavailable) .info :is(.meta,.source75,small){color:var(--pe-muted,#496164)!important}
+
+/* 4. Spaziatura tra righe delle schede e testi lunghi senza sbordare. Il padding resta quello per fascia. */
+html[data-dr-play="true"] body:not(#p107-x) .card .info{
+  row-gap:6px;
+  min-width:0;
+}
+html[data-dr-play="true"] body:not(#p107-x) :is(.card,.line,.collection-title,form#search,form#search input){min-width:0;max-width:100%}
+html[data-dr-play="true"] body:not(#p107-x) :is(article.card h3>button.open,.line>a,.spot18 .actions18 a){overflow-wrap:anywhere}
+
+/* 5. Aree di tocco: 44 px per controlli isolati, 24 px per link in righe di testo. */
+html[data-dr-play="true"] body:not(#p107-x) .line>a{
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+}
+@media (max-width:600px),(pointer:coarse){
+  html[data-dr-play="true"] body:not(#p107-x) .play104-portal-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:24px;
+    max-width:calc(100% - 24px);
+    box-sizing:border-box;
+    padding:2px 12px;
+    /* Margini negativi: area di tocco 24 px senza aumentare l'header (CLS). */
+    margin:-2.5px 0 -4.5px;
+    position:relative;
+    z-index:1;
+    border:1px solid var(--pe-line,#849291);
+    border-radius:999px;
+    color:var(--pe-ink,#13232e);
+    background:var(--pe-control,#fffdf9);
+    font:600 13px/1.3 var(--pe-sans,system-ui,sans-serif);
+    text-decoration:none;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) :is(.line>a,.fast21,.animation80Link,.drSearch,.collection-action,.playOfficial19,.hero101-btn,#search button,.scroll18,.slides18 button){
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) :is(#search button,.scroll18,.slides18 button){
+    min-width:44px;
+  }
+  /* Barra di ricerca: un solo bordo esterno, bottone a filo e senza doppio bordo. */
+  html[data-dr-play="true"] body:not(#p107-x) form#search{
+    height:auto!important;
+    padding:0!important;
+    gap:0!important;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) form#search input#q{
+    border:0!important;
+    border-radius:0 5px 5px 0!important;
+    padding-left:10px!important;
+    padding-right:10px!important;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) form#search > button:not(#clear19){
+    border:0!important;
+    border-right:1px solid var(--pe-line,#849291)!important;
+    border-radius:5px 0 0 5px!important;
+    background:transparent!important;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) form#search > button#clear19{
+    border:0!important;
+    background:transparent!important;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) .line>a{
+    align-items:center;
+    padding-block:8px;
+  }
+  /* Icone 40x40 sulle copertine: area cliccabile +2 px per lato, layout invariato. */
+  html[data-dr-play="true"] body:not(#p107-x) :is(.fav,.bookmark19){
+    position:absolute;
+  }
+  html[data-dr-play="true"] body:not(#p107-x) :is(.fav,.bookmark19)::after{
+    content:"";
+    position:absolute;
+    inset:-2px;
+  }
+}
+
+/* 6. Animazioni ridotte per i componenti dell'overlay; player e carosello JS esclusi. */
+@media (prefers-reduced-motion:reduce){
+  html:has(body [data-dr-play="true"]){scroll-behavior:auto!important}
+  html[data-dr-play="true"] body:not(#p107-x) :is(a,button,article.card,.collection-row,.hero101-ctrl,.slides18,.slides18 *){
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
