@@ -20,6 +20,7 @@ python3 "$repo/play105/install.py" "$root"  # Play105: navigazione, ricerca e ac
 python3 "$repo/play107/install.py" "$root"  # Play107: CSS e script UI scritti nell'HTML statico (Workers Assets non esegue il Worker sui file esistenti)
 python3 "$repo/play108/install.py" "$root"  # Play108: Jikan pubblico dismesso 2026-10-01; usa mirror Jikan v4 compatibile
 python3 "$repo/play109/install.py" "$root"  # Play109: evita CLS su home top view (catalogo locale, niente sostituzione online)
+python3 "$repo/play112/install.py" "$root"; python3 "$repo/play112/static-test.py" "$root"  # Play112: riserve di spazio CLS prima del primo paint
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
