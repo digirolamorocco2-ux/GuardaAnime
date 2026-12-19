@@ -1,0 +1,42 @@
+/* Play121 — cineteca /film/: spazio riservato ai blocchi che compaiono dopo
+   il catalogo, così il contenuto sotto non salta. Solo presentazione: il
+   catalogo, la ricerca e il player non cambiano. */
+
+/* #guide è nel documento con [hidden] finché il catalogo non è pronto.
+   Qui occupa subito lo spazio che occuperà: invisibile e inerte finché
+   il JavaScript non toglie l'attributo. */
+html[data-dr-play=true] #cin #guide[hidden] {
+  display: grid !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  html[data-dr-play=true] #cin #guide[hidden] {
+    display: block !important;
+  }
+}
+
+/* #ideas e #room si riempiono quando il catalogo è pronto: lo spazio è
+   riservato in anticipo, alle stesse altezze misurate a ogni larghezza. */
+html[data-dr-play=true] #cin #ideas {
+  min-height: 44px;
+}
+
+@media (max-width: 480px) {
+  html[data-dr-play=true] #cin #ideas {
+    min-height: 144px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+  html[data-dr-play=true] #cin #ideas {
+    min-height: 94px;
+  }
+}
+
+html[data-dr-play=true] #cin details#room[hidden] {
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+}
