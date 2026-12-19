@@ -195,3 +195,25 @@ il registro: quando un identificativo arriva, la verifica è già scritta.
   stessa scheda.
 - Nessun download, nessun riuso dei file: il player a facciata resta l'unico
   modo di guardare i contenuti.
+
+## 8. Pubblicazione in produzione (19/12/2026)
+
+Autorizzazione esplicita dell'utente al commit `b579057`. Merge su `main`
+`44f6220` (merge --no-ff). Il deploy è partito da solo: **Cloudflare Workers
+Builds** costruisce `main` con `scripts/deploy-release.sh`, che ricostruisce
+l'albero dalla release RC12 verificata per sha256 e applica tutti i Play.
+Nessuna credenziale Cloudflare è stata usata da questa sessione.
+
+- Pubblicato osservato alle 22:59 UTC del 19/12/2026 su
+  https://play.digirolamorocco.com
+- Marcatori: `/play122/catalog.css` 200 (ETag `36d8b69adee428be2d55a433b20634c4`),
+  `/play122/sources122.json` 200, Home con «In evidenza dal catalogo».
+- Home 1440 e 393, chiaro e scuro: un H1, nessun overflow, nessun contenuto
+  misto, zero errori in console.
+- Catalogo 1366 in produzione: **CLS 0,0170**, riga di stato delle fonti,
+  undici schede di fonte, sette player, nessun iframe prima del clic.
+- Ricerca «spring»: 1 su 22. Ponte `?q=spring`: campo compilato e un risultato
+  a 393 e 1366.
+- Nessuna regressione grave: rollback non eseguito.
+- Immagini di produzione: `play122/screenshots-live/`.
+
