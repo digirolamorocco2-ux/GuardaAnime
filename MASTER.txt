@@ -755,3 +755,61 @@ F) CONSEGNA: Play106_C31FST_su_08c1a77.patch + ZIP con SHA256SUMS + SALVA_SU_GIT
 GATE: 3/3 su GitHub fino a 08c1a77; C30 + C31 + C31-FST costituiscono il terzo aggiornamento collaudato SOLO IN LABORATORIO.
 Il salvataggio su staging e qualsiasi migrazione o LIVE richiedono nuova autorizzazione esplicita. LIVE NO-GO.
 ===== FINE C31-FST =====
+
+===== C32 — PLAY120: CONFLITTI CSS, PALETTE --pe-*, H1, DIMENSIONI IMMAGINI E HOME EDITORIALE (19/12/2026) =====
+Base: main 7b9b92b (Play119 unito, PR #12/#13/#14) · ramo staging/film-serie-tv-play120-editorial · copia di sicurezza
+backup/film-serie-tv-pre-play120-20261219. Nessuna spesa, nessun merge su main, nessuna pubblicazione: solo laboratorio.
+
+A) STRUMENTI NUOVI (play120/lab.py, play120/static-test.py)
+ In produzione /play93/r.css lo genera il Worker concatenando i livelli di DESIGN93: in locale quel file non esiste, quindi ogni
+ misura fatta sulla sola cartella statica ignora lo strato grafico principale. `lab.py build` ricostruisce r.css nell'ordine
+ dichiarato in play73-entry.mjs (21 fogli) e ripunta i link; `snapshot` misura CLS, contrasto (con compositing dell'alfa),
+ immagini senza dimensioni e stili calcolati; `compare` confronta due build per multinsieme, così l'inserimento di un elemento
+ non falsa il confronto. `static-test.py` verifica palette, H1, dimensioni immagini, fascia e ponte di ricerca.
+
+B) CONFLITTI CSS REALI — PALETTE --pe-*
+ Lo stesso selettore :root[data-dr-play=true]:not([data-dr-theme]),…[data-dr-theme=classic] era dichiarato in play93, play97 e
+ play102: 18 proprietà, 25 dichiarazioni duplicate. Vinceva sempre play102 solo perché è l'ultimo livello di DESIGN93.
+ Correzione: ogni proprietà resta dichiarata dal solo livello che già vinceva. Nessun colore cambia: fuori dalla Home le
+ differenze di stile misurate sono 0 (solo h1→h2), cfr. punto E.
+
+C) SELETTORI DEL TEMA SCURO — VERIFICATI, NON TOCCATI
+ `html[data-dr-play=true] body:is(.dark,:not(.dark))` è sempre vera, ma `body.dark` esiste davvero a runtime (lo aggiunge il JS):
+ togliere `:not(.dark)` alzerebbe la specificità e cambierebbe la cascata. Lasciata com'è. I temi di preferences58 restano attivi:
+ fondo pagina misurato nei sei stati (predefinito #f5f6fa, classic #f5f6fa, paper #fff8e9, dark #1b2225, gold #142330,
+ blue #172b44, green #1b332a) con 0 elementi sotto 4,5:1 in ognuno.
+
+D) GERARCHIA H1
+ Home e /anime/ avevano due H1 (carosello #name18 + titolo di sezione). Il titolo del carosello diventa H2 solo nelle pagine che
+ hanno già un altro H1 (2 pagine); nelle altre 7 resta H1 perché era l'unico. Su 39 pagine: mai più di un H1 visibile.
+ Restano 8 pagine senza H1 (preferiti, serie-tv, cinema, novita, calendario, prossimamente, profilo, play98/raccolta): difetto
+ preesistente, non corretto per non inventare titoli.
+
+E) IMMAGINI SENZA DIMENSIONI
+ 673 immagini locali hanno ora width/height letti dal file (WebP VP8/VP8L/VP8X, PNG, JPEG, SVG), non stimati. Home: 24 → 1
+ (l'ultima la crea il JS). Restano 24 su /film/: sono iniettate a runtime da catalog.json, fuori dal documento statico.
+
+F) HOME EDITORIALE (solo index.html, body.play120)
+ Fascia con ricerca (?q= → catalogo, play120/search-bridge.js) e 6 categorie, palette crema #faf6ed, verde petrolio #0f4d4a,
+ arancio #d9602f, inchiostro caldo #292820; testo statico, nessuna animazione, nessun contenuto remoto. La crema vale solo per il
+ tema predefinito/classic: chi sceglie un tema in preferences58 mantiene il proprio. Corretto anche un contrasto reale della
+ ricerca avanzata (1,59:1): ora usa --pe-ink.
+
+G) MISURE (laboratorio, 1366×900, tre caricamenti, prima → dopo)
+ Home CLS 0,0417 → 0,0417 · contrasto 0–6 (instabile per blocchi iniettati dal JS) → 0 · immagini senza dimensioni 24 → 1
+ Catalogo 0,0662–0,0767 → 0,0662–0,0767 · 1 sola differenza: lo script del ponte
+ Anime 0,0028 → 0,0028 · Serie TV 0,0028 → 0,0028 · Novità 0,0028 → 0,0028 · Film 0,1082–0,1501 → 0,1501
+ Fuori dalla Home: 0 differenze di stile calcolato oltre al passaggio H1→H2 del carosello.
+ Limite dichiarato: su /film/ il CLS resta ~0,11–0,15 per spostamenti di section.hero e div.tools generati dal JS: non corretto
+ in questo ciclo.
+
+H) BUILD: catena completa `GA_STAGE=/tmp/ga-stage bash scripts/deploy-release.sh` → exit 0, tutte le suite precedenti PASS,
+ Play120 incluso (673 immagini, 2 H1 corretti, fascia su 1 Home, ponte su 1 catalogo, palette a dichiarazione unica).
+ scripts/deploy-release.sh: estrazione con `python3 -m zipfile` quando unzip non è disponibile.
+
+I) FILE: play120/{install.py,static-test.py,editorial.css,search-bridge.js,lab.py}, scripts/apply-play92-97.sh (una riga),
+ scripts/deploy-release.sh (fallback zip), AGENTS.md, MASTER.txt.
+RIPRISTINO: `git revert` del commit, oppure togliere la riga Play120 da scripts/apply-play92-97.sh (la build torna identica alla
+precedente); copia di sicurezza backup/film-serie-tv-pre-play120-20261219 = 7b9b92b.
+GATE: ramo di staging pronto, NON unito. Merge su main, pubblicazione e LIVE richiedono autorizzazione esplicita di Rocco.
+===== FINE C32 =====

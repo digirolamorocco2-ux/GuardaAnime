@@ -28,6 +28,7 @@ python3 "$repo/play116/install.py" "$root"; python3 "$repo/play116/static-test.p
 python3 "$repo/play117/install.py" "$root"; python3 "$repo/play117/static-test.py" "$root"  # Play117: copertine anime/serie che rispondevano 403
 python3 "$repo/play118/install.py" "$root"; python3 "$repo/play118/static-test.py" "$root"  # Play118: contrasto testi su pagine chiare
 python3 "$repo/play119/install.py" "$root"; python3 "$repo/play119/static-test.py" "$root"  # Play119: salto al contenuto, preconnect copertine, img async
+python3 "$repo/play120/install.py" "$root"; python3 "$repo/play120/static-test.py" "$root"  # Play120: palette, H1, dimensioni immagini, Home editoriale
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
