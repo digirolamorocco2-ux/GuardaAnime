@@ -31,6 +31,7 @@ python3 "$repo/play119/install.py" "$root"; python3 "$repo/play119/static-test.p
 python3 "$repo/play120/install.py" "$root"; python3 "$repo/play120/static-test.py" "$root"  # Play120: palette, H1, dimensioni immagini, Home editoriale
 python3 "$repo/play121/install.py" "$root"; python3 "$repo/play121/static-test.py" "$root"  # Play121: CLS /film/, spazio riservato, guardia H1
 python3 "$repo/play122/install.py" "$root"; python3 "$repo/play122/static-test.py" "$root"  # Play122: CLS catalogo, ordine editoriale Home
+python3 "$repo/play123/install.py" "$root"; python3 "$repo/play123/static-test.py" "$root"  # Play123
 python3 "$repo/play99/csp99.py" "$root"   # Play99: hash CSP coerenti con gli script inline (sempre ultimo)
 python3 "$repo/play73/check-config.py" "$root"
 for f in "$root/play73-entry.mjs" "$root"/public/play97/brand97-*.js "$root"/public/play94/ui-*.js; do node --check "$f"; done
