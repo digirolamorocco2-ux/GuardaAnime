@@ -13,7 +13,12 @@
         'X-Content-Type-Options':'nosniff', 'Cross-Origin-Resource-Policy':'same-origin'
       }});
     }
-    const r=await previous(request,env,ctx);
+    // Before changing the two exact routing rules the Home was an unmodified asset.
+    // Avoid re-applying the older Play73-97 transforms or serving a stale 304.
+    if(request.method!=='GET'||!['/','/index.html'].includes(url.pathname))return previous(request,env,ctx);
+    const requestHeaders=new Headers(request.headers);
+    for(const k of ['if-none-match','if-modified-since']) requestHeaders.delete(k);
+    const r=await env.ASSETS.fetch(new Request(request,{headers:requestHeaders}));
     if (request.method!=='GET' || !['/','/index.html'].includes(url.pathname) || r.status!==200 || !/^text\/html\b/i.test(r.headers.get('Content-Type')||'')) return r;
     const headers=new Headers(r.headers);
     for(const k of ['content-length','content-encoding','etag','last-modified']) headers.delete(k);

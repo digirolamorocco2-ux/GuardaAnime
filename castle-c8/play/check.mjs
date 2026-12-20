@@ -26,7 +26,7 @@ test('Solo Home, due risorse esterne e grafica a dimensioni invariate',async()=>
     call.length=0;
     const r=await get(after,path);assert.equal(r.headers.get('x-castle-play'),'C8');
     assert.equal(r.headers.get('content-security-policy'),"default-src 'self'");
-    const [head,img,body]=call.slice(-3);assert.equal(head[0],'head');assert.equal(body[0],'body');assert.match(img[0],/rocco-sol-67216dc7a1d95a/);
+    assert.equal(call.length,3); const [head,img,body]=call;assert.equal(head[0],'head');assert.equal(body[0],'body');assert.match(img[0],/rocco-sol-67216dc7a1d95a/);
     const res=[],attrs={};
     const node={append:(s,opt)=>{assert(opt.html);res.push(s)},setAttribute:(k,v)=>attrs[k]=v};
     for(const [,h] of [head,img,body])h.element(node);
