@@ -1,0 +1,74 @@
+/* Play124 — rifinitura editoriale della Home. Un solo strato, sostituisce
+   play123/home-*.css: nessun foglio aggiuntivo, nessuna regola duplicata. */
+html[data-dr-play=true] body#p123{--p124gap:8px;--p124radius:6px}
+/* Allineamento al contenitore del portale solo dove non muove la barra mobile. */
+@media(min-width:1050px){html[data-dr-play=true] body#p123{--rail123:min(1320px,94vw)}}
+
+/* Ritmo verticale e tipografia uniformi al portale. */
+#p123 #p123sources{padding:32px 0 40px!important}
+#p123 #p123sources h2{font-size:clamp(28px,2.6vw,40px)!important;line-height:1.06!important}
+#p123 #p123sources p{font-size:14.5px!important;line-height:1.55!important;margin:6px 0 22px!important;text-wrap:pretty}
+#p123 #p123sources .p123editions{column-gap:32px;row-gap:0;border-top:1px solid var(--line123)}
+#p123 #p123sources article{min-height:132px;padding:20px 0;gap:6px}
+#p123 #p123sources article .p123by{font-size:11px;letter-spacing:.1em}
+#p123 #p123sources h3 a{font-size:clamp(22px,2vw,30px)!important}
+#p123 #p123sources .p123meta{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;font-size:13.5px;overflow:hidden;white-space:nowrap;min-height:22px}
+#p123 #p123sources .p123meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Etichette di lingua: audio, sottotitoli e disponibilità restano distinti. */
+.p124b{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line123);
+ border-radius:999px;font:650 10.5px/1 var(--sans123);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.p124b-audio{border-color:color-mix(in srgb,var(--tone123) 55%,var(--line123));color:var(--tone123)}
+.p124b-sub{color:var(--muted123)}
+.p124b-geo{border-style:dashed;color:var(--spot123)}
+.p124b-it{background:color-mix(in srgb,var(--tone123) 12%,transparent)}
+.p124filter{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.p124filter button{min-height:44px!important;min-width:44px!important;padding:0 12px!important;border:1px solid var(--line123)!important;
+ border-radius:999px!important;font:650 12px/1 var(--sans123)!important;background:transparent!important;color:var(--ink123)!important}
+.p124filter button[aria-pressed=true]{background:var(--tone123)!important;color:var(--on123)!important;border-color:var(--tone123)!important}
+
+/* Suggerimenti di ricerca: riga alta 44, meta leggibile, gruppo riconoscibile. */
+#p123 #p123hints a{padding:8px 12px!important;gap:10px!important;border-radius:var(--p124radius)}
+#p123 #p123hints a[data-p124-meta]::after{content:attr(data-p124-meta);margin-left:auto;font:500 11.5px/1.3 var(--sans123);color:var(--muted123);text-align:right;max-width:52%;flex:0 1 auto}
+#p123 #p123hints a[data-p124-kind=official]{border-left:3px solid var(--tone123)}
+#p123 #p123hints a[data-p124-kind=catalog]{border-left:3px solid var(--line123)}
+#p123 #p123hints a[data-p124-kind=action]{border-left:3px solid transparent;font-weight:650}
+#p123 #p123hints :is(a:hover,[aria-selected=true]){background:color-mix(in srgb,var(--tone123) 10%,var(--paper123))!important;text-decoration:none!important}
+
+/* Schede del catalogo locale: proporzioni, due righe di titolo, meta su una riga. */
+#p123 #ga17home .film17 .poster,#p123 #ga17home .film17 img.poster{aspect-ratio:2/3!important;object-fit:cover!important;width:100%!important}
+#p123 #ga17home .film17 h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+ font-size:15.5px!important;line-height:1.34!important;min-height:2.68em;margin:0 0 6px!important}
+#p123 #ga17home .film17 small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px!important}
+#p123 #ga17home .film17{border-radius:var(--p124radius);overflow:hidden}
+#p123 #ga17home .film17 :is(a,button):focus-visible{outline:3px solid var(--spot123)!important;outline-offset:2px!important}
+
+/* Ottimizzazione progressiva: le fasce sotto la piega non entrano nel primo layout. */
+#p123 #ga17home .ga17:not(:first-of-type) .film17{content-visibility:auto;contain-intrinsic-size:auto 320px}
+
+/* Tablet: tre colonne reali fra 691 e 1049, due sotto. */
+@media(min-width:691px) and (max-width:1049px){
+ #p123 #p123sources .p123editions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #p123 #ga17home .ga17{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:690px){
+ #p123 #p123sources{padding:24px 0 30px!important}
+ #p123 #p123sources .p123heading{row-gap:8px}
+ #p124filter{margin-left:0;order:3;flex-basis:100%}
+ #p123 #p123hints a[data-p124-meta]::after{max-width:46%;font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #p123 #p123sources article{transition:background-color .18s ease}
+ #p123 #p123sources article:hover{background:color-mix(in srgb,var(--tone123) 4%,transparent)}
+}
+
+/* Ordine delle fonti per lingua: tutto in CSS, nessuno spostamento a runtime. */
+html[data-p124lang=it] #p123 #p123sources article[data-p124-rank-it="0"]{order:0}
+html[data-p124lang=it] #p123 #p123sources article[data-p124-rank-it="1"]{order:1}
+html[data-p124lang=it] #p123 #p123sources article[data-p124-rank-it="2"]{order:2}
+html[data-p124lang=en] #p123 #p123sources article[data-p124-rank-en="0"]{order:0}
+html[data-p124lang=en] #p123 #p123sources article[data-p124-rank-en="1"]{order:1}
+html[data-p124lang=en] #p123 #p123sources article[data-p124-rank-en="2"]{order:2}
+html[data-p124lang=es] #p123 #p123sources article[data-p124-rank-es="0"]{order:0}
+html[data-p124lang=es] #p123 #p123sources article[data-p124-rank-es="1"]{order:1}
+html[data-p124lang=es] #p123 #p123sources article[data-p124-rank-es="2"]{order:2}

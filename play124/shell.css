@@ -1,0 +1,84 @@
+/* Play124 — guscio condiviso: una sola testata, una sola scala tipografica.
+   Vale su ogni pagina con html[data-dr-play=true]; nulla è legato a body#p123. */
+html[data-dr-play=true]{
+  --p124-ink:#17201f;--p124-muted:#5b6b68;--p124-line:#e2e6e3;--p124-bg:#fbfaf7;
+  --p124-accent:#0f5c50;--p124-accent-2:#c4551f;--p124-radius:8px;
+  --p124-gap:8px;--p124-rail:min(1320px,94vw);
+  --p124-sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --p124-serif:"Barlow Condensed",Georgia,serif;
+  --p124-title:clamp(1.02rem,1.6vw + .55rem,1.42rem);
+}
+html[data-dr-play=true][data-dr-theme=dark]{
+  --p124-ink:#eef2f0;--p124-muted:#a8b6b2;--p124-line:#2b3634;--p124-bg:#121917;
+  --p124-accent:#6fd0bd;--p124-accent-2:#f0a071;
+}
+
+/* ---------- testata ---------- */
+#p124shell{background:var(--p124-bg);color:var(--p124-ink);font-family:var(--p124-sans)}
+#p124shell{position:relative;z-index:40;border-bottom:1px solid var(--p124-line)}
+#p124shell .p124bar{max-width:var(--p124-rail);margin:0 auto;padding:10px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+#p124shell .p124brand{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;text-decoration:none;color:inherit}
+#p124shell .p124brand img{width:34px;height:34px;flex:0 0 auto}
+#p124shell .p124names{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+#p124shell .p124title{font-family:var(--p124-serif);font-weight:700;font-size:var(--p124-title);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p124shell .p124sub{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--p124-muted);white-space:nowrap}
+#p124shell .p124nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-left:auto}
+#p124shell .p124nav a,#p124shell .p124nav summary{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--p124-radius);
+  color:var(--p124-ink);text-decoration:none;font-weight:600;font-size:.92rem;border:0;background:none;cursor:pointer}
+#p124shell .p124nav a[aria-current=page]{color:var(--p124-accent);box-shadow:inset 0 -2px 0 var(--p124-accent)}
+#p124shell .p124nav a:hover,#p124shell .p124nav summary:hover{background:color-mix(in srgb,var(--p124-accent) 8%,transparent)}
+#p124shell .p124nav a:focus-visible,#p124shell .p124nav summary:focus-visible{outline:3px solid var(--p124-accent);outline-offset:2px}
+#p124shell .p124more{position:relative}
+#p124shell .p124more>div{position:absolute;right:0;top:calc(100% + 6px);min-width:min(92vw,420px);padding:10px;background:var(--p124-bg);
+  border:1px solid var(--p124-line);border-radius:12px;box-shadow:0 18px 40px rgb(0 0 0 / .16);display:grid;gap:4px;z-index:60}
+#p124shell .p124more a{min-height:40px}
+#p124shell .p124more strong{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--p124-muted);padding:6px 10px 2px}
+#p124shell .p124slot{display:flex;align-items:center;gap:6px}
+#p124shell .p124slot:empty{display:none}
+
+/* lingua: tre etichette, una visibile — vale anche per la testata della Home */
+:is(#p124shell,#p123mast) :is(.p124-i,.p124-e,.p124-s){display:none}
+html:lang(it) :is(#p124shell,#p123mast) .p124-i,
+html:lang(en) :is(#p124shell,#p123mast) .p124-e,
+html:lang(es) :is(#p124shell,#p123mast) .p124-s{display:inline}
+
+/* identità nella testata Play123 della Home: solo testo in linea, la
+   testata resta alta come prima (nessun contenitore che ne cambi l'impaginazione) */
+#p123mast .p124title{font:inherit;font-weight:700}
+/* Larghezza riservata sulla sola testata larga: il cambio di lingua non muove
+   la navigazione, e sotto 900 px la misura torna automatica. */
+@media(min-width:900px){#p123mast .p124title{display:inline-block;min-width:10.2em}}
+#p123mast .p124sub{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--p124-muted);margin-left:.4rem;white-space:nowrap}
+@media(max-width:520px){#p123mast .p124sub{display:none}}
+#p123mast .play104-portal-link{min-height:44px;display:inline-flex;align-items:center;gap:.4rem}
+
+/* ---------- scala condivisa per le pagine secondarie ---------- */
+html[data-dr-play=true]:has(#p124shell) :is(h1,h2,h3){font-family:var(--p124-serif);line-height:1.08;letter-spacing:.005em;text-wrap:balance}
+html[data-dr-play=true]:has(#p124shell) :is(button,.p124btn){border-radius:var(--p124-radius);font-family:inherit}
+html[data-dr-play=true]:has(#p124shell) :is(a,button,summary):focus-visible{outline:3px solid var(--p124-accent);outline-offset:2px}
+
+/* ---------- adattamenti ---------- */
+@media(max-width:900px){
+  #p124shell .p124bar{gap:8px 10px;padding:8px 0 4px}
+  #p124shell .p124nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  #p124shell .p124nav::-webkit-scrollbar{display:none}
+  #p124shell .p124nav a,#p124shell .p124nav summary{white-space:nowrap}
+  #p124shell .p124slot{margin-left:auto}
+}
+@media(max-width:480px){
+  #p124shell .p124title{font-size:clamp(.98rem,3.6vw,1.12rem)}
+  #p124shell .p124sub{font-size:.6rem;letter-spacing:.1em}
+  #p124shell .p124nav a,#p124shell .p124nav summary{padding:0 10px;font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){#p124shell *{transition:none!important;animation:none!important}}
+
+/* La testata del guscio è l'unica: via i doppioni di marca e la barra rapida
+   che ripete ricerca e preferiti già presenti nel menu. */
+html[data-dr-play=true] #p124shell .p124brand{flex:0 1 auto;max-width:min(62vw,340px)}
+html[data-dr-play=true] #p124shell .p124title{white-space:nowrap}
+html[data-dr-play=true]:has(#p124shell) body header:has(.drPlayWordmark){display:none}
+html[data-dr-play=true]:has(#p124shell) .play87-extra-nav{display:none}
+/* Alcune pagine nascondono la testata finché lo script non sceglie la vista:
+   il guscio resta comunque visibile, è la navigazione del sito. */
+html[data-dr-play=true] #p124shell{display:block!important}
