@@ -1,0 +1,2 @@
+#sources113 .play113Card[id^=p123-] {scroll-margin-block-start: 9rem}
+#sources113 .play113Card[id^=p123-]:target {outline: 3px solid var(--dr58-accent); outline-offset: 3px}

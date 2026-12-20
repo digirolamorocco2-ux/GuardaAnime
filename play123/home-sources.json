@@ -1,0 +1,124 @@
+{
+  "source": "digirolamorocco2-ux/GuardaAnime",
+  "ref": "fb8361808b71fe667a77e2c7c9079b6c46b801a3",
+  "blobs": {
+    "play113/sources.json": "0c2545ff75ab554a5e051a0262bb37ee523cc9c0",
+    "play113/install.py": "93323fd05047362107a3cf0ddc06ad4328c09da1",
+    "play113/sources113.js": "a14da7d62eca484600bf24b5d8f8bf45d0954351",
+    "play122/sources-verifica.json": "52c63fe12ebc3eb33665b47b0181f91940708cc2"
+  },
+  "checked": "2026-12-19T22:28:20+00:00",
+  "availability": "unconfirmed",
+  "catalog": "/local-video/catalogo.html#sources113",
+  "anchorRequiresBuild": true,
+  "items": [
+    {
+      "id": "PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+      "kind": "playlist",
+      "title": "Holly e Benji",
+      "channel": "Yamato Animation",
+      "audio": "it",
+      "meta": {
+        "it": "Serie · Audio IT",
+        "en": "Series · Italian audio",
+        "es": "Serie · Audio IT"
+      },
+      "href": "/local-video/catalogo.html#p123-PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+      "external": "https://www.youtube.com/playlist?list=PL8jk9jEnr_73cLXPS4OAmNH1musH28cRe",
+      "italyCheck": "SCONOSCIUTO"
+    },
+    {
+      "id": "PL8jk9jEnr_70g4kcPxml7cpwVq7n9MemL",
+      "kind": "playlist",
+      "title": "Holly e Benji",
+      "channel": "Yamato Animation",
+      "audio": "it",
+      "meta": {
+        "it": "Seconda raccolta · Audio IT",
+        "en": "Second collection · Italian audio",
+        "es": "Segunda colección · Audio IT"
+      },
+      "href": "/local-video/catalogo.html#p123-PL8jk9jEnr_70g4kcPxml7cpwVq7n9MemL",
+      "external": "https://www.youtube.com/playlist?list=PL8jk9jEnr_70g4kcPxml7cpwVq7n9MemL",
+      "italyCheck": "SCONOSCIUTO"
+    },
+    {
+      "id": "PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+      "kind": "playlist",
+      "title": "Fire Force",
+      "channel": "Yamato Animation",
+      "audio": "ja",
+      "subs": "it",
+      "meta": {
+        "it": "Stagione 1 · Sub IT",
+        "en": "Season 1 · Italian subtitles",
+        "es": "Temporada 1 · Subtítulos IT"
+      },
+      "href": "/local-video/catalogo.html#p123-PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+      "external": "https://www.youtube.com/playlist?list=PL8jk9jEnr_71x9Y4BPC2zZr0nPxxWFqJF",
+      "italyCheck": "SCONOSCIUTO"
+    },
+    {
+      "id": "qboYyPUBUys",
+      "kind": "video",
+      "title": "Esplorazioni Pokémon",
+      "channel": "Il Canale Pokémon Italiano Ufficiale",
+      "audio": "it",
+      "meta": {
+        "it": "Episodio 1 · Audio IT",
+        "en": "Episode 1 · Italian audio",
+        "es": "Episodio 1 · Audio IT"
+      },
+      "href": "/local-video/catalogo.html#p123-qboYyPUBUys",
+      "external": "https://www.youtube.com/watch?v=qboYyPUBUys",
+      "italyCheck": "LOGIN_REQUIRED"
+    },
+    {
+      "id": "ZRsngtNbCyo",
+      "kind": "video",
+      "title": "Gundam SEED",
+      "channel": "GUNDAM CHANNEL INTL",
+      "audio": "ja",
+      "subs": "en",
+      "meta": {
+        "it": "Riassunto · Sub EN",
+        "en": "Digest · English subtitles",
+        "es": "Resumen · Subtítulos EN"
+      },
+      "href": "/local-video/catalogo.html#p123-ZRsngtNbCyo",
+      "external": "https://www.youtube.com/watch?v=ZRsngtNbCyo",
+      "italyCheck": "LOGIN_REQUIRED"
+    },
+    {
+      "id": "onKE2Ucs6oo",
+      "kind": "video",
+      "title": "Gundam SEED Destiny",
+      "channel": "GUNDAM CHANNEL INTL",
+      "audio": "ja",
+      "subs": "en",
+      "meta": {
+        "it": "Riassunto · Sub EN",
+        "en": "Digest · English subtitles",
+        "es": "Resumen · Subtítulos EN"
+      },
+      "href": "/local-video/catalogo.html#p123-onKE2Ucs6oo",
+      "external": "https://www.youtube.com/watch?v=onKE2Ucs6oo",
+      "italyCheck": "LOGIN_REQUIRED"
+    },
+    {
+      "id": "PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+      "kind": "playlist",
+      "title": "Gundam SEED ECLIPSE",
+      "channel": "GUNDAM CHANNEL INTL",
+      "subs": "en",
+      "meta": {
+        "it": "Fumetto animato · Sub EN",
+        "en": "Motion comic · English subtitles",
+        "es": "Cómic animado · Subtítulos EN"
+      },
+      "href": "/local-video/catalogo.html#p123-PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+      "external": "https://www.youtube.com/playlist?list=PLJV1h9xQ7Hx9CGke4lU5-3ING2e7K9_ch",
+      "italyCheck": "SCONOSCIUTO"
+    }
+  ]
+}
