@@ -1,0 +1,334 @@
+CASTLE HOUSE + PLAY123 • MASTER CUMULATIVO C16 • 20 dicembre 2026
+Stato corrente prioritario sullo storico. Candidata locale verificata, non pubblicata.
+Nessuna pubblicazione LIVE, nessun deploy o preview, nessun commit, push, merge o
+pull request, nessun workflow attivato, nessun Secret usato o modificato, nessuna
+spesa. Portale principale digirolamorocco.com non toccato. Lo storico C15 segue
+integrale e invariato.
+
+BASE E CONTESTO
+Repository digirolamorocco2-ux/GuardaAnime, base fb8361808b71fe667a77e2c7c9079b6c46b801a3
+(main, Play122 in produzione su play.digirolamorocco.com). Pacchetto di lavoro
+CASTLE_HOUSE_PLAY123_OPENHANDS_C15.zip, 40 file su 40 con SHA-256 verificato.
+
+COSA È STATO FATTO IN C16
+Applicato integra.py a una copia isolata del repository (git archive del commit,
+nessuna scrittura Git): 14 file del modulo e un solo hook in
+scripts/apply-play92-97.sh, dopo Play122 e prima di CSP99. Nessuna modifica al
+pacchetto C15 e nessun nuovo strato CSS.
+
+Ricostruita per la prima volta l'intera catena RC12 → Play123 da zero, che era il
+gate rimasto aperto in C15. La release RC12 è stata scaricata e verificata,
+SHA-256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94. La
+cache media contiene i due WebM verificati contro play79/local.json:
+monkaa-360.webm 19 387 979 byte e planet-earth.webm 3 525 408 byte. Il blocco di
+rete verso guardaanime.digirolamorocco.workers.dev non si è ripresentato: l'host
+risponde 200 e comunque la build usa la cache verificata.
+
+Comando, unica modalità ammessa, percorso nuovo e controllato:
+  GA_STAGE=/workspace/c16/fresh GA_BASE=/workspace/c16/rc12.zip \
+  GA_MEDIA_CACHE=/workspace/c16/cache79 bash scripts/deploy-release.sh
+Esito: uscita 0, 118 righe PASS, nessun controllo disattivato, nessun hash aggirato.
+
+MISURE C16 SULL'ALBERO RICOSTRUITO
+Build da zero PASS. CSP99 PASS, 4 pagine con CSP, 0 aggiornate, nessun unsafe-inline.
+Configurazione Worker PASS, Durable Object e assets invariati, nessuna route.
+Matrice Play123 62/62 PASS, CLS massimo 0,005258 (C15 dichiarava 0,005133), CLS
+barra 0, cambi visibili della barra 0, nessun problema registrato. Preferenze 9/9.
+Fonti ufficiali 16/16, nessun tentativo esterno bloccato. Fumo PASS a 393 IT,
+768 ES e 1366 EN. Contrasto: 0 testi sotto soglia a 393 e 1366 px. Componenti
+nuovi: 0 controlli sotto 44 px su barra (28 e 30 controlli), menu esteso (21) e
+ricerca (2). Menu details da tastiera: Enter apre, Esc chiude e riporta il focus,
+Spazio riapre. Anello di focus solido 3 px con ombra. Un solo H1, nessun overflow,
+zero errori JS. Prestazioni Chromium su loopback: 393 px FCP 376 ms, LCP 376 ms,
+CLS 0, 44 richieste, CSS 154 KB, JS 165 KB; 1366 px FCP 236 ms, LCP 236 ms,
+CLS 0,001659, 59 richieste, CSS 154 KB, JS 165 KB, immagini 374 KB. Coverage:
+regole CSS usate 100% (1224/1224 a 393, 757/757 a 1366), byte JS eseguiti 5,5%.
+Richieste ripetute: spring.webp, barlowcondensed.woff e dmsans.woff, dovute
+all'assenza di cache nel server locale.
+
+CONFRONTO CON LA CANDIDATA C15
+I dieci asset play123, spazio27/front e local-video/catalogo.html sono identici
+byte per byte. index.html differisce in 3 blocchi su 1994, similarità 0,996991, e
+solo per il nome dell'indice generato (index26-a3ef67dc1306 contro
+index26-fe9c5ab4c86a). Nessuna differenza di codice o di stile.
+
+GATE ANCORA APERTI, DICHIARATI COME TALI
+Riproducibilità delle sette raccolte dall'Italia: NON VERIFICATO, nessuna
+connessione italiana attendibile. Un oEmbed 200 non prova che il video parta in
+Italia. La Home scrive già «Disponibilità in Italia da verificare».
+Persistenza preferenze fra portale e Play su domini reali: NON VERIFICATO, servono
+domini di produzione e cookie reali; in locale è provata solo la logica, 9/9.
+Firefox e WebKit: SKIP, motori Playwright non installabili in questo ambiente.
+
+DECISIONE
+GO tecnico condizionato per una futura pubblicazione: nessun FAIL, nessun BLOCKED,
+nessuna regressione misurata e nessuna perdita di funzionalità. Condizioni: la riga
+sulla disponibilità italiana resta visibile, nessun iframe prima del clic, backup
+del ramo di produzione e rollback pronti.
+
+ROLLBACK
+integr.py --undo sulla copia ripristina lo script hook byte per byte (SHA-256
+c0aed2a8… uguale all'originale) e rimuove i 14 file del modulo; restano solo
+__pycache__ generati da Python. Procedura completa in ROLLBACK.md del pacchetto.
+
+CONSEGNA
+PLAY123_C16_COMPLETO.zip, questo Master, RAPPORTO_PLAY123_C16.md, 16 screenshot
+desktop e mobile in chiaro e scuro, SHA256SUMS, prove misurate in prove/.
+
+===== STORICO C15 (integrale, invariato) =====
+
+CASTLE HOUSE + PLAY123 • MASTER CUMULATIVO C15 • 20 dicembre 2026
+Stato corrente prioritario sullo storico. Candidata locale. Nessuna pubblicazione LIVE, nessun invio a terzi, commit, push o workflow. Portale principale invariato. Usare CASTLE_HOUSE_PLAY123_OPENHANDS_C15.zip.
+Base autentica Play122 da main fb8361808b71fe667a77e2c7c9079b6c46b801a3. GA_STAGE Play122 completato. Catalogo identico al pubblico, Home differente nei riferimenti agli indici generati. Il secondo tentativo da RC12 con hook Play123 si è interrotto per rete bloccata verso guardaanime.digirolamorocco.workers.dev. Applicato il modulo alla copia completa di Play122, verificati test statico, CSP99 e configurazione Worker. Resta aperto il passaggio da zero col nuovo hook. Non sostituire i Master precedenti né eseguire i vecchi comandi di rilascio.
+
+La Home usa il marchio rocco-sol-v2 del portale, testata crema e petrolio, accenti arancio, ricerca unica video/anime e menu in quattro gruppi. Il banner mantiene il carosello manuale e i crediti. Sei titoli ufficiali con sette collegamenti prima dei video locali, incluse due raccolte di Holly e Benji. Sottotitoli inglesi privilegiati con UI inglese, lingue dei contenuti indicate separatamente. Nessuna deduzione geografica. Il catalogo mantiene i player Play113 e riceve ancore stabili.
+La barra nasce completa. Evitate la riscrittura di spazio27 e la compattazione Play91 nella sola Home. Preferenze58 risolve lingua e tema prima del corpo, prima scelta valida salvata, poi browser e fallback IT. La modalità automatica segue il sistema. Le altre pagine conservano i propri script.
+
+Prove locali Chromium 151.0.7922.34, CSS da 21 livelli, rete esterna bloccata. Misure per fotogramma dal primo contenuto a load + 2 s, osservazione mutazioni e layout shift. 48 combinazioni di otto larghezze per IT EN ES e chiaro/scuro, più 14 aperture mirate con preferenze, fallback DE, ritardo front di 450 ms a cache fredda e cinque reload per due profili.
+Play122 → Play123 su 62 aperture. Variazioni visibili barra 62 → 0, lingua 39 → 0, massimo CLS barra 0,255104 → 0. CLS pagina massimo rispettivamente a 360/393/720/768/800/1280/1366/1920 px nella candidata 0 / 0 / 0 / 0 / 0 / 0,005133 / 0,001658 / 0,000482. Nessun overflow o eccezione JS nelle 62 aperture. Preferenze 9/9. Ancore e suggerimento Fire Force 16/16. Menu, Esc, carosello, suggerimenti Naruto, ricerca spring, presenza filtro e controlli video su 393, 768 e 1366 PASS. Chiusura delle pagine video con interruzione del trasferimento locale dopo i controlli. Installazione e rollback sorgenti 18/18. Ripristino su copia dell'intera build verificato con diff -qr senza differenze.
+Limiti. Nessuna prova del flusso video esterno in Italia, cookie reali tra domini, dispositivi fisici, altri motori, autenticazione o copertura completa accessibilità e prestazioni. Dati di laboratorio, non garanzia LIVE. Il pacchetto richiede la base per i contenuti invariati. Controllare soltanto i gate aperti e le regressioni nuove.
+
+CASTLE HOUSE + PLAY123 • C15 • 20 dicembre 2026
+Incarico per OpenHands — integrazione e collaudo esclusivamente locali.
+Nessuna spesa, credenziale, modifica remota, pubblicazione, azione Git di scrittura o workflow.
+Estrarre fuori dal repository. In questa directory eseguire sha256sum -c SHA256SUMS.
+Il pacchetto contiene il modulo completo, tutti i file cambiati della build, gli originali sostituiti, il Master e le prove. Servono il repository o la build Play122 originale per i file invariati, incluse le librerie e i video. Non caricare la cartella out come sito.
+
+PERCORSO CONSIGLIATO • sorgenti
+Usare una copia pulita del repository digirolamorocco2-ux/GuardaAnime al commit fb8361808b71fe667a77e2c7c9079b6c46b801a3. Verificare git rev-parse HEAD e git status --short. Se differente rivedere il diff prima di integrare. Ignorare istruzioni di rilascio o reset nello storico. Da dentro la cartella estratta impostare R alla copia locale.
+python3 integra.py "$R" --check
+python3 integra.py "$R"
+Modifica solo play123/ e una riga di scripts/apply-play92-97.sh dopo Play122 e prima di CSP99. Mantenere integro questo ZIP.
+Se si ha una build completa Play122 in BASE, con public/index.html, creare una nuova copia in un percorso STAGE inesistente esterno al repository. Usare percorsi assoluti.
+test -d "$BASE/public" && test -n "$STAGE" && test ! -e "$STAGE" && cp -a "$BASE" "$STAGE"
+Fermarsi a qualsiasi errore. Con Python 3.12 e Node eseguire in ordine
+python3 -B "$R/play123/install.py" "$STAGE"
+python3 -B "$R/play123/static-test.py" "$STAGE"
+python3 "$R/play99/csp99.py" "$STAGE"
+python3 "$R/play73/check-config.py" "$STAGE"
+Per il gate ancora aperto da zero usare solo la modalità GA_STAGE del checkout verificato, con RC12 e cache media autentiche, in una cartella nuova. Non richiamare mai il comando senza GA_STAGE. Se la rete è bloccata segnalare l'errore e conservare la copia precedente.
+(cd "$R" && GA_STAGE="${FRESH:?}" GA_BASE="${RC12:?}" GA_MEDIA_CACHE="${CACHE:?}" bash scripts/deploy-release.sh)
+RC12 ZIP SHA256 69f65c173eccca8afdc3c4da07d3a25f2a1b3246514385e0fe65dab8534ded94. Cache monkaa-360.webm e planet-earth.webm verificate con play79/local.json. La catena applica già Play123. Non riapplicarlo. Usare il nuovo percorso come STAGE per il laboratorio.
+
+ALTERNATIVA • solo build con identici hash in manifest.json
+python3 applica_build.py "$BASE" "$STAGE"
+Richiede una destinazione nuova. In caso di hash differente usare il percorso sorgenti. Nessuna sovrascrittura della base.
+
+TEST • solo per modifiche o per il nuovo albero, prove già incluse in prove/
+LAB deve essere un nuovo percorso. Usare Playwright Python con Chromium disponibile oppure CHROME impostato al binario locale. Il laboratorio ricompone il CSS Worker.
+python3 "$R/play120/lab.py" build "$STAGE" "$LAB"
+python3 -B play123/matrix.py "$LAB/public" risultati.json
+python3 -B play123/preferences-test.py "$LAB/public" preferenze.json
+python3 -B play123/sources-test.py "$LAB/public" fonti.json
+python3 -B play123/smoke.py "$LAB/public"
+Fermarsi se compare un cambio tardivo, un errore JS, un H1 doppio, overflow, CLS sopra 0,10, CLS barra diverso da zero, player anticipato o perdita di funzioni. Esaminare i JSON. Evitare test esterni automatici.
+
+RIPRISTINO
+python3 integra.py "$R" --undo
+Verifica gli hash, ripristina lo script originale e rimuove i soli file installati. Se rileva modifiche conservare il lavoro e confrontare manualmente. Riutilizzare la base Play122 intatta. Per l'alternativa con identici hash ripristinare una nuova copia con
+python3 applica_build.py "$STAGE" "$RESTORED" --undo
+diff -qr "$BASE" "$RESTORED"
+Evitare reset, force push e qualsiasi operazione in produzione. Consegnare solo risultati e differenze locali.
+
+===== STORICO C14 CON C13 E PLAY122 • SOLO ARCHIVIO =====
+CASTLE HOUSE + PLAY — C14 / PLAY123 PROPOSTA
+20 dicembre 2026 — audit LIVE e demo locale; NON pubblicato.
+Obiettivo: un solo progetto e identità Castle House, due repository/Worker. Priorità utente: ordine della Home, fonti ufficiali di qualità in evidenza, lingua e aspetto stabili, ricerca semplice. Ispirazione editorialità Mondadori, navigazione adattiva Windows, chiarezza Google e Bing; non copia di interfacce.
+
+PROVE NUOVE (Chrome cloud, viewport 1363x936, URL https://play.digirolamorocco.com/)
+Due reload con polling DOM read-only. Tempi dal comando di ricaricamento, non da performance.now né prova di ogni paint.
+Run 1: 132 ms lang it, nav assente; 175 ms classe vuota, 0,56,1320,80, Film e Serie TV; 594 ms larghezza 1348; 835 ms x46 y65 w851,78 h62, italiano e menu esteso; 1337 ms interactive lang en, play91-nav, x46 y64 w851,78 h64, Movies & TV Series / Find videos / Local series / Favourites / Menu / EN; 1451 complete.
+Run 2: 182 ms nav assente, it; 279 ms classe vuota w1320 h80; 683 ms w1348; 935 ms menu esteso italiano; 1791 ms interactive en, classe play91-nav, x46 y64 w851,78 h64; 2072 complete. Difetto riprodotto 2/2. Nessuna modifica remota. Non misurato CLS di questa sessione.
+Codice autentico main play91/nav.js blob 8543202e070b5fb9c03cab6f5d8963f9ff8b0154: init su DOMContentLoaded; aggiunge classi play91-nav, play91-brand, play91-primary, play91-condensed e marca secondari; sposta #nav19 dopo .bar18; refresh al load. Lingua letta da drPreferences58.actualLanguage(state.language) o html.lang. È prova diretta di ristrutturazione tardiva. /preferences58.js è presente nel LIVE DOM ma 404 in radice main: ricostruire da RC12/stadi veri e verificare esatta responsabilità della traduzione. Non attribuire a un unico script il cambio lingua senza analisi.
+Altri script osservati: /play97/brand97-e8aa175da085d5.js, /play94/ui-3aa571deb3a8cf.js, /play101/hero101-74e848c71a7493.js, /play121/h1-guard.js. Il risultato inglese è misto: link di ritorno italiano e alcune etichette tecniche italiane. Non è stato testato un browser con lingua IT/ES o preferenze salvate.
+
+CONFRONTO LIVE REALE
+Portale: logo Digirolamo Rocco a sinistra, 4 comandi + ricerca, palette crema/petrolio, hero editoriale gradiente circa 360px, ricerca e gruppi Read/Listen/Watch/Discover. Play: link portale separato in pillola, wordmark e menu su seconda riga, blu scuro incoerente con petrolio, hero Spring circa 673px alto da y134 a y807. H1 Films and series y867, Choose what to watch y1015, Local videos y1717, Episodes from official sources y2396, Series to discover y2680, Popular anime y4840. Coordinate in un singolo snapshot dopo load (dipendono dal viewport e dallo stato). Fonti ufficiali sotto i video locali nella sequenza osservata di Home, anche se il Master Play122 dichiara di avere spostato #featuredLegal prima di #direct: verificare DOM/ordine CSS e se tratta sezioni diverse; non negare il test precedente. La Home ha numerosi blocchi di catalogo e ripetuti punti di accesso; ricerca editoriale sotto hero. Dati non equivalgono a verifiche di riproduzione video.
+
+RICERCA WEB / PRINCIPI
+Microsoft Windows NavigationView: https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview — struttura primaria coerente, adattiva.
+Bing: https://www.microsoft.com/it-it/bing/features/bing-generative-search — gerarchia di contenuti visivi e fonti riconoscibili, non importare AI o copiare layout.
+Google autocomplete: https://support.google.com/websearch/answer/7368877?hl=en-GB — suggerimenti contestuali e lingua; implementazione locale e privacy, nessuna API a pagamento.
+Google Search Central: https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure — link categorie/sottocategorie, percorsi scansionabili.
+web.dev https://web.dev/articles/optimize-cls — riservare dimensioni, evitare inserimenti tardivi in alto.
+Mondadori https://www.mondadoristore.it/libri/italiani — categorie distinte e selezioni editoriali, non copia identica.
+Piano P0: generare in install la nav finale dal primo HTML usando classi esistenti, menu già nella posizione finale, non spostare nodi al load. Risolvere lingua prima del primo paint: preferenza esplicita salvata > impostazione browser supportata > fallback IT, mantenere html.lang e aria-label coerenti. Tema prima del paint. Non nascondere la pagina né ritardare artificialmente FCP. Un solo modulo proprietario nav e lingua, inizializzazione idempotente, compatibilità fallback no-JS. Non eliminare moduli senza prova.
+P1: Home più compatta, ricerca unica subito sotto testata e prima hero; hero piccolo e senza rotazione automatica; gruppi Guarda/Serie/Scopri/Il tuo spazio; fonti ufficiali prima del catalogo, poi video ospitati; catalogo completo nelle pagine dedicate; mantenere percorsi secondari, profilo, preferiti, player, filtri, accessibilità. Nessuna promozione di materiale senza verifica ufficiale. Le 7 raccolte del registro P122 vanno presentate dal catalogo vero con tipo, lingua audio/sottotitoli, stato disponibilità. Regione distinta dalla lingua, niente bypass. Nessun iframe prima del clic.
+P2: ricerca unica con suggerimenti locali, tastiera, Esc, Enter, query persistente, preferenze manuali IT/EN/ES, priorità contenuti in lingua, nessuna deduzione geografica da lingua. Misurare i suggerimenti e mantenere il fallback ?q=.
+GATE PER OPENHANDS: baseline Play122; identificare HEAD effettivo (non verificato in questa sessione); ramo staging isolato. Confrontare prima/dopo su 360/393/720/768/800/1280/1366/1920, temi chiaro/scuro, IT/EN/ES auto e manuale, cold/warm e rete lenta, 5 reload per stato mirato; acquisire document start, first paint, DOMContentLoaded, load, +2s con MutationObserver e LayoutShift observer in vero browser test. Nessun cambio non richiesto di lingua, struttura nav o focus; nessuna duplicazione menu/ricerca; CLS globale <=0,1 e contributo nav idealmente 0; nessun overflow, contrasto verificato, tap 44px, H1 unico, controlli tastiera. Verificare app originale, player, ricerca, profilo, preferiti e embed; non ripetere test estranei. Misurare LCP, FCP, byte CSS/JS, waterfall e coverage rispetto a baseline, senza promettere risparmi. Nessun deploy/commit/push/Secret/spesa; autorizzazione distinta per pubblicazione. Backup e rollback documentati, preferire revert non distruttivo a reset --hard/force push.
+
+DEMO HTML: CASTLE_HOUSE_PLAY123_HOME_PROPOSTA.html. Prototipo IT originale con CSS responsive, dark via preferenza sistema, collegamenti live osservati, ricerca GET ?q= al catalogo, 1 H1, 38 link, 8 img con dimensioni esplicite; verifica sintattica HTMLParser PASS. Non è patch integrata, non testata in rendering o lingue, non produce player demo; immagini remote a carico del sito originale e dipendenti dalla loro disponibilità; schede ufficiali portano alla raccolta generale. Logo P provvisorio: riutilizzare logo autentico Castle House nella build. Non pubblicare demo sostituendo la release.
+
+
+===== STORICO AUTENTICO C13 LIBRARY (invariato) =====
+CASTLE HOUSE + PLAY — MASTER CUMULATIVO OPERATIVO C13
+19 dicembre 2026
+
+CONTINUITA' C1-C12
+Castle House sito principale e Play un unico prodotto, repository e Worker distinti. Sito principale: Digirolamorocco, Worker 3. Play: GuardaAnime, Worker guardaanime. C7 demo Play non integrata; C8/C9 NO-GO pubblicazione Play per release completa non recuperata; C10 audit Home; C11 demo editoriale Home; C12 CSS locale additivo e reversibile, nessun LIVE. Master C11 e patch C12 reperiti da file conversazione/Libreria. C12 master completo non recuperato in questa verifica: continuità C12 basata sui contenuti disponibili, senza inventare esiti.
+
+NUOVO C13 — AUDIT STATICO AUTENTICO
+GitHub Digirolamorocco public/index.html ref 61ccff51cd1e4dff510b84a3b707252f61133a17, Git blob b50543697b4fcb64f153e5bd3f740c6fac75ce70.
+Risultati conteggio statico: 32 link CSS esterni; 17 blocchi style inline; 12 script src; lunghezza contenuto 92389 caratteri. Non sono richieste di rete misurate. Fogli CSS di varie generazioni, potenziali override; analisi completa della cascata e Coverage ancora non eseguite. Nessuna modifica remota.
+
+RICERCA WEB
+web.dev: CSS blocca rendering, CSS critico va conservato prima del paint; CSS non critico può essere differito con test e attenzione a FOUC/CSP.
+MDN: @layer gestisce precedenza ma regole non stratificate e !important richiedono attenzione; non migrare alla cieca.
+Cloudflare: static assets, ETag, Cache-Control e version skew; rollback crea nuovo deployment al 100%, ma richieste di pagine già aperte possono richiedere asset precedenti.
+
+DECISIONE / DELEGA
+Affidare a OpenHands audit misurato CSS/JS, integrazione Home e validazione tecnica. Preparato file CASTLE_HOUSE_OPENHANDS_INCARICO_C13.txt; NON inviato automaticamente all'agente. Pubblicazione Play autorizzata storicamente, ma subordinata a gate tecnici. Pubblicazione del sito principale NON autorizzata da questa richiesta.
+
+GATE APERTI
+HEAD correnti, release completa Play119, equivalenza GitHub-Cloudflare, waterfall CSS/JS reale, Coverage, test browser/checkout/lingua/temi, patch integrata, rollback. Se mancanti NO-GO. Nessun commit, push, workflow, deploy, spesa o Secret.
+
+===== MASTER AUTENTICO PLAY122 MAIN (invariato; vincoli iniziali poi aggiornati in §9) =====
+FILM E SERIE TV — MASTER CUMULATIVO PLAY122
+19 dicembre 2026
+Progetto pubblico: Film e Serie TV — sezione Play di digirolamorocco.com
+Repository: digirolamorocco2-ux/GuardaAnime
+Ramo di lavoro: staging/film-serie-tv-play120-editorial
+Base Play122: 3cfa2e9 (Play121)
+Main e origin/main: 7b9b92b (backup Play120)
+
+VINCOLI RISPETTATI
+Nessuna spesa. Nessun merge su main. Nessun deploy LIVE. Nessuna PR verso main.
+Nessuna rimozione di CSS, script o immagini esistenti senza prova.
+Nessun download o riuso dei video incorporati: resta il player a facciata.
+
+STATO
+PUBBLICATO IN PRODUZIONE il 19/12/2026 su autorizzazione esplicita dell'utente.
+
+1. CONTINUITÀ
+Play119  preconnect alle origini delle copertine, decoding async, un solo salto al contenuto.
+Play120  palette a dichiarazione unica, un solo H1, dimensioni delle immagini,
+         fascia editoriale a sei categorie, ponte di ricerca verso il catalogo.
+Play121  CLS di /film/ da 0,148 a 0,0006; spazio riservato a guida, idee e sala;
+         guardia H1; selettori confinati.
+Play122  CLS del catalogo, audit di caricamento, ordine editoriale della Home,
+         registro delle fonti legali.
+
+2. PLAY122 — CLS DEL CATALOGO
+Prima: 0,109-0,193 secondo la larghezza. Dopo: 0,0041-0,0170.
+360 0,0041 | 393 0,0041 | 720 0,0080 | 768 0,0076 | 800 0,0087
+1280 0,0161 | 1366 0,0170 | 1920 0,0144
+Cause: barra social98 dentro #play87-search (118 px), fascia filtri dentro
+#play91-local (228-342 px in due ondate), classi play91-nav applicate a runtime
+(-8 px di testata), crescita del modulo di ricerca (+20 px), voci di menu
+inserite in orizzontale. Residui accettati: 0,004-0,010.
+Rimedio: due segnaposto con altezza riservata per cinque fasce di larghezza
+(play122/catalog.css) e un MutationObserver che li accorcia prima del disegno
+(play122/catalog-cls.js). La testata del catalogo nasce già nella forma finale.
+Senza JavaScript i segnaposto sono nascosti da noscript.
+
+3. PLAY122 — CARICAMENTO
+FCP 216 -> 212 ms, LCP invariato, richieste 64 -> 63, trasferito 1 572 -> 1 431 KB
+(il calo dipende dal caricamento pigro delle immagini, non è un risparmio).
+Costo: DOMContentLoaded +117 ms per la lettura del riferimento che il
+compensatore fa una volta sola. Fogli bloccanti 15 -> 16 (catalog.css, 1,0 KB),
+script bloccanti nel head sempre uno (session.js). Nessun foglio o script
+rimosso: non è stata dimostrata l'inutilità di nessuno.
+
+4. PLAY122 — HOME EDITORIALE
+Le fonti ufficiali (#featuredLegal) precedono il player per file locali (#direct).
+Il riquadro in evidenza ha un titolo proprio: «In evidenza dal catalogo».
+Matrice Home 7 larghezze x 2 temi: 14 casi su 14 OK.
+
+5. PLAY122 — FONTI LEGALI (report Claude del 19/12/2026)
+Confronto completo: 26 righe di contenuto e 12 righe di identificativi.
+6 titoli e 7 raccolte già integrate, 13 voci senza identificativo, 7 escluse
+(VIZ Media, Muse Asia, Ani-One Asia, Char's Counterattack, Pokémon 2, i titoli
+Yamato senza raccolta, Nosferatu).
+Verifica del 19/12/2026: tutte e sette le raccolte rispondono 200 a oEmbed e
+l'autore corrisponde al canale del titolare. La riproducibilità dall'Italia non
+è verificabile da un data center (YouTube risponde LOGIN_REQUIRED, non un
+blocco geografico): resta da confermare da un collegamento italiano.
+Nessun contenuto nuovo incorporato: nessuna delle 13 voci senza identificativo
+soddisfa i quattro requisiti (ID, canale del titolare, permesso di
+incorporamento, riproducibilità in Italia).
+Registro pubblicato: /play122/sources122.json. Esito della verifica:
+play122/sources-verifica.json. Riga di stato sul catalogo in IT, EN, ES.
+
+6. VERIFICHE
+Test statici Play119, Play120, Play121, Play122: PASS.
+Catalogo: 22 schede, 22 immagini, barra 104 px, 5 filtri su 5, nessun bersaglio
+sotto 44 px salvo i segnalibri 40x40 preesistenti, un solo H1, nessun overflow,
+temi chiaro e scuro a 393 e 1366 px, ricerca, ordinamento, coda, serata e
+segnalibro funzionanti.
+Screenshot: play122/screenshots, 12 immagini (catalogo, Home, /film/ x
+desktop/mobile x chiaro/scuro).
+
+7. BACKUP E ROLLBACK
+Backup del ramo precedente: backup/film-serie-tv-pre-play122-20261219 (3cfa2e9).
+Rollback completo: git reset --hard 3cfa2e9 sul ramo di staging.
+Rollback parziale: togliere le due righe play122 da scripts/apply-play92-97.sh
+e ricostruire; i file aggiunti restano innocui perché nessuna pagina li richiama
+oltre a quelle modificate.
+
+8. FILE
+play122/catalog.css             altezze riservate e riga di stato delle fonti
+play122/catalog-cls.js          compensazione prima del disegno
+play122/install.py              segnaposto, collegamenti, testata, Home, nota fonti
+play122/static-test.py          controlli statici
+play122/verify.py               CLS, funzioni, temi, screenshot
+play122/perf.py                 richieste, byte, tempi, risorse bloccanti
+play122/verify-sources.py       verifica oEmbed e gl=IT delle fonti
+play122/build-registry.py       costruisce il registro di confronto
+play122/sources122.json         registro delle fonti (pubblicato)
+play122/sources-verifica.json   esito della verifica del 19/12/2026
+play122/RAPPORTO-PLAY122.md     rapporto tecnico
+play122/screenshots/            immagini di verifica
+
+I master precedenti (GuardaAnime_3.0_RC9_Master.txt, RC10, play104/MASTER_CUMULATIVO_*.txt)
+restano intatti e valgono come storico.
+
+9. PUBBLICAZIONE LIVE (19/12/2026)
+Autorizzazione esplicita dell'utente alla pubblicazione del commit b579057.
+Merge su main: 44f6220 (merge --no-ff di staging/film-serie-tv-play120-editorial).
+Deploy: Cloudflare Workers Builds sul push di main, nessun comando manuale,
+nessuna credenziale Cloudflare usata da questa sessione. La build di produzione
+e' quella di scripts/deploy-release.sh, che ricostruisce l'albero dalla release
+RC12 verificata per sha256 e applica tutti i Play, Play122 compreso.
+Pubblicato osservato alle 22:59 UTC del 19/12/2026.
+URL: https://play.digirolamorocco.com
+Marcatori verificati in produzione:
+  /play122/catalog.css        200, ETag 36d8b69adee428be2d55a433b20634c4
+  /play122/sources122.json    200, registro castle-house-play122-fonti v1
+  Home                        contiene «In evidenza dal catalogo»
+Risultati delle verifiche in produzione (play122/verify-live.py):
+  Home 1440 e 393, chiaro e scuro: un solo H1, nessun overflow, nessun
+  contenuto misto, zero errori in console, fascia editoriale presente.
+  Catalogo 1366: CLS 0,0170 (scatti 0,0047 link di testata, 0,0082 link di
+  testata, 0,0041 sezione fonti), riga di stato delle fonti presente,
+  undici schede di fonte, sette player, nessun iframe caricato prima del clic.
+  Ricerca del catalogo «spring»: 1 risultato su 22.
+  Ponte di ricerca /local-video/catalogo?q=spring: campo compilato e un
+  risultato sia a 393 sia a 1366.
+  Temi chiaro e scuro: nessuna regressione visibile.
+Nessuna regressione grave: rollback non eseguito.
+Screenshot di produzione: play122/screenshots-live/.
+Rollback, se servisse: git revert -m 1 44f6220 (il push riattiva la build di
+Cloudflare) oppure git reset --hard 7b9b92b con push forzato sul ramo main.
+
+
+
+
+===============================================================
+PUBBLICAZIONE PLAY123 — 20 DICEMBRE 2026
+===============================================================
+Rami: backup/film-serie-tv-pre-play123-20261220 (fb83618),
+staging/play123-c16 (0653ebd), main (c6bac91, merge --no-ff).
+Build Cloudflare completata sulla main; Play123 in produzione su
+play.digirolamorocco.com. digirolamorocco.com non è stato toccato.
+
+Verifica live (02:20 UTC):
+  393 px, it  CLS 0      overflow 0  un h1  6 fonti  0 errori
+  1366 px, it CLS 0,00166 barra 74 px overflow 0  0 errori
+  1366 px, en lang=en, «From official channels», 0 errori
+  Ricerca «gundam»: 3 suggerimenti, primo «Gundam SEED», tastiera attiva.
+  Avviso «Disponibilità in Italia da verificare» presente in ogni prova.
+  Asset live identici al collaudo locale (home-f0526d20838bff.css, 19.457 B).
+Nessuna regressione grave: rollback non eseguito.
+Rollback pronto: git revert -m 1 c6bac91, oppure reset a fb83618.
+Screenshot di produzione: play123/screenshots-live/.
+Play124: in lavorazione, conservato fuori dal repository, non pubblicato.
