@@ -16,7 +16,10 @@ for id,sites in providers.items():
  for k,u in sites.items():
   assert re.fullmatch({'Crunchyroll':r'https://www\.crunchyroll\.com/(?:it/)?series/[a-zA-Z0-9]+(?:/[\w-]+)?','Netflix':r'https://www\.netflix\.com/it/title/\d+'}[k],u),u
 guides={}
-for f in (root/'episode-catalog').glob('*.json'):
+# Preserve the exact reviewed C10 episode-guide order across filesystems.
+# Future guide IDs are appended in stable lexical order; content is not changed.
+guide_order={key:index for index,key in enumerate(["40748","44511","50265","20","1735","1","54789","269","2224","813","5114","38000","52991","13601","37521","23273","41467","11061","30276","31964","30","223","1535","1575","9253","21","20583","16498","48583","11757"])}
+for f in sorted((root/'episode-catalog').glob('*.json'),key=lambda p:(guide_order.get(p.stem,len(guide_order)),p.stem)):
  d=json.loads(f.read_text());rows=d['episodes']
  guides[f.stem]=dict(n=len(rows),partial=not bool(d.get('complete')),links=sum(bool(r.get('url')) for r in rows))
 assert guides.keys()<=notes.keys()
