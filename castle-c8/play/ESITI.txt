@@ -1,0 +1,15 @@
+✔ Worker autentico, stessi export e classe Durable Object (1.375468ms)
+✔ Solo Home, due risorse esterne e grafica a dimensioni invariate (5.631018ms)
+✔ SVG originale, foglio e script identici e immutabili (2.846931ms)
+✔ Altre rotte, host, stati, API, HEAD e file invariati (6.060343ms)
+✔ Nessun doppione o sostituzione dei suggerimenti nativi, durante la composizione e in modalità anime (3.197488ms)
+✔ Refuso controllato, parole, accenti, apostrofi, cifre e soli URL locali (5.69866ms)
+✔ Il tasto / rispetta i campi attivi e i modificatori (0.643978ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.891015

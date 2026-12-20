@@ -1,0 +1,30 @@
+// Castle House Play C8. The existing Worker keeps ownership of requests outside Home.
+{
+  const staticFiles = @@FILES@@;
+  const previous = play73_entry_default.fetch.bind(play73_entry_default);
+  play73_entry_default.fetch = async function(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.hostname !== 'play.digirolamorocco.com') return previous(request,env,ctx);
+    if (Object.hasOwn(staticFiles,url.pathname)) {
+      if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{'Allow':'GET, HEAD','Cache-Control':'no-store'}});
+      const [type,body]=staticFiles[url.pathname];
+      return new Response(request.method==='HEAD'?null:body,{headers:{
+        'Content-Type':type, 'Cache-Control':'public, max-age=31536000, immutable',
+        'X-Content-Type-Options':'nosniff', 'Cross-Origin-Resource-Policy':'same-origin'
+      }});
+    }
+    const r=await previous(request,env,ctx);
+    if (request.method!=='GET' || !['/','/index.html'].includes(url.pathname) || r.status!==200 || !/^text\/html\b/i.test(r.headers.get('Content-Type')||'')) return r;
+    const headers=new Headers(r.headers);
+    for(const k of ['content-length','content-encoding','etag','last-modified']) headers.delete(k);
+    headers.set('X-Castle-Play','C8');
+    return new HTMLRewriter()
+      .on('head',{element(e){e.append('<link rel="stylesheet" href="@@.css@@">',{html:true})}})
+      .on('#p123nav .play104-portal-link img[src="/play123/rocco-sol-67216dc7a1d95a.svg"]',{element(e){
+        e.setAttribute('src','@@.svg@@');
+        e.setAttribute('data-ch8-castle','');
+      }})
+      .on('body',{element(e){e.append('<script defer src="@@.js@@"></script>',{html:true})}})
+      .transform(new Response(r.body,{status:r.status,statusText:r.statusText,headers}));
+  };
+}

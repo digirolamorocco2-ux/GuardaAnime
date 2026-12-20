@@ -1,0 +1,17 @@
+/* Keep the original SVG and geometry. High contrast on the existing dark themes. */
+html[data-dr-play="true"] #p123 #p123nav .play104-portal-link img[data-ch8-castle] {
+  object-fit:contain!important;
+  filter:none!important;
+}
+html[data-dr-play="true"]:is([data-dr-theme=dark],[data-dr-theme=gold],[data-dr-theme=green],[data-dr-theme=blue]) #p123 #p123nav .play104-portal-link img[data-ch8-castle] {
+  filter:invert(1)!important;
+}
+#p123 #p123find #p123hints a[role=option] {
+  overflow-wrap:anywhere;
+  min-inline-size:0;
+}
+#p123 #p123find #p123hints a[aria-selected=true] {
+  outline:2px solid currentColor!important;
+  outline-offset:-3px;
+  border-radius:6px;
+}
